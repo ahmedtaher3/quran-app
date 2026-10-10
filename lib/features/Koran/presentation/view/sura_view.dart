@@ -503,6 +503,8 @@ class _QuickActions extends StatelessWidget {
     });
     final items = <(IconData, String, Color, Widget)>[
       (Icons.mosque_rounded, "الصلاة", Colors.teal.shade700, const PrayerView()),
+      (Icons.track_changes_rounded, "الختمة", Colors.amber.shade800,
+          const KhatmaView()),
       (Icons.psychology_rounded, "الحفظ", Colors.indigo, const HifzView()),
       (Icons.quiz_rounded, "اختبار", Colors.purple, const QuizView()),
       (Icons.mic_rounded, "تسميع", Colors.red.shade400, const ReciteStartView()),
@@ -512,38 +514,73 @@ class _QuickActions extends StatelessWidget {
       (Icons.download_for_offline_rounded, "التنزيلات", Colors.blueGrey,
           const DownloadsView()),
     ];
-    return SizedBox(
-      height: 92,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+    // grid that grows down instead of scrolling sideways; more columns on
+    // wider screens (iPad) so tiles keep a comfortable size
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (final (icon, label, color, page) in items)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(18),
-                onTap: () => go(page),
-                child: Container(
-                  width: 84,
-                  decoration: BoxDecoration(
-                    color: AppColors.surface,
-                    borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: color.withOpacity(0.15)),
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(icon, color: color, size: 28),
-                      const SizedBox(height: 6),
-                      Text(label,
-                          style: const TextStyle(
-                              fontSize: 13, fontWeight: FontWeight.w600)),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10, right: 4),
+            child: Text("الوصول السريع",
+                style: TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.heading)),
+          ),
+          LayoutBuilder(
+            builder: (context, c) {
+              final cols = (c.maxWidth / 96).floor().clamp(4, 8);
+              return GridView.count(
+                crossAxisCount: cols,
+                shrinkWrap: true,
+                // otherwise it inherits the safe-area insets as padding
+                padding: EdgeInsets.zero,
+                physics: const NeverScrollableScrollPhysics(),
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
+                childAspectRatio: 0.92,
+                children: [
+                  for (final (icon, label, color, page) in items)
+                    Material(
+                      color: AppColors.surface,
+                      borderRadius: BorderRadius.circular(18),
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(18),
+                        onTap: () => go(page),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(18),
+                            border: Border.all(color: color.withOpacity(0.18)),
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.all(9),
+                                decoration: BoxDecoration(
+                                  color: color.withOpacity(0.12),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Icon(icon, color: color, size: 24),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(label,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w600)),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
         ],
       ),
     );
