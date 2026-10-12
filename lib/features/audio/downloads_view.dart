@@ -30,7 +30,8 @@ class _DownloadsViewState extends State<DownloadsView> {
     final suras = await DBHelper.getSuras();
     final reciter = QuranPlayer.instance.reciterId;
     final done = {
-      for (final s in suras) s.number: await dl.downloadedCount(reciter, s.number)
+      for (final s in suras)
+        s.number: await dl.downloadedCount(reciter, s.number)
     };
     final bytes = await dl.totalBytes();
     if (mounted) {
@@ -47,8 +48,8 @@ class _DownloadsViewState extends State<DownloadsView> {
       await dl.downloadSura(s.number);
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text("تعذّر تحميل ${s.name}، تحقق من الإنترنت")));
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text("تعذّر تحميل ${s.name}، تحقق من الإنترنت")));
       }
     }
     _load();
@@ -129,7 +130,9 @@ class _DownloadsViewState extends State<DownloadsView> {
                 ValueListenableBuilder<Map<int, double>>(
                   valueListenable: dl.progress,
                   builder: (_, prog, __) => Column(
-                    children: [for (final s in _suras) _tile(s, prog[s.number])],
+                    children: [
+                      for (final s in _suras) _tile(s, prog[s.number])
+                    ],
                   ),
                 ),
               ],

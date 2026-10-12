@@ -11,6 +11,7 @@ import 'package:untitled/features/Koran/data/model/ayah.dart';
 import 'package:untitled/features/Koran/data/model/sura.dart';
 import 'package:untitled/features/audio/quran_player.dart';
 import 'package:untitled/features/recite/matcher.dart';
+import 'package:untitled/features/recite/talqeen_view.dart';
 
 const _teal = Color(0xFF00695C);
 
@@ -20,11 +21,15 @@ class ReciteOptions {
   final bool help; // play the next word when the reciter gets stuck
   final int helpDelay; // seconds of no progress before helping
   final bool lenient; // tolerate unclear (e.g. children's) pronunciation
+  /// Talqeen: the qari recites each ayah, the reciter repeats it; wrong or
+  /// late answers replay the ayah. [helpDelay] is then the wait before replay.
+  final bool talqeen;
   const ReciteOptions(
       {this.startAya = 1,
       this.help = true,
       this.helpDelay = 5,
-      this.lenient = false});
+      this.lenient = false,
+      this.talqeen = false});
 
   static Future<ReciteOptions> load() async {
     final p = await SharedPreferences.getInstance();
@@ -32,6 +37,7 @@ class ReciteOptions {
       help: p.getBool('recite_help') ?? true,
       helpDelay: p.getInt('recite_help_delay') ?? 5,
       lenient: p.getBool('recite_lenient') ?? false,
+      talqeen: p.getBool('recite_talqeen') ?? false,
     );
   }
 
@@ -40,6 +46,7 @@ class ReciteOptions {
     await p.setBool('recite_help', help);
     await p.setInt('recite_help_delay', helpDelay);
     await p.setBool('recite_lenient', lenient);
+    await p.setBool('recite_talqeen', talqeen);
   }
 }
 
@@ -68,6 +75,8 @@ class _OptionsSheetState extends State<_OptionsSheet> {
   late bool _help = widget.initial.help;
   late int _delay = widget.initial.helpDelay;
   late bool _lenient = widget.initial.lenient;
+  late bool _talqeen = widget.initial.talqeen;
+  String _reciter = QuranPlayer.instance.reciterId;
 
   @override
   Widget build(BuildContext context) {
@@ -83,6 +92,29 @@ class _OptionsSheetState extends State<_OptionsSheet> {
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
                   color: AppColors.heading)),
+          const SizedBox(height: 16),
+          SegmentedButton<bool>(
+            segments: const [
+              ButtonSegment(
+                  value: false,
+                  icon: Icon(Icons.record_voice_over_rounded),
+                  label: Text("تسميع من الحفظ")),
+              ButtonSegment(
+                  value: true,
+                  icon: Icon(Icons.hearing_rounded),
+                  label: Text("تلقين")),
+            ],
+            selected: {_talqeen},
+            onSelectionChanged: (v) => setState(() => _talqeen = v.first),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            _talqeen
+                ? "يقرأ القارئ الآية، ثم يكررها الطفل. إن أخطأ أو تأخر تُعاد الآية"
+                : "يقرأ الطفل من حفظه، وتظهر الكلمات كلما قرأها صحيحة",
+            textAlign: TextAlign.center,
+            style: TextStyle(color: AppColors.subtle, fontSize: 13),
+          ),
           const SizedBox(height: 16),
           Text("ابدأ من الآية $_aya",
               textAlign: TextAlign.center,
@@ -111,22 +143,68 @@ class _OptionsSheetState extends State<_OptionsSheet> {
               ],
             ),
           const Divider(height: 28),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            value: _help,
-            onChanged: (v) => setState(() => _help = v),
-            secondary: const Icon(Icons.support_agent_rounded, color: _teal),
-            title: const Text("المساعدة"),
-            subtitle: const Text(
-                "لو توقّف القارئ، يُنطق له الكلمة التالية ليكمل وحده"),
-          ),
-          if (_help) ...[
-            const Text("بعد كم ثانية من التوقف؟"),
+          if (!_talqeen)
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              value: _help,
+              onChanged: (v) => setState(() => _help = v),
+              secondary: const Icon(Icons.support_agent_rounded, color: _teal),
+              title: const Text("المساعدة"),
+              subtitle: const Text(
+                  "لو توقّف القارئ، يُنطق له الكلمة التالية ليكمل وحده"),
+            ),
+          if (_talqeen) ...[
+            const Text("القارئ"),
+            const SizedBox(height: 6),
+            DropdownButtonFormField<String>(
+              value: _reciter,
+              isExpanded: true,
+              decoration: InputDecoration(
+                filled: true,
+                fillColor: AppColors.tealSoft,
+                contentPadding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: BorderSide.none,
+                ),
+              ),
+              items: [
+                // teaching recitations first: clearest for children
+                for (final r in [
+                  ...reciters.where((r) => r.forKids),
+                  ...reciters.where((r) => !r.forKids),
+                ])
+                  DropdownMenuItem(
+                    value: r.id,
+                    child: Row(
+                      children: [
+                        if (r.forKids)
+                          Padding(
+                            padding: const EdgeInsetsDirectional.only(end: 6),
+                            child: Icon(Icons.child_care_rounded,
+                                size: 18, color: Colors.orange.shade600),
+                          ),
+                        Flexible(
+                            child:
+                                Text(r.name, overflow: TextOverflow.ellipsis)),
+                      ],
+                    ),
+                  ),
+              ],
+              onChanged: (v) => setState(() => _reciter = v ?? _reciter),
+            ),
+            const SizedBox(height: 16),
+          ],
+          if (_help || _talqeen) ...[
+            Text(_talqeen
+                ? "تُعاد الآية إن لم يبدأ الطفل خلال:"
+                : "بعد كم ثانية من التوقف؟"),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
               children: [
-                for (final d in [3, 5, 8, 12])
+                for (final d in _talqeen ? [5, 10, 15] : [3, 5, 8, 12])
                   ChoiceChip(
                     label: Text("$d ثوان"),
                     selected: _delay == d,
@@ -149,9 +227,13 @@ class _OptionsSheetState extends State<_OptionsSheet> {
               final o = ReciteOptions(
                   startAya: _aya,
                   help: _help,
-                  helpDelay: _delay,
-                  lenient: _lenient);
+                  // talqeen offers 5/10/15: keep a valid choice when switching
+                  helpDelay:
+                      _talqeen && ![5, 10, 15].contains(_delay) ? 5 : _delay,
+                  lenient: _lenient,
+                  talqeen: _talqeen);
               o.save();
+              if (_talqeen) QuranPlayer.instance.setReciter(_reciter);
               Navigator.pop(context, o);
             },
             icon: const Icon(Icons.mic_rounded),
@@ -215,7 +297,9 @@ class ReciteStartView extends StatelessWidget {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                          builder: (_) => ReciteView(sura: s, options: o)),
+                          builder: (_) => o.talqeen
+                              ? TalqeenView(sura: s, options: o)
+                              : ReciteView(sura: s, options: o)),
                     );
                   },
                 ),
@@ -227,12 +311,30 @@ class ReciteStartView extends StatelessWidget {
   }
 }
 
-class _Ayah {
+/// Words of every ayah in a sura, ready for recitation checking.
+Future<List<ReciteAyah>> loadReciteAyat(int sura) async {
+  final verses = await DBHelper.getVersesBySura(sura);
+  final ayat = <ReciteAyah>[];
+  for (final v in verses) {
+    final words = (await DBHelper.getWordsByAyah(v.id))
+        .where((w) => w.charType == 'word');
+    final display = words.map((w) => w.text).toList();
+    final expected = words.map((w) => normalizeArabic(w.simple)).toList();
+    final audio = words.map((w) => w.audio).toList();
+    ayat.add(display.isEmpty
+        ? ReciteAyah(v, v.text.split(' '), tokens(v.text),
+            List.filled(v.text.split(' ').length, ''))
+        : ReciteAyah(v, display, expected, audio));
+  }
+  return ayat;
+}
+
+class ReciteAyah {
   final Verse verse;
   final List<String> display; // uthmani words
   final List<String> expected; // normalized simple spellings
   final List<String> audio; // per-word pronunciation clip ('' if none)
-  _Ayah(this.verse, this.display, this.expected, this.audio);
+  ReciteAyah(this.verse, this.display, this.expected, this.audio);
 }
 
 class ReciteView extends StatefulWidget {
@@ -247,7 +349,7 @@ class ReciteView extends StatefulWidget {
 
 class _ReciteViewState extends State<ReciteView> {
   final _speech = SpeechToText();
-  List<_Ayah> _ayat = [];
+  List<ReciteAyah> _ayat = [];
   int _i = 0;
   List<WordState> _states = [];
   // Recognition keeps running across ayat; restarting the engine per ayah
@@ -281,19 +383,7 @@ class _ReciteViewState extends State<ReciteView> {
   }
 
   Future<void> _load() async {
-    final verses = await DBHelper.getVersesBySura(widget.sura.number);
-    final ayat = <_Ayah>[];
-    for (final v in verses) {
-      final words = (await DBHelper.getWordsByAyah(v.id))
-          .where((w) => w.charType == 'word');
-      final display = words.map((w) => w.text).toList();
-      final expected = words.map((w) => normalizeArabic(w.simple)).toList();
-      final audio = words.map((w) => w.audio).toList();
-      ayat.add(display.isEmpty
-          ? _Ayah(v, v.text.split(' '), tokens(v.text),
-              List.filled(v.text.split(' ').length, ''))
-          : _Ayah(v, display, expected, audio));
-    }
+    final ayat = await loadReciteAyat(widget.sura.number);
     final ok = await _speech.initialize(
       onStatus: _onStatus,
       onError: (e) {

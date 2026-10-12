@@ -10,9 +10,12 @@ import 'package:untitled/features/Koran/data/model/ayah.dart';
 import 'package:untitled/features/audio/audio_downloads.dart';
 
 class Reciter {
-  final String id; // "<bitrate>/<edition>" on cdn.islamic.network
+  /// "<bitrate>/<edition>" on cdn.islamic.network, or
+  /// "everyayah:<folder>" on everyayah.com
+  final String id;
   final String name;
-  const Reciter(this.id, this.name);
+  final bool forKids; // teaching recitation
+  const Reciter(this.id, this.name, {this.forKids = false});
 }
 
 const reciters = [
@@ -32,6 +35,12 @@ const reciters = [
   Reciter('128/ar.muhammadjibreel', 'محمد جبريل'),
   Reciter('192/ar.abdullahbasfar', 'عبد الله بصفر'),
   Reciter('192/ar.hanirifai', 'هاني الرفاعي'),
+  // teaching recitations (slow, clear; good for children and talqeen)
+  Reciter('everyayah:Husary_Muallim_128kbps', 'الحصري (المعلّم)',
+      forKids: true),
+  Reciter('everyayah:Minshawy_Teacher_128kbps', 'المنشاوي (المعلّم مع الأطفال)',
+      forKids: true),
+  Reciter('everyayah:Ayman_Sowaid_64kbps', 'أيمن سويد (تعليمي)', forKids: true),
 ];
 
 /// quran.com recitation ids for reciters that have word timings.
@@ -39,6 +48,7 @@ const _qdcIds = {
   '128/ar.alafasy': 7,
   '192/ar.abdulbasitmurattal': 2,
   '128/ar.husary': 6,
+  'everyayah:Husary_Muallim_128kbps': 12,
   '128/ar.minshawi': 9,
   '64/ar.minshawimujawwad': 8,
   '192/ar.abdurrahmaansudais': 3,
@@ -175,10 +185,11 @@ class QuranPlayer {
           'https://api.quran.com/api/v4/recitations/$rec/by_chapter/$sura?fields=segments&per_page=300'));
       final res = await req.close();
       if (res.statusCode != 200) throw HttpException('${res.statusCode}');
-      final files = jsonDecode(await res.transform(utf8.decoder).join())[
-          'audio_files'] as List;
-      await db.insert(
-          'audio_timing', {'recitation': rec, 'sura': sura, 'json': jsonEncode(files)});
+      final files =
+          jsonDecode(await res.transform(utf8.decoder).join())['audio_files']
+              as List;
+      await db.insert('audio_timing',
+          {'recitation': rec, 'sura': sura, 'json': jsonEncode(files)});
       return files;
     } finally {
       client.close();
@@ -204,9 +215,16 @@ class QuranPlayer {
     await p.setBool('loop_range', loopRange);
   }
 
-  String _remoteUrl(Verse v) =>
-      _timing[v.id]?.url ??
-      'https://cdn.islamic.network/quran/audio/$reciterId/${v.id}.mp3';
+  String _remoteUrl(Verse v) {
+    final timed = _timing[v.id]?.url;
+    if (timed != null) return timed;
+    if (reciterId.startsWith('everyayah:')) {
+      String pad(int n) => n.toString().padLeft(3, '0');
+      return 'https://everyayah.com/data/${reciterId.substring(10)}/'
+          '${pad(v.sura)}${pad(v.ayaNumber ?? 0)}.mp3';
+    }
+    return 'https://cdn.islamic.network/quran/audio/$reciterId/${v.id}.mp3';
+  }
 
   /// Same urls playback would stream, so downloads keep word timings aligned.
   Future<List<String>> remoteUrls(List<Verse> verses) async {
@@ -221,16 +239,19 @@ class QuranPlayer {
         : AudioSource.uri(Uri.parse(_remoteUrl(v)), tag: tag);
   }
 
-  String get reciterName =>
-      reciters.firstWhere((r) => r.id == reciterId, orElse: () => reciters[0]).name;
+  String get reciterName => reciters
+      .firstWhere((r) => r.id == reciterId, orElse: () => reciters[0])
+      .name;
 
+  /// [once]: ignore the listener's repeat/loop settings (used by talqeen,
+  /// which drives its own repetition).
   Future<void> play(List<Verse> verses,
-      {int start = 0, String? suraName}) async {
+      {int start = 0, String? suraName, bool once = false}) async {
     if (verses.isEmpty) return;
     await _loadTiming(verses);
     _queue = verses;
     _suraName = suraName;
-    _repeatEach = repeatEach;
+    _repeatEach = once ? 1 : repeatEach;
     final sources = <AudioSource>[
       for (final v in verses)
         for (var r = 0; r < _repeatEach; r++)
@@ -245,7 +266,7 @@ class QuranPlayer {
             ),
           ),
     ];
-    await player.setLoopMode(loopRange ? LoopMode.all : LoopMode.off);
+    await player.setLoopMode(loopRange && !once ? LoopMode.all : LoopMode.off);
     await player.setSpeed(speed);
     await player.setAudioSources(sources, initialIndex: start * _repeatEach);
     player.play();
@@ -255,8 +276,8 @@ class QuranPlayer {
   Future<void> playClip(String url, {String title = ''}) async {
     _queue = [];
     await player.setLoopMode(LoopMode.off);
-    await player.setAudioSource(AudioSource.uri(Uri.parse(url),
-        tag: MediaItem(id: url, title: title)));
+    await player.setAudioSource(
+        AudioSource.uri(Uri.parse(url), tag: MediaItem(id: url, title: title)));
     player.play();
   }
 
