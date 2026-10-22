@@ -1,7 +1,9 @@
 import 'package:adhan/adhan.dart';
+import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:untitled/core/notifications.dart';
+import 'package:untitled/features/prayer/prayer_widget.dart';
 
 const prayerNames = {
   Prayer.fajr: "الفجر",
@@ -52,11 +54,14 @@ class PrayerSettings {
 class PrayerStore {
   static const _k = 'prayer_';
 
+  /// Latest saved settings, so the home row follows refreshes made anywhere.
+  static final current = ValueNotifier<PrayerSettings?>(null);
+
   static Future<PrayerSettings?> load() async {
     final p = await SharedPreferences.getInstance();
     final lat = p.getDouble('${_k}lat'), lng = p.getDouble('${_k}lng');
     if (lat == null || lng == null) return null;
-    return PrayerSettings(
+    return current.value = PrayerSettings(
       lat,
       lng,
       CalculationMethod.values.byName(p.getString('${_k}method') ?? 'egyptian'),
@@ -73,6 +78,24 @@ class PrayerStore {
     await p.setString('${_k}madhab', s.madhab.name);
     await p.setBool('${_k}notify', s.notify);
     await scheduleAdhan(s);
+    current.value = s;
+    await PrayerWidget.push(s);
+  }
+
+  /// Re-reads the device location and saves it, keeping method/madhab/notify.
+  static Future<(PrayerSettings?, String?)> refreshLocation() async {
+    final (pos, err) = await locate();
+    if (pos == null) return (null, err);
+    final old = await load();
+    final s = PrayerSettings(
+      pos.latitude,
+      pos.longitude,
+      old?.method ?? CalculationMethod.egyptian,
+      old?.madhab ?? Madhab.shafi,
+      old?.notify ?? false,
+    );
+    await save(s);
+    return (s, null);
   }
 
   /// Returns null with a user-facing reason if location isn't available.

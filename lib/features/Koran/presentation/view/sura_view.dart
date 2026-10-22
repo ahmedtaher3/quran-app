@@ -11,15 +11,16 @@ import 'package:untitled/features/khatma/khatma.dart';
 import 'package:untitled/features/daily/daily_ayah.dart';
 import 'package:untitled/core/notifications.dart';
 import 'package:untitled/features/Koran/data/model/ayah.dart';
-import 'package:untitled/features/stats/stats.dart';
 import 'package:untitled/features/stats/stats_view.dart';
 import 'package:untitled/features/hifz/hifz_view.dart';
 import 'package:untitled/features/settings/settings_view.dart';
 import 'package:untitled/features/prayer/prayer_view.dart';
+import 'package:untitled/features/prayer/prayer_row.dart';
+import 'package:untitled/features/hijri/hijri_calendar_view.dart';
+import 'package:hijri/hijri_calendar.dart';
 import 'package:untitled/features/quiz/quiz_view.dart';
 import 'package:untitled/features/recite/recite_view.dart';
 import 'package:untitled/features/audio/downloads_view.dart';
-import 'package:untitled/features/Koran/data/data_sources/local/db_helper.dart';
 import 'package:untitled/features/khatma/khatma_view.dart';
 import 'package:untitled/features/Koran/presentation/view/bookmarks_view.dart';
 
@@ -34,48 +35,57 @@ class SuraView extends StatelessWidget {
             backgroundColor: AppColors.bg,
             body: CustomScrollView(
               slivers: [
-                SliverAppBar(
-                  expandedHeight: 150.0,
-                  floating: false,
-                  pinned: true,
-                  backgroundColor: const Color(0xFF00695C),
-                  actions: [
-                    IconButton(
-                      tooltip: "المظهر والخط",
-                      icon: const Icon(Icons.text_format_rounded,
-                          color: Colors.white),
-                      onPressed: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (_) => const SettingsView()),
+                // tight header icons so the dates get the room
+                IconButtonTheme(
+                  data: IconButtonThemeData(
+                    style: IconButton.styleFrom(
+                      visualDensity: VisualDensity.compact,
+                      padding: const EdgeInsets.all(6),
+                      minimumSize: const Size(36, 36),
+                    ),
+                  ),
+                  child: SliverAppBar(
+                    pinned: true,
+                    toolbarHeight: 64,
+                    backgroundColor: const Color(0xFF00695C),
+                    centerTitle: false,
+                    titleSpacing: 16,
+                    actionsPadding: const EdgeInsetsDirectional.only(end: 8),
+                    title: const _TodayDates(),
+                    actions: [
+                      IconButton(
+                        tooltip: "التقويم الهجري",
+                        icon: const Icon(Icons.calendar_month_rounded,
+                            color: Colors.white),
+                        onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (_) => const HijriCalendarView()),
+                        ),
                       ),
-                    ),
-                    const _StreakAction(),
-                    IconButton(
-                      tooltip: "العلامات",
-                      icon: const Icon(Icons.bookmarks_rounded,
-                          color: Colors.white),
-                      onPressed: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (_) => const BookmarksView()),
-                      ).then((_) => builderContext
-                          .read<SuraCubit>()
-                          .refreshLastRead()),
-                    ),
-                  ],
-                  flexibleSpace: FlexibleSpaceBar(
-                    centerTitle: true,
-                    title: const Text(
-                      "سور القرآن",
-                      style: TextStyle(
-                        
-                        fontWeight: FontWeight.bold,
-                        fontSize: 22,
-                        color: Colors.white,
+                      IconButton(
+                        tooltip: "المظهر والخط",
+                        icon: const Icon(Icons.text_format_rounded,
+                            color: Colors.white),
+                        onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (_) => const SettingsView()),
+                        ),
                       ),
-                    ),
-                    background: Container(
+                      IconButton(
+                        tooltip: "العلامات",
+                        icon: const Icon(Icons.bookmarks_rounded,
+                            color: Colors.white),
+                        onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (_) => const BookmarksView()),
+                        ).then((_) =>
+                            builderContext.read<SuraCubit>().refreshLastRead()),
+                      ),
+                    ],
+                    flexibleSpace: Container(
                       decoration: const BoxDecoration(
                         gradient: LinearGradient(
                           colors: [Color(0xFF004D40), Color(0xFF00796B)],
@@ -83,22 +93,10 @@ class SuraView extends StatelessWidget {
                           end: Alignment.bottomLeft,
                         ),
                       ),
-                      child: Stack(
-                        children: [
-                          Positioned(
-                            top: -20,
-                            right: -20,
-                            child: Icon(
-                              Icons.mosque,
-                              size: 150,
-                              color: Colors.white.withOpacity(0.05),
-                            ),
-                          ),
-                        ],
-                      ),
                     ),
                   ),
                 ),
+
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.only(top: 20, bottom: 10),
@@ -148,11 +146,13 @@ class SuraView extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 16),
+                        const _QuickActions(),
+                        const SizedBox(height: 12),
                         const _LastReadWidget(),
                         const SizedBox(height: 12),
-                        const _KhatmaCard(),
+                        const PrayerRow(),
                         const SizedBox(height: 12),
-                        const _QuickActions(),
+                        const _KhatmaCard(),
                         const SizedBox(height: 12),
                         const _DailyAyahCard(),
                         const SizedBox(height: 4),
@@ -213,6 +213,39 @@ class SuraView extends StatelessWidget {
             ),
           );
         },
+      ),
+    );
+  }
+}
+
+/// Today's Hijri and Gregorian dates under the header; tap for the calendar.
+class _TodayDates extends StatelessWidget {
+  const _TodayDates();
+
+  @override
+  Widget build(BuildContext context) {
+    final now = DateTime.now();
+    final h = HijriCalendar.fromDate(now);
+    return GestureDetector(
+      onTap: () => Navigator.push(context,
+          MaterialPageRoute(builder: (_) => const HijriCalendarView())),
+      // scale down rather than clip when the actions leave little room
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: AlignmentDirectional.centerStart,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(hijriText(h),
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 17,
+                    fontWeight: FontWeight.bold)),
+            Text("${gregorianText(now)}\u2002م",
+                style: const TextStyle(color: Colors.white70, fontSize: 12)),
+          ],
+        ),
       ),
     );
   }
@@ -311,7 +344,6 @@ class _LastReadWidget extends StatelessWidget {
                                   color: Colors.white,
                                   fontSize: 24,
                                   fontWeight: FontWeight.bold,
-                                  
                                 ),
                               ),
                               if (lastAya != null)
@@ -481,7 +513,8 @@ class _DailyAyahCardState extends State<_DailyAyahCard> {
                 ),
                 const SizedBox(height: 4),
                 Text("${v.suraName ?? ''} • آية ${v.ayaNumber}",
-                    style: TextStyle(color: Colors.grey.shade700, fontSize: 13)),
+                    style:
+                        TextStyle(color: Colors.grey.shade700, fontSize: 13)),
               ],
             ),
           ),
@@ -496,23 +529,45 @@ class _QuickActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    void go(Widget page) => Navigator.push(
-            context, MaterialPageRoute(builder: (_) => page))
-        .then((_) {
-      if (context.mounted) context.read<SuraCubit>().refreshLastRead();
-    });
+    void go(Widget page) =>
+        Navigator.push(context, MaterialPageRoute(builder: (_) => page))
+            .then((_) {
+          if (context.mounted) context.read<SuraCubit>().refreshLastRead();
+        });
     final items = <(IconData, String, Color, Widget)>[
-      (Icons.mosque_rounded, "الصلاة", Colors.teal.shade700, const PrayerView()),
-      (Icons.track_changes_rounded, "الختمة", Colors.amber.shade800,
-          const KhatmaView()),
+      (
+        Icons.mosque_rounded,
+        "الصلاة",
+        Colors.teal.shade700,
+        const PrayerView()
+      ),
+      (
+        Icons.track_changes_rounded,
+        "الختمة",
+        Colors.amber.shade800,
+        const KhatmaView()
+      ),
       (Icons.psychology_rounded, "الحفظ", Colors.indigo, const HifzView()),
       (Icons.quiz_rounded, "اختبار", Colors.purple, const QuizView()),
-      (Icons.mic_rounded, "تسميع", Colors.red.shade400, const ReciteStartView()),
-      (Icons.insights_rounded, "إحصائياتي", Colors.orange.shade800,
-          const StatsView()),
+      (
+        Icons.mic_rounded,
+        "تسميع",
+        Colors.red.shade400,
+        const ReciteStartView()
+      ),
+      (
+        Icons.insights_rounded,
+        "إحصائياتي",
+        Colors.orange.shade800,
+        const StatsView()
+      ),
       (Icons.bookmarks_rounded, "العلامات", Colors.teal, const BookmarksView()),
-      (Icons.download_for_offline_rounded, "التنزيلات", Colors.blueGrey,
-          const DownloadsView()),
+      (
+        Icons.download_for_offline_rounded,
+        "التنزيلات",
+        Colors.blueGrey,
+        const DownloadsView()
+      ),
     ];
     // grid that grows down instead of scrolling sideways; more columns on
     // wider screens (iPad) so tiles keep a comfortable size
@@ -582,47 +637,6 @@ class _QuickActions extends StatelessWidget {
             },
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _StreakAction extends StatefulWidget {
-  const _StreakAction();
-
-  @override
-  State<_StreakAction> createState() => _StreakActionState();
-}
-
-class _StreakActionState extends State<_StreakAction> {
-  int? _streak;
-
-  @override
-  void initState() {
-    super.initState();
-    _load();
-  }
-
-  Future<void> _load() async {
-    final days = (await DBHelper.versesPerDay()).keys.toSet();
-    if (mounted) setState(() => _streak = currentStreak(days, DateTime.now()));
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    // SuraCubit re-emits whenever we come back from reading
-    return BlocListener<SuraCubit, SuraState>(
-      listener: (_, __) => _load(),
-      child: TextButton.icon(
-        onPressed: () => Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => const StatsView()),
-        ).then((_) => _load()),
-        icon: const Icon(Icons.local_fire_department_rounded,
-            color: Color(0xFFFFB300)),
-        label: Text("${_streak ?? 0}",
-            style: const TextStyle(
-                color: Colors.white, fontWeight: FontWeight.bold)),
       ),
     );
   }
@@ -710,8 +724,8 @@ class _KhatmaCardState extends State<_KhatmaCard> {
                           value: k.progress,
                           strokeWidth: 4,
                           backgroundColor: AppColors.amberSoft,
-                          valueColor: AlwaysStoppedAnimation(
-                              Colors.amber.shade700),
+                          valueColor:
+                              AlwaysStoppedAnimation(Colors.amber.shade700),
                         ),
                       )
                     else
@@ -804,7 +818,6 @@ class SuraItemCard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          
                           color: AppColors.text,
                         ),
                       ),

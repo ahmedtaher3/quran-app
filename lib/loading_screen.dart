@@ -44,22 +44,13 @@ class _LoadingScreenState extends State<LoadingScreen>
       _animationController.forward();
     }
 
-    // 2. Start import/check if empty
-    final startTime = DateTime.now();
-    final isEmpty = await DBHelper.isDatabaseEmpty();
-
-    if (isEmpty) {
+    // 2. Import on first launch, then go straight in
+    if (await DBHelper.isDatabaseEmpty()) {
       setState(() => _isImporting = true);
       final db = await DBHelper.database;
       await ImportIsolate.process(db, (double p) {
         if (mounted) setState(() => progress = p);
       });
-    }
-
-    // 3. Ensure minimum display time of 4 seconds to read the Ayah
-    final elapsed = DateTime.now().difference(startTime);
-    if (elapsed < const Duration(seconds: 5)) {
-      await Future.delayed(const Duration(seconds: 5) - elapsed);
     }
 
     _goToHome();

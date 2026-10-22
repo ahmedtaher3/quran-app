@@ -43,26 +43,11 @@ class _PrayerViewState extends State<PrayerView> {
       _locating = true;
       _error = null;
     });
-    final (pos, err) = await PrayerStore.locate();
+    final (s, err) = await PrayerStore.refreshLocation();
     if (!mounted) return;
-    if (pos == null) {
-      setState(() {
-        _error = err;
-        _locating = false;
-      });
-      return;
-    }
-    final old = _s;
-    final s = PrayerSettings(
-      pos.latitude,
-      pos.longitude,
-      old?.method ?? CalculationMethod.egyptian,
-      old?.madhab ?? Madhab.shafi,
-      old?.notify ?? false,
-    );
-    await PrayerStore.save(s);
     setState(() {
-      _s = s;
+      _s = s ?? _s;
+      _error = err;
       _locating = false;
     });
   }

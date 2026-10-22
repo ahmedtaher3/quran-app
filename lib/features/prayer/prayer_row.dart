@@ -1,0 +1,168 @@
+import 'dart:async';
+
+import 'package:adhan/adhan.dart';
+import 'package:flutter/material.dart';
+import 'package:untitled/core/app_theme.dart';
+import 'package:untitled/features/prayer/prayer_service.dart';
+import 'package:untitled/features/prayer/prayer_view.dart';
+
+const _five = [Prayer.fajr, Prayer.dhuhr, Prayer.asr, Prayer.maghrib, Prayer.isha];
+
+/// Home-screen strip: the five prayers, the next one highlighted with a
+/// minutes countdown, and a refresh button that re-reads the location.
+class PrayerRow extends StatefulWidget {
+  const PrayerRow({super.key});
+
+  @override
+  State<PrayerRow> createState() => _PrayerRowState();
+}
+
+class _PrayerRowState extends State<PrayerRow> {
+  late final Timer _t;
+  bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _t = Timer.periodic(
+        const Duration(seconds: 1), (_) => setState(() {}));
+    if (PrayerStore.current.value == null) PrayerStore.load();
+  }
+
+  @override
+  void dispose() {
+    _t.cancel();
+    super.dispose();
+  }
+
+  Future<void> _refresh() async {
+    setState(() => _busy = true);
+    final (_, err) = await PrayerStore.refreshLocation();
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (err != null) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(err)));
+    }
+  }
+
+  static String _left(Duration d) {
+    String two(int n) => n.toString().padLeft(2, '0');
+    return "${two(d.inHours)}:${two(d.inMinutes % 60)}:${two(d.inSeconds % 60)}";
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder(
+      valueListenable: PrayerStore.current,
+      builder: (context, s, _) {
+        final now = DateTime.now();
+        final (next, at) = s == null ? (null, now) : nextPrayer(s, now);
+        // after isha the next prayer is tomorrow's fajr: show tomorrow's times
+        final times = s?.timesFor(at);
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Material(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(20),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(20),
+              onTap: () => Navigator.push(context,
+                  MaterialPageRoute(builder: (_) => const PrayerView())),
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(14, 8, 14, 14),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: AppColors.tealSoft),
+                ),
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        Icon(Icons.mosque_rounded,
+                            size: 18, color: Colors.teal.shade600),
+                        const SizedBox(width: 8),
+                        Text(
+                          next == null
+                              ? "حدّث موقعك لعرض مواقيت الصلاة"
+                              : prayerNames[next]!,
+                          style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.heading),
+                        ),
+                        if (next != null) ...[
+                          const SizedBox(width: 10),
+                          Directionality(
+                            textDirection: TextDirection.ltr,
+                            child: Text(_left(at.difference(now)),
+                                style: TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.teal.shade600,
+                                    fontFeatures: const [
+                                      FontFeature.tabularFigures()
+                                    ])),
+                          ),
+                        ],
+                        const Spacer(),
+                        IconButton(
+                          tooltip: "تحديث الموقع والمواقيت",
+                          visualDensity: VisualDensity.compact,
+                          onPressed: _busy ? null : _refresh,
+                          icon: _busy
+                              ? const SizedBox(
+                                  width: 18,
+                                  height: 18,
+                                  child:
+                                      CircularProgressIndicator(strokeWidth: 2))
+                              : Icon(Icons.refresh_rounded,
+                                  color: Colors.teal.shade600),
+                        ),
+                      ],
+                    ),
+                    if (times != null)
+                      Row(
+                        children: [
+                          for (final p in _five)
+                            Expanded(child: _cell(context, p, times, p == next)),
+                        ],
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _cell(BuildContext context, Prayer p, PrayerTimes t, bool on) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 2),
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      decoration: BoxDecoration(
+        color: on ? const Color(0xFF00695C) : Colors.transparent,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(
+        children: [
+          Text(prayerNames[p]!,
+              style: TextStyle(
+                  fontSize: 12,
+                  color: on ? Colors.white70 : AppColors.subtle)),
+          const SizedBox(height: 2),
+          FittedBox(
+            child: Text(
+                TimeOfDay.fromDateTime(t.timeForPrayer(p)!).format(context),
+                style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: on ? Colors.white : AppColors.text)),
+          ),
+        ],
+      ),
+    );
+  }
+}

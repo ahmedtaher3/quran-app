@@ -6,6 +6,9 @@ import 'package:untitled/features/audio/audio_downloads.dart';
 import 'package:untitled/features/daily/daily_ayah.dart';
 import 'package:untitled/core/app_theme.dart';
 import 'loading_screen.dart';
+import 'package:untitled/features/Koran/data/data_sources/local/db_helper.dart';
+import 'package:untitled/features/Koran/presentation/view/sura_view.dart';
+import 'package:untitled/features/prayer/prayer_widget.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 void main() async {
@@ -19,7 +22,10 @@ void main() async {
   await QuranPlayer.instance.loadPrefs();
   await AudioDownloads.instance.init();
   QuranPlayer.instance.startLogging();
-  runApp(const MyApp());
+  // the splash only exists for the one-time import on first launch
+  final ready = !await DBHelper.isDatabaseEmpty();
+  runApp(MyApp(ready: ready));
+  PrayerWidget.init();
   DailyAyahPrefs.reschedule(); // keeps the next 7 days planned
 }
 //  Navigator.push(
@@ -28,7 +34,8 @@ void main() async {
 //               );
 
 class MyApp extends StatefulWidget {
-  const MyApp({super.key});
+  final bool ready;
+  const MyApp({super.key, this.ready = false});
 
   @override
   State<MyApp> createState() => _MyAppState();
@@ -67,7 +74,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
           ],
           title: 'Tarik Al Quran',
           theme: settings.themeData,
-          home: const LoadingScreen(),
+          home: widget.ready ? SuraView() : const LoadingScreen(),
         );
       },
     );
