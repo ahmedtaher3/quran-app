@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:untitled/core/constants/app_constants.dart';
 import 'package:untitled/core/app_theme.dart';
@@ -251,8 +252,45 @@ class _OptionsSheetState extends State<_OptionsSheet> {
 }
 
 /// Pick a sura, then recite it from memory with live word checking.
-class ReciteStartView extends StatelessWidget {
+/// Sura search: by number (Western or Arabic-Indic digits) or by name,
+/// ignoring diacritics, hamza/taa-marbuta variants and the word "سورة".
+bool suraMatches(String name, int number, String query) {
+  const arabicDigits = '٠١٢٣٤٥٦٧٨٩';
+  var q = query;
+  for (var i = 0; i < 10; i++) {
+    q = q.replaceAll(arabicDigits[i], '$i');
+  }
+  final digits = q.replaceAll(RegExp(r'[^0-9]'), '');
+  if (digits.isNotEmpty) return '$number' == digits;
+  final text = normalizeArabic(q).replaceAll('سوره', '').trim();
+  if (text.isEmpty) return query.trim().isEmpty;
+  return normalizeArabic(name).replaceAll('سوره', '').contains(text);
+}
+
+class ReciteStartView extends StatefulWidget {
   const ReciteStartView({super.key});
+
+  @override
+  State<ReciteStartView> createState() => _ReciteStartViewState();
+}
+
+class _ReciteStartViewState extends State<ReciteStartView> {
+  final _suras = DBHelper.getSuras();
+  String _q = '';
+
+  bool _match(Sura s) => suraMatches(s.name, s.number, _q);
+
+  Future<void> _open(Sura s) async {
+    final o = await _pickOptions(context, s);
+    if (o == null || !mounted) return;
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+          builder: (_) => o.talqeen
+              ? TalqeenView(sura: s, options: o)
+              : ReciteView(sura: s, options: o)),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -264,46 +302,58 @@ class ReciteStartView extends StatelessWidget {
         centerTitle: true,
         backgroundColor: _teal,
         iconTheme: const IconThemeData(color: Colors.white),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(64),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+            child: TextField(
+              onChanged: (v) => setState(() => _q = v),
+              textInputAction: TextInputAction.search,
+              decoration: InputDecoration(
+                hintText: "ابحث باسم السورة أو رقمها",
+                prefixIcon: const Icon(Icons.search_rounded),
+                filled: true,
+                fillColor: AppColors.surface,
+                contentPadding: EdgeInsets.zero,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: BorderSide.none,
+                ),
+              ),
+            ),
+          ),
+        ),
       ),
       body: FutureBuilder<List<Sura>>(
-        future: DBHelper.getSuras(),
+        future: _suras,
         builder: (context, snap) {
           if (!snap.hasData) {
             return const Center(child: CircularProgressIndicator());
           }
-          return ListView(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(20),
-                child: Text(
-                  "اختر سورة واقرأها من حفظك، وستظهر الكلمات كلما قرأتها صحيحة",
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.grey.shade700, fontSize: 15),
+          final list = snap.data!.where(_match).toList();
+          if (list.isEmpty) {
+            return Center(
+              child: Text("لا توجد سورة بهذا الاسم",
+                  style: TextStyle(color: AppColors.subtle)),
+            );
+          }
+          return ListView.builder(
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+            itemCount: list.length,
+            itemBuilder: (context, i) {
+              final s = list[i];
+              return ListTile(
+                leading: CircleAvatar(
+                  backgroundColor: AppColors.tealSoft,
+                  child: Text("${s.number}",
+                      style: const TextStyle(color: _teal, fontSize: 13)),
                 ),
-              ),
-              for (final s in snap.data!)
-                ListTile(
-                  leading: CircleAvatar(
-                    backgroundColor: AppColors.tealSoft,
-                    child: Text("${s.number}",
-                        style: const TextStyle(color: _teal, fontSize: 13)),
-                  ),
-                  title: Text(s.name),
-                  subtitle: Text("${s.ayahs} آية"),
-                  trailing: const Icon(Icons.mic_rounded, color: _teal),
-                  onTap: () async {
-                    final o = await _pickOptions(context, s);
-                    if (o == null || !context.mounted) return;
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (_) => o.talqeen
-                              ? TalqeenView(sura: s, options: o)
-                              : ReciteView(sura: s, options: o)),
-                    );
-                  },
-                ),
-            ],
+                title: Text(s.name),
+                subtitle: Text("${s.ayahs} آية"),
+                trailing: const Icon(Icons.mic_rounded, color: _teal),
+                onTap: () => _open(s),
+              );
+            },
           );
         },
       ),
@@ -379,6 +429,8 @@ class _ReciteViewState extends State<ReciteView> {
   @override
   void initState() {
     super.initState();
+    // a child reciting won't touch the screen: keep it awake
+    WakelockPlus.enable();
     _load();
   }
 
@@ -607,6 +659,7 @@ class _ReciteViewState extends State<ReciteView> {
 
   @override
   void dispose() {
+    WakelockPlus.disable();
     _active = false;
     _helpTimer?.cancel();
     _speech.cancel();

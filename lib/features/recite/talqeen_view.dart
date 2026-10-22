@@ -1,11 +1,15 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:record/record.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 import 'package:untitled/core/app_theme.dart';
 import 'package:untitled/features/Koran/data/model/sura.dart';
 import 'package:untitled/features/audio/quran_player.dart';
+import 'package:untitled/features/recite/cloud_stt.dart';
 import 'package:untitled/features/recite/matcher.dart';
 import 'package:untitled/features/recite/recite_view.dart';
 
@@ -27,6 +31,12 @@ class TalqeenView extends StatefulWidget {
 
 class _TalqeenViewState extends State<TalqeenView> {
   final _speech = SpeechToText();
+  final _rec = AudioRecorder();
+  // OpenAI transcription when a key is set; drops to the on-device engine
+  // for the rest of the session on the first failure.
+  bool _cloud = CloudStt.enabled;
+  bool _speechOk = false;
+  String? _hint; // status line while the cloud path records / uploads
   List<ReciteAyah> _ayat = [];
   int _i = 0;
   _Phase _phase = _Phase.idle;
@@ -39,14 +49,23 @@ class _TalqeenViewState extends State<TalqeenView> {
   bool _evaluating = false;
   int _repeats = 0; // replays across the session
   int _attempt = 0; // bumped on every replay; stale callbacks check it
+  String _partial = ''; // what the recognizer heard this turn
+  String? _micNote; // last engine error, for diagnosis
+  bool _timerArmed = false; // no-start countdown runs once the mic is live
 
   // Speech engines stop on silence; after the child's last word, wait this
   // long before judging the attempt.
   static const _silence = Duration(milliseconds: 2500);
 
+  // ponytail: fixed loudness gate for "the child is speaking"; tune per
+  // device/room if it triggers on noise (raise) or misses a soft voice (lower).
+  static const _voiceDb = -35.0;
+
   @override
   void initState() {
     super.initState();
+    // a child reciting won't touch the screen: keep it awake
+    WakelockPlus.enable();
     _load();
   }
 
@@ -54,7 +73,12 @@ class _TalqeenViewState extends State<TalqeenView> {
     final ayat = await loadReciteAyat(widget.sura.number);
     final ok = await _speech.initialize(
       onStatus: _onStatus,
-      onError: (e) {}, // engine hiccups while the audio session switches
+      onError: (e) {
+        // shown small under the ayah: helps tell "didn't hear" from
+        // "mic didn't start" when testing on a device
+        debugPrint('TQ error=${e.errorMsg} permanent=${e.permanent}');
+        if (mounted) setState(() => _micNote = e.errorMsg);
+      },
     );
     if (ok) {
       final locales = await _speech.locales();
@@ -63,11 +87,12 @@ class _TalqeenViewState extends State<TalqeenView> {
           .firstWhere((id) => id.startsWith('ar'), orElse: () => 'ar_SA');
     }
     if (!mounted) return;
+    _speechOk = ok;
     setState(() {
       _ayat = ayat;
       _i = (widget.options.startAya - 1).clamp(0, ayat.length - 1);
-      _ready = ok;
-      if (!ok) _error = "التعرّف على الصوت غير متاح على هذا الجهاز";
+      _ready = ok || _cloud;
+      if (!_ready) _error = "التعرّف على الصوت غير متاح على هذا الجهاز";
       _resetStates();
     });
   }
@@ -119,8 +144,26 @@ class _TalqeenViewState extends State<TalqeenView> {
     await p.stop(); // release the audio session for the mic
     await Future.delayed(const Duration(milliseconds: 400));
     if (!mounted || !_running || attempt != _attempt) return;
-    setState(() => _phase = _Phase.yourTurn);
+    setState(() {
+      _phase = _Phase.yourTurn;
+      _partial = '';
+      _micNote = null;
+      _hint = null;
+    });
+    if (_cloud) return _listenCloud(attempt);
+    _timerArmed = false;
     await _listen();
+    // fallback: if the engine never reports "listening", still count down
+    Timer(const Duration(seconds: 2), () {
+      if (attempt == _attempt) _armNoStart(attempt);
+    });
+  }
+
+  /// The reciter has [helpDelay] seconds from when the mic opens to start.
+  void _armNoStart(int attempt) {
+    if (_timerArmed || _phase != _Phase.yourTurn) return;
+    _timerArmed = true;
+    _noStartTimer?.cancel();
     _noStartTimer = Timer(Duration(seconds: widget.options.helpDelay), () {
       if (_heard.isEmpty && attempt == _attempt) _retry();
     });
@@ -141,7 +184,11 @@ class _TalqeenViewState extends State<TalqeenView> {
       final ended = st.processingState == ProcessingState.completed ||
           (started && st.processingState == ProcessingState.idle);
       if (ended && !done.isCompleted) done.complete();
-      if (started && !st.playing && !ended) {
+      // paused while ready = interrupted; buffering is not an end
+      if (started &&
+          !st.playing &&
+          !ended &&
+          st.processingState == ProcessingState.ready) {
         stall?.cancel();
         stall = Timer(const Duration(milliseconds: 1500), () {
           if (!done.isCompleted) done.complete();
@@ -160,6 +207,8 @@ class _TalqeenViewState extends State<TalqeenView> {
         onResult: (r) {
           if (_phase != _Phase.yourTurn) return;
           _heard = tokens(r.recognizedWords);
+          _partial = r.recognizedWords;
+          debugPrint('TQ heard="${r.recognizedWords}" final=${r.finalResult}');
           final states =
               align(_a.expected, _heard, lenient: widget.options.lenient);
           setState(() => _states = states);
@@ -184,16 +233,118 @@ class _TalqeenViewState extends State<TalqeenView> {
     } catch (_) {}
   }
 
+  /// Cloud turn: record until the child stops talking, then transcribe.
+  /// No voice within helpDelay -> replay; API failure -> on-device engine.
+  Future<void> _listenCloud(int attempt) async {
+    final path = '${(await getTemporaryDirectory()).path}/talqeen.m4a';
+    try {
+      if (!await _rec.hasPermission()) throw Exception('no mic permission');
+      await _rec.start(
+          const RecordConfig(
+              encoder: AudioEncoder.aacLc, sampleRate: 16000, numChannels: 1),
+          path: path);
+    } catch (e) {
+      return _cloudFailed(attempt, e);
+    }
+    setState(() => _hint = "أستمع…");
+    final start = DateTime.now();
+    final maxLen = Duration(seconds: (_a.expected.length * 2 + 6).clamp(10, 90));
+    DateTime? lastVoice;
+    final spoke = Completer<bool>();
+    void end(bool v) => spoke.isCompleted ? null : spoke.complete(v);
+    final sub = _rec
+        .onAmplitudeChanged(const Duration(milliseconds: 200))
+        .listen((amp) {
+      final now = DateTime.now();
+      if (attempt != _attempt) return end(false);
+      // level shown on screen: lets us tune _voiceDb on a real device
+      final db = amp.current.round();
+      if (amp.current > _voiceDb) lastVoice = now;
+      setState(() => _hint =
+          lastVoice == null ? "أستمع… ($db dB)" : "أستمع… 🎙️ ($db dB)");
+      if (lastVoice != null && now.difference(lastVoice!) > _silence) {
+        end(true);
+      } else if (lastVoice == null &&
+          now.difference(start).inSeconds >= widget.options.helpDelay) {
+        end(false);
+      } else if (now.difference(start) > maxLen) {
+        end(lastVoice != null);
+      }
+    });
+    final said = await spoke.future;
+    await sub.cancel();
+    try {
+      await _rec.stop();
+    } catch (_) {}
+    if (!mounted || !_running || attempt != _attempt) return;
+    if (!said) return _retry();
+
+    setState(() => _hint = "أراجع قراءتك…");
+    final String text;
+    try {
+      text = await CloudStt.transcribe(path, prompt: _a.verse.text);
+    } catch (e) {
+      return _cloudFailed(attempt, e);
+    }
+    debugPrint('TQ cloud heard="$text"');
+    if (!mounted || !_running || attempt != _attempt) return;
+    _heard = tokens(text);
+    setState(() {
+      _partial = text;
+      _states = align(_a.expected, _heard, lenient: widget.options.lenient);
+    });
+    _heard.isEmpty ? await _retry() : await _evaluate();
+  }
+
+  /// Switches this session to on-device recognition and reopens the mic
+  /// for the same turn, so the child isn't penalised for a network error.
+  Future<void> _cloudFailed(int attempt, Object e) async {
+    debugPrint('TQ cloud failed: $e');
+    _cloud = false;
+    try {
+      if (await _rec.isRecording()) await _rec.stop();
+    } catch (_) {}
+    if (!mounted || attempt != _attempt) return;
+    if (!_speechOk) {
+      setState(() => _error = "تعذّر الاتصال بخدمة التعرّف على الصوت");
+      return _pause();
+    }
+    setState(() {
+      _hint = null;
+      _micNote = "تعذّرت الخدمة السحابية، أستخدم تعرّف الجهاز";
+    });
+    _timerArmed = false;
+    await _listen();
+    Timer(const Duration(seconds: 2), () {
+      if (attempt == _attempt) _armNoStart(attempt);
+    });
+  }
+
   void _onStatus(String status) {
-    // engine ended the turn on its own (long silence): judge what we have
+    debugPrint('TQ status=$status phase=$_phase heard=${_heard.length}');
+    if (status == 'listening' && _phase == _Phase.yourTurn) {
+      _armNoStart(_attempt);
+      return;
+    }
     if ((status == 'done' || status == 'notListening') &&
         _running &&
         _phase == _Phase.yourTurn &&
         !_evaluating) {
-      if (_heard.isEmpty) {
-        _retry();
-      } else {
+      if (_heard.isNotEmpty) {
         _evaluate();
+      } else {
+        // the engine stopped before hearing anything (it often does right
+        // after audio playback): reopen the mic. Replaying the ayah is the
+        // no-start timer's job, so the child still gets the full wait.
+        final attempt = _attempt;
+        Future.delayed(const Duration(milliseconds: 400), () {
+          if (attempt == _attempt &&
+              _running &&
+              _phase == _Phase.yourTurn &&
+              !_speech.isListening) {
+            _listen();
+          }
+        });
       }
     }
   }
@@ -229,6 +380,7 @@ class _TalqeenViewState extends State<TalqeenView> {
   }
 
   Future<void> _retry() async {
+    debugPrint('TQ retry heard=${_heard.length}');
     _cancelTimers();
     if (!mounted || !_running) return;
     _repeats++;
@@ -251,6 +403,9 @@ class _TalqeenViewState extends State<TalqeenView> {
   }
 
   Future<void> _stopMic() async {
+    try {
+      if (await _rec.isRecording()) await _rec.stop();
+    } catch (_) {}
     if (!_speech.isListening) return;
     await _speech.stop();
     for (var t = 0; t < 20 && _speech.isListening; t++) {
@@ -291,10 +446,12 @@ class _TalqeenViewState extends State<TalqeenView> {
 
   @override
   void dispose() {
+    WakelockPlus.disable();
     _running = false;
     _attempt++;
     _cancelTimers();
     _speech.cancel();
+    _rec.dispose();
     QuranPlayer.instance.stop();
     super.dispose();
   }
@@ -361,6 +518,22 @@ class _TalqeenViewState extends State<TalqeenView> {
                           child: SingleChildScrollView(child: _words()),
                         ),
                       ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      _phase == _Phase.yourTurn
+                          ? (_partial.isNotEmpty
+                              ? "سمعت: $_partial"
+                              : _hint != null
+                                  ? _hint!
+                                  : _micNote != null
+                                  ? "الميكروفون: $_micNote"
+                                  : "أستمع…")
+                          : " ",
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(color: AppColors.subtle, fontSize: 14),
                     ),
                     if (_error != null)
                       Padding(
