@@ -11,7 +11,8 @@ import 'package:untitled/features/prayer/prayer_service.dart';
 const _teal = Color(0xFF00695C);
 
 class PrayerView extends StatefulWidget {
-  const PrayerView({super.key});
+  final bool qibla; // open on the Qibla tab
+  const PrayerView({super.key, this.qibla = false});
 
   @override
   State<PrayerView> createState() => _PrayerViewState();
@@ -74,6 +75,7 @@ class _PrayerViewState extends State<PrayerView> {
   Widget build(BuildContext context) {
     return DefaultTabController(
       length: 2,
+      initialIndex: widget.qibla ? 1 : 0,
       child: Scaffold(
         backgroundColor: AppColors.bg,
         appBar: AppBar(

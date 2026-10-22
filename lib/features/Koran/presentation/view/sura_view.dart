@@ -541,6 +541,8 @@ class _QuickActions extends StatelessWidget {
         Colors.teal.shade700,
         const PrayerView()
       ),
+      (Icons.explore_rounded, "القبلة", Colors.cyan.shade700,
+          const PrayerView(qibla: true)),
       (
         Icons.track_changes_rounded,
         "الختمة",
@@ -561,7 +563,6 @@ class _QuickActions extends StatelessWidget {
         Colors.orange.shade800,
         const StatsView()
       ),
-      (Icons.bookmarks_rounded, "العلامات", Colors.teal, const BookmarksView()),
       (
         Icons.download_for_offline_rounded,
         "التنزيلات",
