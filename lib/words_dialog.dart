@@ -71,7 +71,7 @@ class WordsDialog extends StatelessWidget {
                         // Play audio
                         if (word.audio.isNotEmpty) {
                           final url =
-                              "${AppConstants.wordAudioBaseUrl}${word.audio}";
+                              AppConstants.wordAudioUrl(word.audio);
                           QuranPlayer.instance.playClip(url, title: word.text);
                         }
 

@@ -585,7 +585,7 @@ class _ReciteViewState extends State<ReciteView> {
     final clip = idx < a.audio.length ? a.audio[idx] : '';
     if (clip.isNotEmpty) {
       final p = QuranPlayer.instance;
-      await p.playClip('${AppConstants.wordAudioBaseUrl}$clip',
+      await p.playClip(AppConstants.wordAudioUrl(clip),
           title: a.display[idx]);
       await p.player.processingStateStream
           .firstWhere((st) => st == ProcessingState.completed)

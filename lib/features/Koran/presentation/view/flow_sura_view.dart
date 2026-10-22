@@ -74,7 +74,7 @@ class _FlowSuraViewState extends State<FlowSuraView> {
     setState(() => _selected = w.id);
     if (w.audio.isNotEmpty) {
       QuranPlayer.instance
-          .playClip('${AppConstants.wordAudioBaseUrl}${w.audio}', title: w.text);
+          .playClip(AppConstants.wordAudioUrl(w.audio), title: w.text);
     }
     await showModalBottomSheet(
       context: context,
@@ -299,7 +299,7 @@ class _WordSheet extends StatelessWidget {
                 Expanded(
                   child: OutlinedButton.icon(
                     onPressed: () => QuranPlayer.instance.playClip(
-                        '${AppConstants.wordAudioBaseUrl}${word.audio}',
+                        AppConstants.wordAudioUrl(word.audio),
                         title: word.text),
                     icon: const Icon(Icons.volume_up_rounded),
                     label: const Text("إعادة النطق"),
