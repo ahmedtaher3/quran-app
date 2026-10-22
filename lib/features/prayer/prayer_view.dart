@@ -31,8 +31,7 @@ class _PrayerViewState extends State<PrayerView> {
   Future<void> _init() async {
     final s = await PrayerStore.load();
     if (s != null) {
-      setState(() => _s = s);
-      PrayerStore.scheduleAdhan(s); // keep the next 2 days planned
+      setState(() => _s = s); // notifications are re-planned on app launch
     } else {
       await _locate();
     }
@@ -55,9 +54,20 @@ class _PrayerViewState extends State<PrayerView> {
   Future<void> _update(PrayerSettings s) async {
     if (s.notify && !(_s?.notify ?? false)) {
       await Notifications.requestPermission();
+      await Notifications.requestExactAlarms();
     }
     await PrayerStore.save(s);
     setState(() => _s = s);
+  }
+
+  /// Shows both prayer notifications now, a few seconds apart.
+  Future<void> _tryNotification(PrayerSettings s) async {
+    final name = prayerNames[nextPrayer(s, DateTime.now()).$1];
+    await Notifications.showPrayerNow(
+        298, "باقي ٥ دقائق على صلاة $name", "استعد للصلاة وتوضأ");
+    await Future.delayed(const Duration(seconds: 4));
+    await Notifications.showPrayerNow(
+        299, "حان الآن موعد صلاة $name", "حيّ على الصلاة، حيّ على الفلاح");
   }
 
   @override
@@ -183,10 +193,19 @@ class _PrayerViewState extends State<PrayerView> {
           value: s.notify,
           onChanged: (v) => _update(PrayerSettings(
               s.lat, s.lng, s.method, s.madhab, v)),
-          title: const Text("تنبيه عند دخول وقت الصلاة"),
+          title: const Text("تنبيه قبل الصلاة بخمس دقائق وعند دخولها"),
           secondary: const Icon(Icons.notifications_active_rounded,
               color: _teal),
         ),
+        if (s.notify)
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: TextButton.icon(
+              onPressed: () => _tryNotification(s),
+              icon: const Icon(Icons.play_circle_outline_rounded),
+              label: const Text("جرّب شكل الإشعار"),
+            ),
+          ),
         ListTile(
           leading: const Icon(Icons.calculate_rounded, color: _teal),
           title: const Text("طريقة الحساب"),

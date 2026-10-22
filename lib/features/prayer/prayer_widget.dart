@@ -15,7 +15,9 @@ class PrayerWidget {
   static Future<void> init() async {
     await HomeWidget.setAppGroupId('group.com.ahmedtaher.quran');
     final s = await PrayerStore.load();
-    if (s != null) await push(s); // roll the 30-day window forward
+    if (s == null) return;
+    await push(s); // roll the 30-day window forward
+    await PrayerStore.scheduleAdhan(s); // and the 5-day notification window
   }
 
   static Future<void> push(PrayerSettings s) async {

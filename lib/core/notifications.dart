@@ -45,6 +45,19 @@ class Notifications {
     return ok;
   }
 
+  static AndroidFlutterLocalNotificationsPlugin? get _android =>
+      _plugin.resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin>();
+
+  /// Android 12+: prayer alerts must fire on the minute, which needs the
+  /// "Alarms & reminders" access. Opens that settings page if not granted.
+  static Future<void> requestExactAlarms() async {
+    await init();
+    if (await _android?.canScheduleExactNotifications() == false) {
+      await _android?.requestExactAlarmsPermission();
+    }
+  }
+
   static Future<void> scheduleDaily({
     required int id,
     required int hour,
@@ -54,7 +67,8 @@ class Notifications {
   }) async {
     await init();
     final now = tz.TZDateTime.now(tz.local);
-    var at = tz.TZDateTime(tz.local, now.year, now.month, now.day, hour, minute);
+    var at =
+        tz.TZDateTime(tz.local, now.year, now.month, now.day, hour, minute);
     if (!at.isAfter(now)) at = at.add(const Duration(days: 1));
     await _plugin.zonedSchedule(
       id: id,
@@ -75,12 +89,33 @@ class Notifications {
     );
   }
 
+  static const _prayerDetails = NotificationDetails(
+    android: AndroidNotificationDetails(
+      'prayer_times',
+      'مواقيت الصلاة',
+      importance: Importance.high,
+      priority: Priority.high,
+    ),
+    iOS: DarwinNotificationDetails(
+        interruptionLevel: InterruptionLevel.timeSensitive),
+  );
+
+  /// Shows a prayer-style notification right away (the "try it" button).
+  static Future<void> showPrayerNow(int id, String title, String body) async {
+    await init();
+    await _plugin.show(
+        id: id, title: title, body: body, notificationDetails: _prayerDetails);
+  }
+
   /// One-shot notification at [at] (local time); skipped if in the past.
+  /// [prayer] uses the high-priority prayer channel and an exact alarm when
+  /// the user granted it (otherwise Android may deliver it minutes late).
   static Future<void> scheduleAt({
     required int id,
     required DateTime at,
     required String title,
     required String body,
+    bool prayer = false,
   }) async {
     await init();
     final when = tz.TZDateTime.from(at, tz.local);
@@ -90,16 +125,21 @@ class Notifications {
       scheduledDate: when,
       title: title,
       body: body,
-      notificationDetails: const NotificationDetails(
-        android: AndroidNotificationDetails(
-          'daily_ayah',
-          'آية اليوم',
-          importance: Importance.defaultImportance,
-          styleInformation: BigTextStyleInformation(''),
-        ),
-        iOS: DarwinNotificationDetails(),
-      ),
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      notificationDetails: prayer
+          ? _prayerDetails
+          : const NotificationDetails(
+              android: AndroidNotificationDetails(
+                'daily_ayah',
+                'آية اليوم',
+                importance: Importance.defaultImportance,
+                styleInformation: BigTextStyleInformation(''),
+              ),
+              iOS: DarwinNotificationDetails(),
+            ),
+      androidScheduleMode:
+          prayer && await _android?.canScheduleExactNotifications() == true
+              ? AndroidScheduleMode.exactAllowWhileIdle
+              : AndroidScheduleMode.inexactAllowWhileIdle,
     );
   }
 

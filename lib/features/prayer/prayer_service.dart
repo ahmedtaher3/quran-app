@@ -31,12 +31,12 @@ class PrayerSettings {
   final CalculationMethod method;
   final Madhab madhab;
   final bool notify;
-  const PrayerSettings(this.lat, this.lng, this.method, this.madhab, this.notify);
+  const PrayerSettings(
+      this.lat, this.lng, this.method, this.madhab, this.notify);
 
   Coordinates get coords => Coordinates(lat, lng);
 
-  CalculationParameters get params =>
-      method.getParameters()..madhab = madhab;
+  CalculationParameters get params => method.getParameters()..madhab = madhab;
 
   PrayerTimes timesFor(DateTime day) =>
       PrayerTimes(coords, DateComponents.from(day), params);
@@ -117,32 +117,44 @@ class PrayerStore {
     return (pos, null);
   }
 
-  static const _baseId = 200; // 200..211: today + tomorrow, 6 slots each
+  static const _baseId = 200; // 200..249: 10 slots per day
+  // ponytail: 5 days x 10 = 50 pending; iOS caps an app at 64 (daily ayah
+  // takes 7). Re-planned on every launch, so they only lapse if the app
+  // stays closed for 5 days.
+  static const _days = 5;
 
-  /// Plans adhan notifications for today and tomorrow (5 prayers, no sunrise).
+  /// Plans, for each of the 5 prayers (no sunrise), a heads-up 5 minutes
+  /// before and an alert at the time itself.
   static Future<void> scheduleAdhan(PrayerSettings s) async {
-    for (var i = 0; i < 12; i++) {
+    for (var i = 0; i < _days * 10; i++) {
       await Notifications.cancel(_baseId + i);
     }
     if (!s.notify) return;
     final now = DateTime.now();
-    for (var d = 0; d < 2; d++) {
-      final day = DateTime(now.year, now.month, now.day + d);
-      final t = s.timesFor(day);
+    for (var d = 0; d < _days; d++) {
+      final t = s.timesFor(DateTime(now.year, now.month, now.day + d));
       final list = [
-        (Prayer.fajr, t.fajr),
-        (Prayer.dhuhr, t.dhuhr),
-        (Prayer.asr, t.asr),
-        (Prayer.maghrib, t.maghrib),
-        (Prayer.isha, t.isha),
+        Prayer.fajr,
+        Prayer.dhuhr,
+        Prayer.asr,
+        Prayer.maghrib,
+        Prayer.isha
       ];
       for (var i = 0; i < list.length; i++) {
-        final (p, at) = list[i];
+        final p = list[i], at = t.timeForPrayer(p)!;
         await Notifications.scheduleAt(
-          id: _baseId + d * 6 + i,
+          id: _baseId + d * 10 + i,
+          at: at.subtract(const Duration(minutes: 5)),
+          title: "باقي ٥ دقائق على صلاة ${prayerNames[p]}",
+          body: "استعد للصلاة وتوضأ",
+          prayer: true,
+        );
+        await Notifications.scheduleAt(
+          id: _baseId + d * 10 + 5 + i,
           at: at,
           title: "حان الآن موعد صلاة ${prayerNames[p]}",
           body: "حيّ على الصلاة، حيّ على الفلاح",
+          prayer: true,
         );
       }
     }
