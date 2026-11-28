@@ -4,6 +4,7 @@ import 'package:untitled/features/Koran/data/data_sources/local/db_helper.dart';
 import 'package:untitled/features/Koran/data/model/sura.dart';
 import 'package:untitled/features/audio/audio_downloads.dart';
 import 'package:untitled/features/audio/quran_player.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 const _teal = Color(0xFF00695C);
 
@@ -49,7 +50,7 @@ class _DownloadsViewState extends State<DownloadsView> {
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text("تعذّر تحميل ${s.name}، تحقق من الإنترنت")));
+            SnackBar(content: Text(context.l10n.downloadsFailedSura(suraTitle(s)))));
       }
     }
     _load();
@@ -59,15 +60,16 @@ class _DownloadsViewState extends State<DownloadsView> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text("حذف كل التنزيلات"),
-        content: Text("سيتم حذف ${formatBytes(_bytes)} من الملفات الصوتية."),
+        title: Text(context.l10n.downloadsDeleteAllTitle),
+        content: Text(context.l10n.downloadsDeleteAllBody(formatBytes(_bytes))),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text("تراجع")),
+              child: Text(context.l10n.downloadsKeep)),
           TextButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text("حذف", style: TextStyle(color: Colors.red))),
+              child: Text(context.l10n.downloadsDelete,
+                  style: const TextStyle(color: Colors.red))),
         ],
       ),
     );
@@ -82,15 +84,15 @@ class _DownloadsViewState extends State<DownloadsView> {
     return Scaffold(
       backgroundColor: AppColors.bg,
       appBar: AppBar(
-        title: const Text("التنزيلات",
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        title: Text(context.l10n.downloadsTitle,
+            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         centerTitle: true,
         backgroundColor: _teal,
         iconTheme: const IconThemeData(color: Colors.white),
         actions: [
           if (_bytes > 0)
             IconButton(
-              tooltip: "حذف الكل",
+              tooltip: context.l10n.downloadsDeleteAll,
               icon: const Icon(Icons.delete_sweep_rounded),
               onPressed: _deleteAll,
             ),
@@ -116,10 +118,14 @@ class _DownloadsViewState extends State<DownloadsView> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text("القارئ: ${QuranPlayer.instance.reciterName}",
+                            Text(
+                                context.l10n.downloadsReciter(
+                                    QuranPlayer.instance.reciterName),
                                 style: const TextStyle(
                                     fontWeight: FontWeight.bold)),
-                            Text("المساحة المستخدمة: ${formatBytes(_bytes)}",
+                            Text(
+                                context.l10n
+                                    .downloadsUsedSpace(formatBytes(_bytes)),
                                 style: TextStyle(color: Colors.grey.shade700)),
                           ],
                         ),
@@ -146,7 +152,7 @@ class _DownloadsViewState extends State<DownloadsView> {
     Widget trailing;
     if (p != null) {
       trailing = IconButton(
-        tooltip: "إلغاء",
+        tooltip: context.l10n.downloadsCancel,
         onPressed: () => dl.cancel(s.number),
         icon: SizedBox(
           width: 26,
@@ -156,7 +162,7 @@ class _DownloadsViewState extends State<DownloadsView> {
       );
     } else if (complete) {
       trailing = IconButton(
-        tooltip: "حذف",
+        tooltip: context.l10n.downloadsDelete,
         icon: const Icon(Icons.check_circle_rounded, color: _teal),
         onPressed: () async {
           await dl.deleteSura(s.number);
@@ -165,7 +171,7 @@ class _DownloadsViewState extends State<DownloadsView> {
       );
     } else {
       trailing = IconButton(
-        tooltip: "تحميل",
+        tooltip: context.l10n.downloadsDownload,
         icon: const Icon(Icons.download_rounded),
         onPressed: () => _download(s),
       );
@@ -176,12 +182,12 @@ class _DownloadsViewState extends State<DownloadsView> {
         child: Text("${s.number}",
             style: const TextStyle(color: _teal, fontSize: 13)),
       ),
-      title: Text(s.name),
+      title: Text(suraTitle(s)),
       subtitle: Text(complete
-          ? "محمّلة بالكامل"
+          ? context.l10n.downloadsComplete
           : done > 0
-              ? "$done من ${s.ayahs} آية"
-              : "${s.ayahs} آية"),
+              ? context.l10n.downloadsPartial('$done', '${s.ayahs}')
+              : context.l10n.downloadsAyahs('${s.ayahs}')),
       trailing: trailing,
     );
   }
@@ -221,7 +227,7 @@ class _SuraDownloadButtonState extends State<SuraDownloadButton> {
         final p = prog[widget.sura];
         if (p != null) {
           return IconButton(
-            tooltip: "إلغاء التحميل",
+            tooltip: context.l10n.downloadsCancelSura,
             onPressed: () => dl.cancel(widget.sura),
             icon: SizedBox(
               width: 22,
@@ -238,15 +244,15 @@ class _SuraDownloadButtonState extends State<SuraDownloadButton> {
           );
         }
         return IconButton(
-          tooltip: "تحميل السورة للاستماع بدون إنترنت",
+          tooltip: context.l10n.downloadsSuraOffline,
           icon: const Icon(Icons.download_rounded, color: Colors.white),
           onPressed: () async {
             try {
               await dl.downloadSura(widget.sura);
             } catch (_) {
               if (context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                    content: Text("تعذّر التحميل، تحقق من الإنترنت")));
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                    content: Text(context.l10n.downloadsFailed)));
               }
             }
             _check();

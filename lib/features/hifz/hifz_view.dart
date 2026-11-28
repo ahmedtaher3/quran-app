@@ -6,6 +6,7 @@ import 'package:untitled/features/Koran/data/model/sura.dart';
 import 'package:untitled/features/audio/quran_player.dart';
 import 'package:untitled/features/hifz/hifz_store.dart';
 import 'package:untitled/features/hifz/srs.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 const _teal = Color(0xFF00695C);
 
@@ -56,7 +57,7 @@ class _HifzViewState extends State<HifzView> {
     final added = await HifzStore.add(verses);
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text("أُضيفت $added آية من ${sura.name} للمراجعة")));
+          content: Text(context.l10n.hifzAdded(added, suraTitle(sura)))));
     }
     _load();
   }
@@ -66,7 +67,8 @@ class _HifzViewState extends State<HifzView> {
     if (!mounted || items.isEmpty) return;
     await Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => ReviewSession(items: items)),
+      MaterialPageRoute(
+          builder: (_) => ReviewSession(items: items, suras: _suras)),
     );
     _load();
   }
@@ -78,8 +80,8 @@ class _HifzViewState extends State<HifzView> {
     return Scaffold(
       backgroundColor: AppColors.bg,
       appBar: AppBar(
-        title: const Text("الحفظ والمراجعة",
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        title: Text(context.l10n.hifzTitle,
+            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         centerTitle: true,
         backgroundColor: _teal,
         iconTheme: const IconThemeData(color: Colors.white),
@@ -89,7 +91,7 @@ class _HifzViewState extends State<HifzView> {
         backgroundColor: _teal,
         foregroundColor: Colors.white,
         icon: const Icon(Icons.add_rounded),
-        label: const Text("إضافة للحفظ"),
+        label: Text(context.l10n.hifzAdd),
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
@@ -101,7 +103,7 @@ class _HifzViewState extends State<HifzView> {
                 if (memorized.isEmpty)
                   _empty()
                 else ...[
-                  Text("محفوظاتي",
+                  Text(context.l10n.hifzMine,
                       style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
@@ -132,7 +134,7 @@ class _HifzViewState extends State<HifzView> {
           const Icon(Icons.psychology_rounded, color: Colors.white, size: 44),
           const SizedBox(height: 8),
           Text(
-            has ? "$_due آية للمراجعة اليوم" : "لا توجد مراجعة مستحقة اليوم",
+            has ? context.l10n.hifzDueToday(_due) : context.l10n.hifzNoneDue,
             textAlign: TextAlign.center,
             style: const TextStyle(
                 color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold),
@@ -140,8 +142,8 @@ class _HifzViewState extends State<HifzView> {
           const SizedBox(height: 4),
           Text(
             has
-                ? "التكرار المتباعد يثبّت الحفظ بأقل جهد"
-                : "أضف سورة أو مقطعًا لتبدأ الحفظ",
+                ? context.l10n.hifzSrsTip
+                : context.l10n.hifzAddTip,
             textAlign: TextAlign.center,
             style: const TextStyle(color: Colors.white70),
           ),
@@ -156,8 +158,8 @@ class _HifzViewState extends State<HifzView> {
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16)),
               ),
-              child: const Text("ابدأ المراجعة",
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+              child: Text(context.l10n.hifzStartReview,
+                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
             ),
           ],
         ],
@@ -172,7 +174,7 @@ class _HifzViewState extends State<HifzView> {
             Icon(Icons.menu_book_rounded,
                 size: 64, color: Colors.teal.shade100),
             const SizedBox(height: 8),
-            Text("لم تضف أي محفوظات بعد",
+            Text(context.l10n.hifzEmpty,
                 style: TextStyle(color: Colors.grey.shade600, fontSize: 16)),
           ],
         ),
@@ -186,11 +188,11 @@ class _HifzViewState extends State<HifzView> {
       margin: const EdgeInsets.symmetric(vertical: 5),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: ListTile(
-        title: Text(sura.name),
+        title: Text(suraTitle(sura)),
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text("${info.count} من ${sura.ayahs} آية"),
+            Text(context.l10n.hifzProgress(info.count, sura.ayahs)),
             const SizedBox(height: 6),
             ClipRRect(
               borderRadius: BorderRadius.circular(4),
@@ -208,8 +210,9 @@ class _HifzViewState extends State<HifzView> {
             await HifzStore.removeSura(number);
             _load();
           },
-          itemBuilder: (_) => const [
-            PopupMenuItem(value: 'remove', child: Text("إزالة من المحفوظات")),
+          itemBuilder: (_) => [
+            PopupMenuItem(
+                value: 'remove', child: Text(context.l10n.hifzRemove)),
           ],
         ),
       ),
@@ -233,7 +236,11 @@ class _AddSheetState extends State<_AddSheet> {
   @override
   Widget build(BuildContext context) {
     final list = widget.suras
-        .where((s) => _q.isEmpty || s.name.contains(_q) || '${s.number}' == _q)
+        .where((s) =>
+            _q.isEmpty ||
+            s.name.contains(_q) ||
+            s.englishName.toLowerCase().contains(_q.toLowerCase()) ||
+            '${s.number}' == _q)
         .toList();
     return SafeArea(
       child: Padding(
@@ -255,8 +262,9 @@ class _AddSheetState extends State<_AddSheet> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: TextField(
-              decoration: const InputDecoration(
-                  prefixIcon: Icon(Icons.search), hintText: "ابحث عن سورة"),
+              decoration: InputDecoration(
+                  prefixIcon: const Icon(Icons.search),
+                  hintText: context.l10n.hifzSearchSura),
               onChanged: (v) => setState(() => _q = v.trim()),
             ),
           ),
@@ -266,8 +274,8 @@ class _AddSheetState extends State<_AddSheet> {
                 for (final s in list)
                   ListTile(
                     leading: Text("${s.number}"),
-                    title: Text(s.name),
-                    subtitle: Text("${s.ayahs} آية"),
+                    title: Text(suraTitle(s)),
+                    subtitle: Text(context.l10n.reciteAyahCount(s.ayahs)),
                     onTap: () => setState(() {
                       _sura = s;
                       _range = RangeValues(1, s.ayahs.toDouble());
@@ -287,17 +295,21 @@ class _AddSheetState extends State<_AddSheet> {
             Row(
               children: [
                 IconButton(
-                  icon: const Icon(Icons.arrow_forward_rounded),
+                  // points left in both directions, as in the Arabic UI
+                  icon: Icon(Directionality.of(context) == TextDirection.rtl
+                      ? Icons.arrow_forward_rounded
+                      : Icons.arrow_back_rounded),
                   onPressed: () => setState(() => _sura = null),
                 ),
-                Text(s.name,
+                Text(suraTitle(s),
                     style: const TextStyle(
                         fontSize: 22, fontWeight: FontWeight.bold)),
               ],
             ),
             const SizedBox(height: 24),
             Text(
-                "من الآية ${_range.start.round()} إلى الآية ${_range.end.round()}",
+                context.l10n
+                    .hifzRange(_range.start.round(), _range.end.round()),
                 textAlign: TextAlign.center,
                 style: const TextStyle(fontSize: 18)),
             if (s.ayahs > 1)
@@ -320,7 +332,8 @@ class _AddSheetState extends State<_AddSheet> {
                     borderRadius: BorderRadius.circular(16)),
               ),
               child: Text(
-                  "إضافة ${_range.end.round() - _range.start.round() + 1} آية"),
+                  context.l10n.hifzAddCount(
+                      _range.end.round() - _range.start.round() + 1)),
             ),
           ],
         ),
@@ -329,7 +342,8 @@ class _AddSheetState extends State<_AddSheet> {
 
 class ReviewSession extends StatefulWidget {
   final List<(SrsCard, Verse)> items;
-  const ReviewSession({super.key, required this.items});
+  final List<Sura> suras; // for sura names in the UI language
+  const ReviewSession({super.key, required this.items, this.suras = const []});
 
   @override
   State<ReviewSession> createState() => _ReviewSessionState();
@@ -380,9 +394,9 @@ class _ReviewSessionState extends State<ReviewSession> {
       context: context,
       barrierDismissible: false,
       builder: (_) => AlertDialog(
-        title: const Text("أحسنت! انتهت المراجعة", textAlign: TextAlign.center),
+        title: Text(context.l10n.hifzReviewDone, textAlign: TextAlign.center),
         content: Text(
-          "راجعت ${widget.items.length} آية${_again > 0 ? '، وأعدت $_again منها' : ''}",
+          context.l10n.hifzReviewSummary(widget.items.length, _again),
           textAlign: TextAlign.center,
         ),
         actions: [
@@ -391,7 +405,7 @@ class _ReviewSessionState extends State<ReviewSession> {
               Navigator.pop(context);
               Navigator.pop(context);
             },
-            child: const Text("تم"),
+            child: Text(context.l10n.reciteOk),
           ),
         ],
       ),
@@ -401,12 +415,13 @@ class _ReviewSessionState extends State<ReviewSession> {
   @override
   Widget build(BuildContext context) {
     final verse = _queue[_i].$2;
+    final sura = widget.suras.where((s) => s.number == verse.sura).firstOrNull;
     return Scaffold(
       backgroundColor: AppColors.bg,
       appBar: AppBar(
         backgroundColor: _teal,
         iconTheme: const IconThemeData(color: Colors.white),
-        title: Text("${_i + 1} من ${_queue.length}",
+        title: Text(context.l10n.hifzCounter(_i + 1, _queue.length),
             style: const TextStyle(color: Colors.white)),
         centerTitle: true,
         bottom: PreferredSize(
@@ -424,7 +439,10 @@ class _ReviewSessionState extends State<ReviewSession> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text("${verse.suraName ?? ''} • آية ${verse.ayaNumber}",
+              Text(
+                  context.l10n.hifzVerseRef(
+                      sura == null ? verse.suraName ?? '' : suraTitle(sura),
+                      '${verse.ayaNumber}'),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                       color: Colors.teal.shade800,
@@ -434,6 +452,7 @@ class _ReviewSessionState extends State<ReviewSession> {
                 Text(
                   _prev!.text,
                   textAlign: TextAlign.center,
+                  textDirection: TextDirection.rtl,
                   style: TextStyle(
                       fontSize: 20, height: 1.9, color: Colors.grey.shade500),
                 ),
@@ -451,10 +470,12 @@ class _ReviewSessionState extends State<ReviewSession> {
                       child: _revealed
                           ? Text(verse.text,
                               textAlign: TextAlign.center,
+                              textDirection: TextDirection.rtl,
                               style: const TextStyle(fontSize: 26, height: 2))
                           : _hint
                               ? Text(openingHint(verse.text),
                                   textAlign: TextAlign.center,
+                                  textDirection: TextDirection.rtl,
                                   style: TextStyle(
                                       fontSize: 26,
                                       height: 2,
@@ -466,8 +487,8 @@ class _ReviewSessionState extends State<ReviewSession> {
                                     const SizedBox(height: 8),
                                     Text(
                                       _prev == null
-                                          ? "اقرأ الآية من حفظك"
-                                          : "ما الآية التالية؟",
+                                          ? context.l10n.hifzRecallPrompt
+                                          : context.l10n.hifzNextAyahPrompt,
                                       style: TextStyle(
                                           fontSize: 18,
                                           color: Colors.grey.shade600),
@@ -486,7 +507,7 @@ class _ReviewSessionState extends State<ReviewSession> {
                       child: OutlinedButton.icon(
                         onPressed: _hint ? null : () => setState(() => _hint = true),
                         icon: const Icon(Icons.lightbulb_outline_rounded),
-                        label: const Text("تلميح"),
+                        label: Text(context.l10n.hifzHint),
                         style: OutlinedButton.styleFrom(
                             minimumSize: const Size(0, 52)),
                       ),
@@ -497,7 +518,7 @@ class _ReviewSessionState extends State<ReviewSession> {
                       child: ElevatedButton.icon(
                         onPressed: () => setState(() => _revealed = true),
                         icon: const Icon(Icons.visibility_rounded),
-                        label: const Text("إظهار الآية"),
+                        label: Text(context.l10n.hifzReveal),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: _teal,
                           foregroundColor: Colors.white,
@@ -511,14 +532,18 @@ class _ReviewSessionState extends State<ReviewSession> {
                 TextButton.icon(
                   onPressed: () => QuranPlayer.instance.play([verse]),
                   icon: const Icon(Icons.volume_up_rounded),
-                  label: const Text("استمع للتصحيح"),
+                  label: Text(context.l10n.hifzListen),
                 ),
                 Row(
                   children: [
-                    _gradeBtn("نسيت", Grade.again, Colors.red.shade400),
-                    _gradeBtn("صعب", Grade.hard, Colors.orange.shade600),
-                    _gradeBtn("جيد", Grade.good, Colors.teal),
-                    _gradeBtn("سهل", Grade.easy, Colors.green.shade600),
+                    _gradeBtn(context.l10n.hifzGradeAgain, Grade.again,
+                        Colors.red.shade400),
+                    _gradeBtn(context.l10n.hifzGradeHard, Grade.hard,
+                        Colors.orange.shade600),
+                    _gradeBtn(
+                        context.l10n.hifzGradeGood, Grade.good, Colors.teal),
+                    _gradeBtn(context.l10n.hifzGradeEasy, Grade.easy,
+                        Colors.green.shade600),
                   ],
                 ),
               ],

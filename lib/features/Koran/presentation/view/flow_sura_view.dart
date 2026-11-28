@@ -5,10 +5,13 @@ import 'package:untitled/core/constants/app_constants.dart';
 import 'package:untitled/features/Koran/data/data_sources/local/db_helper.dart';
 import 'package:untitled/features/audio/quran_player.dart';
 import 'package:untitled/features/tafsir/tafsir_sheet.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 const _teal = Color(0xFF00695C);
 const _arDigits = '٠١٢٣٤٥٦٧٨٩';
 String _ar(int n) => '$n'.split('').map((d) => _arDigits[int.parse(d)]).join();
+// UI chrome numbers: Arabic-Indic only in Arabic UI (ayah markers stay _ar)
+String _num(int n) => AppSettings.instance.isArabic ? _ar(n) : '$n';
 
 class FlowWord {
   final int id, ayahId, aya, page;
@@ -100,12 +103,12 @@ class _FlowSuraViewState extends State<FlowSuraView> {
         centerTitle: true,
         actions: [
           IconButton(
-            tooltip: "تصغير الخط",
+            tooltip: context.l10n.readerZoomOut,
             icon: const Icon(Icons.text_decrease_rounded, color: Colors.white),
             onPressed: () => _zoom(-2),
           ),
           IconButton(
-            tooltip: "تكبير الخط",
+            tooltip: context.l10n.readerZoomIn,
             icon: const Icon(Icons.text_increase_rounded, color: Colors.white),
             onPressed: () => _zoom(2),
           ),
@@ -124,6 +127,7 @@ class _FlowSuraViewState extends State<FlowSuraView> {
                     child: Text(
                       'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ',
                       textAlign: TextAlign.center,
+                      textDirection: TextDirection.rtl,
                       style: AppSettings.instance
                           .quranStyle(scale: 1.05, color: AppColors.heading),
                     ),
@@ -214,7 +218,7 @@ class _PageParagraphState extends State<_PageParagraph> {
               Expanded(child: Divider(color: Colors.teal.shade100)),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 12),
-                child: Text(_ar(words.first.page),
+                child: Text(_num(words.first.page),
                     style: TextStyle(color: AppColors.subtle, fontSize: 13)),
               ),
               Expanded(child: Divider(color: Colors.teal.shade100)),
@@ -226,11 +230,11 @@ class _PageParagraphState extends State<_PageParagraph> {
   }
 }
 
-const _sourceNames = {
-  'muyassar': 'التفسير الميسر',
-  'mukhtasar': 'المختصر في تفسير القرآن',
-  'saadi': 'تفسير السعدي',
-};
+Map<String, String> _sourceNames(AppLocalizations l) => {
+      'muyassar': l.readerSourceMuyassar,
+      'mukhtasar': l.readerSourceMukhtasar,
+      'saadi': l.readerSourceSaadi,
+    };
 
 Widget _meaningBox(String label, String text,
     {required bool rtl, required bool big}) {
@@ -276,22 +280,25 @@ class _WordSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(word.text,
+                textDirection: TextDirection.rtl,
                 style: AppSettings.instance
                     .quranStyle(scale: 1.4, color: AppColors.heading)),
-            Text("$suraName • آية ${_ar(word.aya)}",
+            Text(context.l10n.readerSuraAyah(suraName, _num(word.aya)),
                 style: TextStyle(color: AppColors.subtle)),
             const SizedBox(height: 16),
             if (word.hasMeaning)
-              _meaningBox("المعنى", word.arabic, rtl: true, big: true),
+              _meaningBox(context.l10n.readerMeaning, word.arabic, rtl: true, big: true),
             if (word.hasMeaning && word.source != null)
               Padding(
                 padding: const EdgeInsets.only(top: 6),
-                child: Text("المصدر: ${_sourceNames[word.source] ?? word.source}",
+                child: Text(
+                    context.l10n.readerSource(
+                        _sourceNames(context.l10n)[word.source] ?? word.source!),
                     style: TextStyle(color: AppColors.subtle, fontSize: 12)),
               ),
             if (word.english.isNotEmpty) ...[
               const SizedBox(height: 8),
-              _meaningBox("الترجمة", word.english, rtl: false, big: false),
+              _meaningBox(context.l10n.readerTranslation, word.english, rtl: false, big: false),
             ],
             const SizedBox(height: 12),
             Row(
@@ -302,7 +309,7 @@ class _WordSheet extends StatelessWidget {
                         AppConstants.wordAudioUrl(word.audio),
                         title: word.text),
                     icon: const Icon(Icons.volume_up_rounded),
-                    label: const Text("إعادة النطق"),
+                    label: Text(context.l10n.readerReplayWord),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -315,7 +322,7 @@ class _WordSheet extends StatelessWidget {
                       if (parent.mounted) showTafsirSheet(parent, v);
                     },
                     icon: const Icon(Icons.auto_stories_rounded),
-                    label: const Text("تفسير الآية"),
+                    label: Text(context.l10n.readerAyahTafsir),
                   ),
                 ),
               ],

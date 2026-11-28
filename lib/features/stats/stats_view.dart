@@ -3,6 +3,7 @@ import 'package:untitled/core/app_theme.dart';
 import 'package:untitled/features/Koran/data/data_sources/local/db_helper.dart';
 import 'package:untitled/features/khatma/khatma.dart';
 import 'package:untitled/features/stats/stats.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 const _teal = Color(0xFF00695C);
 const _arDays = ['ن', 'ث', 'ر', 'خ', 'ج', 'س', 'ح']; // Mon..Sun
@@ -39,8 +40,8 @@ class StatsView extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.bg,
       appBar: AppBar(
-        title: const Text("إحصائياتي",
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        title: Text(context.l10n.statsTitle,
+            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         centerTitle: true,
         backgroundColor: _teal,
         iconTheme: const IconThemeData(color: Colors.white),
@@ -61,32 +62,32 @@ class StatsView extends StatelessWidget {
           return ListView(
             padding: const EdgeInsets.all(20),
             children: [
-              _streakCard(s),
+              _streakCard(context, s),
               const SizedBox(height: 16),
               Row(
                 children: [
-                  _tile("آيات اليوم", "${s.today}", Icons.today_rounded),
+                  _tile(context.l10n.statsTodayVerses, "${s.today}", Icons.today_rounded),
                   const SizedBox(width: 12),
-                  _tile("أطول سلسلة", "${s.longest} يوم",
+                  _tile(context.l10n.statsLongest, context.l10n.statsDays(s.longest),
                       Icons.trending_up_rounded),
                 ],
               ),
               const SizedBox(height: 12),
               Row(
                 children: [
-                  _tile("آيات مقروءة", "${s.verses}",
+                  _tile(context.l10n.statsVersesRead, "${s.verses}",
                       Icons.format_list_numbered_rtl_rounded),
                   const SizedBox(width: 12),
-                  _tile("من المصحف",
+                  _tile(context.l10n.statsOfMushaf,
                       "${(s.pages / totalPages * 100).toStringAsFixed(1)}%",
                       Icons.pie_chart_rounded),
                 ],
               ),
               const SizedBox(height: 20),
-              _section("آخر 7 أيام"),
-              _weekChart(s.week),
+              _section(context.l10n.statsLast7Days),
+              _weekChart(context, s.week),
               const SizedBox(height: 20),
-              _section("الإنجازات"),
+              _section(context.l10n.statsAchievements),
               GridView.count(
                 crossAxisCount: 3,
                 shrinkWrap: true,
@@ -103,7 +104,7 @@ class StatsView extends StatelessWidget {
     );
   }
 
-  Widget _streakCard(StatsData s) {
+  Widget _streakCard(BuildContext context, StatsData s) {
     final active = s.today > 0;
     return Container(
       padding: const EdgeInsets.all(24),
@@ -126,17 +127,17 @@ class StatsView extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text("${s.streak} يوم",
+                Text(context.l10n.statsDays(s.streak),
                     style: const TextStyle(
                         color: Colors.white,
                         fontSize: 34,
                         fontWeight: FontWeight.bold)),
                 Text(
                   s.streak == 0
-                      ? "ابدأ سلسلتك اليوم بقراءة آية"
+                      ? context.l10n.statsStreakStart
                       : active
-                          ? "سلسلة متواصلة، أحسنت!"
-                          : "اقرأ اليوم لتحافظ على سلسلتك",
+                          ? context.l10n.statsStreakActive
+                          : context.l10n.statsStreakKeep,
                   style: const TextStyle(color: Colors.white70, fontSize: 15),
                 ),
               ],
@@ -185,7 +186,7 @@ class StatsView extends StatelessWidget {
                 color: AppColors.heading)),
       );
 
-  Widget _weekChart(List<({DateTime day, int verses})> week) {
+  Widget _weekChart(BuildContext context, List<({DateTime day, int verses})> week) {
     final maxV = week.fold<int>(1, (m, d) => d.verses > m ? d.verses : m);
     return Container(
       height: 170,
@@ -217,7 +218,11 @@ class StatsView extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 6),
-                  Text(_arDays[d.day.weekday - 1],
+                  Text(
+                      AppSettings.instance.isArabic
+                          ? _arDays[d.day.weekday - 1]
+                          : MaterialLocalizations.of(context)
+                              .narrowWeekdays[d.day.weekday % 7],
                       style: TextStyle(color: Colors.grey.shade600)),
                 ],
               ),

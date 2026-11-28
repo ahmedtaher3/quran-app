@@ -4,27 +4,29 @@ import 'package:geolocator/geolocator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:untitled/core/notifications.dart';
 import 'package:untitled/features/prayer/prayer_widget.dart';
+import 'package:untitled/l10n/l10n.dart';
 
-const prayerNames = {
-  Prayer.fajr: "الفجر",
-  Prayer.sunrise: "الشروق",
-  Prayer.dhuhr: "الظهر",
-  Prayer.asr: "العصر",
-  Prayer.maghrib: "المغرب",
-  Prayer.isha: "العشاء",
-};
+// getters: names follow the UI language (also used by notifications)
+Map<Prayer, String> get prayerNames => {
+      Prayer.fajr: l10n.prayerFajr,
+      Prayer.sunrise: l10n.prayerSunrise,
+      Prayer.dhuhr: l10n.prayerDhuhr,
+      Prayer.asr: l10n.prayerAsr,
+      Prayer.maghrib: l10n.prayerMaghrib,
+      Prayer.isha: l10n.prayerIsha,
+    };
 
-const methodNames = {
-  CalculationMethod.egyptian: "الهيئة المصرية العامة للمساحة",
-  CalculationMethod.umm_al_qura: "أم القرى (مكة)",
-  CalculationMethod.muslim_world_league: "رابطة العالم الإسلامي",
-  CalculationMethod.karachi: "جامعة العلوم الإسلامية بكراتشي",
-  CalculationMethod.dubai: "دبي",
-  CalculationMethod.kuwait: "الكويت",
-  CalculationMethod.qatar: "قطر",
-  CalculationMethod.turkey: "تركيا",
-  CalculationMethod.north_america: "أمريكا الشمالية",
-};
+Map<CalculationMethod, String> get methodNames => {
+      CalculationMethod.egyptian: l10n.prayerMethodEgyptian,
+      CalculationMethod.umm_al_qura: l10n.prayerMethodUmmAlQura,
+      CalculationMethod.muslim_world_league: l10n.prayerMethodMwl,
+      CalculationMethod.karachi: l10n.prayerMethodKarachi,
+      CalculationMethod.dubai: l10n.prayerMethodDubai,
+      CalculationMethod.kuwait: l10n.prayerMethodKuwait,
+      CalculationMethod.qatar: l10n.prayerMethodQatar,
+      CalculationMethod.turkey: l10n.prayerMethodTurkey,
+      CalculationMethod.north_america: l10n.prayerMethodNorthAmerica,
+    };
 
 class PrayerSettings {
   final double lat, lng;
@@ -101,7 +103,7 @@ class PrayerStore {
   /// Returns null with a user-facing reason if location isn't available.
   static Future<(Position?, String?)> locate() async {
     if (!await Geolocator.isLocationServiceEnabled()) {
-      return (null, "خدمة الموقع مغلقة، فعّلها من إعدادات الجهاز");
+      return (null, l10n.prayerLocationOff);
     }
     var perm = await Geolocator.checkPermission();
     if (perm == LocationPermission.denied) {
@@ -109,11 +111,21 @@ class PrayerStore {
     }
     if (perm == LocationPermission.denied ||
         perm == LocationPermission.deniedForever) {
-      return (null, "نحتاج إذن الموقع لحساب مواقيت الصلاة واتجاه القبلة");
+      return (null, l10n.prayerLocationPermission);
     }
-    final pos = await Geolocator.getCurrentPosition(
-      locationSettings: const LocationSettings(accuracy: LocationAccuracy.low),
-    );
+    // without a timeout this waits forever when no fix comes (e.g. Google
+    // Location Accuracy off): fall back to the last known position
+    Position? pos;
+    try {
+      pos = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+            accuracy: LocationAccuracy.low,
+            timeLimit: Duration(seconds: 15)),
+      );
+    } catch (_) {
+      pos = await Geolocator.getLastKnownPosition();
+    }
+    if (pos == null) return (null, l10n.prayerLocationFailed);
     return (pos, null);
   }
 
@@ -130,7 +142,7 @@ class PrayerStore {
       await Notifications.cancel(_baseId + i);
     }
     if (!s.notify) return;
-    final now = DateTime.now();
+    final now = DateTime.now(), names = prayerNames;
     for (var d = 0; d < _days; d++) {
       final t = s.timesFor(DateTime(now.year, now.month, now.day + d));
       final list = [
@@ -145,15 +157,15 @@ class PrayerStore {
         await Notifications.scheduleAt(
           id: _baseId + d * 10 + i,
           at: at.subtract(const Duration(minutes: 5)),
-          title: "باقي ٥ دقائق على صلاة ${prayerNames[p]}",
-          body: "استعد للصلاة وتوضأ",
+          title: l10n.prayerSoonTitle(names[p]!),
+          body: l10n.prayerSoonBody,
           prayer: true,
         );
         await Notifications.scheduleAt(
           id: _baseId + d * 10 + 5 + i,
           at: at,
-          title: "حان الآن موعد صلاة ${prayerNames[p]}",
-          body: "حيّ على الصلاة، حيّ على الفلاح",
+          title: l10n.prayerNowTitle(names[p]!),
+          body: l10n.prayerNowBody,
           prayer: true,
         );
       }

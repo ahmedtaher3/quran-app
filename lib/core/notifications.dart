@@ -2,6 +2,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
+import 'package:untitled/l10n/l10n.dart';
 
 /// Thin wrapper: daily reminders by fixed id.
 class Notifications {
@@ -75,28 +76,29 @@ class Notifications {
       scheduledDate: at,
       title: title,
       body: body,
-      notificationDetails: const NotificationDetails(
+      notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           'daily_reminders',
-          'تذكيرات يومية',
+          l10n.notifChannelDaily,
           importance: Importance.high,
           priority: Priority.high,
         ),
-        iOS: DarwinNotificationDetails(),
+        iOS: const DarwinNotificationDetails(),
       ),
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       matchDateTimeComponents: DateTimeComponents.time,
     );
   }
 
-  static const _prayerDetails = NotificationDetails(
+  // getter: the channel name follows the UI language
+  static NotificationDetails get _prayerDetails => NotificationDetails(
     android: AndroidNotificationDetails(
       'prayer_times',
-      'مواقيت الصلاة',
+      l10n.notifChannelPrayer,
       importance: Importance.high,
       priority: Priority.high,
     ),
-    iOS: DarwinNotificationDetails(
+    iOS: const DarwinNotificationDetails(
         interruptionLevel: InterruptionLevel.timeSensitive),
   );
 
@@ -127,14 +129,14 @@ class Notifications {
       body: body,
       notificationDetails: prayer
           ? _prayerDetails
-          : const NotificationDetails(
+          : NotificationDetails(
               android: AndroidNotificationDetails(
                 'daily_ayah',
-                'آية اليوم',
+                l10n.notifChannelDailyAyah,
                 importance: Importance.defaultImportance,
-                styleInformation: BigTextStyleInformation(''),
+                styleInformation: const BigTextStyleInformation(''),
               ),
-              iOS: DarwinNotificationDetails(),
+              iOS: const DarwinNotificationDetails(),
             ),
       androidScheduleMode:
           prayer && await _android?.canScheduleExactNotifications() == true

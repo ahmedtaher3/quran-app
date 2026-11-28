@@ -3,6 +3,8 @@ import 'package:untitled/core/app_theme.dart';
 import 'package:flutter/services.dart';
 import 'package:untitled/features/Koran/data/model/ayah.dart';
 import 'package:untitled/features/tafsir/tafsir_source.dart';
+import 'package:untitled/features/tafsir/ayah_translation.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 const _teal = Color(0xFF00695C);
 
@@ -46,7 +48,7 @@ class _TafsirSheetState extends State<_TafsirSheet> {
     setState(() {
       _source = id;
       _text = id == 0
-          ? Future.value(v.tafsir ?? "لا يوجد تفسير متاح حالياً")
+          ? Future.value(v.tafsir ?? context.l10n.tafsirNone)
           : TafsirRepo.get(id, v.sura, v.ayaNumber ?? 0);
     });
     TafsirRepo.setPreferred(id);
@@ -78,11 +80,15 @@ class _TafsirSheetState extends State<_TafsirSheet> {
           Text(
             v.text,
             textAlign: TextAlign.center,
+            textDirection: TextDirection.rtl,
             style: const TextStyle(fontSize: 24, height: 2.0),
           ),
+          AyahTranslation(sura: v.sura, aya: v.ayaNumber ?? 0, detailed: true),
           Text(
-            [if (v.suraName != null) v.suraName!, "آية ${v.ayaNumber}"]
-                .join(" • "),
+            [
+              if (v.suraName != null) v.suraName!,
+              context.l10n.tafsirAyah(v.ayaNumber ?? 0)
+            ].join(" • "),
             textAlign: TextAlign.center,
             style: TextStyle(color: Colors.grey.shade500),
           ),
@@ -108,18 +114,18 @@ class _TafsirSheetState extends State<_TafsirSheet> {
           const SizedBox(height: 8),
           Row(
             children: [
-              Text("تفسير ${_nameOf(_source)}",
+              Text(context.l10n.tafsirOf(_nameOf(_source)),
                   style: const TextStyle(
                       fontSize: 20, fontWeight: FontWeight.bold, color: _teal)),
               const Spacer(),
               IconButton(
-                tooltip: "تصغير الخط",
+                tooltip: context.l10n.tafsirSmaller,
                 icon: const Icon(Icons.text_decrease_rounded),
                 onPressed: () =>
                     setState(() => _fontSize = (_fontSize - 2).clamp(14, 30)),
               ),
               IconButton(
-                tooltip: "تكبير الخط",
+                tooltip: context.l10n.tafsirBigger,
                 icon: const Icon(Icons.text_increase_rounded),
                 onPressed: () =>
                     setState(() => _fontSize = (_fontSize + 2).clamp(14, 30)),
@@ -143,13 +149,13 @@ class _TafsirSheetState extends State<_TafsirSheet> {
                       Icon(Icons.wifi_off_rounded,
                           size: 48, color: Colors.grey.shade400),
                       const SizedBox(height: 8),
-                      const Text(
-                        "تعذّر تحميل التفسير، تحقق من الاتصال بالإنترنت",
+                      Text(
+                        context.l10n.tafsirLoadFailed,
                         textAlign: TextAlign.center,
                       ),
                       TextButton(
                         onPressed: () => _select(_source!),
-                        child: const Text("إعادة المحاولة"),
+                        child: Text(context.l10n.tafsirRetry),
                       ),
                     ],
                   ),
@@ -162,6 +168,8 @@ class _TafsirSheetState extends State<_TafsirSheet> {
                   SelectableText(
                     text,
                     textAlign: TextAlign.justify,
+                    textDirection:
+                        _src(_source).arabic ? TextDirection.rtl : TextDirection.ltr,
                     style: TextStyle(fontSize: _fontSize, height: 1.9),
                   ),
                   const SizedBox(height: 12),
@@ -169,13 +177,13 @@ class _TafsirSheetState extends State<_TafsirSheet> {
                     alignment: AlignmentDirectional.centerEnd,
                     child: TextButton.icon(
                       icon: const Icon(Icons.copy_rounded, size: 18),
-                      label: const Text("نسخ"),
+                      label: Text(context.l10n.tafsirCopy),
                       onPressed: () {
                         Clipboard.setData(ClipboardData(
                             text:
-                                "${v.text}\n\nتفسير ${_nameOf(_source)}:\n$text"));
+                                "${v.text}\n\n${context.l10n.tafsirOf(_nameOf(_source))}:\n$text"));
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text("تم النسخ")),
+                          SnackBar(content: Text(context.l10n.tafsirCopied)),
                         );
                       },
                     ),
@@ -189,7 +197,7 @@ class _TafsirSheetState extends State<_TafsirSheet> {
     );
   }
 
-  String _nameOf(int? id) => tafsirSources
-      .firstWhere((s) => s.id == id, orElse: () => tafsirSources.first)
-      .name;
+  TafsirSource _src(int? id) => tafsirSources
+      .firstWhere((s) => s.id == id, orElse: () => tafsirSources.first);
+  String _nameOf(int? id) => _src(id).name;
 }

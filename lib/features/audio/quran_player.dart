@@ -5,9 +5,12 @@ import 'dart:io';
 import 'package:just_audio/just_audio.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:untitled/core/app_theme.dart';
 import 'package:untitled/features/Koran/data/data_sources/local/db_helper.dart';
 import 'package:untitled/features/Koran/data/model/ayah.dart';
+import 'package:untitled/features/Koran/data/model/sura.dart';
 import 'package:untitled/features/audio/audio_downloads.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 class Reciter {
   /// "<bitrate>/<edition>" on cdn.islamic.network, or
@@ -18,30 +21,55 @@ class Reciter {
   const Reciter(this.id, this.name, {this.forKids = false});
 }
 
-const reciters = [
-  Reciter('128/ar.alafasy', 'مشاري العفاسي'),
-  Reciter('192/ar.abdulbasitmurattal', 'عبد الباسط (مرتل)'),
-  Reciter('128/ar.husary', 'محمود خليل الحصري'),
-  Reciter('128/ar.husarymujawwad', 'الحصري (مجود)'),
-  Reciter('128/ar.minshawi', 'محمد صديق المنشاوي'),
-  Reciter('64/ar.minshawimujawwad', 'المنشاوي (مجود)'),
-  Reciter('192/ar.abdurrahmaansudais', 'عبد الرحمن السديس'),
-  Reciter('64/ar.saoodshuraym', 'سعود الشريم'),
-  Reciter('128/ar.mahermuaiqly', 'ماهر المعيقلي'),
-  Reciter('128/ar.shaatree', 'أبو بكر الشاطري'),
-  Reciter('128/ar.ahmedajamy', 'أحمد العجمي'),
-  Reciter('128/ar.hudhaify', 'علي الحذيفي'),
-  Reciter('128/ar.muhammadayyoub', 'محمد أيوب'),
-  Reciter('128/ar.muhammadjibreel', 'محمد جبريل'),
-  Reciter('192/ar.abdullahbasfar', 'عبد الله بصفر'),
-  Reciter('192/ar.hanirifai', 'هاني الرفاعي'),
-  // teaching recitations (slow, clear; good for children and talqeen)
-  Reciter('everyayah:Husary_Muallim_128kbps', 'الحصري (المعلّم)',
-      forKids: true),
-  Reciter('everyayah:Minshawy_Teacher_128kbps', 'المنشاوي (المعلّم مع الأطفال)',
-      forKids: true),
-  Reciter('everyayah:Ayman_Sowaid_64kbps', 'أيمن سويد (تعليمي)', forKids: true),
-];
+/// Names follow the UI language, so this is rebuilt on each read.
+List<Reciter> get reciters => [
+      Reciter('128/ar.alafasy', l10n.audioReciterAlafasy),
+      Reciter('192/ar.abdulbasitmurattal', l10n.audioReciterAbdulBasitMurattal),
+      Reciter('128/ar.husary', l10n.audioReciterHusary),
+      Reciter('128/ar.husarymujawwad', l10n.audioReciterHusaryMujawwad),
+      Reciter('128/ar.minshawi', l10n.audioReciterMinshawi),
+      Reciter('64/ar.minshawimujawwad', l10n.audioReciterMinshawiMujawwad),
+      Reciter('192/ar.abdurrahmaansudais', l10n.audioReciterSudais),
+      Reciter('64/ar.saoodshuraym', l10n.audioReciterShuraim),
+      Reciter('128/ar.mahermuaiqly', l10n.audioReciterMuaiqly),
+      Reciter('128/ar.shaatree', l10n.audioReciterShatri),
+      Reciter('128/ar.ahmedajamy', l10n.audioReciterAjamy),
+      Reciter('128/ar.hudhaify', l10n.audioReciterHudhaify),
+      Reciter('128/ar.muhammadayyoub', l10n.audioReciterAyyoub),
+      Reciter('128/ar.muhammadjibreel', l10n.audioReciterJibreel),
+      Reciter('192/ar.abdullahbasfar', l10n.audioReciterBasfar),
+      Reciter('192/ar.hanirifai', l10n.audioReciterRifai),
+      // teaching recitations (slow, clear; good for children and talqeen)
+      Reciter('everyayah:Husary_Muallim_128kbps', l10n.audioReciterHusaryTeacher,
+          forKids: true),
+      Reciter('everyayah:Minshawy_Teacher_128kbps', l10n.audioReciterMinshawiKids,
+          forKids: true),
+      Reciter('everyayah:Ayman_Sowaid_64kbps', l10n.audioReciterSowaid,
+          forKids: true),
+    ];
+
+final _suras = <int, Sura>{};
+
+/// Caches sura names for [verseTitle] (non-Arabic UI shows transliterations).
+Future<void> loadSuraTitles() async {
+  if (_suras.isEmpty) {
+    for (final s in await DBHelper.getSuras()) {
+      _suras[s.number] = s;
+    }
+  }
+}
+
+/// "Sura - Ayah N" in the UI language.
+String verseTitle(Verse v, [String? suraName]) {
+  final s = _suras[v.sura];
+  final name = AppSettings.instance.isArabic
+      ? v.suraName ?? suraName
+      : s == null
+          ? null
+          : suraTitle(s);
+  return l10n.audioVerseTitle(
+      name ?? l10n.audioSuraNumber('${v.sura}'), '${v.ayaNumber}');
+}
 
 /// quran.com recitation ids for reciters that have word timings.
 const _qdcIds = {
@@ -249,6 +277,7 @@ class QuranPlayer {
       {int start = 0, String? suraName, bool once = false}) async {
     if (verses.isEmpty) return;
     await _loadTiming(verses);
+    await loadSuraTitles();
     _queue = verses;
     _suraName = suraName;
     _repeatEach = once ? 1 : repeatEach;
@@ -260,8 +289,7 @@ class QuranPlayer {
             MediaItem(
               id: '${v.id}-$r',
               album: reciterName,
-              title:
-                  '${v.suraName ?? suraName ?? 'سورة ${v.sura}'} - آية ${v.ayaNumber}',
+              title: verseTitle(v, suraName),
               artist: reciterName,
             ),
           ),

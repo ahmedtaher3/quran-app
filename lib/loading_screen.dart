@@ -4,6 +4,8 @@ import 'package:untitled/features/Koran/data/data_sources/import_isolate.dart';
 import 'package:untitled/features/Koran/data/data_sources/local/db_helper.dart';
 import 'package:untitled/features/Koran/data/model/ayah.dart';
 import 'package:untitled/features/Koran/presentation/view/sura_view.dart';
+import 'package:untitled/features/audio/quran_player.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 class LoadingScreen extends StatefulWidget {
   const LoadingScreen({super.key});
@@ -37,6 +39,7 @@ class _LoadingScreenState extends State<LoadingScreen>
   Future<void> _loadInitialData() async {
     // 1. Fetch random verse
     final verse = await DBHelper.getRandomVerse();
+    if (verse != null) await loadSuraTitles();
     if (mounted) {
       setState(() {
         randomVerse = verse;
@@ -190,7 +193,7 @@ class _LoadingScreenState extends State<LoadingScreen>
                                     ),
                                     const SizedBox(height: 12),
                                     Text(
-                                      "${randomVerse!.suraName ?? 'سورة ${randomVerse!.sura}'} - آية ${randomVerse!.ayaNumber}",
+                                      verseTitle(randomVerse!),
                                       style: TextStyle(
                                         fontSize: 14,
                                         color: Colors.white.withOpacity(0.5),
@@ -204,6 +207,7 @@ class _LoadingScreenState extends State<LoadingScreen>
                               const Text(
                                 "وَقُلْ رَبِّ زِدْنِي عِلْمًا",
                                 textAlign: TextAlign.center,
+                                textDirection: TextDirection.rtl,
                                 style: TextStyle(
                                   fontSize: 32,
                                   
@@ -246,7 +250,8 @@ class _LoadingScreenState extends State<LoadingScreen>
                           ),
                           const SizedBox(height: 15),
                           Text(
-                            "جاري تهيئة المصحف الشريف... ${(progress * 100).toStringAsFixed(0)}%",
+                            context.l10n.loadingPreparing(
+                                (progress * 100).toStringAsFixed(0)),
                             style: TextStyle(
                               color: Colors.white.withOpacity(0.7),
                               fontSize: 14,
@@ -266,7 +271,7 @@ class _LoadingScreenState extends State<LoadingScreen>
                         ],
                         const SizedBox(height: 10),
                         Text(
-                          "يتم التحميل الآن",
+                          context.l10n.loadingNow,
                           style: TextStyle(
                             color: Colors.white.withOpacity(0.4),
                             fontSize: 12,

@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:untitled/l10n/app_localizations.dart';
 
 enum ThemeChoice { system, light, dark, sepia }
 
@@ -27,8 +28,51 @@ class AppSettings extends ChangeNotifier {
   String quranFont = 'Hafs';
   double quranSize = 26;
   bool flowReading = false; // mushaf-style continuous text vs ayah cards
+  String? language; // null = follow the device
 
-  static const fonts = {'Hafs': 'حفص', 'Majeed': 'المجيد', 'Nabi': 'نبي'};
+  static const languages = {
+    'ar': 'العربية',
+    'en': 'English',
+    'id': 'Bahasa Indonesia',
+    'ms': 'Bahasa Melayu',
+  };
+
+  /// First supported device language, else English. Old Android reports
+  /// Indonesian as "in".
+  static String get deviceLanguage {
+    for (final l in PlatformDispatcher.instance.locales) {
+      final c = l.languageCode == 'in' ? 'id' : l.languageCode;
+      if (languages.containsKey(c)) return c;
+    }
+    return 'en';
+  }
+
+  Locale get locale => Locale(language ?? deviceLanguage);
+  bool get isArabic => locale.languageCode == 'ar';
+  AppLocalizations get l10n => lookupAppLocalizations(locale);
+
+  /// Device language changed while following the device.
+  void localeChanged() {
+    if (language == null) notifyListeners();
+  }
+
+  /// [code] null = follow the device.
+  Future<void> setLanguage(String? code) async {
+    language = code;
+    notifyListeners();
+    final p = await SharedPreferences.getInstance();
+    code == null ? await p.remove('language') : await p.setString('language', code);
+  }
+
+  /// Font family id -> display name in the UI language.
+  static Map<String, String> get fonts {
+    final t = instance.l10n;
+    return {
+      'Hafs': t.settingsFontHafs,
+      'Majeed': t.settingsFontMajeed,
+      'Nabi': t.settingsFontNabi
+    };
+  }
 
   Future<void> load() async {
     final p = await SharedPreferences.getInstance();
@@ -36,6 +80,7 @@ class AppSettings extends ChangeNotifier {
     quranFont = p.getString('quran_font') ?? 'Hafs';
     quranSize = p.getDouble('quran_size') ?? 26;
     flowReading = p.getBool('flow_reading') ?? false;
+    language = p.getString('language');
   }
 
   Future<void> update(
@@ -105,7 +150,9 @@ class AppSettings extends ChangeNotifier {
     return ThemeData(
       colorScheme: base,
       useMaterial3: true,
-      fontFamily: 'Nabi',
+      // Nabi has no proper Latin glyphs (spaces collapse), so other languages
+      // use the system font; Quran text sets its own font via quranStyle.
+      fontFamily: isArabic ? 'Nabi' : null,
       scaffoldBackgroundColor: _p.bg,
       cardColor: _p.surface,
       canvasColor: _p.surface,

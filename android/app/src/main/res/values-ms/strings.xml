@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Jalan Al-Quran</string>
+    <string name="prayer_widget_desc">Waktu solat dan kiraan detik ke solat seterusnya</string>
+    <string name="prayer_widget_empty">Buka aplikasi untuk menetapkan lokasi anda</string>
+</resources>

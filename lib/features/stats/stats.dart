@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 String _key(DateTime d) =>
     "${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}";
@@ -61,15 +62,15 @@ List<Achievement> achievements({
   required int khatmas,
 }) =>
     [
-      Achievement("البداية", "اقرأ أول آية", Icons.flag_rounded, totalVerses > 0),
-      Achievement("أسبوع متواصل", "7 أيام متتالية", Icons.local_fire_department_rounded,
+      Achievement(l10n.statsAchFirst, l10n.statsAchFirstHint, Icons.flag_rounded, totalVerses > 0),
+      Achievement(l10n.statsAchWeek, l10n.statsAchWeekHint, Icons.local_fire_department_rounded,
           longest >= 7),
-      Achievement("شهر متواصل", "30 يومًا متتالية", Icons.whatshot_rounded,
+      Achievement(l10n.statsAchMonth, l10n.statsAchMonthHint, Icons.whatshot_rounded,
           longest >= 30),
-      Achievement("ألف آية", "اقرأ 1000 آية", Icons.menu_book_rounded,
+      Achievement(l10n.statsAchThousand, l10n.statsAchThousandHint, Icons.menu_book_rounded,
           totalVerses >= 1000),
-      Achievement("جميع السور", "اقرأ من كل السور الـ114", Icons.auto_awesome_rounded,
+      Achievement(l10n.statsAchAllSuras, l10n.statsAchAllSurasHint, Icons.auto_awesome_rounded,
           suras >= 114),
-      Achievement("الختمة الأولى", "أتمّ ختمة كاملة", Icons.emoji_events_rounded,
+      Achievement(l10n.statsAchKhatma, l10n.statsAchKhatmaHint, Icons.emoji_events_rounded,
           khatmas > 0),
     ];

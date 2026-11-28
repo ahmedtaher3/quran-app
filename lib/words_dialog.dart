@@ -2,6 +2,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:untitled/core/app_theme.dart';
 import 'package:untitled/features/audio/quran_player.dart';
+import 'package:untitled/features/tafsir/translation_source.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 import 'features/Koran/data/model/word.dart';
 import 'core/constants/app_constants.dart';
@@ -40,7 +42,7 @@ class WordsDialog extends StatelessWidget {
             ),
             SizedBox(height: 16),
             Text(
-              "مفردات الآية",
+              context.l10n.wordsTitle,
               style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
@@ -50,7 +52,7 @@ class WordsDialog extends StatelessWidget {
             ),
             SizedBox(height: 4),
             Text(
-              "اضغط على الكلمة لسماعها ومعرفة معناها",
+              context.l10n.wordsHint,
               style: TextStyle(
                 fontSize: 14,
                 color: Colors.teal.shade400,
@@ -59,12 +61,20 @@ class WordsDialog extends StatelessWidget {
             SizedBox(height: 20),
             Expanded(
               child: SingleChildScrollView(
+                // words follow the ayah's reading order in every UI language
                 child: Wrap(
+                  textDirection: TextDirection.rtl,
                   spacing: 12,
                   runSpacing: 12,
                   alignment: WrapAlignment.center,
                   children: words.map((word) {
-                    final isSpecial = word.displayMeaning.isNotEmpty;
+                    // the reviewed Arabic gloss only makes sense in Arabic UI
+                    final isSpecial = AppSettings.instance.isArabic &&
+                        word.displayMeaning.isNotEmpty;
+                    final index = words
+                        .where((w) => w.charType == 'word')
+                        .toList()
+                        .indexOf(word);
 
                     return GestureDetector(
                       onTap: () {
@@ -100,6 +110,7 @@ class WordsDialog extends StatelessWidget {
                                 ),
                                 Text(
                                   word.text,
+                                  textDirection: TextDirection.rtl,
                                   style: TextStyle(
                                     fontSize: 36,
                                     
@@ -110,6 +121,8 @@ class WordsDialog extends StatelessWidget {
                                   ),
                                 ),
                                 SizedBox(height: 16),
+                                if (!AppSettings.instance.isArabic)
+                                  _Meaning(word: word, index: index),
                                 // Container(
                                 //   padding: EdgeInsets.symmetric(
                                 //       horizontal: 20, vertical: 12),
@@ -149,7 +162,7 @@ class WordsDialog extends StatelessWidget {
                                                 color: Colors.orange, size: 18),
                                             SizedBox(width: 8),
                                             Text(
-                                              "مفردة مميزة",
+                                              context.l10n.wordsSpecial,
                                               style: TextStyle(
                                                 fontSize: 14,
                                                 color: Colors.orange.shade900,
@@ -188,7 +201,7 @@ class WordsDialog extends StatelessWidget {
                                     elevation: 0,
                                   ),
                                   child: Text(
-                                    "تم استيعاب المعنى",
+                                    context.l10n.wordsGotIt,
                                     style: TextStyle(
                                         fontSize: 18,
                                         fontWeight: FontWeight.bold),
@@ -227,6 +240,7 @@ class WordsDialog extends StatelessWidget {
                           children: [
                             Text(
                               word.text,
+                              textDirection: TextDirection.rtl,
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
@@ -255,11 +269,56 @@ class WordsDialog extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: Text("إغلاق", style: TextStyle(fontSize: 16)),
+              child: Text(context.l10n.wordsClose,
+                  style: TextStyle(fontSize: 16)),
             ),
           ],
         ),
       ),
     );
   }
+}
+
+/// Word meaning in the UI language: quran.com's set when it has one,
+/// else the bundled English gloss.
+class _Meaning extends StatelessWidget {
+  final Word word;
+  final int index;
+  const _Meaning({required this.word, required this.index});
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<List<String>?>(
+        future: TranslationRepo.words(word.sura, word.aya)
+            .catchError((_) => null),
+        builder: (context, snap) {
+          if (snap.connectionState != ConnectionState.done) {
+            return const Padding(
+              padding: EdgeInsets.all(12),
+              child: CircularProgressIndicator(),
+            );
+          }
+          final list = snap.data;
+          final text = list != null && index >= 0 && index < list.length
+              ? list[index]
+              : word.translation;
+          if (text.isEmpty) return const SizedBox.shrink();
+          return Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+            decoration: BoxDecoration(
+              color: AppColors.tealSoft,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Column(children: [
+              Text(context.l10n.wordsMeaning,
+                  style: TextStyle(fontSize: 13, color: AppColors.subtle)),
+              const SizedBox(height: 4),
+              Text(text,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      fontSize: 20, height: 1.5, color: AppColors.text)),
+            ]),
+          );
+        },
+      );
 }

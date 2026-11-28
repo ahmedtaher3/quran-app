@@ -7,6 +7,7 @@ import 'package:untitled/core/app_theme.dart';
 import 'package:flutter_compass/flutter_compass.dart';
 import 'package:untitled/core/notifications.dart';
 import 'package:untitled/features/prayer/prayer_service.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 const _teal = Color(0xFF00695C);
 
@@ -63,12 +64,12 @@ class _PrayerViewState extends State<PrayerView> {
 
   /// Shows both prayer notifications now, a few seconds apart.
   Future<void> _tryNotification(PrayerSettings s) async {
-    final name = prayerNames[nextPrayer(s, DateTime.now()).$1];
+    final name = prayerNames[nextPrayer(s, DateTime.now()).$1]!;
     await Notifications.showPrayerNow(
-        298, "باقي ٥ دقائق على صلاة $name", "استعد للصلاة وتوضأ");
+        298, l10n.prayerSoonTitle(name), l10n.prayerSoonBody);
     await Future.delayed(const Duration(seconds: 4));
     await Notifications.showPrayerNow(
-        299, "حان الآن موعد صلاة $name", "حيّ على الصلاة، حيّ على الفلاح");
+        299, l10n.prayerNowTitle(name), l10n.prayerNowBody);
   }
 
   @override
@@ -79,15 +80,15 @@ class _PrayerViewState extends State<PrayerView> {
       child: Scaffold(
         backgroundColor: AppColors.bg,
         appBar: AppBar(
-          title: const Text("مواقيت الصلاة",
-              style:
-                  TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+          title: Text(context.l10n.prayerTitle,
+              style: const TextStyle(
+                  color: Colors.white, fontWeight: FontWeight.bold)),
           centerTitle: true,
           backgroundColor: _teal,
           iconTheme: const IconThemeData(color: Colors.white),
           actions: [
             IconButton(
-              tooltip: "تحديث الموقع",
+              tooltip: context.l10n.prayerUpdateLocation,
               icon: _locating
                   ? const SizedBox(
                       width: 20,
@@ -98,13 +99,17 @@ class _PrayerViewState extends State<PrayerView> {
               onPressed: _locating ? null : _locate,
             ),
           ],
-          bottom: const TabBar(
+          bottom: TabBar(
             labelColor: Colors.white,
             unselectedLabelColor: Colors.white60,
-            indicatorColor: Color(0xFFFFB300),
+            indicatorColor: const Color(0xFFFFB300),
             tabs: [
-              Tab(icon: Icon(Icons.access_time_rounded), text: "المواقيت"),
-              Tab(icon: Icon(Icons.explore_rounded), text: "القبلة"),
+              Tab(
+                  icon: const Icon(Icons.access_time_rounded),
+                  text: context.l10n.prayerTabTimes),
+              Tab(
+                  icon: const Icon(Icons.explore_rounded),
+                  text: context.l10n.prayerTabQibla),
             ],
           ),
         ),
@@ -125,7 +130,7 @@ class _PrayerViewState extends State<PrayerView> {
                   size: 64, color: Colors.teal.shade200),
               const SizedBox(height: 12),
               Text(
-                _error ?? "جاري تحديد موقعك…",
+                _error ?? context.l10n.prayerLocating,
                 textAlign: TextAlign.center,
                 style: const TextStyle(fontSize: 16, height: 1.8),
               ),
@@ -135,7 +140,7 @@ class _PrayerViewState extends State<PrayerView> {
                   onPressed: _locate,
                   style: ElevatedButton.styleFrom(
                       backgroundColor: _teal, foregroundColor: Colors.white),
-                  child: const Text("حاول مرة أخرى"),
+                  child: Text(context.l10n.prayerTryAgain),
                 ),
               ],
             ],
@@ -195,7 +200,7 @@ class _PrayerViewState extends State<PrayerView> {
           value: s.notify,
           onChanged: (v) => _update(PrayerSettings(
               s.lat, s.lng, s.method, s.madhab, v)),
-          title: const Text("تنبيه قبل الصلاة بخمس دقائق وعند دخولها"),
+          title: Text(context.l10n.prayerNotifySwitch),
           secondary: const Icon(Icons.notifications_active_rounded,
               color: _teal),
         ),
@@ -205,12 +210,12 @@ class _PrayerViewState extends State<PrayerView> {
             child: TextButton.icon(
               onPressed: () => _tryNotification(s),
               icon: const Icon(Icons.play_circle_outline_rounded),
-              label: const Text("جرّب شكل الإشعار"),
+              label: Text(context.l10n.prayerTryNotification),
             ),
           ),
         ListTile(
           leading: const Icon(Icons.calculate_rounded, color: _teal),
-          title: const Text("طريقة الحساب"),
+          title: Text(context.l10n.prayerCalcMethod),
           subtitle: Text(methodNames[s.method] ?? s.method.name),
           onTap: () async {
             final m = await showModalBottomSheet<CalculationMethod>(
@@ -239,7 +244,7 @@ class _PrayerViewState extends State<PrayerView> {
           value: s.madhab == Madhab.hanafi,
           onChanged: (v) => _update(PrayerSettings(s.lat, s.lng, s.method,
               v ? Madhab.hanafi : Madhab.shafi, s.notify)),
-          title: const Text("العصر على المذهب الحنفي"),
+          title: Text(context.l10n.prayerHanafiAsr),
           secondary: const Icon(Icons.wb_sunny_outlined, color: _teal),
         ),
       ],
@@ -254,6 +259,7 @@ class _QiblaTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final qibla = Qibla(s.coords).direction;
+    final l = context.l10n;
     return StreamBuilder<CompassEvent>(
       stream: FlutterCompass.events,
       builder: (context, snap) {
@@ -270,9 +276,9 @@ class _QiblaTab extends StatelessWidget {
             Text(
               hasCompass
                   ? aligned
-                      ? "أنت في اتجاه القبلة ✓"
-                      : "أدر الهاتف حتى يشير السهم إلى الكعبة"
-                  : "البوصلة غير متاحة على هذا الجهاز، اتجاه القبلة ${qibla.toStringAsFixed(0)}° من الشمال",
+                      ? l.prayerQiblaAligned
+                      : l.prayerQiblaTurn
+                  : l.prayerNoCompass(qibla.toStringAsFixed(0)),
               textAlign: TextAlign.center,
               style: TextStyle(
                   fontSize: 17,
@@ -292,19 +298,19 @@ class _QiblaTab extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             Text(
-              "اتجاه القبلة: ${qibla.toStringAsFixed(1)}° من الشمال الجغرافي",
+              l.prayerQiblaBearing(qibla.toStringAsFixed(1)),
               textAlign: TextAlign.center,
               style: TextStyle(color: Colors.grey.shade700),
             ),
             if (hasCompass)
               Text(
-                "اتجاه الهاتف: ${heading.toStringAsFixed(0)}°",
+                l.prayerHeading(heading.toStringAsFixed(0)),
                 textAlign: TextAlign.center,
                 style: TextStyle(color: Colors.grey.shade500),
               ),
             const SizedBox(height: 12),
             Text(
-              "للدقة: ابعد الهاتف عن المعادن والمغناطيس، وحرّكه على شكل رقم 8 لمعايرة البوصلة",
+              l.prayerCalibrate,
               textAlign: TextAlign.center,
               style: TextStyle(color: Colors.grey.shade500, fontSize: 13),
             ),
@@ -343,7 +349,12 @@ class _DialPainter extends CustomPainter {
       final i = c + Offset(math.cos(a), math.sin(a)) * (r - 12);
       canvas.drawLine(i, o, tick);
     }
-    const labels = {0: 'ش', 90: 'ق', 180: 'ج', 270: 'غ'};
+    final labels = {
+      0: l10n.prayerDialNorth,
+      90: l10n.prayerDialEast,
+      180: l10n.prayerDialSouth,
+      270: l10n.prayerDialWest
+    };
     for (final e in labels.entries) {
       final a = (e.key - 90) * math.pi / 180;
       final p = c + Offset(math.cos(a), math.sin(a)) * (r - 30);
@@ -426,7 +437,7 @@ class _CountdownState extends State<_Countdown> {
       ),
       child: Column(
         children: [
-          Text("الصلاة القادمة: ${prayerNames[next]}",
+          Text(context.l10n.prayerNext(prayerNames[next]!),
               style: const TextStyle(color: Colors.white70, fontSize: 16)),
           const SizedBox(height: 8),
           Directionality(

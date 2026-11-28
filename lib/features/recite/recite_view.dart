@@ -13,6 +13,7 @@ import 'package:untitled/features/Koran/data/model/sura.dart';
 import 'package:untitled/features/audio/quran_player.dart';
 import 'package:untitled/features/recite/matcher.dart';
 import 'package:untitled/features/recite/talqeen_view.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 const _teal = Color(0xFF00695C);
 
@@ -87,7 +88,7 @@ class _OptionsSheetState extends State<_OptionsSheet> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(widget.sura.name,
+          Text(suraTitle(widget.sura),
               textAlign: TextAlign.center,
               style: TextStyle(
                   fontSize: 22,
@@ -95,15 +96,15 @@ class _OptionsSheetState extends State<_OptionsSheet> {
                   color: AppColors.heading)),
           const SizedBox(height: 16),
           SegmentedButton<bool>(
-            segments: const [
+            segments: [
               ButtonSegment(
                   value: false,
-                  icon: Icon(Icons.record_voice_over_rounded),
-                  label: Text("تسميع من الحفظ")),
+                  icon: const Icon(Icons.record_voice_over_rounded),
+                  label: Text(context.l10n.reciteModeMemory)),
               ButtonSegment(
                   value: true,
-                  icon: Icon(Icons.hearing_rounded),
-                  label: Text("تلقين")),
+                  icon: const Icon(Icons.hearing_rounded),
+                  label: Text(context.l10n.reciteModeTalqeen)),
             ],
             selected: {_talqeen},
             onSelectionChanged: (v) => setState(() => _talqeen = v.first),
@@ -111,13 +112,13 @@ class _OptionsSheetState extends State<_OptionsSheet> {
           const SizedBox(height: 8),
           Text(
             _talqeen
-                ? "يقرأ القارئ الآية، ثم يكررها الطفل. إن أخطأ أو تأخر تُعاد الآية"
-                : "يقرأ الطفل من حفظه، وتظهر الكلمات كلما قرأها صحيحة",
+                ? context.l10n.reciteTalqeenDesc
+                : context.l10n.reciteMemoryDesc,
             textAlign: TextAlign.center,
             style: TextStyle(color: AppColors.subtle, fontSize: 13),
           ),
           const SizedBox(height: 16),
-          Text("ابدأ من الآية $_aya",
+          Text(context.l10n.reciteStartFromAyah(_aya),
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 18)),
           if (max > 1)
@@ -150,12 +151,11 @@ class _OptionsSheetState extends State<_OptionsSheet> {
               value: _help,
               onChanged: (v) => setState(() => _help = v),
               secondary: const Icon(Icons.support_agent_rounded, color: _teal),
-              title: const Text("المساعدة"),
-              subtitle: const Text(
-                  "لو توقّف القارئ، يُنطق له الكلمة التالية ليكمل وحده"),
+              title: Text(context.l10n.reciteHelp),
+              subtitle: Text(context.l10n.reciteHelpDesc),
             ),
           if (_talqeen) ...[
-            const Text("القارئ"),
+            Text(context.l10n.reciteReciter),
             const SizedBox(height: 6),
             DropdownButtonFormField<String>(
               value: _reciter,
@@ -199,15 +199,15 @@ class _OptionsSheetState extends State<_OptionsSheet> {
           ],
           if (_help || _talqeen) ...[
             Text(_talqeen
-                ? "تُعاد الآية إن لم يبدأ الطفل خلال:"
-                : "بعد كم ثانية من التوقف؟"),
+                ? context.l10n.reciteTalqeenDelayPrompt
+                : context.l10n.reciteHelpDelayPrompt),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
               children: [
                 for (final d in _talqeen ? [5, 10, 15] : [3, 5, 8, 12])
                   ChoiceChip(
-                    label: Text("$d ثوان"),
+                    label: Text(context.l10n.reciteSeconds(d)),
                     selected: _delay == d,
                     onSelected: (_) => setState(() => _delay = d),
                   ),
@@ -219,8 +219,8 @@ class _OptionsSheetState extends State<_OptionsSheet> {
             value: _lenient,
             onChanged: (v) => setState(() => _lenient = v),
             secondary: const Icon(Icons.child_care_rounded, color: _teal),
-            title: const Text("تساهل في النطق"),
-            subtitle: const Text("للأطفال أو النطق غير الواضح"),
+            title: Text(context.l10n.reciteLenient),
+            subtitle: Text(context.l10n.reciteLenientDesc),
           ),
           const SizedBox(height: 16),
           ElevatedButton.icon(
@@ -238,7 +238,7 @@ class _OptionsSheetState extends State<_OptionsSheet> {
               Navigator.pop(context, o);
             },
             icon: const Icon(Icons.mic_rounded),
-            label: const Text("ابدأ التسميع"),
+            label: Text(context.l10n.reciteStart),
             style: ElevatedButton.styleFrom(
               backgroundColor: _teal,
               foregroundColor: Colors.white,
@@ -278,7 +278,10 @@ class _ReciteStartViewState extends State<ReciteStartView> {
   final _suras = DBHelper.getSuras();
   String _q = '';
 
-  bool _match(Sura s) => suraMatches(s.name, s.number, _q);
+  bool _match(Sura s) =>
+      suraMatches(s.name, s.number, _q) ||
+      (_q.trim().isNotEmpty &&
+          s.englishName.toLowerCase().contains(_q.trim().toLowerCase()));
 
   Future<void> _open(Sura s) async {
     final o = await _pickOptions(context, s);
@@ -297,8 +300,8 @@ class _ReciteStartViewState extends State<ReciteStartView> {
     return Scaffold(
       backgroundColor: AppColors.bg,
       appBar: AppBar(
-        title: const Text("التسميع بالصوت",
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        title: Text(context.l10n.reciteTitle,
+            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         centerTitle: true,
         backgroundColor: _teal,
         iconTheme: const IconThemeData(color: Colors.white),
@@ -310,7 +313,7 @@ class _ReciteStartViewState extends State<ReciteStartView> {
               onChanged: (v) => setState(() => _q = v),
               textInputAction: TextInputAction.search,
               decoration: InputDecoration(
-                hintText: "ابحث باسم السورة أو رقمها",
+                hintText: context.l10n.reciteSearchHint,
                 prefixIcon: const Icon(Icons.search_rounded),
                 filled: true,
                 fillColor: AppColors.surface,
@@ -333,7 +336,7 @@ class _ReciteStartViewState extends State<ReciteStartView> {
           final list = snap.data!.where(_match).toList();
           if (list.isEmpty) {
             return Center(
-              child: Text("لا توجد سورة بهذا الاسم",
+              child: Text(context.l10n.reciteNoSura,
                   style: TextStyle(color: AppColors.subtle)),
             );
           }
@@ -348,8 +351,8 @@ class _ReciteStartViewState extends State<ReciteStartView> {
                   child: Text("${s.number}",
                       style: const TextStyle(color: _teal, fontSize: 13)),
                 ),
-                title: Text(s.name),
-                subtitle: Text("${s.ayahs} آية"),
+                title: Text(suraTitle(s)),
+                subtitle: Text(context.l10n.reciteAyahCount(s.ayahs)),
                 trailing: const Icon(Icons.mic_rounded, color: _teal),
                 onTap: () => _open(s),
               );
@@ -449,8 +452,7 @@ class _ReciteViewState extends State<ReciteView> {
             silent.contains(e.errorMsg)) {
           return;
         }
-        setState(
-            () => _error = "تعذّر الاستماع، اضغط الميكروفون وحاول مرة أخرى");
+        setState(() => _error = context.l10n.reciteListenError);
       },
     );
     if (ok) {
@@ -465,7 +467,7 @@ class _ReciteViewState extends State<ReciteView> {
       _i = (widget.options.startAya - 1).clamp(0, ayat.length - 1);
       _states = List.filled(ayat[_i].expected.length, WordState.pending);
       _ready = ok;
-      if (!ok) _error = "التعرّف على الصوت غير متاح على هذا الجهاز";
+      if (!ok) _error = context.l10n.reciteSpeechUnavailable;
     });
   }
 
@@ -624,15 +626,15 @@ class _ReciteViewState extends State<ReciteView> {
       context: context,
       barrierDismissible: false,
       builder: (_) => AlertDialog(
-        title: const Text("أتممت التسميع", textAlign: TextAlign.center),
+        title: Text(context.l10n.reciteFinished, textAlign: TextAlign.center),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text("دقة التلاوة: $pct%",
+            Text(context.l10n.reciteAccuracy(pct),
                 textAlign: TextAlign.center,
                 style: const TextStyle(fontSize: 22)),
             if (_helpCount > 0)
-              Text("ساعدتك في $_helpCount كلمة",
+              Text(context.l10n.reciteHelpedWords(_helpCount),
                   style: TextStyle(color: Colors.orange.shade700)),
           ],
         ),
@@ -642,7 +644,7 @@ class _ReciteViewState extends State<ReciteView> {
               Navigator.pop(context);
               Navigator.pop(context);
             },
-            child: const Text("تم"),
+            child: Text(context.l10n.reciteOk),
           ),
         ],
       ),
@@ -674,11 +676,13 @@ class _ReciteViewState extends State<ReciteView> {
         backgroundColor: _teal,
         iconTheme: const IconThemeData(color: Colors.white),
         title:
-            Text(widget.sura.name, style: const TextStyle(color: Colors.white)),
+            Text(suraTitle(widget.sura), style: const TextStyle(color: Colors.white)),
         centerTitle: true,
         actions: [
           IconButton(
-            tooltip: _hideText ? "إظهار النص" : "إخفاء النص",
+            tooltip: _hideText
+                ? context.l10n.reciteShowText
+                : context.l10n.reciteHideText,
             icon: Icon(
                 _hideText
                     ? Icons.visibility_rounded
@@ -707,7 +711,8 @@ class _ReciteViewState extends State<ReciteView> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                        "الآية ${_ayat[_i].verse.ayaNumber} من ${_ayat.length}",
+                        context.l10n.reciteAyahOf(
+                            '${_ayat[_i].verse.ayaNumber}', _ayat.length),
                         textAlign: TextAlign.center,
                         style: TextStyle(
                             color: Colors.teal.shade800,
@@ -747,7 +752,7 @@ class _ReciteViewState extends State<ReciteView> {
                       children: [
                         TextButton(
                           onPressed: _skip,
-                          child: const Text("تخطي الآية"),
+                          child: Text(context.l10n.reciteSkipAyah),
                         ),
                         const SizedBox(width: 24),
                         GestureDetector(
@@ -793,6 +798,7 @@ class _ReciteViewState extends State<ReciteView> {
     final a = _ayat[_i];
     return Wrap(
       alignment: WrapAlignment.center,
+      textDirection: TextDirection.rtl, // Quran words flow right to left
       spacing: 8,
       runSpacing: 12,
       children: [
@@ -829,6 +835,8 @@ class _ReciteViewState extends State<ReciteView> {
                     size: 18, color: Colors.orange.shade400)
                 : null,
           )
-        : Text(text, style: TextStyle(fontSize: 26, height: 1.8, color: color));
+        : Text(text,
+            textDirection: TextDirection.rtl,
+            style: TextStyle(fontSize: 26, height: 1.8, color: color));
   }
 }

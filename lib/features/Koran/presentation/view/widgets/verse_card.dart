@@ -9,8 +9,10 @@ import 'package:untitled/features/Koran/presentation/manager/cubit/verse_cubit.d
 import 'package:untitled/features/Koran/presentation/view/widgets/audio_player_sheet.dart';
 import 'package:untitled/words_dialog.dart';
 import 'package:untitled/features/tafsir/tafsir_sheet.dart';
+import 'package:untitled/features/tafsir/ayah_translation.dart';
 import 'package:untitled/features/share/share_ayah.dart';
 import 'package:untitled/features/audio/quran_player.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 class VerseCard extends StatelessWidget {
   final Verse verse;
@@ -71,6 +73,7 @@ class VerseCard extends StatelessWidget {
               Text(
                 verse.text,
                 textAlign: TextAlign.center,
+                textDirection: TextDirection.rtl,
                 style: AppSettings.instance.quranStyle(
                     scale: 1.2,
                     color: AppSettings.instance.isDark
@@ -134,15 +137,18 @@ class VerseCard extends StatelessWidget {
               children: [
                 if (bookmark != null)
                   _BookmarkBadge(bookmark: bookmark!),
-                // Arabic Text
-                if (isPlaying)
-                  _RecitedText(text: verse.text, style: _verseStyle)
-                else
-                  Text(
-                    verse.text,
-                    textAlign: TextAlign.center,
-                    style: _verseStyle,
-                  ),
+                // Arabic Text: RTL in every UI language
+                Directionality(
+                  textDirection: TextDirection.rtl,
+                  child: isPlaying
+                      ? _RecitedText(text: verse.text, style: _verseStyle)
+                      : Text(
+                          verse.text,
+                          textAlign: TextAlign.center,
+                          style: _verseStyle,
+                        ),
+                ),
+                AyahTranslation(sura: verse.sura, aya: verse.ayaNumber ?? 0),
                 const SizedBox(height: 24),
                 // Aya Number Ornament
                 Stack(
@@ -296,7 +302,7 @@ class _BookmarkBadge extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              bookmark.note ?? "علامة محفوظة",
+              bookmark.note ?? context.l10n.bookmarkSaved,
               style: TextStyle(fontSize: 14, color: c, height: 1.5),
             ),
           ),

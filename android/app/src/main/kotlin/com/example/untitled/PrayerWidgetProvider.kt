@@ -20,7 +20,6 @@ import java.util.Locale
  * Dart also schedules an update at every prayer time to move the highlight.
  */
 class PrayerWidgetProvider : HomeWidgetProvider() {
-    private val names = arrayOf("الفجر", "الظهر", "العصر", "المغرب", "العشاء")
     private val cells = intArrayOf(R.id.cell0, R.id.cell1, R.id.cell2, R.id.cell3, R.id.cell4)
     private val nameIds = intArrayOf(R.id.name0, R.id.name1, R.id.name2, R.id.name3, R.id.name4)
     private val timeIds = intArrayOf(R.id.time0, R.id.time1, R.id.time2, R.id.time3, R.id.time4)
@@ -36,7 +35,11 @@ class PrayerWidgetProvider : HomeWidgetProvider() {
             ?.split(',')?.mapNotNull { it.toLongOrNull()?.times(1000) } ?: emptyList()
         val now = System.currentTimeMillis()
         val i = times.indexOfFirst { it > now }
-        val fmt = DateFormat.getTimeInstance(DateFormat.SHORT, Locale("ar"))
+        // labels in the app's language, saved by Dart; Arabic until then
+        val lang = widgetData.getString("widget_lang", null) ?: "ar"
+        val names = (widgetData.getString("widget_names", null)
+            ?: "الفجر,الظهر,العصر,المغرب,العشاء").split(',')
+        val fmt = DateFormat.getTimeInstance(DateFormat.SHORT, Locale(lang))
 
         // Same intent as the launcher icon, so an open app is brought to front
         // instead of stacking a second MainActivity on top of it.

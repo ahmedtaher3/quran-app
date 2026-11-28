@@ -23,6 +23,7 @@ import 'package:untitled/features/recite/recite_view.dart';
 import 'package:untitled/features/audio/downloads_view.dart';
 import 'package:untitled/features/khatma/khatma_view.dart';
 import 'package:untitled/features/Koran/presentation/view/bookmarks_view.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 class SuraView extends StatelessWidget {
   @override
@@ -54,7 +55,7 @@ class SuraView extends StatelessWidget {
                     title: const _TodayDates(),
                     actions: [
                       IconButton(
-                        tooltip: "التقويم الهجري",
+                        tooltip: context.l10n.homeHijriCalendar,
                         icon: const Icon(Icons.calendar_month_rounded,
                             color: Colors.white),
                         onPressed: () => Navigator.push(
@@ -64,7 +65,7 @@ class SuraView extends StatelessWidget {
                         ),
                       ),
                       IconButton(
-                        tooltip: "المظهر والخط",
+                        tooltip: context.l10n.homeAppearance,
                         icon: const Icon(Icons.text_format_rounded,
                             color: Colors.white),
                         onPressed: () => Navigator.push(
@@ -74,7 +75,7 @@ class SuraView extends StatelessWidget {
                         ),
                       ),
                       IconButton(
-                        tooltip: "العلامات",
+                        tooltip: context.l10n.bookmarkTitle,
                         icon: const Icon(Icons.bookmarks_rounded,
                             color: Colors.white),
                         onPressed: () => Navigator.push(
@@ -135,7 +136,7 @@ class SuraView extends StatelessWidget {
                                       color: Colors.teal.shade700),
                                   const SizedBox(width: 12),
                                   Text(
-                                    "ابحث في السور والآيات...",
+                                    context.l10n.homeSearchHint,
                                     style: TextStyle(
                                         color: Colors.grey.shade500,
                                         fontSize: 16),
@@ -176,7 +177,7 @@ class SuraView extends StatelessWidget {
                         ),
                         const SizedBox(width: 10),
                         Text(
-                          "فهرس السور",
+                          context.l10n.homeSuraIndex,
                           style: TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
@@ -242,7 +243,7 @@ class _TodayDates extends StatelessWidget {
                     color: Colors.white,
                     fontSize: 17,
                     fontWeight: FontWeight.bold)),
-            Text("${gregorianText(now)}\u2002م",
+            Text(context.l10n.homeGregorianDate(gregorianText(now)),
                 style: const TextStyle(color: Colors.white70, fontSize: 12)),
           ],
         ),
@@ -264,11 +265,11 @@ class _LastReadWidget extends StatelessWidget {
 
         final lastSuraNum = state.lastReadSura!;
         final lastAya = state.lastReadAya;
-        String suraName = "سورة رقم $lastSuraNum";
+        String suraName = context.l10n.homeSuraNumber(lastSuraNum);
 
         try {
           final sura = state.suras.firstWhere((s) => s.number == lastSuraNum);
-          suraName = sura.name;
+          suraName = suraTitle(sura);
         } catch (_) {}
 
         return TweenAnimationBuilder<double>(
@@ -327,8 +328,8 @@ class _LastReadWidget extends StatelessWidget {
                                   const Icon(Icons.menu_book_rounded,
                                       color: Colors.white70, size: 18),
                                   const SizedBox(width: 8),
-                                  const Text(
-                                    "متابعة القراءة",
+                                  Text(
+                                    context.l10n.homeContinueReading,
                                     style: TextStyle(
                                       color: Colors.white70,
                                       fontSize: 14,
@@ -348,7 +349,7 @@ class _LastReadWidget extends StatelessWidget {
                               ),
                               if (lastAya != null)
                                 Text(
-                                  "الآية $lastAya",
+                                  context.l10n.homeLastReadAyah(lastAya),
                                   style: const TextStyle(
                                       color: Colors.white70, fontSize: 14),
                                 ),
@@ -379,7 +380,7 @@ class _LastReadWidget extends StatelessWidget {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 16, vertical: 10),
                               child: Text(
-                                "استمر",
+                                context.l10n.homeContinue,
                                 style: TextStyle(
                                   color: Colors.teal.shade800,
                                   fontWeight: FontWeight.bold,
@@ -441,7 +442,7 @@ class _DailyAyahCardState extends State<_DailyAyahCard> {
     final t = await showTimePicker(
       context: context,
       initialTime: TimeOfDay(hour: _hour, minute: 0),
-      helpText: "وقت إشعار آية اليوم",
+      helpText: context.l10n.homeDailyAyahTime,
     );
     if (t == null) return;
     await Notifications.requestPermission();
@@ -452,13 +453,14 @@ class _DailyAyahCardState extends State<_DailyAyahCard> {
       _hour = t.hour;
     });
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text("ستصلك آية كل يوم الساعة ${t.format(context)}")));
+        content: Text(context.l10n.homeDailyAyahScheduled(t.format(context)))));
   }
 
   @override
   Widget build(BuildContext context) {
     final v = _v;
     if (v == null) return const SizedBox.shrink();
+    final suraName = _suraTitleOf(context, v.sura, v.suraName);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Material(
@@ -471,13 +473,13 @@ class _DailyAyahCardState extends State<_DailyAyahCard> {
             MaterialPageRoute(
               builder: (_) => VerseListView(
                 suraNumber: v.sura,
-                SuraName: v.suraName ?? "",
+                SuraName: suraName,
                 ayaNumber: v.ayaNumber,
               ),
             ),
           ),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 8, 16),
+            padding: const EdgeInsetsDirectional.fromSTEB(8, 12, 16, 16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -486,13 +488,15 @@ class _DailyAyahCardState extends State<_DailyAyahCard> {
                     Icon(Icons.wb_sunny_rounded,
                         color: Colors.amber.shade800, size: 20),
                     const SizedBox(width: 8),
-                    Text("آية اليوم",
+                    Text(context.l10n.homeDailyAyah,
                         style: TextStyle(
                             fontWeight: FontWeight.bold,
                             color: Colors.amber.shade900)),
                     const Spacer(),
                     IconButton(
-                      tooltip: _on ? "إيقاف الإشعار اليومي" : "إشعار يومي",
+                      tooltip: _on
+                          ? context.l10n.homeDailyAyahOff
+                          : context.l10n.homeDailyAyahOn,
                       icon: Icon(
                           _on
                               ? Icons.notifications_active_rounded
@@ -504,15 +508,20 @@ class _DailyAyahCardState extends State<_DailyAyahCard> {
                 ),
                 Padding(
                   padding: const EdgeInsets.only(right: 4, left: 8),
-                  child: Text(
-                    v.text,
-                    maxLines: 4,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 20, height: 1.9),
+                  // ayah text stays RTL in every UI language
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: Text(
+                      v.text,
+                      textDirection: TextDirection.rtl,
+                      maxLines: 4,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontSize: 20, height: 1.9),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 4),
-                Text("${v.suraName ?? ''} • آية ${v.ayaNumber}",
+                Text(context.l10n.readerSuraAyah(suraName, '${v.ayaNumber}'),
                     style:
                         TextStyle(color: Colors.grey.shade700, fontSize: 13)),
               ],
@@ -534,38 +543,48 @@ class _QuickActions extends StatelessWidget {
             .then((_) {
           if (context.mounted) context.read<SuraCubit>().refreshLastRead();
         });
+    final l = context.l10n;
     final items = <(IconData, String, Color, Widget)>[
       (
         Icons.mosque_rounded,
-        "الصلاة",
+        l.homeQuickPrayer,
         Colors.teal.shade700,
         const PrayerView()
       ),
-      (Icons.explore_rounded, "القبلة", Colors.cyan.shade700,
-          const PrayerView(qibla: true)),
+      (
+        Icons.explore_rounded,
+        l.homeQuickQibla,
+        Colors.cyan.shade700,
+        const PrayerView(qibla: true)
+      ),
       (
         Icons.track_changes_rounded,
-        "الختمة",
+        l.homeQuickKhatma,
         Colors.amber.shade800,
         const KhatmaView()
       ),
-      (Icons.psychology_rounded, "الحفظ", Colors.indigo, const HifzView()),
-      (Icons.quiz_rounded, "اختبار", Colors.purple, const QuizView()),
+      (
+        Icons.psychology_rounded,
+        l.homeQuickHifz,
+        Colors.indigo,
+        const HifzView()
+      ),
+      (Icons.quiz_rounded, l.homeQuickQuiz, Colors.purple, const QuizView()),
       (
         Icons.mic_rounded,
-        "تسميع",
+        l.homeQuickRecite,
         Colors.red.shade400,
         const ReciteStartView()
       ),
       (
         Icons.insights_rounded,
-        "إحصائياتي",
+        l.homeQuickStats,
         Colors.orange.shade800,
         const StatsView()
       ),
       (
         Icons.download_for_offline_rounded,
-        "التنزيلات",
+        l.homeQuickDownloads,
         Colors.blueGrey,
         const DownloadsView()
       ),
@@ -578,8 +597,8 @@ class _QuickActions extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.only(bottom: 10, right: 4),
-            child: Text("الوصول السريع",
+            padding: const EdgeInsetsDirectional.only(bottom: 10, start: 4),
+            child: Text(l.homeQuickAccess,
                 style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
@@ -663,13 +682,14 @@ class _KhatmaCardState extends State<_KhatmaCard> {
         }
         final k = snap.data;
         final title = k == null
-            ? "ابدأ ختمة جديدة"
+            ? context.l10n.homeKhatmaStart
             : k.doneToday(DateTime.now())
-                ? "أنهيت ورد اليوم ✓"
-                : "ورد اليوم";
+                ? context.l10n.homeKhatmaDoneToday
+                : context.l10n.homeKhatmaToday;
         final subtitle = k == null
-            ? "قسّم المصحف على أيام مع تذكير يومي"
-            : "صفحة ${k.wirdStart} - ${k.wirdEnd} • ${(k.progress * 100).toStringAsFixed(0)}% من الختمة";
+            ? context.l10n.homeKhatmaPitch
+            : context.l10n.homeKhatmaProgress(
+                k.wirdStart, k.wirdEnd, (k.progress * 100).toStringAsFixed(0));
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Material(
@@ -778,8 +798,8 @@ class SuraItemCard extends StatelessWidget {
           onTap: () => Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (_) =>
-                  VerseListView(suraNumber: sura.number, SuraName: sura.name),
+              builder: (_) => VerseListView(
+                  suraNumber: sura.number, SuraName: suraTitle(sura)),
             ),
           ).then((_) {
             if (context.mounted) context.read<SuraCubit>().refreshLastRead();
@@ -815,18 +835,26 @@ class SuraItemCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        sura.name,
+                        suraTitle(sura),
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
                           color: AppColors.text,
                         ),
                       ),
+                      if (!AppSettings.instance.isArabic)
+                        Text(
+                          sura.englishNameTranslation,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              fontSize: 13, color: Colors.grey.shade600),
+                        ),
                       const SizedBox(height: 4),
                       Row(
                         children: [
                           Text(
-                            "${sura.revelationType == 'Meccan' ? 'مكية' : 'مدنية'} • ${sura.ayahs} آية",
+                            "${sura.revelationType == 'Meccan' ? context.l10n.homeMeccan : context.l10n.homeMedinan} • ${context.l10n.readerAyahCount(sura.ayahs)}",
                             style: TextStyle(
                               fontSize: 12,
                               color: Colors.grey.shade500,
@@ -846,4 +874,13 @@ class SuraItemCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Sura title in the UI language by number; [fallback] (the DB's Arabic
+/// name) until the sura list has loaded.
+String _suraTitleOf(BuildContext context, int n, String? fallback) {
+  for (final s in context.watch<SuraCubit>().allSuras) {
+    if (s.number == n) return suraTitle(s);
+  }
+  return fallback ?? '';
 }

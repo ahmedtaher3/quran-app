@@ -9,5 +9,1488 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get welcomeBack => 'اهلا بعودتك!';
+  String tafsirGrouped(String keys) {
+    return 'تفسير هذه الآية مذكور ضمن تفسير الآيات: $keys';
+  }
+
+  @override
+  String get tafsirNone => 'لا يوجد تفسير متاح حالياً';
+
+  @override
+  String tafsirAyah(int n) {
+    return 'آية $n';
+  }
+
+  @override
+  String tafsirOf(String name) {
+    return 'تفسير $name';
+  }
+
+  @override
+  String get tafsirSmaller => 'تصغير الخط';
+
+  @override
+  String get tafsirBigger => 'تكبير الخط';
+
+  @override
+  String get tafsirLoadFailed =>
+      'تعذّر تحميل التفسير، تحقق من الاتصال بالإنترنت';
+
+  @override
+  String get tafsirRetry => 'إعادة المحاولة';
+
+  @override
+  String get tafsirCopy => 'نسخ';
+
+  @override
+  String get tafsirCopied => 'تم النسخ';
+
+  @override
+  String get translationTitle => 'الترجمة';
+
+  @override
+  String get translationOffline => 'الترجمة تحتاج اتصالًا بالإنترنت أول مرة';
+
+  @override
+  String get wordsTitle => 'مفردات الآية';
+
+  @override
+  String get wordsHint => 'اضغط على الكلمة لسماعها ومعرفة معناها';
+
+  @override
+  String get wordsSpecial => 'مفردة مميزة';
+
+  @override
+  String get wordsGotIt => 'تم استيعاب المعنى';
+
+  @override
+  String get wordsClose => 'إغلاق';
+
+  @override
+  String get wordsMeaning => 'المعنى';
+
+  @override
+  String get widgetNext => 'الصلاة القادمة';
+
+  @override
+  String get widgetIn => 'بعد';
+
+  @override
+  String get widgetOpenApp => 'افتح التطبيق لتحديث المواقيت';
+
+  @override
+  String get widgetPrayerNames => 'الفجر,الظهر,العصر,المغرب,العشاء';
+
+  @override
+  String get appTitle => 'طريق القرآن';
+
+  @override
+  String get settingsLanguage => 'اللغة';
+
+  @override
+  String get settingsLanguageDevice => 'لغة الجهاز';
+
+  @override
+  String get audioChannelName => 'تلاوة القرآن';
+
+  @override
+  String get khatmaTitle => 'الختمة والورد اليومي';
+
+  @override
+  String get khatmaReminderTitle => 'وردك اليومي';
+
+  @override
+  String khatmaReminderBody(int n) {
+    return 'حان وقت ورد القرآن، $n صفحات تنتظرك';
+  }
+
+  @override
+  String get khatmaFinishedTitle => 'مبارك! أتممت الختمة';
+
+  @override
+  String get khatmaFinishedDua =>
+      'اللهم ارحمني بالقرآن واجعله لي إمامًا ونورًا وهدى ورحمة';
+
+  @override
+  String get khatmaAmeen => 'آمين';
+
+  @override
+  String get khatmaCancel => 'إلغاء الختمة';
+
+  @override
+  String get khatmaCancelConfirm =>
+      'سيتم حذف تقدمك في هذه الختمة. هل أنت متأكد؟';
+
+  @override
+  String get khatmaGoBack => 'تراجع';
+
+  @override
+  String get khatmaReminderTime => 'وقت التذكير';
+
+  @override
+  String get khatmaChangeReminderTime => 'تغيير وقت التذكير';
+
+  @override
+  String get khatmaReminderOff => 'إيقاف التذكير';
+
+  @override
+  String khatmaBehind(int n) {
+    return 'متأخر $n صفحة عن الخطة';
+  }
+
+  @override
+  String khatmaAhead(int n) {
+    return 'متقدم $n صفحة عن الخطة';
+  }
+
+  @override
+  String get khatmaOnTrack => 'على الخطة تمامًا';
+
+  @override
+  String khatmaInDays(int n) {
+    return 'ختمة في $n يوم';
+  }
+
+  @override
+  String khatmaDayOf(int day, int total) {
+    return 'اليوم $day من $total';
+  }
+
+  @override
+  String khatmaPagesOf(int done, int total) {
+    return '$done من $total صفحة';
+  }
+
+  @override
+  String khatmaDaysLeft(int n) {
+    return 'متبقي $n يوم';
+  }
+
+  @override
+  String get khatmaNextWird => 'الورد التالي';
+
+  @override
+  String get khatmaTodayWird => 'ورد اليوم';
+
+  @override
+  String khatmaPageRange(int from, int to) {
+    return 'صفحة $from - $to';
+  }
+
+  @override
+  String get khatmaDoneToday => 'أنهيت ورد اليوم، بارك الله فيك';
+
+  @override
+  String get khatmaFrom => 'من';
+
+  @override
+  String get khatmaTo => 'إلى';
+
+  @override
+  String khatmaEdgeAyah(String sura, int n) {
+    return '$sura • آية $n';
+  }
+
+  @override
+  String get khatmaStartReading => 'ابدأ القراءة';
+
+  @override
+  String get khatmaCompleteWird => 'أتممت ورد اليوم';
+
+  @override
+  String get khatmaNoReminder => 'بدون تذكير يومي';
+
+  @override
+  String khatmaReminderAt(String time) {
+    return 'تذكير يومي الساعة $time';
+  }
+
+  @override
+  String khatmaCompletedCount(int n) {
+    return 'ختمات مكتملة: $n';
+  }
+
+  @override
+  String get khatmaStartNew => 'ابدأ ختمة جديدة';
+
+  @override
+  String get khatmaSetupHint => 'اختر المدة، وسنقسم لك المصحف وردًا يوميًا';
+
+  @override
+  String khatmaCompletedBefore(int n) {
+    return 'أتممت $n ختمة من قبل';
+  }
+
+  @override
+  String khatmaDays(int n) {
+    return '$n يوم';
+  }
+
+  @override
+  String khatmaPagesPerDay(int n) {
+    return '$n صفحة يوميًا تقريبًا';
+  }
+
+  @override
+  String get khatmaDailyReminder => 'تذكير يومي';
+
+  @override
+  String get khatmaChangeTime => 'تغيير الوقت';
+
+  @override
+  String get khatmaStart => 'ابدأ الختمة';
+
+  @override
+  String get hijriTitle => 'التقويم الهجري';
+
+  @override
+  String get hijriToday => 'اليوم';
+
+  @override
+  String hijriDate(int day, String month, int year) {
+    return '$day $month $year هـ';
+  }
+
+  @override
+  String hijriGregorianDate(String date) {
+    return '$date م';
+  }
+
+  @override
+  String get hijriMonth1 => 'محرم';
+
+  @override
+  String get hijriMonth2 => 'صفر';
+
+  @override
+  String get hijriMonth3 => 'ربيع الأول';
+
+  @override
+  String get hijriMonth4 => 'ربيع الآخر';
+
+  @override
+  String get hijriMonth5 => 'جمادى الأولى';
+
+  @override
+  String get hijriMonth6 => 'جمادى الآخرة';
+
+  @override
+  String get hijriMonth7 => 'رجب';
+
+  @override
+  String get hijriMonth8 => 'شعبان';
+
+  @override
+  String get hijriMonth9 => 'رمضان';
+
+  @override
+  String get hijriMonth10 => 'شوال';
+
+  @override
+  String get hijriMonth11 => 'ذو القعدة';
+
+  @override
+  String get hijriMonth12 => 'ذو الحجة';
+
+  @override
+  String get hijriGregorianMonth1 => 'يناير';
+
+  @override
+  String get hijriGregorianMonth2 => 'فبراير';
+
+  @override
+  String get hijriGregorianMonth3 => 'مارس';
+
+  @override
+  String get hijriGregorianMonth4 => 'أبريل';
+
+  @override
+  String get hijriGregorianMonth5 => 'مايو';
+
+  @override
+  String get hijriGregorianMonth6 => 'يونيو';
+
+  @override
+  String get hijriGregorianMonth7 => 'يوليو';
+
+  @override
+  String get hijriGregorianMonth8 => 'أغسطس';
+
+  @override
+  String get hijriGregorianMonth9 => 'سبتمبر';
+
+  @override
+  String get hijriGregorianMonth10 => 'أكتوبر';
+
+  @override
+  String get hijriGregorianMonth11 => 'نوفمبر';
+
+  @override
+  String get hijriGregorianMonth12 => 'ديسمبر';
+
+  @override
+  String get hijriWeekday1 => 'الإثنين';
+
+  @override
+  String get hijriWeekday2 => 'الثلاثاء';
+
+  @override
+  String get hijriWeekday3 => 'الأربعاء';
+
+  @override
+  String get hijriWeekday4 => 'الخميس';
+
+  @override
+  String get hijriWeekday5 => 'الجمعة';
+
+  @override
+  String get hijriWeekday6 => 'السبت';
+
+  @override
+  String get hijriWeekday7 => 'الأحد';
+
+  @override
+  String get hijriShortSat => 'سبت';
+
+  @override
+  String get hijriShortSun => 'أحد';
+
+  @override
+  String get hijriShortMon => 'إثنين';
+
+  @override
+  String get hijriShortTue => 'ثلاثاء';
+
+  @override
+  String get hijriShortWed => 'أربعاء';
+
+  @override
+  String get hijriShortThu => 'خميس';
+
+  @override
+  String get hijriShortFri => 'جمعة';
+
+  @override
+  String get hijriOccasionNewYear => 'رأس السنة الهجرية';
+
+  @override
+  String get hijriOccasionAshura => 'يوم عاشوراء';
+
+  @override
+  String get hijriOccasionMawlid => 'المولد النبوي';
+
+  @override
+  String get hijriOccasionIsraMiraj => 'الإسراء والمعراج';
+
+  @override
+  String get hijriOccasionMidShaban => 'ليلة النصف من شعبان';
+
+  @override
+  String get hijriOccasionRamadanStart => 'أول رمضان';
+
+  @override
+  String get hijriOccasionQadr => 'ليلة القدر (المرجّحة)';
+
+  @override
+  String get hijriOccasionFitr => 'عيد الفطر';
+
+  @override
+  String get hijriOccasionArafah => 'يوم عرفة';
+
+  @override
+  String get hijriOccasionAdha => 'عيد الأضحى';
+
+  @override
+  String get prayerFajr => 'الفجر';
+
+  @override
+  String get prayerSunrise => 'الشروق';
+
+  @override
+  String get prayerDhuhr => 'الظهر';
+
+  @override
+  String get prayerAsr => 'العصر';
+
+  @override
+  String get prayerMaghrib => 'المغرب';
+
+  @override
+  String get prayerIsha => 'العشاء';
+
+  @override
+  String get prayerMethodEgyptian => 'الهيئة المصرية العامة للمساحة';
+
+  @override
+  String get prayerMethodUmmAlQura => 'أم القرى (مكة)';
+
+  @override
+  String get prayerMethodMwl => 'رابطة العالم الإسلامي';
+
+  @override
+  String get prayerMethodKarachi => 'جامعة العلوم الإسلامية بكراتشي';
+
+  @override
+  String get prayerMethodDubai => 'دبي';
+
+  @override
+  String get prayerMethodKuwait => 'الكويت';
+
+  @override
+  String get prayerMethodQatar => 'قطر';
+
+  @override
+  String get prayerMethodTurkey => 'تركيا';
+
+  @override
+  String get prayerMethodNorthAmerica => 'أمريكا الشمالية';
+
+  @override
+  String get prayerLocationOff => 'خدمة الموقع مغلقة، فعّلها من إعدادات الجهاز';
+
+  @override
+  String get prayerLocationPermission =>
+      'نحتاج إذن الموقع لحساب مواقيت الصلاة واتجاه القبلة';
+
+  @override
+  String get prayerLocationFailed => 'تعذّر تحديد موقعك الآن، حاول مرة أخرى';
+
+  @override
+  String prayerSoonTitle(String prayer) {
+    return 'باقي ٥ دقائق على صلاة $prayer';
+  }
+
+  @override
+  String get prayerSoonBody => 'استعد للصلاة وتوضأ';
+
+  @override
+  String prayerNowTitle(String prayer) {
+    return 'حان الآن موعد صلاة $prayer';
+  }
+
+  @override
+  String get prayerNowBody => 'حيّ على الصلاة، حيّ على الفلاح';
+
+  @override
+  String get prayerTitle => 'مواقيت الصلاة';
+
+  @override
+  String get prayerUpdateLocation => 'تحديث الموقع';
+
+  @override
+  String get prayerTabTimes => 'المواقيت';
+
+  @override
+  String get prayerTabQibla => 'القبلة';
+
+  @override
+  String get prayerLocating => 'جاري تحديد موقعك…';
+
+  @override
+  String get prayerTryAgain => 'حاول مرة أخرى';
+
+  @override
+  String get prayerNotifySwitch => 'تنبيه قبل الصلاة بخمس دقائق وعند دخولها';
+
+  @override
+  String get prayerTryNotification => 'جرّب شكل الإشعار';
+
+  @override
+  String get prayerCalcMethod => 'طريقة الحساب';
+
+  @override
+  String get prayerHanafiAsr => 'العصر على المذهب الحنفي';
+
+  @override
+  String get prayerQiblaAligned => 'أنت في اتجاه القبلة ✓';
+
+  @override
+  String get prayerQiblaTurn => 'أدر الهاتف حتى يشير السهم إلى الكعبة';
+
+  @override
+  String prayerNoCompass(String deg) {
+    return 'البوصلة غير متاحة على هذا الجهاز، اتجاه القبلة $deg° من الشمال';
+  }
+
+  @override
+  String prayerQiblaBearing(String deg) {
+    return 'اتجاه القبلة: $deg° من الشمال الجغرافي';
+  }
+
+  @override
+  String prayerHeading(String deg) {
+    return 'اتجاه الهاتف: $deg°';
+  }
+
+  @override
+  String get prayerCalibrate =>
+      'للدقة: ابعد الهاتف عن المعادن والمغناطيس، وحرّكه على شكل رقم 8 لمعايرة البوصلة';
+
+  @override
+  String get prayerDialNorth => 'ش';
+
+  @override
+  String get prayerDialEast => 'ق';
+
+  @override
+  String get prayerDialSouth => 'ج';
+
+  @override
+  String get prayerDialWest => 'غ';
+
+  @override
+  String prayerNext(String prayer) {
+    return 'الصلاة القادمة: $prayer';
+  }
+
+  @override
+  String get prayerRowNoLocation => 'حدّث موقعك لعرض مواقيت الصلاة';
+
+  @override
+  String get prayerRowRefresh => 'تحديث الموقع والمواقيت';
+
+  @override
+  String get notifChannelDaily => 'تذكيرات يومية';
+
+  @override
+  String get notifChannelPrayer => 'مواقيت الصلاة';
+
+  @override
+  String get notifChannelDailyAyah => 'آية اليوم';
+
+  @override
+  String dailyAyahTitle(String sura, int n) {
+    return 'آية اليوم • $sura $n';
+  }
+
+  @override
+  String audioVerseTitle(String sura, String ayah) {
+    return '$sura - آية $ayah';
+  }
+
+  @override
+  String audioSuraNumber(String n) {
+    return 'سورة $n';
+  }
+
+  @override
+  String get audioReciterAlafasy => 'مشاري العفاسي';
+
+  @override
+  String get audioReciterAbdulBasitMurattal => 'عبد الباسط (مرتل)';
+
+  @override
+  String get audioReciterHusary => 'محمود خليل الحصري';
+
+  @override
+  String get audioReciterHusaryMujawwad => 'الحصري (مجود)';
+
+  @override
+  String get audioReciterMinshawi => 'محمد صديق المنشاوي';
+
+  @override
+  String get audioReciterMinshawiMujawwad => 'المنشاوي (مجود)';
+
+  @override
+  String get audioReciterSudais => 'عبد الرحمن السديس';
+
+  @override
+  String get audioReciterShuraim => 'سعود الشريم';
+
+  @override
+  String get audioReciterMuaiqly => 'ماهر المعيقلي';
+
+  @override
+  String get audioReciterShatri => 'أبو بكر الشاطري';
+
+  @override
+  String get audioReciterAjamy => 'أحمد العجمي';
+
+  @override
+  String get audioReciterHudhaify => 'علي الحذيفي';
+
+  @override
+  String get audioReciterAyyoub => 'محمد أيوب';
+
+  @override
+  String get audioReciterJibreel => 'محمد جبريل';
+
+  @override
+  String get audioReciterBasfar => 'عبد الله بصفر';
+
+  @override
+  String get audioReciterRifai => 'هاني الرفاعي';
+
+  @override
+  String get audioReciterHusaryTeacher => 'الحصري (المعلّم)';
+
+  @override
+  String get audioReciterMinshawiKids => 'المنشاوي (المعلّم مع الأطفال)';
+
+  @override
+  String get audioReciterSowaid => 'أيمن سويد (تعليمي)';
+
+  @override
+  String get playerDefaultTitle => 'ترتيل الآية الكريمة';
+
+  @override
+  String get playerSpeed => 'سرعة التلاوة';
+
+  @override
+  String get playerRepeatEach => 'تكرار كل آية';
+
+  @override
+  String playerTimes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n مرات',
+      many: '$n مرات',
+      few: '$n مرات',
+      two: '$n مرات',
+      one: 'مرة',
+      zero: '$n مرات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playerLoopRange => 'تكرار المقطع كاملًا';
+
+  @override
+  String get playerLoopRangeHint => 'إعادة التشغيل من البداية عند الانتهاء';
+
+  @override
+  String get playerReciter => 'القارئ';
+
+  @override
+  String get playerDownloadsHint => 'استمع بدون إنترنت';
+
+  @override
+  String get playerPlaySequential => 'تشغيل متتابع من هذه الآية';
+
+  @override
+  String get playerPrevious => 'الآية السابقة';
+
+  @override
+  String get playerNext => 'الآية التالية';
+
+  @override
+  String get downloadsTitle => 'التنزيلات';
+
+  @override
+  String downloadsFailedSura(String sura) {
+    return 'تعذّر تحميل $sura، تحقق من الإنترنت';
+  }
+
+  @override
+  String get downloadsFailed => 'تعذّر التحميل، تحقق من الإنترنت';
+
+  @override
+  String get downloadsDeleteAllTitle => 'حذف كل التنزيلات';
+
+  @override
+  String downloadsDeleteAllBody(String size) {
+    return 'سيتم حذف $size من الملفات الصوتية.';
+  }
+
+  @override
+  String get downloadsKeep => 'تراجع';
+
+  @override
+  String get downloadsDelete => 'حذف';
+
+  @override
+  String get downloadsDeleteAll => 'حذف الكل';
+
+  @override
+  String downloadsReciter(String name) {
+    return 'القارئ: $name';
+  }
+
+  @override
+  String downloadsUsedSpace(String size) {
+    return 'المساحة المستخدمة: $size';
+  }
+
+  @override
+  String get downloadsCancel => 'إلغاء';
+
+  @override
+  String get downloadsDownload => 'تحميل';
+
+  @override
+  String get downloadsComplete => 'محمّلة بالكامل';
+
+  @override
+  String downloadsPartial(String done, String total) {
+    return '$done من $total آية';
+  }
+
+  @override
+  String downloadsAyahs(String n) {
+    return '$n آية';
+  }
+
+  @override
+  String get downloadsCancelSura => 'إلغاء التحميل';
+
+  @override
+  String get downloadsSuraOffline => 'تحميل السورة للاستماع بدون إنترنت';
+
+  @override
+  String get settingsTitle => 'المظهر والخط';
+
+  @override
+  String get settingsMode => 'الوضع';
+
+  @override
+  String get settingsThemeSystem => 'تلقائي';
+
+  @override
+  String get settingsThemeLight => 'فاتح';
+
+  @override
+  String get settingsThemeDark => 'ليلي';
+
+  @override
+  String get settingsThemeSepia => 'ورقي';
+
+  @override
+  String get settingsQuranFont => 'خط المصحف';
+
+  @override
+  String settingsFontSize(String size) {
+    return 'حجم الخط: $size';
+  }
+
+  @override
+  String get settingsFontHafs => 'حفص';
+
+  @override
+  String get settingsFontMajeed => 'المجيد';
+
+  @override
+  String get settingsFontNabi => 'نبي';
+
+  @override
+  String loadingPreparing(String percent) {
+    return 'جاري تهيئة المصحف الشريف... $percent%';
+  }
+
+  @override
+  String get loadingNow => 'يتم التحميل الآن';
+
+  @override
+  String get reciteTitle => 'التسميع بالصوت';
+
+  @override
+  String get reciteModeMemory => 'تسميع من الحفظ';
+
+  @override
+  String get reciteModeTalqeen => 'تلقين';
+
+  @override
+  String get reciteTalqeenDesc =>
+      'يقرأ القارئ الآية، ثم يكررها الطفل. إن أخطأ أو تأخر تُعاد الآية';
+
+  @override
+  String get reciteMemoryDesc =>
+      'يقرأ الطفل من حفظه، وتظهر الكلمات كلما قرأها صحيحة';
+
+  @override
+  String reciteStartFromAyah(int n) {
+    return 'ابدأ من الآية $n';
+  }
+
+  @override
+  String get reciteHelp => 'المساعدة';
+
+  @override
+  String get reciteHelpDesc =>
+      'لو توقّف القارئ، يُنطق له الكلمة التالية ليكمل وحده';
+
+  @override
+  String get reciteReciter => 'القارئ';
+
+  @override
+  String get reciteTalqeenDelayPrompt => 'تُعاد الآية إن لم يبدأ الطفل خلال:';
+
+  @override
+  String get reciteHelpDelayPrompt => 'بعد كم ثانية من التوقف؟';
+
+  @override
+  String reciteSeconds(int n) {
+    return '$n ثوان';
+  }
+
+  @override
+  String get reciteLenient => 'تساهل في النطق';
+
+  @override
+  String get reciteLenientDesc => 'للأطفال أو النطق غير الواضح';
+
+  @override
+  String get reciteStart => 'ابدأ التسميع';
+
+  @override
+  String get reciteSearchHint => 'ابحث باسم السورة أو رقمها';
+
+  @override
+  String get reciteNoSura => 'لا توجد سورة بهذا الاسم';
+
+  @override
+  String reciteAyahCount(int n) {
+    return '$n آية';
+  }
+
+  @override
+  String get reciteListenError =>
+      'تعذّر الاستماع، اضغط الميكروفون وحاول مرة أخرى';
+
+  @override
+  String get reciteSpeechUnavailable =>
+      'التعرّف على الصوت غير متاح على هذا الجهاز';
+
+  @override
+  String get reciteFinished => 'أتممت التسميع';
+
+  @override
+  String reciteAccuracy(int pct) {
+    return 'دقة التلاوة: $pct%';
+  }
+
+  @override
+  String reciteHelpedWords(int n) {
+    return 'ساعدتك في $n كلمة';
+  }
+
+  @override
+  String get reciteOk => 'تم';
+
+  @override
+  String get reciteShowText => 'إظهار النص';
+
+  @override
+  String get reciteHideText => 'إخفاء النص';
+
+  @override
+  String reciteAyahOf(String n, int total) {
+    return 'الآية $n من $total';
+  }
+
+  @override
+  String get reciteSkipAyah => 'تخطي الآية';
+
+  @override
+  String talqeenTitle(String sura) {
+    return 'تلقين • $sura';
+  }
+
+  @override
+  String get talqeenListening => 'أستمع…';
+
+  @override
+  String get talqeenChecking => 'أراجع قراءتك…';
+
+  @override
+  String get talqeenCloudUnreachable => 'تعذّر الاتصال بخدمة التعرّف على الصوت';
+
+  @override
+  String get talqeenCloudFallback =>
+      'تعذّرت الخدمة السحابية، أستخدم تعرّف الجهاز';
+
+  @override
+  String get talqeenFinished => 'أحسنت! أتممت التلقين';
+
+  @override
+  String get talqeenFirstTry => 'قرأت كل الآيات من أول مرة';
+
+  @override
+  String talqeenRepeats(int n) {
+    return 'أُعيدت الآيات $n مرة حتى أتقنتها';
+  }
+
+  @override
+  String talqeenHeard(String text) {
+    return 'سمعت: $text';
+  }
+
+  @override
+  String talqeenMic(String note) {
+    return 'الميكروفون: $note';
+  }
+
+  @override
+  String get talqeenIdle => 'اضغط ابدأ ليقرأ القارئ الآية';
+
+  @override
+  String get talqeenQari => 'استمع للقارئ…';
+
+  @override
+  String get talqeenYourTurn => 'دورك! اقرأ الآية';
+
+  @override
+  String get talqeenWellDone => 'أحسنت!';
+
+  @override
+  String get talqeenRetry => 'لنسمعها مرة أخرى';
+
+  @override
+  String get talqeenReplay => 'أعِد';
+
+  @override
+  String get talqeenNext => 'التالية';
+
+  @override
+  String get hifzTitle => 'الحفظ والمراجعة';
+
+  @override
+  String hifzAdded(int n, String sura) {
+    return 'أُضيفت $n آية من $sura للمراجعة';
+  }
+
+  @override
+  String get hifzAdd => 'إضافة للحفظ';
+
+  @override
+  String get hifzMine => 'محفوظاتي';
+
+  @override
+  String hifzDueToday(int n) {
+    return '$n آية للمراجعة اليوم';
+  }
+
+  @override
+  String get hifzNoneDue => 'لا توجد مراجعة مستحقة اليوم';
+
+  @override
+  String get hifzSrsTip => 'التكرار المتباعد يثبّت الحفظ بأقل جهد';
+
+  @override
+  String get hifzAddTip => 'أضف سورة أو مقطعًا لتبدأ الحفظ';
+
+  @override
+  String get hifzStartReview => 'ابدأ المراجعة';
+
+  @override
+  String get hifzEmpty => 'لم تضف أي محفوظات بعد';
+
+  @override
+  String hifzProgress(int count, int total) {
+    return '$count من $total آية';
+  }
+
+  @override
+  String get hifzRemove => 'إزالة من المحفوظات';
+
+  @override
+  String get hifzSearchSura => 'ابحث عن سورة';
+
+  @override
+  String hifzRange(int from, int to) {
+    return 'من الآية $from إلى الآية $to';
+  }
+
+  @override
+  String hifzAddCount(int n) {
+    return 'إضافة $n آية';
+  }
+
+  @override
+  String get hifzReviewDone => 'أحسنت! انتهت المراجعة';
+
+  @override
+  String hifzReviewSummary(int n, int again) {
+    String _temp0 = intl.Intl.pluralLogic(
+      again,
+      locale: localeName,
+      other: 'راجعت $n آية، وأعدت $again منها',
+      zero: 'راجعت $n آية',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hifzCounter(int n, int total) {
+    return '$n من $total';
+  }
+
+  @override
+  String hifzVerseRef(String sura, String n) {
+    return '$sura • آية $n';
+  }
+
+  @override
+  String get hifzRecallPrompt => 'اقرأ الآية من حفظك';
+
+  @override
+  String get hifzNextAyahPrompt => 'ما الآية التالية؟';
+
+  @override
+  String get hifzHint => 'تلميح';
+
+  @override
+  String get hifzReveal => 'إظهار الآية';
+
+  @override
+  String get hifzListen => 'استمع للتصحيح';
+
+  @override
+  String get hifzGradeAgain => 'نسيت';
+
+  @override
+  String get hifzGradeHard => 'صعب';
+
+  @override
+  String get hifzGradeGood => 'جيد';
+
+  @override
+  String get hifzGradeEasy => 'سهل';
+
+  @override
+  String get quizTitle => 'اختبر حفظك';
+
+  @override
+  String get quizNotEnough => 'لا توجد آيات كافية لاختبار، اختر نطاقًا أكبر';
+
+  @override
+  String get quizIntro => '10 أسئلة: أكمل الآية، الآية التالية، ومن أي سورة';
+
+  @override
+  String quizBest(int n) {
+    return 'أفضل نتيجة: $n من 10';
+  }
+
+  @override
+  String get quizFromMine => 'من محفوظاتي';
+
+  @override
+  String get quizFromMineDesc => 'أسئلة من الآيات التي تحفظها';
+
+  @override
+  String get quizOneSura => 'سورة محددة';
+
+  @override
+  String get quizOneSuraDesc => 'اختر سورة واختبر نفسك';
+
+  @override
+  String get quizJuzAmma => 'جزء عمّ';
+
+  @override
+  String get quizJuzAmmaDesc => 'السور من النبأ إلى الناس';
+
+  @override
+  String get quizWhole => 'القرآن كاملًا';
+
+  @override
+  String get quizWholeDesc => 'تحدٍّ من كل المصحف';
+
+  @override
+  String get quizCompleteAyah => 'أكمل الآية';
+
+  @override
+  String get quizWhichSura => 'من أي سورة هذه الآية؟';
+
+  @override
+  String get quizPerfect => 'ممتاز! 🌟';
+
+  @override
+  String get quizOver => 'انتهى الاختبار';
+
+  @override
+  String quizScore(int score, int total) {
+    return 'نتيجتك: $score من $total';
+  }
+
+  @override
+  String quizRoundTitle(String title, int n, int total) {
+    return '$title • $n من $total';
+  }
+
+  @override
+  String get quizNextQuestion => 'السؤال التالي';
+
+  @override
+  String get quizResult => 'النتيجة';
+
+  @override
+  String quizSuraFallback(int n) {
+    return 'سورة $n';
+  }
+
+  @override
+  String get statsTitle => 'إحصائياتي';
+
+  @override
+  String get statsTodayVerses => 'آيات اليوم';
+
+  @override
+  String get statsLongest => 'أطول سلسلة';
+
+  @override
+  String statsDays(int n) {
+    return '$n يوم';
+  }
+
+  @override
+  String get statsVersesRead => 'آيات مقروءة';
+
+  @override
+  String get statsOfMushaf => 'من المصحف';
+
+  @override
+  String get statsLast7Days => 'آخر 7 أيام';
+
+  @override
+  String get statsAchievements => 'الإنجازات';
+
+  @override
+  String get statsStreakStart => 'ابدأ سلسلتك اليوم بقراءة آية';
+
+  @override
+  String get statsStreakActive => 'سلسلة متواصلة، أحسنت!';
+
+  @override
+  String get statsStreakKeep => 'اقرأ اليوم لتحافظ على سلسلتك';
+
+  @override
+  String get statsAchFirst => 'البداية';
+
+  @override
+  String get statsAchFirstHint => 'اقرأ أول آية';
+
+  @override
+  String get statsAchWeek => 'أسبوع متواصل';
+
+  @override
+  String get statsAchWeekHint => '7 أيام متتالية';
+
+  @override
+  String get statsAchMonth => 'شهر متواصل';
+
+  @override
+  String get statsAchMonthHint => '30 يومًا متتالية';
+
+  @override
+  String get statsAchThousand => 'ألف آية';
+
+  @override
+  String get statsAchThousandHint => 'اقرأ 1000 آية';
+
+  @override
+  String get statsAchAllSuras => 'جميع السور';
+
+  @override
+  String get statsAchAllSurasHint => 'اقرأ من كل السور الـ114';
+
+  @override
+  String get statsAchKhatma => 'الختمة الأولى';
+
+  @override
+  String get statsAchKhatmaHint => 'أتمّ ختمة كاملة';
+
+  @override
+  String get homeHijriCalendar => 'التقويم الهجري';
+
+  @override
+  String get homeAppearance => 'المظهر والخط';
+
+  @override
+  String get homeSearchHint => 'ابحث في السور والآيات...';
+
+  @override
+  String get homeSuraIndex => 'فهرس السور';
+
+  @override
+  String homeGregorianDate(String date) {
+    return '$date م';
+  }
+
+  @override
+  String homeSuraNumber(int n) {
+    return 'سورة رقم $n';
+  }
+
+  @override
+  String get homeContinueReading => 'متابعة القراءة';
+
+  @override
+  String homeLastReadAyah(int n) {
+    return 'الآية $n';
+  }
+
+  @override
+  String get homeContinue => 'استمر';
+
+  @override
+  String get homeDailyAyahTime => 'وقت إشعار آية اليوم';
+
+  @override
+  String homeDailyAyahScheduled(String time) {
+    return 'ستصلك آية كل يوم الساعة $time';
+  }
+
+  @override
+  String get homeDailyAyah => 'آية اليوم';
+
+  @override
+  String get homeDailyAyahOff => 'إيقاف الإشعار اليومي';
+
+  @override
+  String get homeDailyAyahOn => 'إشعار يومي';
+
+  @override
+  String get homeQuickPrayer => 'الصلاة';
+
+  @override
+  String get homeQuickQibla => 'القبلة';
+
+  @override
+  String get homeQuickKhatma => 'الختمة';
+
+  @override
+  String get homeQuickHifz => 'الحفظ';
+
+  @override
+  String get homeQuickQuiz => 'اختبار';
+
+  @override
+  String get homeQuickRecite => 'تسميع';
+
+  @override
+  String get homeQuickStats => 'إحصائياتي';
+
+  @override
+  String get homeQuickDownloads => 'التنزيلات';
+
+  @override
+  String get homeQuickAccess => 'الوصول السريع';
+
+  @override
+  String get homeKhatmaStart => 'ابدأ ختمة جديدة';
+
+  @override
+  String get homeKhatmaDoneToday => 'أنهيت ورد اليوم ✓';
+
+  @override
+  String get homeKhatmaToday => 'ورد اليوم';
+
+  @override
+  String get homeKhatmaPitch => 'قسّم المصحف على أيام مع تذكير يومي';
+
+  @override
+  String homeKhatmaProgress(int start, int end, String percent) {
+    return 'صفحة $start - $end • $percent% من الختمة';
+  }
+
+  @override
+  String get homeMeccan => 'مكية';
+
+  @override
+  String get homeMedinan => 'مدنية';
+
+  @override
+  String readerAyahCount(int count) {
+    return '$count آية';
+  }
+
+  @override
+  String readerSuraAyah(String sura, String aya) {
+    return '$sura • آية $aya';
+  }
+
+  @override
+  String readerSuraNumber(int n) {
+    return 'سورة $n';
+  }
+
+  @override
+  String get readerNotice => 'تنبيه';
+
+  @override
+  String get readerStopOrBackground =>
+      'هل تريد إيقاف التلاوة أم الاستمرار في الخلفية؟';
+
+  @override
+  String get readerStop => 'إيقاف';
+
+  @override
+  String get readerKeepPlaying => 'استمرار';
+
+  @override
+  String get readerShowCards => 'عرض الآيات كبطاقات';
+
+  @override
+  String get readerShowFlow => 'عرض متصل كالمصحف';
+
+  @override
+  String get readerSuraAyat => 'آيات السورة';
+
+  @override
+  String get readerQuranSura => 'سورة القران';
+
+  @override
+  String get readerContinuePrompt => 'تريد تكملة القراءة من حيث توقفت؟';
+
+  @override
+  String get readerYesContinue => 'نعم، متابعة';
+
+  @override
+  String get readerStartOver => 'البدء من جديد';
+
+  @override
+  String get readerStopPlayback => 'إيقاف التشغيل';
+
+  @override
+  String get readerPlayAll => 'تشغيل الكل';
+
+  @override
+  String readerMiniTitle(String sura, int aya) {
+    return '$sura - آية $aya';
+  }
+
+  @override
+  String get readerPrevAyah => 'الآية السابقة';
+
+  @override
+  String get readerNextAyah => 'الآية التالية';
+
+  @override
+  String get readerZoomOut => 'تصغير الخط';
+
+  @override
+  String get readerZoomIn => 'تكبير الخط';
+
+  @override
+  String get readerSourceMuyassar => 'التفسير الميسر';
+
+  @override
+  String get readerSourceMukhtasar => 'المختصر في تفسير القرآن';
+
+  @override
+  String get readerSourceSaadi => 'تفسير السعدي';
+
+  @override
+  String get readerMeaning => 'المعنى';
+
+  @override
+  String readerSource(String source) {
+    return 'المصدر: $source';
+  }
+
+  @override
+  String get readerTranslation => 'الترجمة';
+
+  @override
+  String get readerReplayWord => 'إعادة النطق';
+
+  @override
+  String get readerAyahTafsir => 'تفسير الآية';
+
+  @override
+  String get bookmarkTitle => 'العلامات';
+
+  @override
+  String get bookmarkAll => 'الكل';
+
+  @override
+  String get bookmarkEmpty => 'لا توجد علامات بعد';
+
+  @override
+  String get bookmarkEmptyHint => 'اضغط على أيقونة العلامة بجوار أي آية';
+
+  @override
+  String get bookmarkSaved => 'علامة محفوظة';
+
+  @override
+  String get bookmarkAdd => 'إضافة علامة';
+
+  @override
+  String get bookmarkEdit => 'تعديل العلامة';
+
+  @override
+  String get bookmarkNoteHint => 'ملاحظة (اختياري)';
+
+  @override
+  String get bookmarkDelete => 'حذف';
+
+  @override
+  String get bookmarkSave => 'حفظ';
+
+  @override
+  String get shareStyleEmerald => 'زمردي';
+
+  @override
+  String get shareStyleNight => 'ليلي';
+
+  @override
+  String get shareStylePaper => 'ورقي';
+
+  @override
+  String get shareStylePattern => 'زخرفة';
+
+  @override
+  String get shareText => 'نص';
+
+  @override
+  String get shareAsImage => 'مشاركة كصورة';
+
+  @override
+  String get searchHint => 'ابحث بكلمة أو جزء من آية…';
+
+  @override
+  String get searchScopeText => 'نص الآيات';
+
+  @override
+  String get searchScopeTafsir => 'بالموضوع (التفسير)';
+
+  @override
+  String get searchAllSuras => 'كل السور';
+
+  @override
+  String get searchAllJuz => 'كل الأجزاء';
+
+  @override
+  String searchJuz(int n) {
+    return 'الجزء $n';
+  }
+
+  @override
+  String get searchTips =>
+      'ابحث بدون تشكيل، بأي ترتيب للكلمات، أو اختر «بالموضوع» للبحث في معاني الآيات';
+
+  @override
+  String get searchNoResults => 'لا توجد نتائج';
+
+  @override
+  String get searchSuras => 'السور';
+
+  @override
+  String get searchCapped => 'تظهر أول 300 نتيجة، حدّد البحث أكثر';
+
+  @override
+  String searchHitRef(String sura, int aya, int juz) {
+    return '$sura • آية $aya • الجزء $juz';
+  }
+
+  @override
+  String get updateRequiredTitle => 'تحديث مطلوب';
+
+  @override
+  String get updateRequiredBody =>
+      'هذا الإصدار لم يعد مدعومًا. حدّث التطبيق للمتابعة.';
+
+  @override
+  String get updateAvailableTitle => 'تحديث جديد متاح';
+
+  @override
+  String get updateAvailableBody =>
+      'حدّث التطبيق للحصول على أحدث المزايا والإصلاحات.';
+
+  @override
+  String get updateNow => 'حدّث الآن';
+
+  @override
+  String get updateLater => 'لاحقًا';
 }

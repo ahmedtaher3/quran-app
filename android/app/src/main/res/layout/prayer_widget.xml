@@ -1,19 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- One row (4x1): five prayers; the next one is a teal pill showing its time
-     and a live countdown. RemoteViews only inflates whitelisted classes (no bare View). -->
+     and a live countdown. RemoteViews only inflates whitelisted classes (no bare View).
+     ponytail: direction follows the device locale, labels follow the app language. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/prayer_widget_bg"
-    android:layoutDirection="rtl"
+    android:layoutDirection="locale"
     android:gravity="center"
     android:orientation="horizontal"
     android:paddingHorizontal="8dp"
     android:paddingVertical="4dp">
 
     <TextView android:id="@+id/empty" android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="افتح التطبيق لتحديد موقعك" android:textColor="#FFFFFF" android:textSize="14sp"
+        android:text="@string/prayer_widget_empty" android:textColor="#FFFFFF" android:textSize="14sp"
         android:visibility="gone" />
 
     <LinearLayout android:id="@+id/cell0" android:layout_width="0dp" android:layout_height="wrap_content"

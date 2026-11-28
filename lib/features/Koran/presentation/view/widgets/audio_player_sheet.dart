@@ -4,6 +4,7 @@ import 'package:just_audio/just_audio.dart';
 import 'package:untitled/features/Koran/data/model/ayah.dart';
 import 'package:untitled/features/audio/quran_player.dart';
 import 'package:untitled/features/audio/downloads_view.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 const _teal = Color(0xFF00695C);
 
@@ -66,8 +67,8 @@ class _PlayerSheetState extends State<PlayerSheet> {
                     children: [
                       Text(
                         v == null
-                            ? "ترتيل الآية الكريمة"
-                            : "${v.suraName ?? qp.suraName ?? 'سورة ${v.sura}'} - آية ${v.ayaNumber}",
+                            ? context.l10n.playerDefaultTitle
+                            : verseTitle(v, qp.suraName),
                         style: TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
@@ -85,7 +86,7 @@ class _PlayerSheetState extends State<PlayerSheet> {
               const SizedBox(height: 8),
               _controls(),
               const SizedBox(height: 20),
-              _label("سرعة التلاوة"),
+              _label(context.l10n.playerSpeed),
               _chips<double>(
                 _speeds,
                 qp.speed,
@@ -96,11 +97,11 @@ class _PlayerSheetState extends State<PlayerSheet> {
                 },
               ),
               const SizedBox(height: 16),
-              _label("تكرار كل آية"),
+              _label(context.l10n.playerRepeatEach),
               _chips<int>(
                 _repeats,
                 qp.repeatEach,
-                (n) => n == 1 ? "مرة" : "$n مرات",
+                (n) => context.l10n.playerTimes(n),
                 (n) async {
                   await qp.setRepeatEach(n);
                   setState(() {});
@@ -113,15 +114,15 @@ class _PlayerSheetState extends State<PlayerSheet> {
                   await qp.setLoopRange(on);
                   setState(() {});
                 },
-                title: const Text("تكرار المقطع كاملًا"),
-                subtitle: const Text("إعادة التشغيل من البداية عند الانتهاء"),
+                title: Text(context.l10n.playerLoopRange),
+                subtitle: Text(context.l10n.playerLoopRangeHint),
                 secondary: const Icon(Icons.repeat_rounded, color: _teal),
               ),
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 leading: const Icon(Icons.record_voice_over_rounded,
                     color: _teal),
-                title: const Text("القارئ"),
+                title: Text(context.l10n.playerReciter),
                 subtitle: Text(qp.reciterName),
                 trailing: const Icon(Icons.chevron_right_rounded), // mirrored in RTL
                 onTap: _pickReciter,
@@ -130,8 +131,8 @@ class _PlayerSheetState extends State<PlayerSheet> {
                 contentPadding: EdgeInsets.zero,
                 leading:
                     const Icon(Icons.download_for_offline_rounded, color: _teal),
-                title: const Text("التنزيلات"),
-                subtitle: const Text("استمع بدون إنترنت"),
+                title: Text(context.l10n.downloadsTitle),
+                subtitle: Text(context.l10n.playerDownloadsHint),
                 trailing: const Icon(Icons.chevron_right_rounded),
                 onTap: () => Navigator.push(
                   context,
@@ -148,8 +149,8 @@ class _PlayerSheetState extends State<PlayerSheet> {
                       widget.onPlaySequential!();
                     },
                     icon: const Icon(Icons.playlist_play_rounded),
-                    label: const Text("تشغيل متتابع من هذه الآية",
-                        style: TextStyle(
+                    label: Text(context.l10n.playerPlaySequential,
+                        style: const TextStyle(
                             fontSize: 16, fontWeight: FontWeight.bold)),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.tealSoft,
@@ -196,11 +197,14 @@ class _PlayerSheetState extends State<PlayerSheet> {
   }
 
   Widget _controls() {
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        // RTL: "next ayah" sits on the left
-        _round(Icons.skip_next_rounded, qp.previous, tooltip: "الآية السابقة"),
+        // icons point outward; in RTL "next ayah" sits on the left
+        _round(rtl ? Icons.skip_next_rounded : Icons.skip_previous_rounded,
+            qp.previous,
+            tooltip: context.l10n.playerPrevious),
         const SizedBox(width: 24),
         StreamBuilder<PlayerState>(
           stream: p.playerStateStream,
@@ -243,7 +247,9 @@ class _PlayerSheetState extends State<PlayerSheet> {
           },
         ),
         const SizedBox(width: 24),
-        _round(Icons.skip_previous_rounded, qp.next, tooltip: "الآية التالية"),
+        _round(rtl ? Icons.skip_previous_rounded : Icons.skip_next_rounded,
+            qp.next,
+            tooltip: context.l10n.playerNext),
       ],
     );
   }

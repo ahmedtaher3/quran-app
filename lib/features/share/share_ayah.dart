@@ -7,23 +7,29 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:untitled/core/app_theme.dart';
 import 'package:untitled/features/Koran/data/model/ayah.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 class _Style {
-  final String name;
+  final String Function(AppLocalizations) name;
   final List<Color> bg;
   final Color text, accent;
   final String? image;
   const _Style(this.name, this.bg, this.text, this.accent, {this.image});
 }
 
+String _emerald(AppLocalizations l) => l.shareStyleEmerald;
+String _night(AppLocalizations l) => l.shareStyleNight;
+String _paper(AppLocalizations l) => l.shareStylePaper;
+String _pattern(AppLocalizations l) => l.shareStylePattern;
+
 const _styles = [
-  _Style("زمردي", [Color(0xFF004D40), Color(0xFF00897B)], Colors.white,
+  _Style(_emerald, [Color(0xFF004D40), Color(0xFF00897B)], Colors.white,
       Color(0xFFFFD54F)),
-  _Style("ليلي", [Color(0xFF0D1B2A), Color(0xFF1B263B)], Color(0xFFE0E1DD),
+  _Style(_night, [Color(0xFF0D1B2A), Color(0xFF1B263B)], Color(0xFFE0E1DD),
       Color(0xFFFFB300)),
-  _Style("ورقي", [Color(0xFFF6EBD5), Color(0xFFEAD9B5)], Color(0xFF3B2E1E),
+  _Style(_paper, [Color(0xFFF6EBD5), Color(0xFFEAD9B5)], Color(0xFF3B2E1E),
       Color(0xFF8D6E63)),
-  _Style("زخرفة", [Color(0xFF004D40), Color(0xFF00695C)], Colors.white,
+  _Style(_pattern, [Color(0xFF004D40), Color(0xFF00695C)], Colors.white,
       Color(0xFFFFD54F),
       image: 'assets/image/pattern.jpg'),
 ];
@@ -51,8 +57,16 @@ class _ShareSheetState extends State<_ShareSheet> {
   int _style = 0;
   bool _busy = false;
 
-  String get _ref =>
-      "${widget.verse.suraName ?? widget.suraName ?? 'سورة ${widget.verse.sura}'} • آية ${widget.verse.ayaNumber}";
+  // the reader passes the title in the UI language; the verse's own name is
+  // the DB's Arabic one
+  String get _ref {
+    final n = widget.suraName;
+    return l10n.readerSuraAyah(
+        n != null && n.isNotEmpty
+            ? n
+            : widget.verse.suraName ?? l10n.readerSuraNumber(widget.verse.sura),
+        '${widget.verse.ayaNumber}');
+  }
 
   Rect? _origin() {
     final box = context.findRenderObject() as RenderBox?;
@@ -139,6 +153,7 @@ class _ShareSheetState extends State<_ShareSheet> {
                             child: Text(
                               "﴿${widget.verse.text}﴾",
                               textAlign: TextAlign.center,
+                              textDirection: TextDirection.rtl,
                               style: AppSettings.instance
                                   .quranStyle(color: s.text)
                                   .copyWith(fontSize: 26),
@@ -153,7 +168,7 @@ class _ShareSheetState extends State<_ShareSheet> {
                         style: TextStyle(
                             color: s.text.withOpacity(0.85), fontSize: 15)),
                     const SizedBox(height: 4),
-                    Text("طريق القرآن",
+                    Text(context.l10n.appTitle,
                         style: TextStyle(color: s.accent, fontSize: 12)),
                   ],
                 ),
@@ -172,7 +187,7 @@ class _ShareSheetState extends State<_ShareSheet> {
                     child: ChoiceChip(
                       avatar: CircleAvatar(
                           backgroundColor: _styles[i].bg.last, radius: 8),
-                      label: Text(_styles[i].name),
+                      label: Text(_styles[i].name(context.l10n)),
                       selected: _style == i,
                       onSelected: (_) => setState(() => _style = i),
                     ),
@@ -187,7 +202,7 @@ class _ShareSheetState extends State<_ShareSheet> {
                 child: OutlinedButton.icon(
                   onPressed: _shareText,
                   icon: const Icon(Icons.text_fields_rounded),
-                  label: const Text("نص"),
+                  label: Text(context.l10n.shareText),
                   style:
                       OutlinedButton.styleFrom(minimumSize: const Size(0, 52)),
                 ),
@@ -203,7 +218,7 @@ class _ShareSheetState extends State<_ShareSheet> {
                           height: 18,
                           child: CircularProgressIndicator(strokeWidth: 2))
                       : const Icon(Icons.ios_share_rounded),
-                  label: const Text("مشاركة كصورة"),
+                  label: Text(context.l10n.shareAsImage),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF00695C),
                     foregroundColor: Colors.white,

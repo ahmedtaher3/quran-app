@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:untitled/core/app_theme.dart';
 import 'package:untitled/features/prayer/prayer_service.dart';
 import 'package:untitled/features/prayer/prayer_view.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 const _five = [Prayer.fajr, Prayer.dhuhr, Prayer.asr, Prayer.maghrib, Prayer.isha];
 
@@ -82,14 +83,16 @@ class _PrayerRowState extends State<PrayerRow> {
                         Icon(Icons.mosque_rounded,
                             size: 18, color: Colors.teal.shade600),
                         const SizedBox(width: 8),
-                        Text(
-                          next == null
-                              ? "حدّث موقعك لعرض مواقيت الصلاة"
-                              : prayerNames[next]!,
-                          style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.heading),
+                        Flexible(
+                          child: Text(
+                            next == null
+                                ? context.l10n.prayerRowNoLocation
+                                : prayerNames[next]!,
+                            style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.heading),
+                          ),
                         ),
                         if (next != null) ...[
                           const SizedBox(width: 10),
@@ -107,7 +110,7 @@ class _PrayerRowState extends State<PrayerRow> {
                         ],
                         const Spacer(),
                         IconButton(
-                          tooltip: "تحديث الموقع والمواقيت",
+                          tooltip: context.l10n.prayerRowRefresh,
                           visualDensity: VisualDensity.compact,
                           onPressed: _busy ? null : _refresh,
                           icon: _busy

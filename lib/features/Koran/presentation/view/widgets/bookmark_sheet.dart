@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:untitled/core/app_theme.dart';
 import 'package:untitled/features/Koran/data/model/bookmark.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 const bookmarkColors = <int>[
   0xFF00897B, // teal
@@ -73,7 +74,9 @@ class _BookmarkSheetState extends State<_BookmarkSheet> {
                 ),
               ),
               Text(
-                widget.existing == null ? "إضافة علامة" : "تعديل العلامة",
+                widget.existing == null
+                    ? context.l10n.bookmarkAdd
+                    : context.l10n.bookmarkEdit,
                 style: const TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
@@ -113,9 +116,8 @@ class _BookmarkSheetState extends State<_BookmarkSheet> {
               TextField(
                 controller: _note,
                 maxLines: 3,
-                textDirection: TextDirection.rtl,
                 decoration: InputDecoration(
-                  hintText: "ملاحظة (اختياري)",
+                  hintText: context.l10n.bookmarkNoteHint,
                   filled: true,
                   fillColor: AppColors.tealSoft.withOpacity(0.4),
                   border: OutlineInputBorder(
@@ -138,7 +140,7 @@ class _BookmarkSheetState extends State<_BookmarkSheet> {
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(16)),
                         ),
-                        child: const Text("حذف"),
+                        child: Text(context.l10n.bookmarkDelete),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -156,8 +158,8 @@ class _BookmarkSheetState extends State<_BookmarkSheet> {
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(16)),
                       ),
-                      child: const Text("حفظ",
-                          style: TextStyle(fontWeight: FontWeight.bold)),
+                      child: Text(context.l10n.bookmarkSave,
+                          style: const TextStyle(fontWeight: FontWeight.bold)),
                     ),
                   ),
                 ],

@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:untitled/core/notifications.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 const totalPages = 604;
 
@@ -94,6 +96,22 @@ class KhatmaStore {
 
   static Future<void> clear() async {
     await (await SharedPreferences.getInstance()).remove(_key);
+  }
+
+  /// Plans (or cancels) the daily reminder; its text is fixed in the
+  /// current UI language, so call again after a language change.
+  static Future<void> syncReminder(Khatma? k) async {
+    if (k == null || k.finished || k.reminderHour == null) {
+      await Notifications.cancel(Notifications.wirdReminderId);
+      return;
+    }
+    await Notifications.scheduleDaily(
+      id: Notifications.wirdReminderId,
+      hour: k.reminderHour!,
+      minute: k.reminderMinute ?? 0,
+      title: l10n.khatmaReminderTitle,
+      body: l10n.khatmaReminderBody(k.dailyPages),
+    );
   }
 
   static Future<int> completedCount() async =>

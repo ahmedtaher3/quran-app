@@ -7,6 +7,7 @@ import 'package:untitled/features/Koran/data/model/sura.dart';
 import 'package:untitled/features/Koran/presentation/view/widgets/sura_view_deatils.dart';
 import 'package:untitled/features/recite/matcher.dart' show normalizeArabic;
 import 'package:untitled/features/search/search_index.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 const _teal = Color(0xFF00695C);
 
@@ -86,8 +87,8 @@ class _SearchScreenState extends State<SearchScreen> {
     super.dispose();
   }
 
-  String _suraName(int n) =>
-      _suras.firstWhere((s) => s.number == n, orElse: () => _suras.first).name;
+  String _suraName(int n) => suraTitle(
+      _suras.firstWhere((s) => s.number == n, orElse: () => _suras.first));
 
   @override
   Widget build(BuildContext context) {
@@ -102,9 +103,9 @@ class _SearchScreenState extends State<SearchScreen> {
           onChanged: _onChanged,
           style: const TextStyle(color: Colors.white, fontSize: 18),
           cursorColor: Colors.white,
-          decoration: const InputDecoration(
-            hintText: "ابحث بكلمة أو جزء من آية…",
-            hintStyle: TextStyle(color: Colors.white60),
+          decoration: InputDecoration(
+            hintText: context.l10n.searchHint,
+            hintStyle: const TextStyle(color: Colors.white60),
             border: InputBorder.none,
           ),
         ),
@@ -138,7 +139,7 @@ class _SearchScreenState extends State<SearchScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         children: [
           ChoiceChip(
-            label: const Text("نص الآيات"),
+            label: Text(context.l10n.searchScopeText),
             selected: _scope == SearchScope.text,
             onSelected: (_) {
               _scope = SearchScope.text;
@@ -147,7 +148,7 @@ class _SearchScreenState extends State<SearchScreen> {
           ),
           const SizedBox(width: 8),
           ChoiceChip(
-            label: const Text("بالموضوع (التفسير)"),
+            label: Text(context.l10n.searchScopeTafsir),
             selected: _scope == SearchScope.tafsir,
             onSelected: (_) {
               _scope = SearchScope.tafsir;
@@ -157,13 +158,17 @@ class _SearchScreenState extends State<SearchScreen> {
           const SizedBox(width: 8),
           ActionChip(
             avatar: const Icon(Icons.menu_book_rounded, size: 18),
-            label: Text(_sura == null ? "كل السور" : _suraName(_sura!)),
+            label: Text(_sura == null
+                ? context.l10n.searchAllSuras
+                : _suraName(_sura!)),
             onPressed: _pickSura,
           ),
           const SizedBox(width: 8),
           ActionChip(
             avatar: const Icon(Icons.layers_rounded, size: 18),
-            label: Text(_juz == null ? "كل الأجزاء" : "الجزء $_juz"),
+            label: Text(_juz == null
+                ? context.l10n.searchAllJuz
+                : context.l10n.searchJuz(_juz!)),
             onPressed: _pickJuz,
           ),
         ],
@@ -183,12 +188,12 @@ class _SearchScreenState extends State<SearchScreen> {
           controller: c,
           children: [
             ListTile(
-                title: const Text("كل السور"),
+                title: Text(context.l10n.searchAllSuras),
                 onTap: () => Navigator.pop(context, 0)),
             for (final s in _suras)
               ListTile(
                 leading: Text("${s.number}"),
-                title: Text(s.name),
+                title: Text(suraTitle(s)),
                 onTap: () => Navigator.pop(context, s.number),
               ),
           ],
@@ -213,7 +218,7 @@ class _SearchScreenState extends State<SearchScreen> {
               InkWell(
                 onTap: () => Navigator.pop(context, j),
                 child: Center(
-                  child: Text(j == 0 ? "الكل" : "$j",
+                  child: Text(j == 0 ? context.l10n.bookmarkAll : "$j",
                       style: TextStyle(
                           fontWeight: FontWeight.bold,
                           color: (_juz ?? 0) == j ? _teal : Colors.black87)),
@@ -234,7 +239,7 @@ class _SearchScreenState extends State<SearchScreen> {
         child: Padding(
           padding: const EdgeInsets.all(32),
           child: Text(
-            "ابحث بدون تشكيل، بأي ترتيب للكلمات، أو اختر «بالموضوع» للبحث في معاني الآيات",
+            context.l10n.searchTips,
             textAlign: TextAlign.center,
             style: TextStyle(color: Colors.grey.shade600, height: 1.8),
           ),
@@ -242,13 +247,13 @@ class _SearchScreenState extends State<SearchScreen> {
       );
     }
     if (_hits.isEmpty && _suraHits.isEmpty) {
-      return const Center(child: Text("لا توجد نتائج"));
+      return Center(child: Text(context.l10n.searchNoResults));
     }
     return ListView(
       padding: const EdgeInsets.only(bottom: 24),
       children: [
         if (_suraHits.isNotEmpty) ...[
-          _header("السور"),
+          _header(context.l10n.searchSuras),
           for (final s in _suraHits)
             ListTile(
               leading: CircleAvatar(
@@ -256,19 +261,21 @@ class _SearchScreenState extends State<SearchScreen> {
                 child: Text("${s.number}",
                     style: const TextStyle(color: _teal, fontSize: 13)),
               ),
-              title: Text(s.name),
-              subtitle: Text("${s.ayahs} آية"),
+              title: Text(suraTitle(s)),
+              subtitle: Text(AppSettings.instance.isArabic
+                  ? context.l10n.readerAyahCount(s.ayahs)
+                  : "${s.englishNameTranslation} • ${context.l10n.readerAyahCount(s.ayahs)}"),
               onTap: () => _open(s.number, null),
             ),
         ],
-        _header("${_hits.length} آية"),
+        _header(context.l10n.readerAyahCount(_hits.length)),
         // ponytail: plain ListView children, capped at 300; switch to a
         // lazy builder if users need to page through every hit
         for (final h in _hits.take(300)) _hitTile(h),
         if (_hits.length > 300)
           Padding(
             padding: const EdgeInsets.all(16),
-            child: Text("تظهر أول 300 نتيجة، حدّد البحث أكثر",
+            child: Text(context.l10n.searchCapped,
                 textAlign: TextAlign.center,
                 style: TextStyle(color: Colors.grey.shade600)),
           ),
@@ -298,25 +305,29 @@ class _SearchScreenState extends State<SearchScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text.rich(
-                TextSpan(children: [
-                  for (var i = 0; i < a.words.length; i++) ...[
-                    TextSpan(
-                      text: a.words[i],
-                      style: h.highlight.contains(i)
-                          ? const TextStyle(
-                              color: _teal,
-                              backgroundColor: Color(0x33FFB300),
-                              fontWeight: FontWeight.bold)
-                          : null,
-                    ),
-                    const TextSpan(text: ' '),
-                  ],
-                ]),
-                style: const TextStyle(fontSize: 19, height: 1.9),
+              SizedBox(
+                width: double.infinity,
+                child: Text.rich(
+                  textDirection: TextDirection.rtl, // ayah text
+                  TextSpan(children: [
+                    for (var i = 0; i < a.words.length; i++) ...[
+                      TextSpan(
+                        text: a.words[i],
+                        style: h.highlight.contains(i)
+                            ? const TextStyle(
+                                color: _teal,
+                                backgroundColor: Color(0x33FFB300),
+                                fontWeight: FontWeight.bold)
+                            : null,
+                      ),
+                      const TextSpan(text: ' '),
+                    ],
+                  ]),
+                  style: const TextStyle(fontSize: 19, height: 1.9),
+                ),
               ),
               const SizedBox(height: 4),
-              Text("${_suraName(a.sura)} • آية ${a.aya} • الجزء ${a.juz}",
+              Text(context.l10n.searchHitRef(_suraName(a.sura), a.aya, a.juz),
                   style: TextStyle(color: Colors.grey.shade600, fontSize: 13)),
             ],
           ),

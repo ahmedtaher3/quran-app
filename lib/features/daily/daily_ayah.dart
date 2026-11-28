@@ -2,6 +2,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:untitled/core/notifications.dart';
 import 'package:untitled/features/Koran/data/data_sources/local/db_helper.dart';
 import 'package:untitled/features/Koran/data/model/ayah.dart';
+import 'package:untitled/features/khatma/khatma.dart';
+import 'package:untitled/features/prayer/prayer_service.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 const _totalAyat = 6236;
 
@@ -40,6 +43,7 @@ class DailyAyahPrefs {
     }
     if (!on) return;
     final now = DateTime.now();
+    final suras = {for (final s in await DBHelper.getSuras()) s.number: s};
     for (var i = 0; i < 7; i++) {
       final day = DateTime(now.year, now.month, now.day + i);
       final v = await ayahOfDay(day);
@@ -47,9 +51,23 @@ class DailyAyahPrefs {
       await Notifications.scheduleAt(
         id: Notifications.dailyAyahBaseId + i,
         at: DateTime(day.year, day.month, day.day, hour),
-        title: "آية اليوم • ${v.suraName ?? ''} ${v.ayaNumber}",
-        body: v.text,
+        title: l10n.dailyAyahTitle(
+            suras[v.sura] == null
+                ? v.suraName ?? ''
+                : suraTitle(suras[v.sura]!),
+            v.ayaNumber ?? 0),
+        body: v.text, // the ayah itself stays Arabic
       );
     }
   }
+}
+
+/// Scheduled notifications keep the language they were planned in: re-plan
+/// all of them (daily ayah, prayer alerts, khatma reminder) after the UI
+/// language changes.
+Future<void> rescheduleLocalizedNotifications() async {
+  await DailyAyahPrefs.reschedule();
+  final p = await PrayerStore.load();
+  if (p != null) await PrayerStore.scheduleAdhan(p);
+  await KhatmaStore.syncReminder(await KhatmaStore.load());
 }

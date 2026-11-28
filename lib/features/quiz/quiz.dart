@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:untitled/features/Koran/data/model/ayah.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 enum QuizType { complete, next, whichSura }
 
@@ -17,13 +18,15 @@ List<String> _words(String t) => t.split(RegExp(r'\s+'));
 
 /// Builds [count] questions from [pool] (verses with suraName set).
 /// Distractors come from the same sura when possible so they're plausible.
-List<Question> buildQuiz(List<Verse> pool, {int count = 10, Random? rng}) {
+/// [names] maps sura number to its display name in the UI language.
+List<Question> buildQuiz(List<Verse> pool,
+    {int count = 10, Random? rng, Map<int, String> names = const {}}) {
   final r = rng ?? Random();
   final bySura = <int, List<Verse>>{};
   for (final v in pool) {
     (bySura[v.sura] ??= []).add(v);
   }
-  final suraNames = {for (final v in pool) v.sura: v.suraName ?? 'سورة ${v.sura}'};
+  final suraNames = {for (final v in pool) v.sura: names[v.sura] ?? v.suraName ?? l10n.quizSuraFallback(v.sura)};
 
   final out = <Question>[];
   final used = <int>{};

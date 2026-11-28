@@ -4,8 +4,21 @@ import WidgetKit
 // Five prayers, the next one highlighted, live countdown.
 // Data comes from Dart (PrayerWidget.push): epoch seconds, 5 per day.
 
-private let group = "group.com.ahmedtaher.quran"
-private let names = ["الفجر", "الظهر", "العصر", "المغرب", "العشاء"]
+private let group = "group.com.alhads.tarikalquran"
+
+/// UI labels in the app's language, saved by Dart (PrayerWidget.push).
+/// Arabic until the app has run once with this version.
+private struct Labels {
+  let defaults = UserDefaults(suiteName: group)
+  private func read(_ k: String, _ ar: String) -> String { defaults?.string(forKey: k) ?? ar }
+  var lang: String { read("widget_lang", "ar") }
+  var names: [String] {
+    read("widget_names", "الفجر,الظهر,العصر,المغرب,العشاء").components(separatedBy: ",")
+  }
+  var next: String { read("widget_next", "الصلاة القادمة") }
+  var after: String { read("widget_in", "بعد") }
+  var open: String { read("widget_open", "افتح التطبيق لتحديث المواقيت") }
+}
 private let teal = Color(red: 0, green: 0.41, blue: 0.36)
 
 struct PrayerEntry: TimelineEntry {
@@ -42,27 +55,40 @@ struct Provider: TimelineProvider {
   }
 }
 
-private let timeFmt: DateFormatter = {
+private func timeFmt(_ lang: String) -> DateFormatter {
   let f = DateFormatter()
-  f.locale = Locale(identifier: "ar")
+  f.locale = Locale(identifier: lang)
   f.timeStyle = .short
   return f
-}()
+}
+
+/// Widget gallery text follows the device language (the app isn't running).
+private func galleryText() -> (String, String) {
+  switch Locale.preferredLanguages.first?.prefix(2) {
+  case "ar": return ("مواقيت الصلاة", "الصلاة القادمة والعد التنازلي لها")
+  case "id": return ("Jadwal Salat", "Salat berikutnya dan hitung mundurnya")
+  case "ms": return ("Waktu Solat", "Solat seterusnya dan kiraan detiknya")
+  default: return ("Prayer Times", "The next prayer with a countdown")
+  }
+}
 
 struct PrayerWidgetView: View {
   @Environment(\.widgetFamily) var family
   let entry: PrayerEntry
+  private let l = Labels()
+  private var names: [String] { l.names }
+  private var fmt: DateFormatter { timeFmt(l.lang) }
 
   var body: some View {
     Group {
       if let i = entry.nextIndex {
         if family == .systemSmall { small(i) } else { medium(i) }
       } else {
-        Text("افتح التطبيق لتحديث المواقيت")
+        Text(l.open)
           .font(.footnote.bold()).foregroundColor(.white).multilineTextAlignment(.center)
       }
     }
-    .environment(\.layoutDirection, .rightToLeft)
+    .environment(\.layoutDirection, l.lang == "ar" ? .rightToLeft : .leftToRight)
     .widgetBackground(LinearGradient(
       colors: [Color(red: 0, green: 0.30, blue: 0.25), Color(red: 0, green: 0.47, blue: 0.42)],
       startPoint: .topLeading, endPoint: .bottomTrailing))
@@ -77,11 +103,11 @@ struct PrayerWidgetView: View {
 
   private func small(_ i: Int) -> some View {
     VStack(alignment: .leading, spacing: 4) {
-      Text("الصلاة القادمة").font(.caption2).foregroundColor(.white.opacity(0.7))
+      Text(l.next).font(.caption2).foregroundColor(.white.opacity(0.7))
       Text(names[i % 5]).font(.title2.bold()).foregroundColor(.white)
       countdown(i)
       Spacer(minLength: 0)
-      Text(timeFmt.string(from: entry.times[i])).font(.caption).foregroundColor(.white.opacity(0.7))
+      Text(fmt.string(from: entry.times[i])).font(.caption).foregroundColor(.white.opacity(0.7))
     }
     .frame(maxWidth: .infinity, alignment: .leading)
   }
@@ -91,7 +117,7 @@ struct PrayerWidgetView: View {
     return VStack(spacing: 10) {
       HStack(spacing: 6) {
         Text(names[next]).font(.headline.bold()).foregroundColor(.white)
-        Text("بعد").font(.caption).foregroundColor(.white.opacity(0.7))
+        Text(l.after).font(.caption).foregroundColor(.white.opacity(0.7))
         countdown(i).fixedSize()
         Spacer(minLength: 0)
       }
@@ -100,7 +126,7 @@ struct PrayerWidgetView: View {
           let on = p == next
           VStack(spacing: 2) {
             Text(names[p]).font(.caption2).foregroundColor(on ? teal : .white.opacity(0.7))
-            Text(timeFmt.string(from: entry.times[day + p]))
+            Text(fmt.string(from: entry.times[day + p]))
               .font(.caption.bold()).minimumScaleFactor(0.7).lineLimit(1)
               .foregroundColor(on ? teal : .white)
           }
@@ -129,8 +155,8 @@ struct PrayerWidget: Widget {
     StaticConfiguration(kind: "PrayerWidget", provider: Provider()) { entry in
       PrayerWidgetView(entry: entry)
     }
-    .configurationDisplayName("مواقيت الصلاة")
-    .description("الصلاة القادمة والعد التنازلي لها")
+    .configurationDisplayName(galleryText().0)
+    .description(galleryText().1)
     .supportedFamilies([.systemSmall, .systemMedium])
   }
 }

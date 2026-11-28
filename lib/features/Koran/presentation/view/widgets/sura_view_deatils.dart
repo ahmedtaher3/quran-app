@@ -12,6 +12,7 @@ import 'package:untitled/features/audio/quran_player.dart';
 import 'package:untitled/features/audio/downloads_view.dart';
 import 'package:untitled/features/Koran/presentation/view/flow_sura_view.dart';
 import 'package:untitled/core/app_theme.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 class VerseListView extends StatefulWidget {
   final int suraNumber;
@@ -184,10 +185,11 @@ class _VerseListViewState extends State<VerseListView> {
         builder: (dialogContext) => AlertDialog(
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          title: const Text("تنبيه", style: TextStyle(fontFamily: 'Hafs')),
-          content: const Text(
-            "هل تريد إيقاف التلاوة أم الاستمرار في الخلفية؟",
-            style: TextStyle(fontFamily: 'Hafs'),
+          title: Text(context.l10n.readerNotice,
+              style: const TextStyle(fontFamily: 'Hafs')),
+          content: Text(
+            context.l10n.readerStopOrBackground,
+            style: const TextStyle(fontFamily: 'Hafs'),
           ),
           actions: [
             TextButton(
@@ -195,13 +197,13 @@ class _VerseListViewState extends State<VerseListView> {
                 context.read<VerseCubit>().stopSequentialPlay();
                 Navigator.pop(dialogContext, true);
               },
-              child: const Text("إيقاف",
-                  style: TextStyle(color: Colors.red, fontFamily: 'Hafs')),
+              child: Text(context.l10n.readerStop,
+                  style: const TextStyle(color: Colors.red, fontFamily: 'Hafs')),
             ),
             TextButton(
               onPressed: () => Navigator.pop(dialogContext, true),
-              child: const Text("استمرار",
-                  style: TextStyle( color: Colors.teal)),
+              child: Text(context.l10n.readerKeepPlaying,
+                  style: const TextStyle( color: Colors.teal)),
             ),
           ],
         ),
@@ -214,7 +216,7 @@ class _VerseListViewState extends State<VerseListView> {
   Widget _modeToggle() {
     final flow = AppSettings.instance.flowReading;
     return IconButton(
-      tooltip: flow ? "عرض الآيات كبطاقات" : "عرض متصل كالمصحف",
+      tooltip: flow ? context.l10n.readerShowCards : context.l10n.readerShowFlow,
       icon: Icon(flow ? Icons.view_agenda_rounded : Icons.subject_rounded,
           color: Colors.white),
       onPressed: () => AppSettings.instance.update(flowReading: !flow),
@@ -251,9 +253,9 @@ class _VerseListViewState extends State<VerseListView> {
               backgroundColor: AppColors.bg,
               body: Builder(
                 builder: (innerContext) {
-                  String suraTitle = "آيات السورة";
+                  String suraTitle = context.l10n.readerSuraAyat;
                   if (state is VerseLoaded && state.verses.isNotEmpty) {
-                    suraTitle = widget.SuraName?.toString() ?? "سورة القران";
+                    suraTitle = widget.SuraName?.toString() ?? context.l10n.readerQuranSura;
                   }
 
                   return NotificationListener<ScrollEndNotification>(
@@ -385,9 +387,10 @@ class _VerseListViewState extends State<VerseListView> {
                                     showDialog(
                                       context: context,
                                       builder: (_) => AlertDialog(
-                                        title: const Text("متابعة القراءة"),
-                                        content: const Text(
-                                            "تريد تكملة القراءة من حيث توقفت؟"),
+                                        title: Text(
+                                            context.l10n.homeContinueReading),
+                                        content: Text(
+                                            context.l10n.readerContinuePrompt),
                                         actions: [
                                           TextButton(
                                             onPressed: () {
@@ -400,7 +403,7 @@ class _VerseListViewState extends State<VerseListView> {
                                                   .read<VerseCubit>()
                                                   .continueFromLastAyah();
                                             },
-                                            child: const Text("نعم، متابعة"),
+                                            child: Text(context.l10n.readerYesContinue),
                                           ),
                                           TextButton(
                                             onPressed: () {
@@ -410,7 +413,7 @@ class _VerseListViewState extends State<VerseListView> {
                                                   .resetProgress(
                                                       widget.suraNumber);
                                             },
-                                            child: const Text("البدء من جديد"),
+                                            child: Text(context.l10n.readerStartOver),
                                           ),
                                         ],
                                       ),
@@ -536,7 +539,9 @@ class _PlayAllButton extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  isPlaying ? "إيقاف التشغيل" : "تشغيل الكل",
+                  isPlaying
+                      ? context.l10n.readerStopPlayback
+                      : context.l10n.readerPlayAll,
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 16,
@@ -563,6 +568,8 @@ class _MiniPlayer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final qp = QuranPlayer.instance;
+    // previous sits at the start side, so its arrow follows the UI direction
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
       child: Material(
@@ -583,7 +590,7 @@ class _MiniPlayer extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text("$suraName - آية ${verse.ayaNumber}",
+                      Text(context.l10n.readerMiniTitle(suraName, verse.ayaNumber ?? 0),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
@@ -597,8 +604,10 @@ class _MiniPlayer extends StatelessWidget {
                   ),
                 ),
                 IconButton(
-                  tooltip: "الآية السابقة",
-                  icon: const Icon(Icons.skip_next_rounded, color: Colors.white),
+                  tooltip: context.l10n.readerPrevAyah,
+                  icon: Icon(
+                      rtl ? Icons.skip_next_rounded : Icons.skip_previous_rounded,
+                      color: Colors.white),
                   onPressed: qp.previous,
                 ),
                 StreamBuilder<bool>(
@@ -617,13 +626,14 @@ class _MiniPlayer extends StatelessWidget {
                   ),
                 ),
                 IconButton(
-                  tooltip: "الآية التالية",
-                  icon: const Icon(Icons.skip_previous_rounded,
+                  tooltip: context.l10n.readerNextAyah,
+                  icon: Icon(
+                      rtl ? Icons.skip_previous_rounded : Icons.skip_next_rounded,
                       color: Colors.white),
                   onPressed: qp.next,
                 ),
                 IconButton(
-                  tooltip: "إيقاف",
+                  tooltip: context.l10n.readerStop,
                   icon: const Icon(Icons.close_rounded, color: Colors.white70),
                   onPressed: onStop,
                 ),

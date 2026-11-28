@@ -2,29 +2,45 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:untitled/core/app_theme.dart';
+import 'package:untitled/l10n/l10n.dart';
 import 'package:untitled/features/Koran/data/data_sources/local/db_helper.dart';
 
 class TafsirSource {
   final int id; // quran.com resource id; 0 = bundled Muyassar
-  final String name;
-  const TafsirSource(this.id, this.name);
+  final String _ar, _latin;
+  final bool arabic; // language of the tafsir text itself
+  const TafsirSource(this.id, this._ar, this._latin, {this.arabic = true});
+  String get name => AppSettings.instance.isArabic ? _ar : _latin;
 }
 
-const tafsirSources = [
-  TafsirSource(0, "الميسر"),
-  TafsirSource(91, "السعدي"),
-  TafsirSource(14, "ابن كثير"),
-  TafsirSource(15, "الطبري"),
-  TafsirSource(90, "القرطبي"),
-  TafsirSource(94, "البغوي"),
-  TafsirSource(93, "الوسيط"),
+const _arabicSources = [
+  TafsirSource(0, "الميسر", "Al-Muyassar"),
+  TafsirSource(91, "السعدي", "As-Sa'di"),
+  TafsirSource(14, "ابن كثير", "Ibn Kathir"),
+  TafsirSource(15, "الطبري", "At-Tabari"),
+  TafsirSource(90, "القرطبي", "Al-Qurtubi"),
+  TafsirSource(94, "البغوي", "Al-Baghawi"),
+  TafsirSource(93, "الوسيط", "Al-Wasit"),
 ];
+const _englishSources = [
+  TafsirSource(169, "ابن كثير (إنجليزي)", "Ibn Kathir (English)", arabic: false),
+  TafsirSource(168, "معارف القرآن (إنجليزي)", "Ma'arif al-Qur'an (English)",
+      arabic: false),
+];
+
+/// Arabic UI lists the Arabic tafsirs first; other languages lead with the
+/// English ones (quran.com has no Indonesian or Malay tafsir).
+List<TafsirSource> get tafsirSources => AppSettings.instance.isArabic
+    ? [..._arabicSources, ..._englishSources]
+    : [..._englishSources, ..._arabicSources];
 
 class TafsirRepo {
   static const _prefKey = 'tafsir_source';
 
   static Future<int> preferred() async =>
-      (await SharedPreferences.getInstance()).getInt(_prefKey) ?? 0;
+      (await SharedPreferences.getInstance()).getInt(_prefKey) ??
+      tafsirSources.first.id;
 
   static Future<void> setPreferred(int id) async =>
       (await SharedPreferences.getInstance()).setInt(_prefKey, id);
@@ -49,8 +65,8 @@ class TafsirRepo {
       var text = htmlToText(t['text'] ?? '');
       if (text.isEmpty) {
         // grouped tafsirs put the whole passage on the group's first ayah
-        final keys = (t['verses'] as Map).keys.join('، ');
-        text = "تفسير هذه الآية مذكور ضمن تفسير الآيات: $keys";
+        final keys = (t['verses'] as Map).keys.join(AppSettings.instance.isArabic ? '، ' : ', ');
+        text = l10n.tafsirGrouped(keys);
       }
       await db.insert('tafsir_cache',
           {'source': sourceId, 'sura': sura, 'aya': aya, 'text': text});

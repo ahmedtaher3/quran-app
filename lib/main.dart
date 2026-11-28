@@ -5,20 +5,22 @@ import 'package:untitled/features/audio/quran_player.dart';
 import 'package:untitled/features/audio/audio_downloads.dart';
 import 'package:untitled/features/daily/daily_ayah.dart';
 import 'package:untitled/core/app_theme.dart';
+import 'package:untitled/core/app_update.dart';
 import 'loading_screen.dart';
 import 'package:untitled/features/Koran/data/data_sources/local/db_helper.dart';
 import 'package:untitled/features/Koran/presentation/view/sura_view.dart';
 import 'package:untitled/features/prayer/prayer_widget.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:untitled/features/prayer/prayer_service.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await AppSettings.instance.load();
   await JustAudioBackground.init(
     androidNotificationChannelId: 'com.tarik.al.quran.audio',
-    androidNotificationChannelName: 'تلاوة القرآن',
+    androidNotificationChannelName: l10n.audioChannelName,
     androidNotificationOngoing: true,
   );
-  await AppSettings.instance.load();
   await QuranPlayer.instance.loadPrefs();
   await AudioDownloads.instance.init();
   QuranPlayer.instance.startLogging();
@@ -42,20 +44,38 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
+  late String _lang = AppSettings.instance.locale.languageCode;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    AppSettings.instance.addListener(_onSettings);
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    AppSettings.instance.removeListener(_onSettings);
     super.dispose();
+  }
+
+  /// Scheduled notifications and the home widget carry text fixed at
+  /// scheduling time, so redo them in the new language.
+  void _onSettings() {
+    final lang = AppSettings.instance.locale.languageCode;
+    if (lang == _lang) return;
+    _lang = lang;
+    PrayerStore.load().then((s) => s == null ? null : PrayerWidget.push(s));
+    rescheduleLocalizedNotifications();
   }
 
   @override
   void didChangePlatformBrightness() => AppSettings.instance.platformChanged();
+
+  @override
+  void didChangeLocales(List<Locale>? locales) =>
+      AppSettings.instance.localeChanged();
 
   @override
   Widget build(BuildContext context) {
@@ -65,14 +85,11 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         final settings = AppSettings.instance;
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          locale: const Locale('ar'),
-          supportedLocales: const [Locale('en'), Locale('ar')],
-          localizationsDelegates: const [
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-          ],
-          title: 'Tarik Al Quran',
+          locale: settings.locale,
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          onGenerateTitle: (context) => context.l10n.appTitle,
+          builder: (context, child) => UpdateGate(child: child!),
           theme: settings.themeData,
           home: widget.ready ? SuraView() : const LoadingScreen(),
         );

@@ -12,6 +12,7 @@ import 'package:untitled/features/audio/quran_player.dart';
 import 'package:untitled/features/recite/cloud_stt.dart';
 import 'package:untitled/features/recite/matcher.dart';
 import 'package:untitled/features/recite/recite_view.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 const _teal = Color(0xFF00695C);
 
@@ -92,7 +93,7 @@ class _TalqeenViewState extends State<TalqeenView> {
       _ayat = ayat;
       _i = (widget.options.startAya - 1).clamp(0, ayat.length - 1);
       _ready = ok || _cloud;
-      if (!_ready) _error = "التعرّف على الصوت غير متاح على هذا الجهاز";
+      if (!_ready) _error = context.l10n.reciteSpeechUnavailable;
       _resetStates();
     });
   }
@@ -138,7 +139,7 @@ class _TalqeenViewState extends State<TalqeenView> {
     // stop; give it a moment so it doesn't cut the qari off mid-ayah
     await Future.delayed(const Duration(milliseconds: 500));
     if (!mounted || !_running || attempt != _attempt) return;
-    await p.play([_a.verse], suraName: widget.sura.name, once: true);
+    await p.play([_a.verse], suraName: suraTitle(widget.sura), once: true);
     await _waitForEnd(p.player);
     if (!mounted || !_running || attempt != _attempt) return;
     await p.stop(); // release the audio session for the mic
@@ -246,7 +247,7 @@ class _TalqeenViewState extends State<TalqeenView> {
     } catch (e) {
       return _cloudFailed(attempt, e);
     }
-    setState(() => _hint = "أستمع…");
+    setState(() => _hint = context.l10n.talqeenListening);
     final start = DateTime.now();
     final maxLen = Duration(seconds: (_a.expected.length * 2 + 6).clamp(10, 90));
     DateTime? lastVoice;
@@ -260,8 +261,10 @@ class _TalqeenViewState extends State<TalqeenView> {
       // level shown on screen: lets us tune _voiceDb on a real device
       final db = amp.current.round();
       if (amp.current > _voiceDb) lastVoice = now;
-      setState(() => _hint =
-          lastVoice == null ? "أستمع… ($db dB)" : "أستمع… 🎙️ ($db dB)");
+      final listening = l10n.talqeenListening; // no context in this stream callback
+      setState(() => _hint = lastVoice == null
+          ? "$listening ($db dB)"
+          : "$listening 🎙️ ($db dB)");
       if (lastVoice != null && now.difference(lastVoice!) > _silence) {
         end(true);
       } else if (lastVoice == null &&
@@ -279,7 +282,7 @@ class _TalqeenViewState extends State<TalqeenView> {
     if (!mounted || !_running || attempt != _attempt) return;
     if (!said) return _retry();
 
-    setState(() => _hint = "أراجع قراءتك…");
+    setState(() => _hint = context.l10n.talqeenChecking);
     final String text;
     try {
       text = await CloudStt.transcribe(path, prompt: _a.verse.text);
@@ -306,12 +309,12 @@ class _TalqeenViewState extends State<TalqeenView> {
     } catch (_) {}
     if (!mounted || attempt != _attempt) return;
     if (!_speechOk) {
-      setState(() => _error = "تعذّر الاتصال بخدمة التعرّف على الصوت");
+      setState(() => _error = context.l10n.talqeenCloudUnreachable);
       return _pause();
     }
     setState(() {
       _hint = null;
-      _micNote = "تعذّرت الخدمة السحابية، أستخدم تعرّف الجهاز";
+      _micNote = context.l10n.talqeenCloudFallback;
     });
     _timerArmed = false;
     await _listen();
@@ -423,11 +426,11 @@ class _TalqeenViewState extends State<TalqeenView> {
       context: context,
       barrierDismissible: false,
       builder: (_) => AlertDialog(
-        title: const Text("أحسنت! أتممت التلقين", textAlign: TextAlign.center),
+        title: Text(context.l10n.talqeenFinished, textAlign: TextAlign.center),
         content: Text(
           _repeats == 0
-              ? "قرأت كل الآيات من أول مرة"
-              : "أُعيدت الآيات $_repeats مرة حتى أتقنتها",
+              ? context.l10n.talqeenFirstTry
+              : context.l10n.talqeenRepeats(_repeats),
           textAlign: TextAlign.center,
           style: const TextStyle(fontSize: 18),
         ),
@@ -437,7 +440,7 @@ class _TalqeenViewState extends State<TalqeenView> {
               Navigator.pop(context);
               Navigator.pop(context);
             },
-            child: const Text("تم"),
+            child: Text(context.l10n.reciteOk),
           ),
         ],
       ),
@@ -465,12 +468,14 @@ class _TalqeenViewState extends State<TalqeenView> {
       appBar: AppBar(
         backgroundColor: _teal,
         iconTheme: const IconThemeData(color: Colors.white),
-        title: Text("تلقين • ${widget.sura.name}",
+        title: Text(context.l10n.talqeenTitle(suraTitle(widget.sura)),
             style: const TextStyle(color: Colors.white)),
         centerTitle: true,
         actions: [
           IconButton(
-            tooltip: _showText ? "إخفاء النص" : "إظهار النص",
+            tooltip: _showText
+                ? context.l10n.reciteHideText
+                : context.l10n.reciteShowText,
             icon: Icon(
                 _showText
                     ? Icons.visibility_off_rounded
@@ -498,7 +503,7 @@ class _TalqeenViewState extends State<TalqeenView> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text("الآية ${_a.verse.ayaNumber} من ${_ayat.length}",
+                    Text(context.l10n.reciteAyahOf('${_a.verse.ayaNumber}', _ayat.length),
                         textAlign: TextAlign.center,
                         style: TextStyle(
                             color: AppColors.heading,
@@ -523,12 +528,12 @@ class _TalqeenViewState extends State<TalqeenView> {
                     Text(
                       _phase == _Phase.yourTurn
                           ? (_partial.isNotEmpty
-                              ? "سمعت: $_partial"
+                              ? context.l10n.talqeenHeard(_partial)
                               : _hint != null
                                   ? _hint!
                                   : _micNote != null
-                                  ? "الميكروفون: $_micNote"
-                                  : "أستمع…")
+                                  ? context.l10n.talqeenMic(_micNote!)
+                                  : context.l10n.talqeenListening)
                           : " ",
                       textAlign: TextAlign.center,
                       maxLines: 2,
@@ -563,12 +568,12 @@ class _TalqeenViewState extends State<TalqeenView> {
     final (icon, text) = switch (_phase) {
       _Phase.idle => (
           Icons.play_circle_outline_rounded,
-          "اضغط ابدأ ليقرأ القارئ الآية"
+          context.l10n.talqeenIdle
         ),
-      _Phase.qari => (Icons.headphones_rounded, "استمع للقارئ…"),
-      _Phase.yourTurn => (Icons.mic_rounded, "دورك! اقرأ الآية"),
-      _Phase.success => (Icons.check_circle_rounded, "أحسنت!"),
-      _Phase.retry => (Icons.replay_rounded, "لنسمعها مرة أخرى"),
+      _Phase.qari => (Icons.headphones_rounded, context.l10n.talqeenQari),
+      _Phase.yourTurn => (Icons.mic_rounded, context.l10n.talqeenYourTurn),
+      _Phase.success => (Icons.check_circle_rounded, context.l10n.talqeenWellDone),
+      _Phase.retry => (Icons.replay_rounded, context.l10n.talqeenRetry),
     };
     return AnimatedContainer(
       duration: const Duration(milliseconds: 250),
@@ -595,6 +600,7 @@ class _TalqeenViewState extends State<TalqeenView> {
   Widget _words() {
     return Wrap(
       alignment: WrapAlignment.center,
+      textDirection: TextDirection.rtl, // Quran words flow right to left
       spacing: 8,
       runSpacing: 12,
       children: [
@@ -622,7 +628,9 @@ class _TalqeenViewState extends State<TalqeenView> {
       WordState.missed => Colors.red.shade600,
       WordState.pending => AppColors.text,
     };
-    return Text(text, style: AppSettings.instance.quranStyle(color: color));
+    return Text(text,
+        textDirection: TextDirection.rtl,
+        style: AppSettings.instance.quranStyle(color: color));
   }
 
   Widget _controls() {
@@ -632,7 +640,7 @@ class _TalqeenViewState extends State<TalqeenView> {
         TextButton.icon(
           onPressed: _running ? _playAyah : null,
           icon: const Icon(Icons.replay_rounded),
-          label: const Text("أعِد"),
+          label: Text(context.l10n.talqeenReplay),
         ),
         const SizedBox(width: 16),
         GestureDetector(
@@ -661,8 +669,11 @@ class _TalqeenViewState extends State<TalqeenView> {
         const SizedBox(width: 16),
         TextButton.icon(
           onPressed: _i + 1 < _ayat.length ? _skip : null,
-          icon: const Icon(Icons.skip_previous_rounded), // RTL: next is left
-          label: const Text("التالية"),
+          // next points along the reading direction: left in RTL
+          icon: Icon(Directionality.of(context) == TextDirection.rtl
+              ? Icons.skip_previous_rounded
+              : Icons.skip_next_rounded),
+          label: Text(context.l10n.talqeenNext),
         ),
       ],
     );

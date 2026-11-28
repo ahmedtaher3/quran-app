@@ -3,8 +3,10 @@ import 'package:untitled/core/app_theme.dart';
 import 'package:untitled/core/notifications.dart';
 import 'package:untitled/features/Koran/data/data_sources/local/db_helper.dart';
 import 'package:untitled/features/Koran/data/model/ayah.dart';
+import 'package:untitled/features/Koran/data/model/sura.dart';
 import 'package:untitled/features/Koran/presentation/view/widgets/sura_view_deatils.dart';
 import 'package:untitled/features/khatma/khatma.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 const _teal = Color(0xFF00695C);
 
@@ -20,6 +22,7 @@ class _KhatmaViewState extends State<KhatmaView> {
   Khatma? _k;
   int _completed = 0;
   Verse? _from, _to;
+  List<Sura> _suras = [];
 
   @override
   void initState() {
@@ -34,6 +37,7 @@ class _KhatmaViewState extends State<KhatmaView> {
     if (k != null && !k.finished) {
       from = await DBHelper.getPageEdge(k.wirdStart);
       to = await DBHelper.getPageEdge(k.wirdEnd, last: true);
+      if (_suras.isEmpty) _suras = await DBHelper.getSuras();
     }
     if (!mounted) return;
     setState(() {
@@ -58,18 +62,8 @@ class _KhatmaViewState extends State<KhatmaView> {
   }
 
   Future<void> _syncReminder(Khatma k) async {
-    if (k.reminderHour == null) {
-      await Notifications.cancel(Notifications.wirdReminderId);
-      return;
-    }
-    await Notifications.requestPermission();
-    await Notifications.scheduleDaily(
-      id: Notifications.wirdReminderId,
-      hour: k.reminderHour!,
-      minute: k.reminderMinute ?? 0,
-      title: "وردك اليومي",
-      body: "حان وقت ورد القرآن، ${k.dailyPages} صفحات تنتظرك",
-    );
+    if (k.reminderHour != null) await Notifications.requestPermission();
+    await KhatmaStore.syncReminder(k);
   }
 
   Future<void> _completeWird() async {
@@ -92,16 +86,17 @@ class _KhatmaViewState extends State<KhatmaView> {
       context: context,
       builder: (_) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        title: const Text("مبارك! أتممت الختمة", textAlign: TextAlign.center),
-        content: const Text(
-          "اللهم ارحمني بالقرآن واجعله لي إمامًا ونورًا وهدى ورحمة",
+        title: Text(context.l10n.khatmaFinishedTitle,
+            textAlign: TextAlign.center),
+        content: Text(
+          context.l10n.khatmaFinishedDua,
           textAlign: TextAlign.center,
-          style: TextStyle(height: 1.8),
+          style: const TextStyle(height: 1.8),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text("آمين"),
+            child: Text(context.l10n.khatmaAmeen),
           ),
         ],
       ),
@@ -112,16 +107,16 @@ class _KhatmaViewState extends State<KhatmaView> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text("إلغاء الختمة"),
-        content: const Text("سيتم حذف تقدمك في هذه الختمة. هل أنت متأكد؟"),
+        title: Text(context.l10n.khatmaCancel),
+        content: Text(context.l10n.khatmaCancelConfirm),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text("تراجع")),
+              child: Text(context.l10n.khatmaGoBack)),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text("إلغاء الختمة",
-                style: TextStyle(color: Colors.red)),
+            child: Text(context.l10n.khatmaCancel,
+                style: const TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -138,7 +133,7 @@ class _KhatmaViewState extends State<KhatmaView> {
       context: context,
       initialTime: TimeOfDay(
           hour: k.reminderHour ?? 20, minute: k.reminderMinute ?? 0),
-      helpText: "وقت التذكير",
+      helpText: context.l10n.khatmaReminderTime,
     );
     if (t == null) return;
     final next = k.copyWith(reminderHour: t.hour, reminderMinute: t.minute);
@@ -162,7 +157,7 @@ class _KhatmaViewState extends State<KhatmaView> {
       MaterialPageRoute(
         builder: (_) => VerseListView(
           suraNumber: v.sura,
-          SuraName: v.suraName ?? "",
+          SuraName: _suraName(v),
           ayaNumber: v.ayaNumber,
         ),
       ),
@@ -174,8 +169,9 @@ class _KhatmaViewState extends State<KhatmaView> {
     return Scaffold(
       backgroundColor: AppColors.bg,
       appBar: AppBar(
-        title: const Text("الختمة والورد اليومي",
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        title: Text(context.l10n.khatmaTitle,
+            style: const TextStyle(
+                color: Colors.white, fontWeight: FontWeight.bold)),
         centerTitle: true,
         backgroundColor: _teal,
         iconTheme: const IconThemeData(color: Colors.white),
@@ -188,15 +184,17 @@ class _KhatmaViewState extends State<KhatmaView> {
                 if (v == 'cancel') _cancelKhatma();
               },
               itemBuilder: (_) => [
-                const PopupMenuItem(
-                    value: 'reminder', child: Text("تغيير وقت التذكير")),
+                PopupMenuItem(
+                    value: 'reminder',
+                    child: Text(context.l10n.khatmaChangeReminderTime)),
                 if (_k!.reminderHour != null)
-                  const PopupMenuItem(
-                      value: 'no_reminder', child: Text("إيقاف التذكير")),
-                const PopupMenuItem(
+                  PopupMenuItem(
+                      value: 'no_reminder',
+                      child: Text(context.l10n.khatmaReminderOff)),
+                PopupMenuItem(
                     value: 'cancel',
-                    child: Text("إلغاء الختمة",
-                        style: TextStyle(color: Colors.red))),
+                    child: Text(context.l10n.khatmaCancel,
+                        style: const TextStyle(color: Colors.red))),
               ],
             ),
         ],
@@ -212,11 +210,12 @@ class _KhatmaViewState extends State<KhatmaView> {
   Widget _active(Khatma k) {
     final now = DateTime.now();
     final behind = k.pagesBehind(now);
+    final l = context.l10n;
     final status = behind > 0
-        ? "متأخر $behind صفحة عن الخطة"
+        ? l.khatmaBehind(behind)
         : behind < 0
-            ? "متقدم ${-behind} صفحة عن الخطة"
-            : "على الخطة تمامًا";
+            ? l.khatmaAhead(-behind)
+            : l.khatmaOnTrack;
     final statusColor = behind > 0 ? Colors.orange.shade800 : _teal;
 
     return ListView(
@@ -265,15 +264,15 @@ class _KhatmaViewState extends State<KhatmaView> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("ختمة في ${k.days} يوم",
+                    Text(l.khatmaInDays(k.days),
                         style: const TextStyle(
                             color: Colors.white,
                             fontSize: 20,
                             fontWeight: FontWeight.bold)),
                     const SizedBox(height: 8),
-                    _whiteLine("اليوم ${k.dayNumber(now)} من ${k.days}"),
-                    _whiteLine("${k.pagesDone} من $totalPages صفحة"),
-                    _whiteLine("متبقي ${k.daysLeft(now)} يوم"),
+                    _whiteLine(l.khatmaDayOf(k.dayNumber(now), k.days)),
+                    _whiteLine(l.khatmaPagesOf(k.pagesDone, totalPages)),
+                    _whiteLine(l.khatmaDaysLeft(k.daysLeft(now))),
                   ],
                 ),
               ),
@@ -308,14 +307,14 @@ class _KhatmaViewState extends State<KhatmaView> {
                 children: [
                   const Icon(Icons.today_rounded, color: _teal),
                   const SizedBox(width: 8),
-                  Text(k.doneToday(now) ? "الورد التالي" : "ورد اليوم",
+                  Text(k.doneToday(now) ? l.khatmaNextWird : l.khatmaTodayWird,
                       style: const TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
                           color: _teal)),
                   const Spacer(),
                   Text(
-                    "صفحة ${k.wirdStart} - ${k.wirdEnd}",
+                    l.khatmaPageRange(k.wirdStart, k.wirdEnd),
                     style: TextStyle(color: Colors.grey.shade600),
                   ),
                 ],
@@ -323,18 +322,18 @@ class _KhatmaViewState extends State<KhatmaView> {
               if (k.doneToday(now))
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
-                  child: Text("أنهيت ورد اليوم، بارك الله فيك",
+                  child: Text(l.khatmaDoneToday,
                       style: TextStyle(color: Colors.green.shade700)),
                 ),
               const SizedBox(height: 16),
-              _edge("من", _from),
+              _edge(l.khatmaFrom, _from),
               const SizedBox(height: 8),
-              _edge("إلى", _to),
+              _edge(l.khatmaTo, _to),
               const SizedBox(height: 20),
               ElevatedButton.icon(
                 onPressed: _openWird,
                 icon: const Icon(Icons.menu_book_rounded),
-                label: const Text("ابدأ القراءة"),
+                label: Text(l.khatmaStartReading),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _teal,
                   foregroundColor: Colors.white,
@@ -348,7 +347,7 @@ class _KhatmaViewState extends State<KhatmaView> {
               OutlinedButton.icon(
                 onPressed: _completeWird,
                 icon: const Icon(Icons.check_circle_rounded),
-                label: const Text("أتممت ورد اليوم"),
+                label: Text(l.khatmaCompleteWird),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: _teal,
                   minimumSize: const Size(0, 52),
@@ -365,8 +364,10 @@ class _KhatmaViewState extends State<KhatmaView> {
           leading: const Icon(Icons.notifications_active_rounded,
               color: _teal),
           title: Text(k.reminderHour == null
-              ? "بدون تذكير يومي"
-              : "تذكير يومي الساعة ${TimeOfDay(hour: k.reminderHour!, minute: k.reminderMinute ?? 0).format(context)}"),
+              ? l.khatmaNoReminder
+              : l.khatmaReminderAt(TimeOfDay(
+                      hour: k.reminderHour!, minute: k.reminderMinute ?? 0)
+                  .format(context))),
           trailing: const Icon(Icons.edit_rounded, size: 18),
           onTap: _editReminder,
         ),
@@ -374,10 +375,17 @@ class _KhatmaViewState extends State<KhatmaView> {
           ListTile(
             leading: const Icon(Icons.emoji_events_rounded,
                 color: Color(0xFFFFB300)),
-            title: Text("ختمات مكتملة: $_completed"),
+            title: Text(l.khatmaCompletedCount(_completed)),
           ),
       ],
     );
+  }
+
+  String _suraName(Verse v) {
+    for (final s in _suras) {
+      if (s.number == v.sura) return suraTitle(s);
+    }
+    return v.suraName ?? '';
   }
 
   Widget _whiteLine(String t) => Padding(
@@ -388,13 +396,17 @@ class _KhatmaViewState extends State<KhatmaView> {
   Widget _edge(String label, Verse? v) {
     return Row(
       children: [
-        SizedBox(
-          width: 36,
+        // min width keeps the Arabic layout; longer labels (Sampai) grow
+        Container(
+          constraints: const BoxConstraints(minWidth: 36),
+          padding: const EdgeInsetsDirectional.only(end: 6),
           child: Text(label, style: TextStyle(color: Colors.grey.shade500)),
         ),
         Expanded(
           child: Text(
-            v == null ? "..." : "${v.suraName ?? ''} • آية ${v.ayaNumber}",
+            v == null
+                ? "..."
+                : context.l10n.khatmaEdgeAyah(_suraName(v), v.ayaNumber ?? 0),
             style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
           ),
         ),
@@ -421,26 +433,27 @@ class _SetupState extends State<_Setup> {
   @override
   Widget build(BuildContext context) {
     final pages = (totalPages / _days).ceil();
+    final l = context.l10n;
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
         Icon(Icons.auto_stories_rounded, size: 72, color: Colors.teal.shade200),
         const SizedBox(height: 12),
-        const Text(
-          "ابدأ ختمة جديدة",
+        Text(
+          l.khatmaStartNew,
           textAlign: TextAlign.center,
-          style: TextStyle(
+          style: const TextStyle(
               fontSize: 24, fontWeight: FontWeight.bold, color: _teal),
         ),
         const SizedBox(height: 6),
         Text(
-          "اختر المدة، وسنقسم لك المصحف وردًا يوميًا",
+          l.khatmaSetupHint,
           textAlign: TextAlign.center,
           style: TextStyle(color: Colors.grey.shade600),
         ),
         if (widget.completed > 0) ...[
           const SizedBox(height: 8),
-          Text("أتممت ${widget.completed} ختمة من قبل",
+          Text(l.khatmaCompletedBefore(widget.completed),
               textAlign: TextAlign.center,
               style: const TextStyle(color: Color(0xFFFFA000))),
         ],
@@ -452,7 +465,7 @@ class _SetupState extends State<_Setup> {
           children: [
             for (final d in _presets)
               ChoiceChip(
-                label: Text("$d يوم"),
+                label: Text(l.khatmaDays(d)),
                 selected: _days == d,
                 onSelected: (_) => setState(() => _days = d),
               ),
@@ -464,12 +477,12 @@ class _SetupState extends State<_Setup> {
           min: 3,
           max: 365,
           divisions: 362,
-          label: "$_days يوم",
+          label: l.khatmaDays(_days),
           onChanged: (v) => setState(() => _days = v.round()),
         ),
         Center(
           child: Text(
-            "$pages صفحة يوميًا تقريبًا",
+            l.khatmaPagesPerDay(pages),
             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
         ),
@@ -478,7 +491,7 @@ class _SetupState extends State<_Setup> {
           value: _reminder != null,
           onChanged: (on) => setState(() =>
               _reminder = on ? const TimeOfDay(hour: 20, minute: 0) : null),
-          title: const Text("تذكير يومي"),
+          title: Text(l.khatmaDailyReminder),
           subtitle: _reminder == null ? null : Text(_reminder!.format(context)),
           secondary: const Icon(Icons.alarm_rounded, color: _teal),
         ),
@@ -489,7 +502,7 @@ class _SetupState extends State<_Setup> {
                   context: context, initialTime: _reminder!);
               if (t != null) setState(() => _reminder = t);
             },
-            child: const Text("تغيير الوقت"),
+            child: Text(l.khatmaChangeTime),
           ),
         const SizedBox(height: 20),
         ElevatedButton(
@@ -507,8 +520,9 @@ class _SetupState extends State<_Setup> {
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           ),
-          child: const Text("ابدأ الختمة",
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+          child: Text(l.khatmaStart,
+              style:
+                  const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
         ),
       ],
     );
