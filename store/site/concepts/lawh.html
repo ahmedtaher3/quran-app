@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>طريق القرآن — اللوح</title>
+<!--
+THESIS: The wooden lawh of the kuttab, where children write an ayah, recite it to the sheikh and wash it: the app is that lawh in your pocket, and it listens. Refuses the dark-navy-and-gold "Islamic app" page.
+OWN-WORLD: drenched ochre wood (grain + noise), clay-washed board surface, black reed ink, green "recited" ticks, red correction ink; Aref Ruqaa hand display, Amiri Quran for ayat, Readex Pro body.
+STORY: watch a recitation get checked word by word, believe it hears you, download.
+FIRST VIEWPORT: a full lawh board with handle; ayah written on it, a "try recitation" control; headline and store buttons beside it (below on mobile).
+FORM: direction B of three (user asked to compare three).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Aref+Ruqaa:wght@700&family=Readex+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--wood:#C4843A;--wood-d:#9C6326;--clay:#EFE2C8;--ink:#1D130C;--ink-2:#4A2E18;--ok:#2E7A4B;--err:#B3301C}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:17px/1.7 "Readex Pro",system-ui,sans-serif;
+  background-color:var(--wood);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .6' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .2 0 0 0 0 .08 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg,#CC8C40,#B9772F)}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.bar .wrap{display:flex;align-items:center;gap:12px;height:66px}
+.bar img{width:38px;height:38px;border-radius:10px;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.bar b{font:700 24px "Aref Ruqaa",serif}
+.bar .get{margin-inline-start:auto;background:var(--ink);color:var(--clay);text-decoration:none;font-weight:600;padding:9px 18px;border-radius:999px;font-size:14px}
+.hero .wrap{display:grid;gap:34px;align-items:center;padding-top:20px;padding-bottom:64px}
+h1{font:700 clamp(40px,8.5vw,72px)/1.25 "Aref Ruqaa",serif;margin:0;text-wrap:balance}
+.lead{margin:14px 0 24px;font-size:19px;max-width:30em;color:var(--ink-2)}
+.stores{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:14px;font-weight:600;text-decoration:none;color:var(--ink);background:var(--clay);border:2px solid var(--ink);transition:transform .2s}
+.btn svg{width:22px;height:22px;fill:currentColor}
+.btn.primary{background:var(--ink);color:var(--clay)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.try:focus-visible,.bar .get:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+/* the lawh */
+.lawh{justify-self:center;position:relative;width:min(440px,92vw);padding:84px 26px 30px;border-radius:200px 200px 26px 26px;
+  background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(0,0,0,.08)),var(--wood-d);
+  box-shadow:0 26px 50px -20px rgba(0,0,0,.55),inset 0 0 0 3px rgba(0,0,0,.18)}
+.lawh::before{content:"";position:absolute;top:24px;left:50%;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:var(--wood);box-shadow:inset 0 3px 6px rgba(0,0,0,.45)}
+.slate{background:var(--clay);border-radius:120px 120px 16px 16px;padding:42px 22px 24px;text-align:center;
+  background-image:radial-gradient(rgba(120,80,30,.08) 1px,transparent 1px);background-size:6px 6px}
+.ayah{font:400 clamp(32px,7vw,42px)/2.1 "Amiri Quran",serif;margin:0;direction:rtl}
+.w{position:relative;padding:0 .08em;border-radius:6px;transition:color .3s,background .3s}
+.w.ok{color:var(--ok)}
+.w.ok::after{content:"✓";position:absolute;top:-.55em;left:50%;transform:translateX(-50%);font:700 16px "Readex Pro";color:var(--ok)}
+.w.err{color:var(--err);background:rgba(179,48,28,.1);text-decoration:underline wavy var(--err) 2px;text-underline-offset:10px}
+.status{min-height:1.7em;margin:6px 0 14px;font-size:15px;color:var(--ink-2)}
+.try{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;background:var(--ink);color:var(--clay);font:600 16px "Readex Pro";padding:12px 22px;border-radius:999px}
+.try .mic{width:12px;height:12px;border-radius:50%;background:#E8553E}
+.try.on .mic{animation:pulse 1s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,85,62,.6)}100%{box-shadow:0 0 0 12px rgba(232,85,62,0)}}
+.demo{display:block;margin-top:10px;font-size:13px;color:var(--ink-2);opacity:.8}
+/* slates row */
+.row{padding:24px 0 56px}
+.row h2{font:700 clamp(30px,5.5vw,46px)/1.3 "Aref Ruqaa",serif;margin:0 0 22px;text-align:center}
+.slates{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 18px}
+.s{flex:0 0 min(78vw,300px);scroll-snap-align:center;background:var(--clay);border-radius:110px 110px 18px 18px;padding:38px 20px 0;text-align:center;display:flex;flex-direction:column;box-shadow:0 18px 30px -18px rgba(0,0,0,.5);border:10px solid var(--wood-d)}
+.s h3{font:700 26px/1.3 "Aref Ruqaa",serif;margin:0}
+.s p{margin:6px 0 16px;color:var(--ink-2);font-size:15px}
+.s .shot{margin-top:auto;align-self:center;width:180px;border:7px solid #16120e;border-bottom:0;border-radius:24px 24px 0 0;overflow:hidden;aspect-ratio:1080/1300}
+.s .shot img{width:100%;display:block}
+.ink{background:var(--ink);color:var(--clay);text-align:center;padding:52px 20px}
+.ink b{display:block;font:700 clamp(30px,5.5vw,44px)/1.3 "Aref Ruqaa",serif}
+footer{text-align:center;padding:24px 20px 40px;font-size:14px;background:var(--ink);color:var(--clay)}
+footer a{font-weight:600}
+@media (min-width:880px){.hero .wrap{grid-template-columns:1fr 1fr;padding-top:36px}.slates{justify-content:center;flex-wrap:wrap;overflow:visible}}
+@media (prefers-reduced-motion:reduce){.try.on .mic{animation:none}.w{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <img src="../img/icon.png" alt="" width="38" height="38"><b>طريق القرآن</b>
+  <a class="get" href="#stores">حمّل مجانًا</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>لوحك في جيبك…<br>ويسمعك وأنت تُسمِّع</h1>
+    <p class="lead">اقرأ على التطبيق كما تقرأ على شيخك: يتابعك كلمة بكلمة وينبّهك عند الخطأ. ومعه معاني الكلمات، وخطة الختمة، ومواقيت الصلاة. مجاني وبدون إعلانات.</p>
+    <div class="stores" id="stores">
+      <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.tarik.al.quran&hl=ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Zm11.6 11.6 2.4 2.4-11 6.3 8.6-8.7Zm3.9-3.9 2.8 1.6c.8.5.8 1.3 0 1.8l-2.8 1.6-2.6-2.5 2.6-2.5ZM6.6 1.9l11 6.3-2.4 2.4-8.6-8.7Z"/></svg>Google Play</a>
+      <a class="btn" id="ios" href="https://apps.apple.com/app/id6826605781"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1ZM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5Z"/></svg>App Store</a>
+    </div>
+  </div>
+  <div class="lawh">
+    <div class="slate">
+      <p class="ayah" id="ayah"><span class="w">ٱلْحَمْدُ</span> <span class="w">لِلَّهِ</span> <span class="w">رَبِّ</span> <span class="w">ٱلْعَٰلَمِينَ</span></p>
+      <p class="status" id="status" aria-live="polite">اضغط وشاهد كيف يتابعك التطبيق</p>
+      <button class="try" id="try" type="button"><span class="mic" aria-hidden="true"></span>جرّب التسميع</button>
+      <small class="demo">عرض توضيحي لما يحدث داخل التطبيق</small>
+    </div>
+  </div>
+</div></section>
+
+<section class="row"><div class="wrap">
+  <h2>كل ما يحتاجه حافظ القرآن</h2>
+  <div class="slates">
+    <div class="s"><h3>التسميع بالصوت</h3><p>يتابعك كلمة بكلمة وينبّهك عند الخطأ.</p><div class="shot"><img src="../img/recite.jpg" alt="" loading="lazy" width="520" height="1160"></div></div>
+    <div class="s"><h3>معنى كل كلمة</h3><p>اضغط على الكلمة لتسمعها وتعرف معناها.</p><div class="shot"><img src="../img/word.jpg" alt="" loading="lazy" width="520" height="1160"></div></div>
+    <div class="s"><h3>الحفظ والمراجعة</h3><p>تكرار متباعد واختبارات قصيرة.</p><div class="shot"><img src="../img/home.jpg" alt="" loading="lazy" width="520" height="1160"></div></div>
+    <div class="s"><h3>خطة الختمة</h3><p>قسّم المصحف على أيامك مع تذكير.</p><div class="shot"><img src="../img/reading.jpg" alt="" loading="lazy" width="520" height="1160"></div></div>
+    <div class="s"><h3>مواقيت الصلاة</h3><p>تنبيه قبل كل صلاة وويدجت.</p><div class="shot"><img src="../img/prayer.jpg" alt="" loading="lazy" width="520" height="1160"></div></div>
+    <div class="s"><h3>القبلة والهجري</h3><p>بوصلة القبلة والتقويم الهجري.</p><div class="shot"><img src="../img/qibla.jpg" alt="" loading="lazy" width="520" height="1160"></div></div>
+  </div>
+</div></section>
+
+<section class="ink"><b>لا حساب · لا إعلانات · لا تتبّع</b>بياناتك تبقى على جهازك.</section>
+<footer><a href="https://ahmedtaher3.github.io/tarik-al-quran-privacy/">سياسة الخصوصية</a></footer>
+<script>
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent), a=document.getElementById(ios?"ios":"play");
+a.classList.add("primary"); a.parentNode.prepend(a);
+
+// Demo of the recitation check: each word is "heard"; the third is flagged once, then corrected.
+const words=[...document.querySelectorAll("#ayah .w")], st=document.getElementById("status"), btn=document.getElementById("try");
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let running=false;
+btn.onclick=async()=>{
+  if(running)return; running=true; btn.classList.add("on");
+  words.forEach(w=>w.className="w");
+  st.textContent="يستمع إليك…";
+  for(let i=0;i<words.length;i++){
+    await wait(800);
+    if(i===2){ words[i].classList.add("err"); st.textContent="تنبيه: راجع هذه الكلمة"; await wait(1400); words[i].classList.remove("err"); st.textContent="أعدتها صحيحة"; await wait(600); }
+    words[i].classList.add("ok");
+  }
+  st.textContent="أحسنت! سمّعت الآية كاملة";
+  btn.classList.remove("on"); running=false;
+};
+</script>
+</body>
+</html>
