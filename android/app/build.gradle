@@ -5,6 +5,11 @@ plugins {
     id "dev.flutter.flutter-gradle-plugin"
 }
 
+// Upload key for Play: android/key.properties (git-ignored), see storeFile/keyAlias.
+def keyProps = new Properties()
+def keyPropsFile = rootProject.file("key.properties")
+if (keyPropsFile.exists()) keyPropsFile.withInputStream { keyProps.load(it) }
+
 android {
     namespace = "com.tarik.al.quran"
     compileSdk = flutter.compileSdkVersion
@@ -31,11 +36,21 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (keyPropsFile.exists()) {
+            upload {
+                storeFile = file(keyProps["storeFile"])
+                storePassword = keyProps["storePassword"]
+                keyAlias = keyProps["keyAlias"]
+                keyPassword = keyProps["keyPassword"]
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.debug
+            // no key.properties (e.g. a fresh clone): fall back to debug keys
+            signingConfig = keyPropsFile.exists() ? signingConfigs.upload : signingConfigs.debug
         }
     }
 }

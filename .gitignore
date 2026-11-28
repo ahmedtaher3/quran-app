@@ -46,3 +46,7 @@ app.*.map.json
 
 # OpenAI key for cloud speech recognition (see secrets.example.json)
 secrets.json
+
+# Android upload key for Play Store
+android/key.properties
+*.jks
