@@ -1,4 +1,4 @@
-# What's new — 2.1.0 (build 3)
+# What's new — 2.2.0 (build 7)
 
 Play limit: 500 characters per language. App Store: 4000.
 
