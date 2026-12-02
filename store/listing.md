@@ -50,7 +50,7 @@ Price: Free, no ads, no in-app purchases
 • التاريخ الهجري والميلادي، والمناسبات الإسلامية
 
 🔒 خصوصيتك
-لا حساب، لا إعلانات، لا تتبّع. موقعك وبياناتك تبقى على جهازك.
+لا حساب، ولا إعلانات داخل التطبيق. موقعك وبياناتك الشخصية تبقى على جهازك.
 
 **Keywords (App Store, ≤100):**
 قرآن,مصحف,تسميع,حفظ,تفسير,تلاوة,قبلة,مواقيت,صلاة,هجري,ختمة,quran
@@ -100,7 +100,7 @@ Path to Quran is your daily companion with the Book of Allah: read, listen, memo
 • Hijri and Gregorian dates with Islamic occasions
 
 🔒 Your privacy
-No account, no ads, no tracking. Your location and data stay on your device.
+No account, no in-app ads. Your location and personal data stay on your device.
 
 **Keywords:** quran,mushaf,hifz,memorize,tafsir,recitation,qibla,prayer times,hijri,khatma,islam
 
@@ -149,7 +149,7 @@ Jalan Al-Qur'an adalah teman harianmu bersama Kitabullah: baca, dengarkan, hafal
 • Tanggal Hijriah dan Masehi beserta hari besar Islam
 
 🔒 Privasimu
-Tanpa akun, tanpa iklan, tanpa pelacakan. Lokasi dan datamu tetap di perangkatmu.
+Tanpa akun, tanpa iklan di dalam aplikasi. Lokasi dan data pribadimu tetap di perangkatmu.
 
 **Keywords:** quran,al quran,mushaf,hafalan,tahfidz,terjemahan,tafsir,jadwal salat,kiblat,hijriah,khatam
 
@@ -198,7 +198,7 @@ Jalan Al-Quran ialah teman harian anda bersama Kitab Allah: baca, dengar, hafaz 
 • Tarikh Hijrah dan Masihi berserta hari kebesaran Islam
 
 🔒 Privasi anda
-Tiada akaun, tiada iklan, tiada penjejakan. Lokasi dan data anda kekal dalam peranti anda.
+Tiada akaun, tiada iklan dalam aplikasi. Lokasi dan data peribadi anda kekal dalam peranti anda.
 
 **Keywords:** quran,al quran,mushaf,hafazan,tahfiz,terjemahan,tafsir,waktu solat,kiblat,hijrah,khatam
 

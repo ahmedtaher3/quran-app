@@ -3,4 +3,7 @@
     <string name="app_name">Path to Quran</string>
     <string name="prayer_widget_desc">Prayer times with a countdown to the next prayer</string>
     <string name="prayer_widget_empty">Open the app to set your location</string>
+    <!-- Meta app "Path to Quran": install attribution for app ads only -->
+    <string name="facebook_app_id" translatable="false">1508835267791842</string>
+    <string name="facebook_client_token" translatable="false">e95c1199153be42ba61c8963bb4af01a</string>
 </resources>
