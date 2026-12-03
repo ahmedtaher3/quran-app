@@ -42,7 +42,7 @@ Price: Free, no ads, no in-app purchases
 
 🕌 الصلاة
 • مواقيت الصلاة حسب موقعك مع عدّ تنازلي للصلاة القادمة
-• تنبيه قبل الصلاة بخمس دقائق وعند دخول وقتها
+• تذكير قبل الصلاة بالمدة التي تختارها، والأذان عند دخول وقتها بالصوت الذي تختاره
 • اتجاه القبلة بالبوصلة
 • ويدجت على الشاشة الرئيسية بمواقيت الصلاة
 
@@ -57,7 +57,7 @@ Price: Free, no ads, no in-app purchases
 
 ## English (en-US)
 
-**App name (≤30):** Path to Quran: Hifz & Prayer
+**App name (≤30):** طريق القرآن - Path to Quran
 
 **Short description:**
 Quran with word meanings, voice recitation check, hifz, prayer times & Qibla
@@ -92,7 +92,7 @@ Path to Quran is your daily companion with the Book of Allah: read, listen, memo
 
 🕌 Prayer
 • Prayer times for your location with a countdown to the next prayer
-• Alerts 5 minutes before each prayer and at prayer time
+• A reminder before each prayer at the time you choose, and the adhan at prayer time in the voice you pick
 • Qibla compass
 • Home-screen prayer times widget
 
@@ -106,7 +106,7 @@ No account, no in-app ads. Your location and personal data stay on your device.
 
 ## Indonesian (id)
 
-**App name (≤30):** Jalan Al-Qur'an - Hafalan
+**App name (≤30):** طريق القرآن - Path to Quran
 
 **Short description (Play, ≤80):**
 Mushaf dengan arti per kata, setoran hafalan, jadwal salat, dan arah kiblat
@@ -141,7 +141,7 @@ Jalan Al-Qur'an adalah teman harianmu bersama Kitabullah: baca, dengarkan, hafal
 
 🕌 Salat
 • Jadwal salat sesuai lokasimu dengan hitung mundur ke salat berikutnya
-• Pengingat 5 menit sebelum salat dan saat waktunya tiba
+• Pengingat sebelum salat sesuai waktu pilihanmu, dan azan saat waktunya tiba dengan suara pilihanmu
 • Kompas arah kiblat
 • Widget jadwal salat di layar utama
 
@@ -155,7 +155,7 @@ Tanpa akun, tanpa iklan di dalam aplikasi. Lokasi dan data pribadimu tetap di pe
 
 ## Malay (ms)
 
-**App name (≤30):** Jalan Al-Quran - Hafazan
+**App name (≤30):** طريق القرآن - Path to Quran
 
 **Short description (Play, ≤80):**
 Mushaf dengan makna perkataan, semakan hafazan, waktu solat dan arah kiblat
@@ -190,7 +190,7 @@ Jalan Al-Quran ialah teman harian anda bersama Kitab Allah: baca, dengar, hafaz 
 
 🕌 Solat
 • Waktu solat mengikut lokasi anda dengan kiraan detik ke solat seterusnya
-• Peringatan 5 minit sebelum solat dan apabila masuk waktu
+• Peringatan sebelum solat mengikut masa pilihan anda, dan azan apabila masuk waktu dengan suara pilihan anda
 • Kompas arah kiblat
 • Widget waktu solat di skrin utama
 
