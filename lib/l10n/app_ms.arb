@@ -436,5 +436,8 @@
   "updateAvailableTitle": "Kemas kini baharu tersedia",
   "updateAvailableBody": "Kemas kini untuk mendapatkan ciri dan pembaikan terkini.",
   "updateNow": "Kemas kini sekarang",
-  "updateLater": "Nanti"
+  "updateLater": "Nanti",
+  "audioPlayFailed": "Tidak dapat memainkan bacaan. Semak sambungan internet atau muat turun surah.",
+  "audioClipFailed": "Tidak dapat memainkan audio perkataan. Semak sambungan internet.",
+  "homeLastReadAyahPage": "Ayat {n} • Halaman {page}"
 }

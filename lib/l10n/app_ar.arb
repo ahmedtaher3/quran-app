@@ -1015,5 +1015,18 @@
   "updateAvailableTitle": "تحديث جديد متاح",
   "updateAvailableBody": "حدّث التطبيق للحصول على أحدث المزايا والإصلاحات.",
   "updateNow": "حدّث الآن",
-  "updateLater": "لاحقًا"
+  "updateLater": "لاحقًا",
+  "audioPlayFailed": "تعذّر تشغيل التلاوة. تأكد من الاتصال بالإنترنت أو حمّل السورة.",
+  "audioClipFailed": "تعذّر تشغيل صوت الكلمة. تأكد من الاتصال بالإنترنت.",
+  "homeLastReadAyahPage": "الآية {n} • صفحة {page}",
+  "@homeLastReadAyahPage": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "page": {
+        "type": "int"
+      }
+    }
+  }
 }

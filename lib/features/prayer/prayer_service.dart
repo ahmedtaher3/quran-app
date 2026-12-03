@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:untitled/core/notifications.dart';
 import 'package:untitled/features/prayer/prayer_widget.dart';
 import 'package:untitled/l10n/l10n.dart';
+import 'package:untitled/features/prayer/adhan_scheduler.dart';
 
 // getters: names follow the UI language (also used by notifications)
 Map<Prayer, String> get prayerNames => {
@@ -44,13 +45,47 @@ class PrayerSettings {
       PrayerTimes(coords, DateComponents.from(day), params);
 }
 
+/// The five obligatory prayers, in order. Sunrise is shown for reference
+/// but is never "the next prayer" and never gets an adhan.
+const fivePrayers = [
+  Prayer.fajr,
+  Prayer.dhuhr,
+  Prayer.asr,
+  Prayer.maghrib,
+  Prayer.isha,
+];
+
 /// Next prayer from [now]; after isha it rolls to tomorrow's fajr.
+/// Between fajr and sunrise this is dhuhr, not sunrise.
 (Prayer, DateTime) nextPrayer(PrayerSettings s, DateTime now) {
   final today = s.timesFor(now);
-  final p = today.nextPrayerByDateTime(now);
-  if (p != Prayer.none) return (p, today.timeForPrayer(p)!);
+  for (final p in fivePrayers) {
+    final at = today.timeForPrayer(p)!;
+    if (at.isAfter(now)) return (p, at);
+  }
   final tomorrow = s.timesFor(DateTime(now.year, now.month, now.day + 1));
   return (Prayer.fajr, tomorrow.fajr);
+}
+
+/// Latest prayer whose time has come; before fajr it is yesterday's isha.
+(Prayer, DateTime) previousPrayer(PrayerSettings s, DateTime now) {
+  final today = s.timesFor(now);
+  for (final p in fivePrayers.reversed) {
+    final at = today.timeForPrayer(p)!;
+    if (!at.isAfter(now)) return (p, at);
+  }
+  final yesterday = s.timesFor(DateTime(now.year, now.month, now.day - 1));
+  return (Prayer.isha, yesterday.isha);
+}
+
+/// Share of the time between the previous and the next prayer already
+/// gone, 0..1.
+double prayerProgress(PrayerSettings s, DateTime now) {
+  final (_, from) = previousPrayer(s, now);
+  final (_, to) = nextPrayer(s, now);
+  final total = to.difference(from).inSeconds;
+  if (total <= 0) return 0;
+  return (now.difference(from).inSeconds / total).clamp(0.0, 1.0);
 }
 
 class PrayerStore {
@@ -129,46 +164,7 @@ class PrayerStore {
     return (pos, null);
   }
 
-  static const _baseId = 200; // 200..249: 10 slots per day
-  // ponytail: 5 days x 10 = 50 pending; iOS caps an app at 64 (daily ayah
-  // takes 7). Re-planned on every launch, so they only lapse if the app
-  // stays closed for 5 days.
-  static const _days = 5;
-
-  /// Plans, for each of the 5 prayers (no sunrise), a heads-up 5 minutes
-  /// before and an alert at the time itself.
-  static Future<void> scheduleAdhan(PrayerSettings s) async {
-    for (var i = 0; i < _days * 10; i++) {
-      await Notifications.cancel(_baseId + i);
-    }
-    if (!s.notify) return;
-    final now = DateTime.now(), names = prayerNames;
-    for (var d = 0; d < _days; d++) {
-      final t = s.timesFor(DateTime(now.year, now.month, now.day + d));
-      final list = [
-        Prayer.fajr,
-        Prayer.dhuhr,
-        Prayer.asr,
-        Prayer.maghrib,
-        Prayer.isha
-      ];
-      for (var i = 0; i < list.length; i++) {
-        final p = list[i], at = t.timeForPrayer(p)!;
-        await Notifications.scheduleAt(
-          id: _baseId + d * 10 + i,
-          at: at.subtract(const Duration(minutes: 5)),
-          title: l10n.prayerSoonTitle(names[p]!),
-          body: l10n.prayerSoonBody,
-          prayer: true,
-        );
-        await Notifications.scheduleAt(
-          id: _baseId + d * 10 + 5 + i,
-          at: at,
-          title: l10n.prayerNowTitle(names[p]!),
-          body: l10n.prayerNowBody,
-          prayer: true,
-        );
-      }
-    }
-  }
+  /// Plans the adhan window for [s]; see [AdhanScheduler].
+  static Future<void> scheduleAdhan(PrayerSettings s) =>
+      AdhanScheduler.scheduleFor(s);
 }

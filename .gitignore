@@ -50,3 +50,8 @@ secrets.json
 # Android upload key for Play Store
 android/key.properties
 *.jks
+# FVM Version Cache
+.fvm/
+
+# Kotlin 2.x compiler session data
+/android/.kotlin/

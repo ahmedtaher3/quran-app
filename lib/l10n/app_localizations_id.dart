@@ -1507,4 +1507,17 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get updateLater => 'Nanti';
+
+  @override
+  String get audioPlayFailed =>
+      'Tidak dapat memutar tilawah. Periksa koneksi internet atau unduh suratnya.';
+
+  @override
+  String get audioClipFailed =>
+      'Tidak dapat memutar audio kata. Periksa koneksi internet.';
+
+  @override
+  String homeLastReadAyahPage(int n, int page) {
+    return 'Ayat $n • Halaman $page';
+  }
 }

@@ -1493,4 +1493,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get updateLater => 'لاحقًا';
+
+  @override
+  String get audioPlayFailed =>
+      'تعذّر تشغيل التلاوة. تأكد من الاتصال بالإنترنت أو حمّل السورة.';
+
+  @override
+  String get audioClipFailed =>
+      'تعذّر تشغيل صوت الكلمة. تأكد من الاتصال بالإنترنت.';
+
+  @override
+  String homeLastReadAyahPage(int n, int page) {
+    return 'الآية $n • صفحة $page';
+  }
 }

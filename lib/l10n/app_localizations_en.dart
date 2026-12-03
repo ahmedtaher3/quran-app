@@ -1596,4 +1596,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateLater => 'Later';
+
+  @override
+  String get audioPlayFailed =>
+      'Couldn\'t play the recitation. Check your internet connection or download the sura.';
+
+  @override
+  String get audioClipFailed =>
+      'Couldn\'t play the word audio. Check your internet connection.';
+
+  @override
+  String homeLastReadAyahPage(int n, int page) {
+    return 'Ayah $n • Page $page';
+  }
 }

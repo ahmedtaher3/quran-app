@@ -2723,6 +2723,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لاحقًا'**
   String get updateLater;
+
+  /// No description provided for @audioPlayFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تشغيل التلاوة. تأكد من الاتصال بالإنترنت أو حمّل السورة.'**
+  String get audioPlayFailed;
+
+  /// No description provided for @audioClipFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تشغيل صوت الكلمة. تأكد من الاتصال بالإنترنت.'**
+  String get audioClipFailed;
+
+  /// No description provided for @homeLastReadAyahPage.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآية {n} • صفحة {page}'**
+  String homeLastReadAyahPage(int n, int page);
 }
 
 class _AppLocalizationsDelegate

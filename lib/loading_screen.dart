@@ -6,6 +6,7 @@ import 'package:untitled/features/Koran/data/model/ayah.dart';
 import 'package:untitled/features/Koran/presentation/view/sura_view.dart';
 import 'package:untitled/features/audio/quran_player.dart';
 import 'package:untitled/l10n/l10n.dart';
+import 'package:untitled/features/prayer/prayer_launch.dart';
 
 class LoadingScreen extends StatefulWidget {
   const LoadingScreen({super.key});
@@ -71,6 +72,7 @@ class _LoadingScreenState extends State<LoadingScreen>
         transitionDuration: Duration(milliseconds: 1000),
       ),
     );
+    PrayerLaunch.homeReady(); // opens the prayer screen if a tap is waiting
   }
 
   @override

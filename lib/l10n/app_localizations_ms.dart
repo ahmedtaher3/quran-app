@@ -1510,4 +1510,17 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get updateLater => 'Nanti';
+
+  @override
+  String get audioPlayFailed =>
+      'Tidak dapat memainkan bacaan. Semak sambungan internet atau muat turun surah.';
+
+  @override
+  String get audioClipFailed =>
+      'Tidak dapat memainkan audio perkataan. Semak sambungan internet.';
+
+  @override
+  String homeLastReadAyahPage(int n, int page) {
+    return 'Ayat $n • Halaman $page';
+  }
 }

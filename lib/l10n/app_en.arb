@@ -436,5 +436,8 @@
   "updateAvailableTitle": "A new update is available",
   "updateAvailableBody": "Update to get the latest features and fixes.",
   "updateNow": "Update now",
-  "updateLater": "Later"
+  "updateLater": "Later",
+  "audioPlayFailed": "Couldn't play the recitation. Check your internet connection or download the sura.",
+  "audioClipFailed": "Couldn't play the word audio. Check your internet connection.",
+  "homeLastReadAyahPage": "Ayah {n} • Page {page}"
 }

@@ -436,5 +436,8 @@
   "updateAvailableTitle": "Pembaruan baru tersedia",
   "updateAvailableBody": "Perbarui untuk mendapatkan fitur dan perbaikan terbaru.",
   "updateNow": "Perbarui sekarang",
-  "updateLater": "Nanti"
+  "updateLater": "Nanti",
+  "audioPlayFailed": "Tidak dapat memutar tilawah. Periksa koneksi internet atau unduh suratnya.",
+  "audioClipFailed": "Tidak dapat memutar audio kata. Periksa koneksi internet.",
+  "homeLastReadAyahPage": "Ayat {n} • Halaman {page}"
 }
