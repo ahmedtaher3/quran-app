@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Jalan Al-Qur\'an</string>
+    <string name="app_name">طريق القرآن</string>
     <string name="prayer_widget_desc">Jadwal salat dan hitung mundur ke salat berikutnya</string>
     <string name="prayer_widget_empty">Buka aplikasi untuk mengatur lokasimu</string>
 </resources>

@@ -28,7 +28,9 @@ class AppSettings extends ChangeNotifier {
   String quranFont = 'Hafs';
   double quranSize = 26;
   bool flowReading = false; // mushaf-style continuous text vs ayah cards
-  String? language; // null = follow the device
+  /// Saved choice: null = never picked (Arabic), [followDevice] = device language.
+  String? language;
+  static const followDevice = 'device';
 
   static const languages = {
     'ar': 'العربية',
@@ -47,21 +49,25 @@ class AppSettings extends ChangeNotifier {
     return 'en';
   }
 
-  Locale get locale => Locale(language ?? deviceLanguage);
+  Locale get locale => Locale(switch (language) {
+        null => 'ar', // Arabic until the user picks another language
+        followDevice => deviceLanguage,
+        final c => c,
+      });
   bool get isArabic => locale.languageCode == 'ar';
   AppLocalizations get l10n => lookupAppLocalizations(locale);
 
   /// Device language changed while following the device.
   void localeChanged() {
-    if (language == null) notifyListeners();
+    if (language == followDevice) notifyListeners();
   }
 
-  /// [code] null = follow the device.
-  Future<void> setLanguage(String? code) async {
+  /// [code]: a language code or [followDevice].
+  Future<void> setLanguage(String code) async {
     language = code;
     notifyListeners();
     final p = await SharedPreferences.getInstance();
-    code == null ? await p.remove('language') : await p.setString('language', code);
+    await p.setString('language', code);
   }
 
   /// Font family id -> display name in the UI language.

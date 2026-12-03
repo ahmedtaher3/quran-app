@@ -43,12 +43,12 @@ class SettingsView extends StatelessWidget {
               runSpacing: 8,
               children: [
                 for (final (code, name) in [
-                  (null, context.l10n.settingsLanguageDevice),
+                  (AppSettings.followDevice, context.l10n.settingsLanguageDevice),
                   ...AppSettings.languages.entries.map((e) => (e.key, e.value)),
                 ])
                   ChoiceChip(
                     label: Text(name),
-                    selected: s.language == code,
+                    selected: (s.language ?? 'ar') == code,
                     onSelected: (_) => s.setLanguage(code),
                   ),
               ],
