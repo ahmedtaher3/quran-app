@@ -434,7 +434,7 @@ class QuranPlayer {
       if (_starting != null || _queue.isEmpty) return;
       final q = _queue, name = _suraName, at = current;
       final i = at == null ? 0 : q.indexOf(at);
-      _fail("تعذّر تحميل الآية. تأكد من الاتصال بالإنترنت أو حمّل السورة.",
+      _fail(l10n.audioAyahLoadFailed,
           () => play(q, start: i < 0 ? 0 : i, suraName: name));
     });
     currentVerse.listen((v) {

@@ -182,7 +182,7 @@ class VerseCard extends StatelessWidget {
                         // the ayah text already starts with ۞ / carries ۩;
                         // the chip adds what the mushaf margin says
                         _Mark(quarterLabel(verse.hizbQuarter)),
-                      if (verse.sajda != 0) const _Mark("موضع سجدة"),
+                      if (verse.sajda != 0) _Mark(context.l10n.readerSajdaMark),
                     ],
                   ),
                 ],

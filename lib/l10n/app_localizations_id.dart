@@ -1520,4 +1520,588 @@ class AppLocalizationsId extends AppLocalizations {
   String homeLastReadAyahPage(int n, int page) {
     return 'Ayat $n • Halaman $page';
   }
+
+  @override
+  String get prayerSettingsTitle => 'Pengaturan salat';
+
+  @override
+  String get prayerAlertsSection => 'Pemberitahuan';
+
+  @override
+  String get prayerAlertOnTime => 'Beri tahu saat masuk waktu salat';
+
+  @override
+  String get prayerAlertOnTimeHint =>
+      'Lima waktu salat; tanpa pemberitahuan saat matahari terbit';
+
+  @override
+  String get prayerTryAdhan => 'Coba azan';
+
+  @override
+  String get prayerTryAdhanHint =>
+      'Pemberitahuan uji akan muncul dalam beberapa detik';
+
+  @override
+  String get prayerTryAdhanSent =>
+      'Azan uji akan berbunyi dalam beberapa detik';
+
+  @override
+  String get prayerExactOn => 'Alarm tepat waktu aktif';
+
+  @override
+  String get prayerExactOnHint => 'Azan berbunyi tepat pada waktunya';
+
+  @override
+  String get prayerExactOff => 'Alarm tepat waktu tidak aktif';
+
+  @override
+  String get prayerExactOffHint =>
+      'Azan bisa terlambat. Ketuk untuk mengaktifkan';
+
+  @override
+  String get prayerPerPrayerSection => 'Pemberitahuan tiap salat';
+
+  @override
+  String get prayerCalcSection => 'Perhitungan';
+
+  @override
+  String get prayerAsrTime => 'Waktu Asar';
+
+  @override
+  String get prayerAsrHanafiHint => 'Hanafi (bayangan dua kali panjang benda)';
+
+  @override
+  String get prayerAsrStandardHint =>
+      'Jumhur (bayangan sama dengan panjang benda)';
+
+  @override
+  String get prayerAsrStandard => 'Jumhur';
+
+  @override
+  String get prayerAsrHanafi => 'Hanafi';
+
+  @override
+  String get prayerAsrStandardShort => 'Asar Jumhur';
+
+  @override
+  String get prayerAsrHanafiShort => 'Asar Hanafi';
+
+  @override
+  String get prayerHijriSection => 'Tanggal Hijriah';
+
+  @override
+  String get prayerHijriAdjustHint =>
+      'Sesuaikan satu atau dua hari mengikuti rukyatul hilal di negara Anda';
+
+  @override
+  String get prayerHijriMinusDay => 'Kurangi satu hari';
+
+  @override
+  String get prayerHijriPlusDay => 'Tambah satu hari';
+
+  @override
+  String get prayerHomeScreenSection => 'Layar utama';
+
+  @override
+  String get prayerAddWidget => 'Tambahkan widget waktu salat';
+
+  @override
+  String get prayerAddWidgetHint =>
+      'Salat berikutnya dan hitung mundur di layar utama';
+
+  @override
+  String get prayerLocationSection => 'Lokasi';
+
+  @override
+  String get prayerCurrentLocation => 'Lokasi Anda saat ini';
+
+  @override
+  String get prayerUpdateFromCurrent => 'Perbarui dari lokasi saya saat ini';
+
+  @override
+  String get prayerPickCity => 'Pilih kota secara manual';
+
+  @override
+  String get prayerMovedTitle => 'Sepertinya Anda berada di tempat lain';
+
+  @override
+  String get prayerMovedBody =>
+      'Perbarui lokasi agar waktu salat dan arah kiblat tepat di sini.';
+
+  @override
+  String get prayerMovedAction => 'Perbarui';
+
+  @override
+  String get prayerLateTitle => 'Azan bisa terlambat beberapa menit';
+
+  @override
+  String get prayerLateBody =>
+      'Izinkan “Alarm & pengingat” agar azan berbunyi tepat waktu.';
+
+  @override
+  String get prayerLateAction => 'Aktifkan';
+
+  @override
+  String get prayerHide => 'Sembunyikan';
+
+  @override
+  String prayerHeroSemantics(
+      String prayer, String time, int hours, int minutes) {
+    return 'Salat berikutnya $prayer pukul $time, $hours jam $minutes menit lagi';
+  }
+
+  @override
+  String get prayerTomorrow => 'Besok';
+
+  @override
+  String prayerSince(String prayer, String time) {
+    return 'Sejak $prayer $time';
+  }
+
+  @override
+  String prayerElapsed(int pct) {
+    return '$pct% waktu telah berlalu';
+  }
+
+  @override
+  String get prayerAdhanOn => 'Pemberitahuan azan aktif';
+
+  @override
+  String get prayerAdhanOff => 'Pemberitahuan azan mati';
+
+  @override
+  String get prayerRemaining => 'lagi';
+
+  @override
+  String get prayerSunriseNote => 'Sebagai info, bukan waktu salat';
+
+  @override
+  String get prayerUpcoming => 'Berikutnya';
+
+  @override
+  String prayerAlertTooltip(String prayer, String mode) {
+    return 'Pemberitahuan $prayer: $mode';
+  }
+
+  @override
+  String prayerAlertTitle(String prayer) {
+    return 'Pemberitahuan salat $prayer';
+  }
+
+  @override
+  String get prayerAlertAllOff =>
+      'Pemberitahuan salat dimatikan. Aktifkan di pengaturan agar pilihan ini berfungsi.';
+
+  @override
+  String get prayerAlertType => 'Jenis pemberitahuan';
+
+  @override
+  String get prayerAlertAdhan => 'Azan';
+
+  @override
+  String get prayerAlertNotify => 'Notifikasi';
+
+  @override
+  String get prayerAlertOff => 'Mati';
+
+  @override
+  String get prayerReminderBefore => 'Pengingat sebelum salat';
+
+  @override
+  String get prayerReminderNone => 'Tidak ada';
+
+  @override
+  String prayerMinutesShort(int n) {
+    return '$n mnt';
+  }
+
+  @override
+  String get prayerReminderOnly =>
+      'Anda hanya akan menerima pengingat, tanpa pemberitahuan saat waktu tiba.';
+
+  @override
+  String prayerAlertSummaryReminder(String mode, int n) {
+    return '$mode · pengingat $n mnt sebelumnya';
+  }
+
+  @override
+  String prayerReminderTitle(int n, String prayer) {
+    return '$n menit lagi: salat $prayer';
+  }
+
+  @override
+  String get prayerIntroTitle => 'Waktu akurat untuk lokasi Anda';
+
+  @override
+  String get prayerIntroBody =>
+      'Kami menggunakan perkiraan lokasi Anda untuk menghitung waktu salat dan arah kiblat. Lokasi tetap di perangkat Anda dan tidak dikirim ke mana pun.';
+
+  @override
+  String get prayerUseMyLocation => 'Gunakan lokasi saya';
+
+  @override
+  String get prayerSearchCity => 'Cari kota';
+
+  @override
+  String get prayerNoCity => 'Tidak ada kota dengan nama itu';
+
+  @override
+  String get adhanName => 'Azan';
+
+  @override
+  String get adhanFajr => 'Azan Subuh';
+
+  @override
+  String get adhanTestTitle => 'Azan uji';
+
+  @override
+  String get adhanTestBody =>
+      'Seperti inilah pemberitahuan masuk waktu salat akan muncul';
+
+  @override
+  String get notifAdhanChannelDesc =>
+      'Pemberitahuan saat masuk waktu setiap salat';
+
+  @override
+  String get notifStopAdhan => 'Hentikan azan';
+
+  @override
+  String get notifPrayerNotifyChannel => 'Waktu salat (notifikasi)';
+
+  @override
+  String get notifPrayerNotifyChannelDesc =>
+      'Notifikasi dengan nada biasa untuk salat yang diatur ke “Notifikasi”';
+
+  @override
+  String get notifReminderChannelDesc =>
+      'Pengingat beberapa menit sebelum waktu salat';
+
+  @override
+  String get adhanSoundTitle => 'Suara azan';
+
+  @override
+  String get adhanSoundAllPrayers => 'Semua salat';
+
+  @override
+  String get adhanSoundFajrHint =>
+      'Azan Subuh memuat “Ash-shalatu khairun minan naum”, jadi Anda bisa memilih suara khusus untuknya.';
+
+  @override
+  String get adhanSoundAllHint =>
+      'Suara azan yang berkumandang saat masuk waktu setiap salat.';
+
+  @override
+  String get adhanSoundOnPhone => 'Di ponsel Anda';
+
+  @override
+  String get adhanSoundSame => 'Sama dengan suara azan';
+
+  @override
+  String get adhanSoundDefaultTone => 'Nada notifikasi bawaan';
+
+  @override
+  String get adhanSoundDefaultToneHint => 'Nada ponsel seperti biasa';
+
+  @override
+  String get adhanSoundFile => 'File dari ponsel Anda';
+
+  @override
+  String get adhanSoundFileHint => 'Pilih file audio apa pun yang Anda punya';
+
+  @override
+  String get adhanSoundDownloadable => 'Suara yang diunduh sekali';
+
+  @override
+  String get adhanSoundCatalogTip =>
+      'Ketuk suara mana pun untuk mengunduhnya sekali dan menjadikannya suara azan, lalu berfungsi tanpa internet. Tombol putar memperdengarkan contoh terlebih dulu.';
+
+  @override
+  String get adhanSoundLoadingList => 'Memuat daftar suara…';
+
+  @override
+  String get adhanSoundListFailed => 'Gagal memuat daftar suara';
+
+  @override
+  String get adhanSoundListFailedHint =>
+      'Periksa koneksi internet lalu coba lagi';
+
+  @override
+  String get retryAction => 'Coba lagi';
+
+  @override
+  String get adhanSoundComingSoon => 'Suara muazin segera hadir';
+
+  @override
+  String get adhanSoundComingSoonHint =>
+      'Akan ditambahkan di sini tanpa memperbarui aplikasi';
+
+  @override
+  String get adhanSoundStopSample => 'Hentikan contoh';
+
+  @override
+  String get adhanSoundPlaySample => 'Putar contoh';
+
+  @override
+  String adhanSoundPlaySampleOf(String name) {
+    return 'Putar contoh $name';
+  }
+
+  @override
+  String get adhanSoundFajrVersion => 'Versi Subuh';
+
+  @override
+  String get adhanSoundSample => 'Contoh';
+
+  @override
+  String get adhanSoundLoading => 'Memuat…';
+
+  @override
+  String get adhanSoundDownloaded => 'Suara terunduh';
+
+  @override
+  String get adhanSoundFailed => 'Terjadi masalah, coba lagi';
+
+  @override
+  String get adhanSoundDenied =>
+      'Kami perlu izin penyimpanan agar ponsel dapat memutar suara';
+
+  @override
+  String get adhanSoundDownloadStopped =>
+      'Unduhan terhenti. Periksa koneksi lalu coba lagi';
+
+  @override
+  String get adhanSoundTooBig =>
+      'File lebih dari 20 MB, pilih file yang lebih kecil';
+
+  @override
+  String get adhanSoundPreviewFailed =>
+      'Gagal memutar contoh. Periksa koneksi lalu coba lagi';
+
+  @override
+  String adhanSoundSet(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'fajr': 'Kini menjadi suara azan Subuh',
+        'other': 'Kini menjadi suara azan',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adhanSoundDownloadedSet(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'fajr': 'Selesai diunduh dan kini menjadi suara azan Subuh',
+        'other': 'Selesai diunduh dan kini menjadi suara azan',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adhanSoundCopiedSet(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'fajr':
+            'File disalin ke dalam aplikasi dan kini menjadi suara azan Subuh',
+        'other': 'File disalin ke dalam aplikasi dan kini menjadi suara azan',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String qiblaAccuracy(String level) {
+    return 'Akurasi kompas: $level';
+  }
+
+  @override
+  String get qiblaAccHigh => 'tinggi';
+
+  @override
+  String get qiblaAccMedium => 'sedang';
+
+  @override
+  String get qiblaAccLow => 'rendah';
+
+  @override
+  String get qiblaAccUnknown => 'tidak diketahui';
+
+  @override
+  String get qiblaCalibrate => 'Kalibrasi';
+
+  @override
+  String get qiblaLowAccuracy =>
+      'Akurasi kompas rendah, arah mungkin tidak tepat.';
+
+  @override
+  String get qiblaCalibrateTitle => 'Kalibrasi kompas';
+
+  @override
+  String get qiblaCalibrateTip1 =>
+      'Gerakkan ponsel di udara membentuk angka 8, sebanyak 3 sampai 4 kali.';
+
+  @override
+  String get qiblaCalibrateTip2 =>
+      'Jauhkan dari benda logam, magnet, dan casing bermagnet.';
+
+  @override
+  String get qiblaCalibrateTip3 =>
+      'Pegang ponsel mendatar sejajar dengan tanah saat membaca arah.';
+
+  @override
+  String get qiblaNoSensor =>
+      'Perangkat ini tidak memiliki sensor kompas, jadi berikut cara lain untuk mengetahui arah.';
+
+  @override
+  String qiblaToward(String dir) {
+    return 'Ke arah $dir, dari utara sejati';
+  }
+
+  @override
+  String get qiblaBySun => 'Dengan matahari';
+
+  @override
+  String get qiblaRight => 'ke kanan';
+
+  @override
+  String get qiblaLeft => 'ke kiri';
+
+  @override
+  String qiblaSunTurn(String dir, int deg) {
+    return 'Menghadaplah ke matahari, lalu putar $dir sekitar $deg° untuk menghadap kiblat.';
+  }
+
+  @override
+  String get qiblaSunDown =>
+      'Matahari tidak terlihat sekarang. Gunakan arah dalam derajat atau mihrab masjid terdekat.';
+
+  @override
+  String get qiblaAroundYou => 'Di sekitar Anda';
+
+  @override
+  String get qiblaMihrab =>
+      'Mihrab masjid terdekat mana pun menunjuk ke kiblat.';
+
+  @override
+  String get qiblaReading => 'Membaca kompas…';
+
+  @override
+  String qiblaTurn(String dir, int deg) {
+    return 'Putar $dir $deg°';
+  }
+
+  @override
+  String get qiblaYourHeading => 'Arah Anda';
+
+  @override
+  String get qiblaDeclination => 'Deklinasi magnetik';
+
+  @override
+  String get qiblaFooter =>
+      'Kiblat dihitung dari utara sejati. Pegang ponsel mendatar dan jauhkan dari logam dan magnet.';
+
+  @override
+  String get qiblaDirN => 'utara';
+
+  @override
+  String get qiblaDirNE => 'timur laut';
+
+  @override
+  String get qiblaDirE => 'timur';
+
+  @override
+  String get qiblaDirSE => 'tenggara';
+
+  @override
+  String get qiblaDirS => 'selatan';
+
+  @override
+  String get qiblaDirSW => 'barat daya';
+
+  @override
+  String get qiblaDirW => 'barat';
+
+  @override
+  String get qiblaDirNW => 'barat laut';
+
+  @override
+  String readerJuzLabel(String n) {
+    return 'Juz $n';
+  }
+
+  @override
+  String readerHizbLabel(String n) {
+    return 'Hizb $n';
+  }
+
+  @override
+  String readerHizbQuarter(String n) {
+    return '¼ Hizb $n';
+  }
+
+  @override
+  String readerHizbHalf(String n) {
+    return '½ Hizb $n';
+  }
+
+  @override
+  String readerHizbThreeQuarters(String n) {
+    return '¾ Hizb $n';
+  }
+
+  @override
+  String get readerPrevSura => 'Surah sebelumnya';
+
+  @override
+  String get readerNextSura => 'Surah berikutnya';
+
+  @override
+  String get readerMore => 'Lainnya';
+
+  @override
+  String get readerFontSize => 'Ukuran huruf';
+
+  @override
+  String readerCancelDownloadPct(String pct) {
+    return 'Batalkan unduhan ($pct%)';
+  }
+
+  @override
+  String get readerSuraDownloaded => 'Surah sudah diunduh';
+
+  @override
+  String get readerDownloadSura => 'Unduh surah';
+
+  @override
+  String get readerRecitationSettings => 'Pengaturan tilawah';
+
+  @override
+  String get readerPlayAyah => 'Putar ayat';
+
+  @override
+  String get readerPlayFromAyah => 'Putar mulai ayat ini';
+
+  @override
+  String get readerTafsir => 'Tafsir';
+
+  @override
+  String get readerWordMeanings => 'Arti kata';
+
+  @override
+  String get readerShareAyah => 'Bagikan ayat';
+
+  @override
+  String get readerAyahOptions => 'Opsi ayat';
+
+  @override
+  String get readerSajdaMark => 'Ayat sajdah';
+
+  @override
+  String get audioAyahLoadFailed =>
+      'Tidak dapat memuat ayat. Periksa koneksi internet atau unduh suratnya.';
 }

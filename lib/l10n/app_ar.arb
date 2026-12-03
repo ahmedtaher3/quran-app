@@ -1028,5 +1028,347 @@
         "type": "int"
       }
     }
-  }
+  },
+  "prayerSettingsTitle": "إعدادات الصلاة",
+  "prayerAlertsSection": "التنبيهات",
+  "prayerAlertOnTime": "تنبيه عند دخول وقت الصلاة",
+  "prayerAlertOnTimeHint": "الصلوات الخمس، والشروق بدون تنبيه",
+  "prayerTryAdhan": "جرّب الأذان",
+  "prayerTryAdhanHint": "يصلك تنبيه تجريبي خلال ثوانٍ",
+  "prayerTryAdhanSent": "سيصلك أذان تجريبي خلال ثوانٍ",
+  "prayerExactOn": "المنبهات الدقيقة مفعّلة",
+  "prayerExactOnHint": "الأذان يصل في وقته بالضبط",
+  "prayerExactOff": "المنبهات الدقيقة غير مفعّلة",
+  "prayerExactOffHint": "قد يتأخر الأذان. اضغط للتفعيل",
+  "prayerPerPrayerSection": "تنبيه كل صلاة",
+  "prayerCalcSection": "الحساب",
+  "prayerAsrTime": "وقت العصر",
+  "prayerAsrHanafiHint": "الحنفي (ظل المثلين)",
+  "prayerAsrStandardHint": "الجمهور (ظل المثل)",
+  "prayerAsrStandard": "الجمهور",
+  "prayerAsrHanafi": "الحنفي",
+  "prayerAsrStandardShort": "العصر الجمهور",
+  "prayerAsrHanafiShort": "العصر الحنفي",
+  "prayerHijriSection": "التاريخ الهجري",
+  "prayerHijriAdjustHint": "عدّل يومًا أو يومين حسب رؤية الهلال في بلدك",
+  "prayerHijriMinusDay": "يوم أقل",
+  "prayerHijriPlusDay": "يوم زيادة",
+  "prayerHomeScreenSection": "الشاشة الرئيسية",
+  "prayerAddWidget": "أضف ويدجت المواقيت",
+  "prayerAddWidgetHint": "الصلاة القادمة وعدّ تنازلي على الشاشة الرئيسية",
+  "prayerLocationSection": "الموقع",
+  "prayerCurrentLocation": "موقعك الحالي",
+  "prayerUpdateFromCurrent": "تحديث من موقعي الحالي",
+  "prayerPickCity": "اختيار المدينة يدويًا",
+  "prayerMovedTitle": "يبدو أنك في مكان آخر",
+  "prayerMovedBody": "حدّث الموقع لتصبح المواقيت واتجاه القبلة صحيحة هنا.",
+  "prayerMovedAction": "تحديث",
+  "prayerLateTitle": "قد يتأخر الأذان بضع دقائق",
+  "prayerLateBody": "اسمح بـ«المنبهات والتذكيرات» ليُرفع الأذان في وقته بالضبط.",
+  "prayerLateAction": "تفعيل",
+  "prayerHide": "إخفاء",
+  "prayerHeroSemantics": "الصلاة القادمة {prayer} الساعة {time}، بعد {hours} ساعة و{minutes} دقيقة",
+  "@prayerHeroSemantics": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "prayerTomorrow": "غدًا",
+  "prayerSince": "بعد {prayer} {time}",
+  "@prayerSince": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerElapsed": "مضى {pct}% من الوقت",
+  "@prayerElapsed": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "prayerAdhanOn": "تنبيه الأذان مفعّل",
+  "prayerAdhanOff": "تنبيه الأذان متوقف",
+  "prayerRemaining": "متبقٍ",
+  "prayerSunriseNote": "للعلم، ليس وقت صلاة",
+  "prayerUpcoming": "القادمة",
+  "prayerAlertTooltip": "تنبيه {prayer}: {mode}",
+  "@prayerAlertTooltip": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerAlertTitle": "تنبيه صلاة {prayer}",
+  "@prayerAlertTitle": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerAlertAllOff": "التنبيه العام متوقف. فعّله من الإعدادات ليعمل هذا الاختيار.",
+  "prayerAlertType": "نوع التنبيه",
+  "prayerAlertAdhan": "أذان",
+  "prayerAlertNotify": "إشعار",
+  "prayerAlertOff": "إيقاف",
+  "prayerReminderBefore": "تذكير قبل الصلاة",
+  "prayerReminderNone": "بدون",
+  "prayerMinutesShort": "{n} د",
+  "@prayerMinutesShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "prayerReminderOnly": "سيصلك التذكير فقط، دون تنبيه عند دخول الوقت.",
+  "prayerAlertSummaryReminder": "{mode} · تذكير قبلها بـ {n} د",
+  "@prayerAlertSummaryReminder": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "prayerReminderTitle": "بعد {n} دقيقة: صلاة {prayer}",
+  "@prayerReminderTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerIntroTitle": "مواقيت دقيقة لمكانك",
+  "prayerIntroBody": "نستخدم موقعك التقريبي لحساب مواقيت الصلاة واتجاه القبلة. يبقى الموقع على جهازك ولا يُرسل لأي مكان.",
+  "prayerUseMyLocation": "استخدام موقعي",
+  "prayerSearchCity": "ابحث عن مدينة",
+  "prayerNoCity": "لا توجد مدينة بهذا الاسم",
+  "adhanName": "الأذان",
+  "adhanFajr": "أذان الفجر",
+  "adhanTestTitle": "أذان تجريبي",
+  "adhanTestBody": "هكذا يصلك تنبيه دخول وقت الصلاة",
+  "notifAdhanChannelDesc": "تنبيه عند دخول وقت كل صلاة",
+  "notifStopAdhan": "إيقاف الأذان",
+  "notifPrayerNotifyChannel": "وقت الصلاة (إشعار)",
+  "notifPrayerNotifyChannelDesc": "إشعار بنغمة عادية للصلوات المضبوطة على «إشعار»",
+  "notifReminderChannelDesc": "تذكير قبل دخول وقت الصلاة بدقائق",
+  "adhanSoundTitle": "صوت الأذان",
+  "adhanSoundAllPrayers": "كل الصلوات",
+  "adhanSoundFajrHint": "أذان الفجر فيه «الصلاة خير من النوم»، فيمكنك اختيار صوت خاص به.",
+  "adhanSoundAllHint": "الصوت الذي يُرفع به الأذان عند دخول وقت كل صلاة.",
+  "adhanSoundOnPhone": "على هاتفك",
+  "adhanSoundSame": "نفس صوت الأذان",
+  "adhanSoundDefaultTone": "نغمة الإشعار الافتراضية",
+  "adhanSoundDefaultToneHint": "نغمة الهاتف المعتادة",
+  "adhanSoundFile": "ملف من هاتفك",
+  "adhanSoundFileHint": "اختر أي ملف صوتي لديك",
+  "adhanSoundDownloadable": "أصوات تُحمَّل مرة واحدة",
+  "adhanSoundCatalogTip": "اضغط على أي صوت ليُحمَّل مرة واحدة ويصبح صوت الأذان، ثم يعمل دون إنترنت. زر التشغيل يُسمعك عيّنة أولًا.",
+  "adhanSoundLoadingList": "جارٍ تحميل قائمة الأصوات…",
+  "adhanSoundListFailed": "تعذّر تحميل قائمة الأصوات",
+  "adhanSoundListFailedHint": "تأكد من الاتصال بالإنترنت وحاول مجددًا",
+  "retryAction": "إعادة المحاولة",
+  "adhanSoundComingSoon": "أصوات المؤذنين قريبًا",
+  "adhanSoundComingSoonHint": "تُضاف هنا دون تحديث التطبيق",
+  "adhanSoundStopSample": "إيقاف العيّنة",
+  "adhanSoundPlaySample": "تشغيل عيّنة",
+  "adhanSoundPlaySampleOf": "تشغيل عيّنة من {name}",
+  "@adhanSoundPlaySampleOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adhanSoundFajrVersion": "نسخة الفجر",
+  "adhanSoundSample": "عيّنة",
+  "adhanSoundLoading": "جارٍ التحميل…",
+  "adhanSoundDownloaded": "صوت محمّل",
+  "adhanSoundFailed": "حدثت مشكلة، حاول مجددًا",
+  "adhanSoundDenied": "نحتاج إذن التخزين ليتمكن الهاتف من تشغيل الصوت",
+  "adhanSoundDownloadStopped": "توقف التحميل. تأكد من الاتصال وحاول مجددًا",
+  "adhanSoundTooBig": "الملف أكبر من 20 م.ب، اختر ملفًا أصغر",
+  "adhanSoundPreviewFailed": "تعذّر تشغيل العيّنة. تأكد من الاتصال وحاول مجددًا",
+  "adhanSoundSet": "{kind, select, fajr{أصبح صوت أذان الفجر} other{أصبح صوت الأذان}}",
+  "@adhanSoundSet": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "adhanSoundDownloadedSet": "{kind, select, fajr{تم التحميل، وأصبح صوت أذان الفجر} other{تم التحميل، وأصبح صوت الأذان}}",
+  "@adhanSoundDownloadedSet": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "adhanSoundCopiedSet": "{kind, select, fajr{نُسخ الملف داخل التطبيق، وأصبح صوت أذان الفجر} other{نُسخ الملف داخل التطبيق، وأصبح صوت الأذان}}",
+  "@adhanSoundCopiedSet": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaAccuracy": "دقة البوصلة: {level}",
+  "@qiblaAccuracy": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaAccHigh": "عالية",
+  "qiblaAccMedium": "متوسطة",
+  "qiblaAccLow": "منخفضة",
+  "qiblaAccUnknown": "غير معروفة",
+  "qiblaCalibrate": "معايرة",
+  "qiblaLowAccuracy": "دقة البوصلة منخفضة، والاتجاه قد يكون غير صحيح.",
+  "qiblaCalibrateTitle": "معايرة البوصلة",
+  "qiblaCalibrateTip1": "حرّك الهاتف في الهواء على شكل الرقم 8، من 3 إلى 4 مرات.",
+  "qiblaCalibrateTip2": "ابتعد عن الأجهزة المعدنية والمغناطيس وجرابات المغناطيس.",
+  "qiblaCalibrateTip3": "أمسك الهاتف أفقيًا موازيًا للأرض وأنت تقرأ الاتجاه.",
+  "qiblaNoSensor": "هذا الجهاز لا يحتوي على حساس بوصلة، فهنا طرق بديلة لمعرفة الاتجاه.",
+  "qiblaToward": "نحو {dir}، من الشمال الجغرافي",
+  "@qiblaToward": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaBySun": "بالشمس",
+  "qiblaRight": "يمينًا",
+  "qiblaLeft": "يسارًا",
+  "qiblaSunTurn": "قف مواجهًا الشمس، ثم استدر {dir} بمقدار {deg}° تقريبًا لتواجه القبلة.",
+  "@qiblaSunTurn": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      },
+      "deg": {
+        "type": "int"
+      }
+    }
+  },
+  "qiblaSunDown": "الشمس غير ظاهرة الآن. استخدم الاتجاه بالدرجات أو محراب أقرب مسجد.",
+  "qiblaAroundYou": "من حولك",
+  "qiblaMihrab": "محراب أي مسجد قريب يشير إلى القبلة.",
+  "qiblaReading": "جارٍ قراءة البوصلة…",
+  "qiblaTurn": "استدر {dir} {deg}°",
+  "@qiblaTurn": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      },
+      "deg": {
+        "type": "int"
+      }
+    }
+  },
+  "qiblaYourHeading": "اتجاهك",
+  "qiblaDeclination": "الانحراف المغناطيسي",
+  "qiblaFooter": "القبلة محسوبة من الشمال الجغرافي. أمسك الهاتف أفقيًا وابتعد عن المعادن والمغناطيس.",
+  "qiblaDirN": "الشمال",
+  "qiblaDirNE": "الشمال الشرقي",
+  "qiblaDirE": "الشرق",
+  "qiblaDirSE": "الجنوب الشرقي",
+  "qiblaDirS": "الجنوب",
+  "qiblaDirSW": "الجنوب الغربي",
+  "qiblaDirW": "الغرب",
+  "qiblaDirNW": "الشمال الغربي",
+  "readerJuzLabel": "الجزء {n}",
+  "@readerJuzLabel": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "readerHizbLabel": "الحزب {n}",
+  "@readerHizbLabel": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "readerHizbQuarter": "ربع الحزب {n}",
+  "@readerHizbQuarter": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "readerHizbHalf": "نصف الحزب {n}",
+  "@readerHizbHalf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "readerHizbThreeQuarters": "ثلاثة أرباع الحزب {n}",
+  "@readerHizbThreeQuarters": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "readerPrevSura": "السورة السابقة",
+  "readerNextSura": "السورة التالية",
+  "readerMore": "المزيد",
+  "readerFontSize": "حجم الخط",
+  "readerCancelDownloadPct": "إلغاء التحميل ({pct}٪)",
+  "@readerCancelDownloadPct": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "readerSuraDownloaded": "السورة محمّلة",
+  "readerDownloadSura": "تحميل السورة",
+  "readerRecitationSettings": "إعدادات التلاوة",
+  "readerPlayAyah": "تشغيل الآية",
+  "readerPlayFromAyah": "تشغيل من هذه الآية",
+  "readerTafsir": "التفسير",
+  "readerWordMeanings": "معاني الكلمات",
+  "readerShareAyah": "مشاركة الآية",
+  "readerAyahOptions": "خيارات الآية",
+  "readerSajdaMark": "موضع سجدة",
+  "audioAyahLoadFailed": "تعذّر تحميل الآية. تأكد من الاتصال بالإنترنت أو حمّل السورة."
 }

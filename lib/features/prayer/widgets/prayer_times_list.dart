@@ -4,6 +4,7 @@ import 'package:untitled/core/app_theme.dart';
 import 'package:untitled/features/prayer/adhan_prefs.dart';
 import 'package:untitled/features/prayer/prayer_service.dart';
 import 'package:untitled/features/prayer/widgets/time_format.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 const _icons = {
   Prayer.fajr: Icons.wb_twilight_rounded,
@@ -130,7 +131,7 @@ class _Row extends StatelessWidget {
                           fontWeight: isNext ? FontWeight.bold : FontWeight.w500,
                           color: AppColors.text)),
                   if (sunrise)
-                    Text('للعلم، ليس وقت صلاة',
+                    Text(context.l10n.prayerSunriseNote,
                         style: TextStyle(fontSize: 11.5, color: AppColors.subtle)),
                   if (isNext)
                     Container(
@@ -139,7 +140,7 @@ class _Row extends StatelessWidget {
                         color: const Color(0xFFFFB300),
                         borderRadius: BorderRadius.circular(99),
                       ),
-                      child: Text(tomorrow ? 'غدًا' : 'القادمة',
+                      child: Text(tomorrow ? context.l10n.prayerTomorrow : context.l10n.prayerUpcoming,
                           style: const TextStyle(
                               fontSize: 11,
                               color: Color(0xFF3A2A00),
@@ -156,7 +157,7 @@ class _Row extends StatelessWidget {
                     fontFeatures: const [FontFeature.tabularFigures()])),
             if (onAlertTap != null)
               IconButton(
-                tooltip: 'تنبيه ${prayerNames[prayer]}: ${alert.label}',
+                tooltip: context.l10n.prayerAlertTooltip(prayerNames[prayer]!, alert.label),
                 visualDensity: VisualDensity.compact,
                 onPressed: onAlertTap,
                 icon: Icon(

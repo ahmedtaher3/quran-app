@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:untitled/core/notifications.dart';
 import 'package:untitled/features/prayer/adhan_sound/adhan_catalog.dart';
 import 'package:untitled/features/prayer/adhan_sound/adhan_sound_prefs.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 const _makkah = AdhanSoundChoice(SoundKind.catalog,
     id: 'makkah', label: 'أذان الحرم المكي', path: '/a/makkah.mp3', uri: 'content://media/1');
@@ -16,8 +17,8 @@ void main() {
       const s = AdhanSounds();
       expect(s.uriFor(fajr: false), isNull);
       expect(s.uriFor(fajr: true), isNull);
-      expect(s.labelFor(fajr: false), 'نغمة الإشعار الافتراضية');
-      expect(s.labelFor(fajr: true), 'نفس صوت الأذان');
+      expect(s.labelFor(fajr: false), l10n.adhanSoundDefaultTone);
+      expect(s.labelFor(fajr: true), l10n.adhanSoundSame);
     });
 
     test('Fajr "same" plays the other prayers\' sound', () {
@@ -48,7 +49,7 @@ void main() {
     test('labels', () {
       const s = AdhanSounds(all: _makkah, fajr: _file);
       expect(s.labelFor(fajr: false), 'أذان الحرم المكي');
-      expect(s.labelFor(fajr: true), 'ملف من هاتفك · fajr.mp3');
+      expect(s.labelFor(fajr: true), '${l10n.adhanSoundFile} · fajr.mp3');
     });
 
     test('choice JSON round-trips; junk falls back', () {

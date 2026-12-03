@@ -65,7 +65,7 @@ class _PlayerSheetState extends State<PlayerSheet> {
                 ),
               ),
               if (widget.settingsOnly)
-                Text("إعدادات التلاوة",
+                Text(context.l10n.readerRecitationSettings,
                     style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,

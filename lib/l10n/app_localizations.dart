@@ -2741,6 +2741,973 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الآية {n} • صفحة {page}'**
   String homeLastReadAyahPage(int n, int page);
+
+  /// No description provided for @prayerSettingsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات الصلاة'**
+  String get prayerSettingsTitle;
+
+  /// No description provided for @prayerAlertsSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'التنبيهات'**
+  String get prayerAlertsSection;
+
+  /// No description provided for @prayerAlertOnTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنبيه عند دخول وقت الصلاة'**
+  String get prayerAlertOnTime;
+
+  /// No description provided for @prayerAlertOnTimeHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلوات الخمس، والشروق بدون تنبيه'**
+  String get prayerAlertOnTimeHint;
+
+  /// No description provided for @prayerTryAdhan.
+  ///
+  /// In ar, this message translates to:
+  /// **'جرّب الأذان'**
+  String get prayerTryAdhan;
+
+  /// No description provided for @prayerTryAdhanHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'يصلك تنبيه تجريبي خلال ثوانٍ'**
+  String get prayerTryAdhanHint;
+
+  /// No description provided for @prayerTryAdhanSent.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيصلك أذان تجريبي خلال ثوانٍ'**
+  String get prayerTryAdhanSent;
+
+  /// No description provided for @prayerExactOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنبهات الدقيقة مفعّلة'**
+  String get prayerExactOn;
+
+  /// No description provided for @prayerExactOnHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأذان يصل في وقته بالضبط'**
+  String get prayerExactOnHint;
+
+  /// No description provided for @prayerExactOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنبهات الدقيقة غير مفعّلة'**
+  String get prayerExactOff;
+
+  /// No description provided for @prayerExactOffHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'قد يتأخر الأذان. اضغط للتفعيل'**
+  String get prayerExactOffHint;
+
+  /// No description provided for @prayerPerPrayerSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنبيه كل صلاة'**
+  String get prayerPerPrayerSection;
+
+  /// No description provided for @prayerCalcSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحساب'**
+  String get prayerCalcSection;
+
+  /// No description provided for @prayerAsrTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت العصر'**
+  String get prayerAsrTime;
+
+  /// No description provided for @prayerAsrHanafiHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحنفي (ظل المثلين)'**
+  String get prayerAsrHanafiHint;
+
+  /// No description provided for @prayerAsrStandardHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجمهور (ظل المثل)'**
+  String get prayerAsrStandardHint;
+
+  /// No description provided for @prayerAsrStandard.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجمهور'**
+  String get prayerAsrStandard;
+
+  /// No description provided for @prayerAsrHanafi.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحنفي'**
+  String get prayerAsrHanafi;
+
+  /// No description provided for @prayerAsrStandardShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'العصر الجمهور'**
+  String get prayerAsrStandardShort;
+
+  /// No description provided for @prayerAsrHanafiShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'العصر الحنفي'**
+  String get prayerAsrHanafiShort;
+
+  /// No description provided for @prayerHijriSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'التاريخ الهجري'**
+  String get prayerHijriSection;
+
+  /// No description provided for @prayerHijriAdjustHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدّل يومًا أو يومين حسب رؤية الهلال في بلدك'**
+  String get prayerHijriAdjustHint;
+
+  /// No description provided for @prayerHijriMinusDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم أقل'**
+  String get prayerHijriMinusDay;
+
+  /// No description provided for @prayerHijriPlusDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم زيادة'**
+  String get prayerHijriPlusDay;
+
+  /// No description provided for @prayerHomeScreenSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشاشة الرئيسية'**
+  String get prayerHomeScreenSection;
+
+  /// No description provided for @prayerAddWidget.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف ويدجت المواقيت'**
+  String get prayerAddWidget;
+
+  /// No description provided for @prayerAddWidgetHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلاة القادمة وعدّ تنازلي على الشاشة الرئيسية'**
+  String get prayerAddWidgetHint;
+
+  /// No description provided for @prayerLocationSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموقع'**
+  String get prayerLocationSection;
+
+  /// No description provided for @prayerCurrentLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقعك الحالي'**
+  String get prayerCurrentLocation;
+
+  /// No description provided for @prayerUpdateFromCurrent.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديث من موقعي الحالي'**
+  String get prayerUpdateFromCurrent;
+
+  /// No description provided for @prayerPickCity.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار المدينة يدويًا'**
+  String get prayerPickCity;
+
+  /// No description provided for @prayerMovedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'يبدو أنك في مكان آخر'**
+  String get prayerMovedTitle;
+
+  /// No description provided for @prayerMovedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدّث الموقع لتصبح المواقيت واتجاه القبلة صحيحة هنا.'**
+  String get prayerMovedBody;
+
+  /// No description provided for @prayerMovedAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديث'**
+  String get prayerMovedAction;
+
+  /// No description provided for @prayerLateTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قد يتأخر الأذان بضع دقائق'**
+  String get prayerLateTitle;
+
+  /// No description provided for @prayerLateBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسمح بـ«المنبهات والتذكيرات» ليُرفع الأذان في وقته بالضبط.'**
+  String get prayerLateBody;
+
+  /// No description provided for @prayerLateAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفعيل'**
+  String get prayerLateAction;
+
+  /// No description provided for @prayerHide.
+  ///
+  /// In ar, this message translates to:
+  /// **'إخفاء'**
+  String get prayerHide;
+
+  /// No description provided for @prayerHeroSemantics.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلاة القادمة {prayer} الساعة {time}، بعد {hours} ساعة و{minutes} دقيقة'**
+  String prayerHeroSemantics(
+      String prayer, String time, int hours, int minutes);
+
+  /// No description provided for @prayerTomorrow.
+  ///
+  /// In ar, this message translates to:
+  /// **'غدًا'**
+  String get prayerTomorrow;
+
+  /// No description provided for @prayerSince.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد {prayer} {time}'**
+  String prayerSince(String prayer, String time);
+
+  /// No description provided for @prayerElapsed.
+  ///
+  /// In ar, this message translates to:
+  /// **'مضى {pct}% من الوقت'**
+  String prayerElapsed(int pct);
+
+  /// No description provided for @prayerAdhanOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنبيه الأذان مفعّل'**
+  String get prayerAdhanOn;
+
+  /// No description provided for @prayerAdhanOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنبيه الأذان متوقف'**
+  String get prayerAdhanOff;
+
+  /// No description provided for @prayerRemaining.
+  ///
+  /// In ar, this message translates to:
+  /// **'متبقٍ'**
+  String get prayerRemaining;
+
+  /// No description provided for @prayerSunriseNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'للعلم، ليس وقت صلاة'**
+  String get prayerSunriseNote;
+
+  /// No description provided for @prayerUpcoming.
+  ///
+  /// In ar, this message translates to:
+  /// **'القادمة'**
+  String get prayerUpcoming;
+
+  /// No description provided for @prayerAlertTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنبيه {prayer}: {mode}'**
+  String prayerAlertTooltip(String prayer, String mode);
+
+  /// No description provided for @prayerAlertTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنبيه صلاة {prayer}'**
+  String prayerAlertTitle(String prayer);
+
+  /// No description provided for @prayerAlertAllOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'التنبيه العام متوقف. فعّله من الإعدادات ليعمل هذا الاختيار.'**
+  String get prayerAlertAllOff;
+
+  /// No description provided for @prayerAlertType.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع التنبيه'**
+  String get prayerAlertType;
+
+  /// No description provided for @prayerAlertAdhan.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذان'**
+  String get prayerAlertAdhan;
+
+  /// No description provided for @prayerAlertNotify.
+  ///
+  /// In ar, this message translates to:
+  /// **'إشعار'**
+  String get prayerAlertNotify;
+
+  /// No description provided for @prayerAlertOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف'**
+  String get prayerAlertOff;
+
+  /// No description provided for @prayerReminderBefore.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير قبل الصلاة'**
+  String get prayerReminderBefore;
+
+  /// No description provided for @prayerReminderNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون'**
+  String get prayerReminderNone;
+
+  /// No description provided for @prayerMinutesShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n} د'**
+  String prayerMinutesShort(int n);
+
+  /// No description provided for @prayerReminderOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيصلك التذكير فقط، دون تنبيه عند دخول الوقت.'**
+  String get prayerReminderOnly;
+
+  /// No description provided for @prayerAlertSummaryReminder.
+  ///
+  /// In ar, this message translates to:
+  /// **'{mode} · تذكير قبلها بـ {n} د'**
+  String prayerAlertSummaryReminder(String mode, int n);
+
+  /// No description provided for @prayerReminderTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد {n} دقيقة: صلاة {prayer}'**
+  String prayerReminderTitle(int n, String prayer);
+
+  /// No description provided for @prayerIntroTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مواقيت دقيقة لمكانك'**
+  String get prayerIntroTitle;
+
+  /// No description provided for @prayerIntroBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'نستخدم موقعك التقريبي لحساب مواقيت الصلاة واتجاه القبلة. يبقى الموقع على جهازك ولا يُرسل لأي مكان.'**
+  String get prayerIntroBody;
+
+  /// No description provided for @prayerUseMyLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'استخدام موقعي'**
+  String get prayerUseMyLocation;
+
+  /// No description provided for @prayerSearchCity.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن مدينة'**
+  String get prayerSearchCity;
+
+  /// No description provided for @prayerNoCity.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مدينة بهذا الاسم'**
+  String get prayerNoCity;
+
+  /// No description provided for @adhanName.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأذان'**
+  String get adhanName;
+
+  /// No description provided for @adhanFajr.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذان الفجر'**
+  String get adhanFajr;
+
+  /// No description provided for @adhanTestTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذان تجريبي'**
+  String get adhanTestTitle;
+
+  /// No description provided for @adhanTestBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'هكذا يصلك تنبيه دخول وقت الصلاة'**
+  String get adhanTestBody;
+
+  /// No description provided for @notifAdhanChannelDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنبيه عند دخول وقت كل صلاة'**
+  String get notifAdhanChannelDesc;
+
+  /// No description provided for @notifStopAdhan.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف الأذان'**
+  String get notifStopAdhan;
+
+  /// No description provided for @notifPrayerNotifyChannel.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت الصلاة (إشعار)'**
+  String get notifPrayerNotifyChannel;
+
+  /// No description provided for @notifPrayerNotifyChannelDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'إشعار بنغمة عادية للصلوات المضبوطة على «إشعار»'**
+  String get notifPrayerNotifyChannelDesc;
+
+  /// No description provided for @notifReminderChannelDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير قبل دخول وقت الصلاة بدقائق'**
+  String get notifReminderChannelDesc;
+
+  /// No description provided for @adhanSoundTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'صوت الأذان'**
+  String get adhanSoundTitle;
+
+  /// No description provided for @adhanSoundAllPrayers.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل الصلوات'**
+  String get adhanSoundAllPrayers;
+
+  /// No description provided for @adhanSoundFajrHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذان الفجر فيه «الصلاة خير من النوم»، فيمكنك اختيار صوت خاص به.'**
+  String get adhanSoundFajrHint;
+
+  /// No description provided for @adhanSoundAllHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصوت الذي يُرفع به الأذان عند دخول وقت كل صلاة.'**
+  String get adhanSoundAllHint;
+
+  /// No description provided for @adhanSoundOnPhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'على هاتفك'**
+  String get adhanSoundOnPhone;
+
+  /// No description provided for @adhanSoundSame.
+  ///
+  /// In ar, this message translates to:
+  /// **'نفس صوت الأذان'**
+  String get adhanSoundSame;
+
+  /// No description provided for @adhanSoundDefaultTone.
+  ///
+  /// In ar, this message translates to:
+  /// **'نغمة الإشعار الافتراضية'**
+  String get adhanSoundDefaultTone;
+
+  /// No description provided for @adhanSoundDefaultToneHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'نغمة الهاتف المعتادة'**
+  String get adhanSoundDefaultToneHint;
+
+  /// No description provided for @adhanSoundFile.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملف من هاتفك'**
+  String get adhanSoundFile;
+
+  /// No description provided for @adhanSoundFileHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر أي ملف صوتي لديك'**
+  String get adhanSoundFileHint;
+
+  /// No description provided for @adhanSoundDownloadable.
+  ///
+  /// In ar, this message translates to:
+  /// **'أصوات تُحمَّل مرة واحدة'**
+  String get adhanSoundDownloadable;
+
+  /// No description provided for @adhanSoundCatalogTip.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط على أي صوت ليُحمَّل مرة واحدة ويصبح صوت الأذان، ثم يعمل دون إنترنت. زر التشغيل يُسمعك عيّنة أولًا.'**
+  String get adhanSoundCatalogTip;
+
+  /// No description provided for @adhanSoundLoadingList.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ تحميل قائمة الأصوات…'**
+  String get adhanSoundLoadingList;
+
+  /// No description provided for @adhanSoundListFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحميل قائمة الأصوات'**
+  String get adhanSoundListFailed;
+
+  /// No description provided for @adhanSoundListFailedHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكد من الاتصال بالإنترنت وحاول مجددًا'**
+  String get adhanSoundListFailedHint;
+
+  /// No description provided for @retryAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة المحاولة'**
+  String get retryAction;
+
+  /// No description provided for @adhanSoundComingSoon.
+  ///
+  /// In ar, this message translates to:
+  /// **'أصوات المؤذنين قريبًا'**
+  String get adhanSoundComingSoon;
+
+  /// No description provided for @adhanSoundComingSoonHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُضاف هنا دون تحديث التطبيق'**
+  String get adhanSoundComingSoonHint;
+
+  /// No description provided for @adhanSoundStopSample.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف العيّنة'**
+  String get adhanSoundStopSample;
+
+  /// No description provided for @adhanSoundPlaySample.
+  ///
+  /// In ar, this message translates to:
+  /// **'تشغيل عيّنة'**
+  String get adhanSoundPlaySample;
+
+  /// No description provided for @adhanSoundPlaySampleOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'تشغيل عيّنة من {name}'**
+  String adhanSoundPlaySampleOf(String name);
+
+  /// No description provided for @adhanSoundFajrVersion.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخة الفجر'**
+  String get adhanSoundFajrVersion;
+
+  /// No description provided for @adhanSoundSample.
+  ///
+  /// In ar, this message translates to:
+  /// **'عيّنة'**
+  String get adhanSoundSample;
+
+  /// No description provided for @adhanSoundLoading.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ التحميل…'**
+  String get adhanSoundLoading;
+
+  /// No description provided for @adhanSoundDownloaded.
+  ///
+  /// In ar, this message translates to:
+  /// **'صوت محمّل'**
+  String get adhanSoundDownloaded;
+
+  /// No description provided for @adhanSoundFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدثت مشكلة، حاول مجددًا'**
+  String get adhanSoundFailed;
+
+  /// No description provided for @adhanSoundDenied.
+  ///
+  /// In ar, this message translates to:
+  /// **'نحتاج إذن التخزين ليتمكن الهاتف من تشغيل الصوت'**
+  String get adhanSoundDenied;
+
+  /// No description provided for @adhanSoundDownloadStopped.
+  ///
+  /// In ar, this message translates to:
+  /// **'توقف التحميل. تأكد من الاتصال وحاول مجددًا'**
+  String get adhanSoundDownloadStopped;
+
+  /// No description provided for @adhanSoundTooBig.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف أكبر من 20 م.ب، اختر ملفًا أصغر'**
+  String get adhanSoundTooBig;
+
+  /// No description provided for @adhanSoundPreviewFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تشغيل العيّنة. تأكد من الاتصال وحاول مجددًا'**
+  String get adhanSoundPreviewFailed;
+
+  /// No description provided for @adhanSoundSet.
+  ///
+  /// In ar, this message translates to:
+  /// **'{kind, select, fajr{أصبح صوت أذان الفجر} other{أصبح صوت الأذان}}'**
+  String adhanSoundSet(String kind);
+
+  /// No description provided for @adhanSoundDownloadedSet.
+  ///
+  /// In ar, this message translates to:
+  /// **'{kind, select, fajr{تم التحميل، وأصبح صوت أذان الفجر} other{تم التحميل، وأصبح صوت الأذان}}'**
+  String adhanSoundDownloadedSet(String kind);
+
+  /// No description provided for @adhanSoundCopiedSet.
+  ///
+  /// In ar, this message translates to:
+  /// **'{kind, select, fajr{نُسخ الملف داخل التطبيق، وأصبح صوت أذان الفجر} other{نُسخ الملف داخل التطبيق، وأصبح صوت الأذان}}'**
+  String adhanSoundCopiedSet(String kind);
+
+  /// No description provided for @qiblaAccuracy.
+  ///
+  /// In ar, this message translates to:
+  /// **'دقة البوصلة: {level}'**
+  String qiblaAccuracy(String level);
+
+  /// No description provided for @qiblaAccHigh.
+  ///
+  /// In ar, this message translates to:
+  /// **'عالية'**
+  String get qiblaAccHigh;
+
+  /// No description provided for @qiblaAccMedium.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسطة'**
+  String get qiblaAccMedium;
+
+  /// No description provided for @qiblaAccLow.
+  ///
+  /// In ar, this message translates to:
+  /// **'منخفضة'**
+  String get qiblaAccLow;
+
+  /// No description provided for @qiblaAccUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير معروفة'**
+  String get qiblaAccUnknown;
+
+  /// No description provided for @qiblaCalibrate.
+  ///
+  /// In ar, this message translates to:
+  /// **'معايرة'**
+  String get qiblaCalibrate;
+
+  /// No description provided for @qiblaLowAccuracy.
+  ///
+  /// In ar, this message translates to:
+  /// **'دقة البوصلة منخفضة، والاتجاه قد يكون غير صحيح.'**
+  String get qiblaLowAccuracy;
+
+  /// No description provided for @qiblaCalibrateTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'معايرة البوصلة'**
+  String get qiblaCalibrateTitle;
+
+  /// No description provided for @qiblaCalibrateTip1.
+  ///
+  /// In ar, this message translates to:
+  /// **'حرّك الهاتف في الهواء على شكل الرقم 8، من 3 إلى 4 مرات.'**
+  String get qiblaCalibrateTip1;
+
+  /// No description provided for @qiblaCalibrateTip2.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابتعد عن الأجهزة المعدنية والمغناطيس وجرابات المغناطيس.'**
+  String get qiblaCalibrateTip2;
+
+  /// No description provided for @qiblaCalibrateTip3.
+  ///
+  /// In ar, this message translates to:
+  /// **'أمسك الهاتف أفقيًا موازيًا للأرض وأنت تقرأ الاتجاه.'**
+  String get qiblaCalibrateTip3;
+
+  /// No description provided for @qiblaNoSensor.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الجهاز لا يحتوي على حساس بوصلة، فهنا طرق بديلة لمعرفة الاتجاه.'**
+  String get qiblaNoSensor;
+
+  /// No description provided for @qiblaToward.
+  ///
+  /// In ar, this message translates to:
+  /// **'نحو {dir}، من الشمال الجغرافي'**
+  String qiblaToward(String dir);
+
+  /// No description provided for @qiblaBySun.
+  ///
+  /// In ar, this message translates to:
+  /// **'بالشمس'**
+  String get qiblaBySun;
+
+  /// No description provided for @qiblaRight.
+  ///
+  /// In ar, this message translates to:
+  /// **'يمينًا'**
+  String get qiblaRight;
+
+  /// No description provided for @qiblaLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'يسارًا'**
+  String get qiblaLeft;
+
+  /// No description provided for @qiblaSunTurn.
+  ///
+  /// In ar, this message translates to:
+  /// **'قف مواجهًا الشمس، ثم استدر {dir} بمقدار {deg}° تقريبًا لتواجه القبلة.'**
+  String qiblaSunTurn(String dir, int deg);
+
+  /// No description provided for @qiblaSunDown.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشمس غير ظاهرة الآن. استخدم الاتجاه بالدرجات أو محراب أقرب مسجد.'**
+  String get qiblaSunDown;
+
+  /// No description provided for @qiblaAroundYou.
+  ///
+  /// In ar, this message translates to:
+  /// **'من حولك'**
+  String get qiblaAroundYou;
+
+  /// No description provided for @qiblaMihrab.
+  ///
+  /// In ar, this message translates to:
+  /// **'محراب أي مسجد قريب يشير إلى القبلة.'**
+  String get qiblaMihrab;
+
+  /// No description provided for @qiblaReading.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ قراءة البوصلة…'**
+  String get qiblaReading;
+
+  /// No description provided for @qiblaTurn.
+  ///
+  /// In ar, this message translates to:
+  /// **'استدر {dir} {deg}°'**
+  String qiblaTurn(String dir, int deg);
+
+  /// No description provided for @qiblaYourHeading.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتجاهك'**
+  String get qiblaYourHeading;
+
+  /// No description provided for @qiblaDeclination.
+  ///
+  /// In ar, this message translates to:
+  /// **'الانحراف المغناطيسي'**
+  String get qiblaDeclination;
+
+  /// No description provided for @qiblaFooter.
+  ///
+  /// In ar, this message translates to:
+  /// **'القبلة محسوبة من الشمال الجغرافي. أمسك الهاتف أفقيًا وابتعد عن المعادن والمغناطيس.'**
+  String get qiblaFooter;
+
+  /// No description provided for @qiblaDirN.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشمال'**
+  String get qiblaDirN;
+
+  /// No description provided for @qiblaDirNE.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشمال الشرقي'**
+  String get qiblaDirNE;
+
+  /// No description provided for @qiblaDirE.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشرق'**
+  String get qiblaDirE;
+
+  /// No description provided for @qiblaDirSE.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجنوب الشرقي'**
+  String get qiblaDirSE;
+
+  /// No description provided for @qiblaDirS.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجنوب'**
+  String get qiblaDirS;
+
+  /// No description provided for @qiblaDirSW.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجنوب الغربي'**
+  String get qiblaDirSW;
+
+  /// No description provided for @qiblaDirW.
+  ///
+  /// In ar, this message translates to:
+  /// **'الغرب'**
+  String get qiblaDirW;
+
+  /// No description provided for @qiblaDirNW.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشمال الغربي'**
+  String get qiblaDirNW;
+
+  /// No description provided for @readerJuzLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجزء {n}'**
+  String readerJuzLabel(String n);
+
+  /// No description provided for @readerHizbLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحزب {n}'**
+  String readerHizbLabel(String n);
+
+  /// No description provided for @readerHizbQuarter.
+  ///
+  /// In ar, this message translates to:
+  /// **'ربع الحزب {n}'**
+  String readerHizbQuarter(String n);
+
+  /// No description provided for @readerHizbHalf.
+  ///
+  /// In ar, this message translates to:
+  /// **'نصف الحزب {n}'**
+  String readerHizbHalf(String n);
+
+  /// No description provided for @readerHizbThreeQuarters.
+  ///
+  /// In ar, this message translates to:
+  /// **'ثلاثة أرباع الحزب {n}'**
+  String readerHizbThreeQuarters(String n);
+
+  /// No description provided for @readerPrevSura.
+  ///
+  /// In ar, this message translates to:
+  /// **'السورة السابقة'**
+  String get readerPrevSura;
+
+  /// No description provided for @readerNextSura.
+  ///
+  /// In ar, this message translates to:
+  /// **'السورة التالية'**
+  String get readerNextSura;
+
+  /// No description provided for @readerMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'المزيد'**
+  String get readerMore;
+
+  /// No description provided for @readerFontSize.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجم الخط'**
+  String get readerFontSize;
+
+  /// No description provided for @readerCancelDownloadPct.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء التحميل ({pct}٪)'**
+  String readerCancelDownloadPct(String pct);
+
+  /// No description provided for @readerSuraDownloaded.
+  ///
+  /// In ar, this message translates to:
+  /// **'السورة محمّلة'**
+  String get readerSuraDownloaded;
+
+  /// No description provided for @readerDownloadSura.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحميل السورة'**
+  String get readerDownloadSura;
+
+  /// No description provided for @readerRecitationSettings.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات التلاوة'**
+  String get readerRecitationSettings;
+
+  /// No description provided for @readerPlayAyah.
+  ///
+  /// In ar, this message translates to:
+  /// **'تشغيل الآية'**
+  String get readerPlayAyah;
+
+  /// No description provided for @readerPlayFromAyah.
+  ///
+  /// In ar, this message translates to:
+  /// **'تشغيل من هذه الآية'**
+  String get readerPlayFromAyah;
+
+  /// No description provided for @readerTafsir.
+  ///
+  /// In ar, this message translates to:
+  /// **'التفسير'**
+  String get readerTafsir;
+
+  /// No description provided for @readerWordMeanings.
+  ///
+  /// In ar, this message translates to:
+  /// **'معاني الكلمات'**
+  String get readerWordMeanings;
+
+  /// No description provided for @readerShareAyah.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة الآية'**
+  String get readerShareAyah;
+
+  /// No description provided for @readerAyahOptions.
+  ///
+  /// In ar, this message translates to:
+  /// **'خيارات الآية'**
+  String get readerAyahOptions;
+
+  /// No description provided for @readerSajdaMark.
+  ///
+  /// In ar, this message translates to:
+  /// **'موضع سجدة'**
+  String get readerSajdaMark;
+
+  /// No description provided for @audioAyahLoadFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحميل الآية. تأكد من الاتصال بالإنترنت أو حمّل السورة.'**
+  String get audioAyahLoadFailed;
 }
 
 class _AppLocalizationsDelegate

@@ -2,6 +2,7 @@ import 'package:adhan/adhan.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:untitled/features/prayer/prayer_service.dart';
 import 'package:untitled/features/prayer/widget_sync.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 void main() {
   const s = PrayerSettings(
@@ -27,7 +28,7 @@ void main() {
     // day 0 is today: its fajr matches the app's own calculation
     final fajr = s.timesFor(now).fajr.millisecondsSinceEpoch;
     expect((days.first as Map)['times'][0], fajr);
-    expect((days.first as Map)['hijri'], '8 جمادى الآخرة 1448 هـ');
+    expect((days.first as Map)['hijri'], l10n.hijriDate(8, l10n.hijriMonth6, 1448));
   });
 
   test('widget uri routing', () {

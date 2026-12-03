@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 
 /// "4:58 م", kept in that order inside Arabic text. TimeOfDay.format in
 /// Arabic lets the bidi algorithm split the digits ("58: 4م"); an LTR
@@ -9,7 +9,9 @@ String prayerTime(BuildContext context, DateTime t) {
     return '\u2066${t.hour.toString().padLeft(2, '0')}:$mm\u2069';
   }
   final h = t.hour % 12 == 0 ? 12 : t.hour % 12;
-  return '\u2066$h:$mm\u2069 ${t.hour < 12 ? 'ص' : 'م'}';
+  final loc = MaterialLocalizations.of(context); // ص / م in Arabic
+  final ampm = t.hour < 12 ? loc.anteMeridiemAbbreviation : loc.postMeridiemAbbreviation;
+  return '\u2066$h:$mm\u2069 $ampm';
 }
 
 /// Keeps numbers like "+5.1°" in order inside Arabic text.

@@ -213,7 +213,7 @@ class _VerseListViewState extends State<VerseListView> {
       ..showSnackBar(SnackBar(
         content: Text(f.message),
         duration: const Duration(seconds: 6),
-        action: SnackBarAction(label: "إعادة المحاولة", onPressed: f.retry),
+        action: SnackBarAction(label: context.l10n.retryAction, onPressed: f.retry),
       ));
   }
 

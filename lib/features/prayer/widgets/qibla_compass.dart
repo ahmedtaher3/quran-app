@@ -10,6 +10,7 @@ import 'package:untitled/features/prayer/prayer_service.dart';
 import 'package:untitled/features/prayer/qibla_sensor.dart';
 import 'package:untitled/features/prayer/sun_position.dart';
 import 'package:untitled/features/prayer/widgets/time_format.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 part 'qibla_parts.dart';
 
@@ -19,10 +20,10 @@ const _amber = Color(0xFFFFB300);
 double turnTo(double target, double heading) =>
     ((target - heading + 540) % 360) - 180;
 
-const _directions = [
-  'الشمال', 'الشمال الشرقي', 'الشرق', 'الجنوب الشرقي',
-  'الجنوب', 'الجنوب الغربي', 'الغرب', 'الشمال الغربي',
-];
+List<String> get _directions => [
+      l10n.qiblaDirN, l10n.qiblaDirNE, l10n.qiblaDirE, l10n.qiblaDirSE,
+      l10n.qiblaDirS, l10n.qiblaDirSW, l10n.qiblaDirW, l10n.qiblaDirNW,
+    ];
 String directionName(double bearing) => _directions[((bearing % 360) / 45).round() % 8];
 
 class QiblaCompass extends StatefulWidget {
@@ -102,10 +103,12 @@ class _QiblaCompassState extends State<QiblaCompass> {
           child: Center(
             child: Text(
               heading == null
-                  ? 'جارٍ قراءة البوصلة…'
+                  ? context.l10n.qiblaReading
                   : aligned
-                      ? 'أنت في اتجاه القبلة ✓'
-                      : 'استدر ${turn! > 0 ? 'يمينًا' : 'يسارًا'} ${turn.abs().round()}°',
+                      ? context.l10n.prayerQiblaAligned
+                      : context.l10n.qiblaTurn(
+                          turn! > 0 ? context.l10n.qiblaRight : context.l10n.qiblaLeft,
+                          turn.abs().round()),
               textAlign: TextAlign.center,
               style: TextStyle(
                   fontSize: 17,
@@ -155,12 +158,12 @@ class _QiblaCompassState extends State<QiblaCompass> {
         const SizedBox(height: 16),
         Row(
           children: [
-            _Info(label: 'القبلة', value: '${qibla.toStringAsFixed(1)}°'),
+            _Info(label: context.l10n.prayerTabQibla, value: '${qibla.toStringAsFixed(1)}°'),
             const SizedBox(width: 8),
-            _Info(label: 'اتجاهك', value: heading == null ? '—' : '${heading.round()}°'),
+            _Info(label: context.l10n.qiblaYourHeading, value: heading == null ? '—' : '${heading.round()}°'),
             const SizedBox(width: 8),
             _Info(
-              label: 'الانحراف المغناطيسي',
+              label: context.l10n.qiblaDeclination,
               value: widget.declination == 0
                   ? '—'
                   : ltr('${widget.declination > 0 ? '+' : ''}'
@@ -173,7 +176,7 @@ class _QiblaCompassState extends State<QiblaCompass> {
             accuracy: _accuracy, onCalibrate: () => showCalibrationSheet(context)),
         const SizedBox(height: 10),
         Text(
-          'القبلة محسوبة من الشمال الجغرافي. أمسك الهاتف أفقيًا وابتعد عن المعادن والمغناطيس.',
+          context.l10n.qiblaFooter,
           textAlign: TextAlign.center,
           style: TextStyle(color: AppColors.subtle, fontSize: 13, height: 1.6),
         ),

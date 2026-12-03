@@ -109,7 +109,7 @@ class Notifications {
       AndroidNotificationDetails(
         adhanChannelFor(soundUri),
         name,
-        channelDescription: 'تنبيه عند دخول وقت كل صلاة',
+        channelDescription: l10n.notifAdhanChannelDesc,
         importance: Importance.max,
         priority: Priority.high,
         category: AndroidNotificationCategory.reminder,
@@ -117,41 +117,41 @@ class Notifications {
         sound: soundUri == null ? null : UriAndroidNotificationSound(soundUri),
         // dismissing the notification stops its sound; this does it
         // without opening the app
-        actions: const [
-          AndroidNotificationAction(stopAdhanAction, 'إيقاف الأذان',
+        actions: [
+          AndroidNotificationAction(stopAdhanAction, l10n.notifStopAdhan,
               cancelNotification: true),
         ],
       );
 
   static NotificationDetails _prayerDetails(PrayerChannel c,
-          {String? soundUri, String adhanName = 'الأذان'}) =>
+          {String? soundUri, String? adhanName}) =>
       switch (c) {
         PrayerChannel.adhan => NotificationDetails(
-            android: _adhanAndroid(soundUri, adhanName),
+            android: _adhanAndroid(soundUri, adhanName ?? l10n.adhanName),
             iOS: const DarwinNotificationDetails(),
           ),
-        PrayerChannel.notify => const NotificationDetails(
+        PrayerChannel.notify => NotificationDetails(
             android: AndroidNotificationDetails(
               'prayer_notify_v1',
-              'وقت الصلاة (إشعار)',
-              channelDescription: 'إشعار بنغمة عادية للصلوات المضبوطة على «إشعار»',
+              l10n.notifPrayerNotifyChannel,
+              channelDescription: l10n.notifPrayerNotifyChannelDesc,
               importance: Importance.high,
               priority: Priority.high,
               category: AndroidNotificationCategory.reminder,
               visibility: NotificationVisibility.public,
             ),
-            iOS: DarwinNotificationDetails(),
+            iOS: const DarwinNotificationDetails(),
           ),
-        PrayerChannel.reminder => const NotificationDetails(
+        PrayerChannel.reminder => NotificationDetails(
             android: AndroidNotificationDetails(
               'prayer_reminder_v1',
-              'تذكير قبل الصلاة',
-              channelDescription: 'تذكير قبل دخول وقت الصلاة بدقائق',
+              l10n.prayerReminderBefore,
+              channelDescription: l10n.notifReminderChannelDesc,
               importance: Importance.defaultImportance,
               category: AndroidNotificationCategory.reminder,
               visibility: NotificationVisibility.public,
             ),
-            iOS: DarwinNotificationDetails(),
+            iOS: const DarwinNotificationDetails(),
           ),
       };
 
@@ -167,7 +167,7 @@ class Notifications {
     required bool exact,
     PrayerChannel channel = PrayerChannel.adhan,
     String? soundUri,
-    String adhanName = 'الأذان',
+    String? adhanName,
   }) async {
     await init();
     final when = tz.TZDateTime.from(at, tz.local);
@@ -192,9 +192,9 @@ class Notifications {
 
   /// Creates the channel for [soundUri] now, so it exists before older
   /// ones are dropped and before the first adhan fires.
-  static Future<void> ensureAdhanChannel(String? soundUri, {String name = 'الأذان'}) async {
+  static Future<void> ensureAdhanChannel(String? soundUri, {String? name}) async {
     await init();
-    final d = _adhanAndroid(soundUri, name);
+    final d = _adhanAndroid(soundUri, name ?? l10n.adhanName);
     await _android?.createNotificationChannel(AndroidNotificationChannel(
       d.channelId,
       d.channelName,

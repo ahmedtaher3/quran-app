@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_widget_label">Waktu solat</string>
+    <string name="prayer_widget_description">Solat seterusnya, kira detik dan waktu hari ini</string>
+    <string name="prayer_widget_stale">Buka aplikasi untuk mengemas kini waktu</string>
+    <string name="prayer_widget_next">Solat seterusnya</string>
+    <string name="prayer_widget_left">Berbaki</string>
+    <string name="prayer_widget_tomorrow">esok</string>
+    <string name="prayer_widget_am">PG</string>
+    <string name="prayer_widget_pm">PTG</string>
+</resources>

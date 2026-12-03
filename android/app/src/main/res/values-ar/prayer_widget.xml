@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_widget_label">مواقيت الصلاة</string>
+    <string name="prayer_widget_description">الصلاة القادمة وعدّ تنازلي ومواقيت اليوم</string>
+    <string name="prayer_widget_stale">افتح التطبيق لتحديث المواقيت</string>
+    <string name="prayer_widget_next">الصلاة القادمة</string>
+    <string name="prayer_widget_left">متبقٍ</string>
+    <string name="prayer_widget_tomorrow">غدًا</string>
+    <string name="prayer_widget_am">ص</string>
+    <string name="prayer_widget_pm">م</string>
+</resources>

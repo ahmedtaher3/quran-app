@@ -5,6 +5,7 @@ import 'package:untitled/features/prayer/adhan_prefs.dart';
 import 'package:untitled/features/prayer/adhan_sound/adhan_sound_prefs.dart';
 import 'package:untitled/features/prayer/prayer_service.dart';
 import 'package:untitled/features/prayer/widget_sync.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 enum AlertKind { adhan, notify, reminder }
 
@@ -97,19 +98,19 @@ class AdhanScheduler {
       final allUri = sounds.uriFor(fajr: false);
       final fajrUri = sounds.uriFor(fajr: true);
       for (final a in plan(s, DateTime.now(), alerts: alerts)) {
-        final name = prayerNames[a.prayer];
+        final name = prayerNames[a.prayer]!;
         final fajr = a.prayer == Prayer.fajr;
         await Notifications.scheduleAdhan(
           soundUri: fajr ? fajrUri : allUri,
-          adhanName: fajr && fajrUri != allUri ? 'أذان الفجر' : 'الأذان',
+          adhanName: fajr && fajrUri != allUri ? l10n.adhanFajr : l10n.adhanName,
           id: a.id,
           at: a.at,
           title: a.kind == AlertKind.reminder
-              ? "بعد ${a.minutesBefore} دقيقة: صلاة $name"
-              : "حان الآن موعد صلاة $name",
+              ? l10n.prayerReminderTitle(a.minutesBefore, name)
+              : l10n.prayerNowTitle(name),
           body: a.kind == AlertKind.reminder
-              ? "تذكير قبل الصلاة"
-              : "حيّ على الصلاة، حيّ على الفلاح",
+              ? l10n.prayerReminderBefore
+              : l10n.prayerNowBody,
           exact: exact,
           channel: switch (a.kind) {
             AlertKind.adhan => PrayerChannel.adhan,
@@ -136,8 +137,8 @@ class AdhanScheduler {
       soundUri: sounds.uriFor(fajr: false),
       id: testId,
       at: DateTime.now().add(after),
-      title: "أذان تجريبي",
-      body: "هكذا يصلك تنبيه دخول وقت الصلاة",
+      title: l10n.adhanTestTitle,
+      body: l10n.adhanTestBody,
       exact: await Notifications.canScheduleExact(),
     );
   }

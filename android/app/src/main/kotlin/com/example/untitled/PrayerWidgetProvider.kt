@@ -114,7 +114,7 @@ class PrayerWidgetProvider : HomeWidgetProvider() {
         v.setTextViewText(R.id.pw_name, data.names[next.index])
         v.setTextViewText(
             R.id.pw_time,
-            clock(context, next.at) + if (tomorrow) " · غدًا" else "",
+            clock(context, next.at) + if (tomorrow) " · " + context.getString(R.string.prayer_widget_tomorrow) else "",
         )
         v.setChronometer(R.id.pw_countdown, SystemClock.elapsedRealtime() + (next.at - now), null, true)
         v.setChronometerCountDown(R.id.pw_countdown, true)
@@ -181,7 +181,7 @@ class PrayerWidgetProvider : HomeWidgetProvider() {
             }
             val h12 = if (h % 12 == 0) 12 else h % 12
             val t = "⁦$h12:$mm⁩"
-            return if (suffix) "$t ${if (h < 12) "ص" else "م"}" else t
+            return if (suffix) "$t ${context.getString(if (h < 12) R.string.prayer_widget_am else R.string.prayer_widget_pm)}" else t
         }
 
         /** One non-waking alarm at the next prayer (or midnight, for the date). */

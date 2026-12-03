@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_widget_label">Waktu salat</string>
+    <string name="prayer_widget_description">Salat berikutnya, hitung mundur dan waktu hari ini</string>
+    <string name="prayer_widget_stale">Buka aplikasi untuk memperbarui waktu</string>
+    <string name="prayer_widget_next">Salat berikutnya</string>
+    <string name="prayer_widget_left">Tersisa</string>
+    <string name="prayer_widget_tomorrow">besok</string>
+    <string name="prayer_widget_am">AM</string>
+    <string name="prayer_widget_pm">PM</string>
+</resources>

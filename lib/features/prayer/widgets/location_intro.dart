@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:untitled/core/app_theme.dart';
 import 'package:untitled/features/prayer/cities.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 /// First visit: explain why we want the location before Android asks, and
 /// offer a city list so declining is never a dead end.
@@ -34,13 +35,12 @@ class LocationIntro extends StatelessWidget {
               child: Icon(Icons.location_on_rounded, size: 52, color: primary),
             ),
             const SizedBox(height: 22),
-            Text('مواقيت دقيقة لمكانك',
+            Text(context.l10n.prayerIntroTitle,
                 style: TextStyle(
                     fontSize: 22, fontWeight: FontWeight.bold, color: AppColors.text)),
             const SizedBox(height: 10),
             Text(
-              'نستخدم موقعك التقريبي لحساب مواقيت الصلاة واتجاه القبلة. '
-              'يبقى الموقع على جهازك ولا يُرسل لأي مكان.',
+              context.l10n.prayerIntroBody,
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 15, height: 1.7, color: AppColors.subtle),
             ),
@@ -66,7 +66,7 @@ class LocationIntro extends StatelessWidget {
                         height: 18,
                         child: CircularProgressIndicator(strokeWidth: 2))
                     : const Icon(Icons.my_location_rounded),
-                label: const Text('استخدام موقعي'),
+                label: Text(context.l10n.prayerUseMyLocation),
                 style: FilledButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 14)),
               ),
@@ -75,7 +75,7 @@ class LocationIntro extends StatelessWidget {
             TextButton.icon(
               onPressed: locating ? null : onPickCity,
               icon: const Icon(Icons.location_city_rounded),
-              label: const Text('اختيار المدينة يدويًا'),
+              label: Text(context.l10n.prayerPickCity),
             ),
           ],
         ),
@@ -119,7 +119,7 @@ class _CitySheetState extends State<_CitySheet> {
             child: TextField(
               autofocus: false,
               decoration: InputDecoration(
-                hintText: 'ابحث عن مدينة',
+                hintText: context.l10n.prayerSearchCity,
                 prefixIcon: const Icon(Icons.search_rounded),
                 filled: true,
                 fillColor: AppColors.bg,
@@ -133,7 +133,7 @@ class _CitySheetState extends State<_CitySheet> {
           Expanded(
             child: list.isEmpty
                 ? Center(
-                    child: Text('لا توجد مدينة بهذا الاسم',
+                    child: Text(context.l10n.prayerNoCity,
                         style: TextStyle(color: AppColors.subtle)))
                 : ListView.builder(
                     padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),

@@ -4,6 +4,7 @@ import 'package:untitled/core/app_theme.dart';
 import 'package:untitled/features/prayer/adhan_prefs.dart';
 import 'package:untitled/features/prayer/prayer_controller.dart';
 import 'package:untitled/features/prayer/prayer_service.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 /// Alert settings for one prayer: adhan / notification / off, and an
 /// optional reminder before it. Saving replans the alarms.
@@ -41,7 +42,7 @@ class _AlertSheetState extends State<_AlertSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('تنبيه صلاة ${prayerNames[widget.prayer]}',
+            Text(context.l10n.prayerAlertTitle(prayerNames[widget.prayer]!),
                 style: TextStyle(
                     fontSize: 19, fontWeight: FontWeight.bold, color: AppColors.text)),
             if (allOff) ...[
@@ -50,37 +51,37 @@ class _AlertSheetState extends State<_AlertSheet> {
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
                     color: AppColors.amberSoft, borderRadius: BorderRadius.circular(12)),
-                child: Text('التنبيه العام متوقف. فعّله من الإعدادات ليعمل هذا الاختيار.',
+                child: Text(context.l10n.prayerAlertAllOff,
                     style: TextStyle(fontSize: 13, color: AppColors.text)),
               ),
             ],
             const SizedBox(height: 16),
-            Text('نوع التنبيه', style: TextStyle(fontSize: 13, color: AppColors.subtle)),
+            Text(context.l10n.prayerAlertType, style: TextStyle(fontSize: 13, color: AppColors.subtle)),
             const SizedBox(height: 8),
             SizedBox(
               width: double.infinity,
               child: SegmentedButton<AlertMode>(
                 showSelectedIcon: false,
-                segments: const [
+                segments: [
                   ButtonSegment(
                       value: AlertMode.adhan,
-                      icon: Icon(Icons.notifications_active_rounded),
-                      label: Text('أذان')),
+                      icon: const Icon(Icons.notifications_active_rounded),
+                      label: Text(AlertMode.adhan.label)),
                   ButtonSegment(
                       value: AlertMode.notify,
-                      icon: Icon(Icons.notifications_none_rounded),
-                      label: Text('إشعار')),
+                      icon: const Icon(Icons.notifications_none_rounded),
+                      label: Text(AlertMode.notify.label)),
                   ButtonSegment(
                       value: AlertMode.off,
-                      icon: Icon(Icons.notifications_off_outlined),
-                      label: Text('إيقاف')),
+                      icon: const Icon(Icons.notifications_off_outlined),
+                      label: Text(AlertMode.off.label)),
                 ],
                 selected: {_a.mode},
                 onSelectionChanged: (v) => setState(() => _a = _a.copyWith(mode: v.first)),
               ),
             ),
             const SizedBox(height: 18),
-            Text('تذكير قبل الصلاة', style: TextStyle(fontSize: 13, color: AppColors.subtle)),
+            Text(context.l10n.prayerReminderBefore, style: TextStyle(fontSize: 13, color: AppColors.subtle)),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -88,7 +89,9 @@ class _AlertSheetState extends State<_AlertSheet> {
               children: [
                 for (final m in AdhanPrefs.reminderOptions)
                   ChoiceChip(
-                    label: Text(m == 0 ? 'بدون' : '$m د'),
+                    label: Text(m == 0
+                        ? context.l10n.prayerReminderNone
+                        : context.l10n.prayerMinutesShort(m)),
                     selected: _a.reminderMinutes == m,
                     onSelected: (_) =>
                         setState(() => _a = _a.copyWith(reminderMinutes: m)),
@@ -97,7 +100,7 @@ class _AlertSheetState extends State<_AlertSheet> {
             ),
             if (_a.mode == AlertMode.off && _a.reminderMinutes > 0) ...[
               const SizedBox(height: 10),
-              Text('سيصلك التذكير فقط، دون تنبيه عند دخول الوقت.',
+              Text(context.l10n.prayerReminderOnly,
                   style: TextStyle(fontSize: 12.5, color: AppColors.subtle)),
             ],
             const SizedBox(height: 20),
@@ -110,7 +113,7 @@ class _AlertSheetState extends State<_AlertSheet> {
                 },
                 style: FilledButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 14)),
-                child: const Text('حفظ'),
+                child: Text(context.l10n.bookmarkSave),
               ),
             ),
           ],

@@ -11,6 +11,7 @@ import 'package:untitled/features/Koran/presentation/manager/cubit/verse_state.d
 import 'package:untitled/features/Koran/presentation/view/widgets/audio_player_sheet.dart';
 import 'package:untitled/features/Koran/presentation/view/widgets/bookmark_sheet.dart';
 import 'package:untitled/features/audio/quran_player.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 /// Pieces shared by both reading modes (ayah cards and continuous text), so
 /// the two stay feature-for-feature the same.
@@ -24,10 +25,10 @@ Future<bool> confirmLeaveWhilePlaying(
       context: context,
       builder: (dialogContext) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: const Text("تنبيه", style: TextStyle(fontFamily: 'Hafs')),
-        content: const Text(
-          "هل تريد إيقاف التلاوة أم الاستمرار في الخلفية؟",
-          style: TextStyle(fontFamily: 'Hafs'),
+        title: Text(context.l10n.readerNotice, style: const TextStyle(fontFamily: 'Hafs')),
+        content: Text(
+          context.l10n.readerStopOrBackground,
+          style: const TextStyle(fontFamily: 'Hafs'),
         ),
         actions: [
           TextButton(
@@ -35,12 +36,12 @@ Future<bool> confirmLeaveWhilePlaying(
               context.read<VerseCubit>().stopSequentialPlay();
               Navigator.pop(dialogContext, true);
             },
-            child: const Text("إيقاف",
-                style: TextStyle(color: Colors.red, fontFamily: 'Hafs')),
+            child: Text(context.l10n.readerStop,
+                style: const TextStyle(color: Colors.red, fontFamily: 'Hafs')),
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text("استمرار", style: TextStyle(color: Colors.teal)),
+            child: Text(context.l10n.readerKeepPlaying, style: const TextStyle(color: Colors.teal)),
           ),
         ],
       ),
@@ -62,22 +63,22 @@ void showContinueReadingDialog(
     showDialog(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text("متابعة القراءة"),
-        content: const Text("تريد تكملة القراءة من حيث توقفت؟"),
+        title: Text(context.l10n.homeContinueReading),
+        content: Text(context.l10n.readerContinuePrompt),
         actions: [
           TextButton(
             onPressed: () {
               Navigator.pop(dialogContext);
               onContinue();
             },
-            child: const Text("نعم، متابعة"),
+            child: Text(context.l10n.readerYesContinue),
           ),
           TextButton(
             onPressed: () {
               Navigator.pop(dialogContext);
               onRestart();
             },
-            child: const Text("البدء من جديد"),
+            child: Text(context.l10n.readerStartOver),
           ),
         ],
       ),
@@ -172,7 +173,7 @@ class PlayAllButton extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  isPlaying ? "إيقاف التشغيل" : "تشغيل الكل",
+                  isPlaying ? context.l10n.readerStopPlayback : context.l10n.readerPlayAll,
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 16,
@@ -221,7 +222,7 @@ class MiniPlayer extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text("$suraName - آية ${verse.ayaNumber}",
+                      Text(context.l10n.readerMiniTitle(suraName, verse.ayaNumber ?? 0),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
@@ -235,7 +236,7 @@ class MiniPlayer extends StatelessWidget {
                   ),
                 ),
                 IconButton(
-                  tooltip: "الآية السابقة",
+                  tooltip: context.l10n.readerPrevAyah,
                   icon: const Icon(Icons.skip_next_rounded, color: Colors.white),
                   onPressed: qp.previous,
                 ),
@@ -255,13 +256,13 @@ class MiniPlayer extends StatelessWidget {
                   ),
                 ),
                 IconButton(
-                  tooltip: "الآية التالية",
+                  tooltip: context.l10n.readerNextAyah,
                   icon: const Icon(Icons.skip_previous_rounded,
                       color: Colors.white),
                   onPressed: qp.next,
                 ),
                 IconButton(
-                  tooltip: "إيقاف",
+                  tooltip: context.l10n.readerStop,
                   icon: const Icon(Icons.close_rounded, color: Colors.white70),
                   onPressed: onStop,
                 ),
@@ -280,22 +281,27 @@ const _arDigits = '٠١٢٣٤٥٦٧٨٩';
 String arNum(int n) =>
     '$n'.split('').map((d) => _arDigits[int.parse(d)]).join();
 
+/// [n] in the UI's digits: Arabic-Indic only in the Arabic UI.
+String uiNum(int n) => AppSettings.instance.isArabic ? arNum(n) : '$n';
+
 int juzOf(int hizbQuarter) => (hizbQuarter - 1) ~/ 8 + 1;
 
 /// What the ayah opening quarter [hizbQuarter] starts, as the mushaf's
 /// margin says it: "الجزء ٣", "الحزب ٦", "ربع الحزب ٦", ...
 String quarterLabel(int hizbQuarter) {
   final q = hizbQuarter - 1;
-  final hizb = arNum(q ~/ 4 + 1);
+  final hizb = uiNum(q ~/ 4 + 1);
   switch (q % 4) {
     case 0:
-      return q % 8 == 0 ? "الجزء ${arNum(q ~/ 8 + 1)}" : "الحزب $hizb";
+      return q % 8 == 0
+          ? l10n.readerJuzLabel(uiNum(q ~/ 8 + 1))
+          : l10n.readerHizbLabel(hizb);
     case 1:
-      return "ربع الحزب $hizb";
+      return l10n.readerHizbQuarter(hizb);
     case 2:
-      return "نصف الحزب $hizb";
+      return l10n.readerHizbHalf(hizb);
     default:
-      return "ثلاثة أرباع الحزب $hizb";
+      return l10n.readerHizbThreeQuarters(hizb);
   }
 }
 
@@ -354,9 +360,9 @@ class _SuraNavButton extends StatelessWidget {
       crossAxisAlignment:
           forward ? CrossAxisAlignment.end : CrossAxisAlignment.start,
       children: [
-        Text(forward ? "السورة التالية" : "السورة السابقة",
+        Text(forward ? context.l10n.readerNextSura : context.l10n.readerPrevSura,
             style: TextStyle(color: fg.withValues(alpha: 0.8), fontSize: 12)),
-        Text(sura.name,
+        Text(suraTitle(sura),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
@@ -440,8 +446,8 @@ class _ReaderMenuState extends State<ReaderMenu> {
       await _dl.downloadSura(widget.sura);
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-            content: Text("تعذّر التحميل، تحقق من الإنترنت")));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text(context.l10n.downloadsFailed)));
       }
     }
     _check();
@@ -491,7 +497,7 @@ class _ReaderMenuState extends State<ReaderMenu> {
           children: [
             if (p != null)
               IconButton(
-                tooltip: "إلغاء التحميل",
+                tooltip: context.l10n.downloadsCancelSura,
                 onPressed: () => _dl.cancel(widget.sura),
                 icon: SizedBox(
                   width: 22,
@@ -501,29 +507,29 @@ class _ReaderMenuState extends State<ReaderMenu> {
                 ),
               ),
             PopupMenuButton<_MenuItem>(
-              tooltip: "المزيد",
+              tooltip: context.l10n.readerMore,
               icon: const Icon(Icons.more_vert_rounded, color: Colors.white),
               onSelected: _onSelected,
               itemBuilder: (_) {
                 final flow = AppSettings.instance.flowReading;
                 return [
                   _item(_MenuItem.fontSize, Icons.format_size_rounded,
-                      "حجم الخط"),
+                      context.l10n.readerFontSize),
                   _item(
                       _MenuItem.mode,
                       flow ? Icons.view_agenda_rounded : Icons.subject_rounded,
-                      flow ? "عرض الآيات كبطاقات" : "عرض متصل كالمصحف"),
+                      flow ? context.l10n.readerShowCards : context.l10n.readerShowFlow),
                   if (p != null)
                     _item(_MenuItem.download, Icons.close_rounded,
-                        "إلغاء التحميل (${arNum((p * 100).round())}٪)")
+                        context.l10n.readerCancelDownloadPct(uiNum((p * 100).round())))
                   else if (_complete)
                     _item(_MenuItem.download, Icons.offline_pin_rounded,
-                        "السورة محمّلة", enabled: false)
+                        context.l10n.readerSuraDownloaded, enabled: false)
                   else
                     _item(_MenuItem.download, Icons.download_rounded,
-                        "تحميل السورة"),
+                        context.l10n.readerDownloadSura),
                   _item(_MenuItem.recitation, Icons.tune_rounded,
-                      "إعدادات التلاوة"),
+                      context.l10n.readerRecitationSettings),
                 ];
               },
             ),
@@ -562,7 +568,7 @@ class _FontSizeSheet extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text("حجم الخط",
+              Text(context.l10n.readerFontSize,
                   style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
@@ -575,7 +581,7 @@ class _FontSizeSheet extends StatelessWidget {
               Row(
                 children: [
                   IconButton.filledTonal(
-                    tooltip: "تصغير الخط",
+                    tooltip: context.l10n.readerZoomOut,
                     icon: const Icon(Icons.text_decrease_rounded),
                     onPressed: size <= _min ? null : () => set(size - 2),
                   ),
@@ -585,12 +591,12 @@ class _FontSizeSheet extends StatelessWidget {
                       max: _max,
                       divisions: 13,
                       value: size,
-                      label: arNum(size.round()),
+                      label: uiNum(size.round()),
                       onChanged: set,
                     ),
                   ),
                   IconButton.filledTonal(
-                    tooltip: "تكبير الخط",
+                    tooltip: context.l10n.readerZoomIn,
                     icon: const Icon(Icons.text_increase_rounded),
                     onPressed: size >= _max ? null : () => set(size + 2),
                   ),

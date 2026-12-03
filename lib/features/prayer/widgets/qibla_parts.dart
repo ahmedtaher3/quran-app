@@ -51,10 +51,10 @@ class _AccuracyRow extends StatelessWidget {
               width: 9, height: 9, decoration: BoxDecoration(color: dot, shape: BoxShape.circle)),
           const SizedBox(width: 8),
           Expanded(
-            child: Text('دقة البوصلة: ${accuracy.label}',
+            child: Text(context.l10n.qiblaAccuracy(accuracy.label),
                 style: TextStyle(fontSize: 13, color: AppColors.subtle)),
           ),
-          TextButton(onPressed: onCalibrate, child: const Text('معايرة')),
+          TextButton(onPressed: onCalibrate, child: Text(context.l10n.qiblaCalibrate)),
         ],
       ),
     );
@@ -77,10 +77,10 @@ class _CalibrationBanner extends StatelessWidget {
           const Icon(Icons.explore_off_rounded, color: Color(0xFFB26A00)),
           const SizedBox(width: 10),
           Expanded(
-            child: Text('دقة البوصلة منخفضة، والاتجاه قد يكون غير صحيح.',
+            child: Text(context.l10n.qiblaLowAccuracy,
                 style: TextStyle(fontSize: 13, color: AppColors.text)),
           ),
-          TextButton(onPressed: onTap, child: const Text('معايرة')),
+          TextButton(onPressed: onTap, child: Text(context.l10n.qiblaCalibrate)),
         ],
       ),
     );
@@ -100,7 +100,7 @@ Future<void> showCalibrationSheet(BuildContext context) {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('معايرة البوصلة',
+            Text(ctx.l10n.qiblaCalibrateTitle,
                 style: TextStyle(
                     fontSize: 19, fontWeight: FontWeight.bold, color: AppColors.text)),
             const SizedBox(height: 12),
@@ -111,10 +111,10 @@ Future<void> showCalibrationSheet(BuildContext context) {
               child: const _FigureEight(),
             ),
             const SizedBox(height: 12),
-            for (final line in const [
-              'حرّك الهاتف في الهواء على شكل الرقم 8، من 3 إلى 4 مرات.',
-              'ابتعد عن الأجهزة المعدنية والمغناطيس وجرابات المغناطيس.',
-              'أمسك الهاتف أفقيًا موازيًا للأرض وأنت تقرأ الاتجاه.',
+            for (final line in [
+              ctx.l10n.qiblaCalibrateTip1,
+              ctx.l10n.qiblaCalibrateTip2,
+              ctx.l10n.qiblaCalibrateTip3,
             ])
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 3),
@@ -134,7 +134,7 @@ Future<void> showCalibrationSheet(BuildContext context) {
             SizedBox(
               width: double.infinity,
               child: FilledButton(
-                  onPressed: () => Navigator.pop(ctx), child: const Text('تم')),
+                  onPressed: () => Navigator.pop(ctx), child: Text(ctx.l10n.reciteOk)),
             ),
           ],
         ),
@@ -259,7 +259,7 @@ class _NoCompass extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
               color: AppColors.tealSoft, borderRadius: BorderRadius.circular(16)),
-          child: Text('هذا الجهاز لا يحتوي على حساس بوصلة، فهنا طرق بديلة لمعرفة الاتجاه.',
+          child: Text(context.l10n.qiblaNoSensor,
               style: TextStyle(fontSize: 14, color: AppColors.text)),
         ),
         Container(
@@ -282,7 +282,7 @@ class _NoCompass extends StatelessWidget {
                     Text('${qibla.round()}°',
                         style: TextStyle(
                             fontSize: 30, fontWeight: FontWeight.bold, color: AppColors.text)),
-                    Text('نحو ${directionName(qibla)}، من الشمال الجغرافي',
+                    Text(context.l10n.qiblaToward(directionName(qibla)),
                         style: TextStyle(fontSize: 13.5, color: AppColors.subtle)),
                   ],
                 ),
@@ -292,14 +292,15 @@ class _NoCompass extends StatelessWidget {
         ),
         card(
           Icons.wb_sunny_rounded,
-          'بالشمس',
+          context.l10n.qiblaBySun,
           sunUp
-              ? 'قف مواجهًا الشمس، ثم استدر ${turn > 0 ? 'يمينًا' : 'يسارًا'} '
-                  'بمقدار ${turn.abs().round()}° تقريبًا لتواجه القبلة.'
-              : 'الشمس غير ظاهرة الآن. استخدم الاتجاه بالدرجات أو محراب أقرب مسجد.',
+              ? context.l10n.qiblaSunTurn(
+                  turn > 0 ? context.l10n.qiblaRight : context.l10n.qiblaLeft,
+                  turn.abs().round())
+              : context.l10n.qiblaSunDown,
         ),
-        card(Icons.mosque_rounded, 'من حولك',
-            'محراب أي مسجد قريب يشير إلى القبلة.'),
+        card(Icons.mosque_rounded, context.l10n.qiblaAroundYou,
+            context.l10n.qiblaMihrab),
       ],
     );
   }
@@ -322,9 +323,9 @@ class _BearingPainter extends CustomPainter {
           ..strokeWidth = 2
           ..color = muted.withValues(alpha: 0.4));
     final n = TextPainter(
-      text: const TextSpan(
-          text: 'ش',
-          style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFFE53935))),
+      text: TextSpan(
+          text: l10n.prayerDialNorth,
+          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFFE53935))),
       textDirection: TextDirection.rtl,
     )..layout();
     n.paint(canvas, Offset(c.dx - n.width / 2, 2));
@@ -387,7 +388,12 @@ class _DialPainter extends CustomPainter {
             ..color = isMajor ? major : tick.withValues(alpha: 0.6));
     }
 
-    const labels = {0: 'ش', 90: 'ق', 180: 'ج', 270: 'غ'};
+    final labels = {
+      0: l10n.prayerDialNorth,
+      90: l10n.prayerDialEast,
+      180: l10n.prayerDialSouth,
+      270: l10n.prayerDialWest,
+    };
     for (final e in labels.entries) {
       final tp = TextPainter(
         text: TextSpan(

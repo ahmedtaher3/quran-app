@@ -15,6 +15,7 @@ import 'package:untitled/features/prayer/widgets/prayer_alert_sheet.dart';
 import 'package:untitled/features/prayer/widgets/adhan_sound_view.dart';
 import 'package:untitled/features/prayer/widgets/settings_group.dart';
 import 'package:untitled/features/prayer/adhan_sound/adhan_sound_store.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 /// Everything that used to sit under the prayer list, in its own screen.
 class PrayerSettingsView extends StatelessWidget {
@@ -29,10 +30,11 @@ class PrayerSettingsView extends StatelessWidget {
         final c = controller;
         final s = c.settings!;
         final primary = Theme.of(context).colorScheme.primary;
+        final t = context.l10n;
         return Scaffold(
           backgroundColor: AppColors.bg,
           appBar: AppBar(
-            title: const Text('إعدادات الصلاة'),
+            title: Text(t.prayerSettingsTitle),
             backgroundColor: AppColors.bg,
             foregroundColor: AppColors.text,
             surfaceTintColor: Colors.transparent,
@@ -41,45 +43,45 @@ class PrayerSettingsView extends StatelessWidget {
             padding: EdgeInsets.fromLTRB(
                 16, 0, 16, 24 + MediaQuery.paddingOf(context).bottom),
             children: [
-              const SettingsTitle('التنبيهات'),
+              SettingsTitle(t.prayerAlertsSection),
               SettingsGroup(children: [
                 SwitchListTile(
                   value: s.notify,
                   onChanged: (v) => c.update(
                       PrayerSettings(s.lat, s.lng, s.method, s.madhab, v)),
-                  title: const Text('تنبيه عند دخول وقت الصلاة'),
-                  subtitle: const Text('الصلوات الخمس، والشروق بدون تنبيه'),
+                  title: Text(t.prayerAlertOnTime),
+                  subtitle: Text(t.prayerAlertOnTimeHint),
                   secondary: Icon(Icons.notifications_active_rounded, color: primary),
                 ),
                 if (s.notify)
                   ListTile(
                     leading: Icon(Icons.play_circle_outline_rounded, color: primary),
-                    title: const Text('جرّب الأذان'),
-                    subtitle: const Text('يصلك تنبيه تجريبي خلال ثوانٍ'),
+                    title: Text(t.prayerTryAdhan),
+                    subtitle: Text(t.prayerTryAdhanHint),
                     onTap: () async {
                       await AdhanScheduler.scheduleTest();
                       if (!context.mounted) return;
-                      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                          content: Text('سيصلك أذان تجريبي خلال ثوانٍ')));
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                          content: Text(t.prayerTryAdhanSent)));
                     },
                   ),
                 if (s.notify)
                   c.exactOk
                       ? ListTile(
                           leading: Icon(Icons.verified_rounded, color: primary),
-                          title: const Text('المنبهات الدقيقة مفعّلة'),
-                          subtitle: const Text('الأذان يصل في وقته بالضبط'),
+                          title: Text(t.prayerExactOn),
+                          subtitle: Text(t.prayerExactOnHint),
                         )
                       : ListTile(
                           leading: const Icon(Icons.alarm_rounded, color: Color(0xFFB26A00)),
-                          title: const Text('المنبهات الدقيقة غير مفعّلة'),
-                          subtitle: const Text('قد يتأخر الأذان. اضغط للتفعيل'),
+                          title: Text(t.prayerExactOff),
+                          subtitle: Text(t.prayerExactOffHint),
                           trailing: const Icon(Icons.chevron_left_rounded),
                           onTap: Notifications.requestExactAlarms,
                         ),
               ]),
               if (s.notify) ...[
-                const SettingsTitle('تنبيه كل صلاة'),
+                SettingsTitle(t.prayerPerPrayerSection),
                 SettingsGroup(children: [
                   for (final p in fivePrayers)
                     ListTile(
@@ -99,15 +101,15 @@ class PrayerSettingsView extends StatelessWidget {
                 // The sound picker is Android-only (AdhanSoundChannel.kt);
                 // iOS has no native side for it yet.
                 if (Platform.isAndroid) ...[
-                  const SettingsTitle('صوت الأذان'),
+                  SettingsTitle(t.adhanSoundTitle),
                   const _AdhanSoundRows(),
                 ],
               ],
-              const SettingsTitle('الحساب'),
+              SettingsTitle(t.prayerCalcSection),
               SettingsGroup(children: [
                 ListTile(
                   leading: Icon(Icons.calculate_rounded, color: primary),
-                  title: const Text('طريقة الحساب'),
+                  title: Text(t.prayerCalcMethod),
                   subtitle: Text(methodNames[s.method] ?? s.method.name),
                   trailing: const Icon(Icons.chevron_left_rounded),
                   onTap: () async {
@@ -119,10 +121,10 @@ class PrayerSettingsView extends StatelessWidget {
                 ),
                 ListTile(
                   leading: Icon(Icons.wb_sunny_outlined, color: primary),
-                  title: const Text('وقت العصر'),
+                  title: Text(t.prayerAsrTime),
                   subtitle: Text(s.madhab == Madhab.hanafi
-                      ? 'الحنفي (ظل المثلين)'
-                      : 'الجمهور (ظل المثل)'),
+                      ? t.prayerAsrHanafiHint
+                      : t.prayerAsrStandardHint),
                 ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
@@ -130,9 +132,9 @@ class PrayerSettingsView extends StatelessWidget {
                     width: double.infinity,
                     child: SegmentedButton<Madhab>(
                       showSelectedIcon: false,
-                      segments: const [
-                        ButtonSegment(value: Madhab.shafi, label: Text('الجمهور')),
-                        ButtonSegment(value: Madhab.hanafi, label: Text('الحنفي')),
+                      segments: [
+                        ButtonSegment(value: Madhab.shafi, label: Text(t.prayerAsrStandard)),
+                        ButtonSegment(value: Madhab.hanafi, label: Text(t.prayerAsrHanafi)),
                       ],
                       selected: {s.madhab},
                       onSelectionChanged: (v) => c.update(
@@ -141,17 +143,17 @@ class PrayerSettingsView extends StatelessWidget {
                   ),
                 ),
               ]),
-              const SettingsTitle('التاريخ الهجري'),
+              SettingsTitle(t.prayerHijriSection),
               SettingsGroup(children: [
                 ListTile(
                   leading: Icon(Icons.calendar_month_rounded, color: primary),
                   title: Text(HijriDate.format(DateTime.now(), adjust: c.hijriAdjust)),
-                  subtitle: const Text('عدّل يومًا أو يومين حسب رؤية الهلال في بلدك'),
+                  subtitle: Text(t.prayerHijriAdjustHint),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       IconButton(
-                        tooltip: 'يوم أقل',
+                        tooltip: t.prayerHijriMinusDay,
                         onPressed: c.hijriAdjust > -HijriDate.maxAdjust
                             ? () => c.setHijriAdjust(c.hijriAdjust - 1)
                             : null,
@@ -160,7 +162,7 @@ class PrayerSettingsView extends StatelessWidget {
                       Text(c.hijriAdjust > 0 ? '+${c.hijriAdjust}' : '${c.hijriAdjust}',
                           style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.text)),
                       IconButton(
-                        tooltip: 'يوم زيادة',
+                        tooltip: t.prayerHijriPlusDay,
                         onPressed: c.hijriAdjust < HijriDate.maxAdjust
                             ? () => c.setHijriAdjust(c.hijriAdjust + 1)
                             : null,
@@ -175,29 +177,29 @@ class PrayerSettingsView extends StatelessWidget {
                 builder: (context, snap) => snap.data != true
                     ? const SizedBox.shrink()
                     : Column(children: [
-                        const SettingsTitle('الشاشة الرئيسية'),
+                        SettingsTitle(t.prayerHomeScreenSection),
                         SettingsGroup(children: [
                           ListTile(
                             leading: Icon(Icons.widgets_outlined, color: primary),
-                            title: const Text('أضف ويدجت المواقيت'),
-                            subtitle: const Text('الصلاة القادمة وعدّ تنازلي على الشاشة الرئيسية'),
+                            title: Text(t.prayerAddWidget),
+                            subtitle: Text(t.prayerAddWidgetHint),
                             trailing: const Icon(Icons.add_rounded),
                             onTap: WidgetSync.pin,
                           ),
                         ]),
                       ]),
               ),
-              const SettingsTitle('الموقع'),
+              SettingsTitle(t.prayerLocationSection),
               SettingsGroup(children: [
                 ListTile(
                   leading: Icon(Icons.location_on_rounded, color: primary),
-                  title: Text(c.place ?? 'موقعك الحالي'),
+                  title: Text(c.place ?? t.prayerCurrentLocation),
                   subtitle: Text(
-                      '${s.lat.toStringAsFixed(3)}، ${s.lng.toStringAsFixed(3)}'),
+                      '${s.lat.toStringAsFixed(3)}${AppSettings.instance.isArabic ? '،' : ','} ${s.lng.toStringAsFixed(3)}'),
                 ),
                 ListTile(
                   leading: Icon(Icons.my_location_rounded, color: primary),
-                  title: const Text('تحديث من موقعي الحالي'),
+                  title: Text(t.prayerUpdateFromCurrent),
                   trailing: c.locating
                       ? const SizedBox(
                           width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
@@ -206,7 +208,7 @@ class PrayerSettingsView extends StatelessWidget {
                 ),
                 ListTile(
                   leading: Icon(Icons.location_city_rounded, color: primary),
-                  title: const Text('اختيار المدينة يدويًا'),
+                  title: Text(t.prayerPickCity),
                   trailing: const Icon(Icons.chevron_left_rounded),
                   onTap: () async {
                     final city = await pickCity(context);
@@ -279,7 +281,7 @@ class _AdhanSoundRowsState extends State<_AdhanSoundRows> {
       builder: (context, _) => SettingsGroup(children: [
         ListTile(
           leading: Icon(Icons.music_note_rounded, color: primary),
-          title: const Text('صوت الأذان'),
+          title: Text(context.l10n.adhanSoundTitle),
           subtitle: Text(store.sounds.labelFor(fajr: false),
               maxLines: 1, overflow: TextOverflow.ellipsis),
           trailing: const Icon(Icons.chevron_left_rounded),
@@ -287,7 +289,7 @@ class _AdhanSoundRowsState extends State<_AdhanSoundRows> {
         ),
         ListTile(
           leading: Icon(Icons.nightlight_round, color: primary),
-          title: const Text('أذان الفجر'),
+          title: Text(context.l10n.adhanFajr),
           subtitle: Text(store.sounds.labelFor(fajr: true),
               maxLines: 1, overflow: TextOverflow.ellipsis),
           trailing: const Icon(Icons.chevron_left_rounded),

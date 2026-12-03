@@ -10,6 +10,7 @@ import 'package:untitled/features/prayer/adhan_scheduler.dart';
 import 'package:untitled/features/prayer/adhan_sound/adhan_catalog.dart';
 import 'package:untitled/features/prayer/adhan_sound/adhan_sound_native.dart';
 import 'package:untitled/features/prayer/adhan_sound/adhan_sound_prefs.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 class _Denied implements Exception {
   const _Denied();
@@ -24,8 +25,8 @@ class AdhanSoundStore extends ChangeNotifier {
   static final instance = AdhanSoundStore._();
 
   static const previewSeconds = 15;
-  static const _failMsg = 'حدثت مشكلة، حاول مجددًا';
-  static const _deniedMsg = 'نحتاج إذن التخزين ليتمكن الهاتف من تشغيل الصوت';
+  static String get _failMsg => l10n.adhanSoundFailed;
+  static String get _deniedMsg => l10n.adhanSoundDenied;
 
   AdhanSounds sounds = const AdhanSounds();
   List<AdhanCatalogItem> catalog = const [];
@@ -94,8 +95,10 @@ class AdhanSoundStore extends ChangeNotifier {
     return c.kind == SoundKind.catalog && c.id == rowKey(it, fajr: fajr);
   }
 
-  String _done(bool fajr, {bool downloaded = false}) =>
-      '${downloaded ? 'تم التحميل، و' : ''}أصبح صوت ${fajr ? 'أذان الفجر' : 'الأذان'}';
+  String _done(bool fajr, {bool downloaded = false}) {
+    final kind = fajr ? 'fajr' : 'all';
+    return downloaded ? l10n.adhanSoundDownloadedSet(kind) : l10n.adhanSoundSet(kind);
+  }
 
   Future<String?> selectSystem({required bool fajr}) =>
       _apply(fajr, AdhanSoundChoice.system);
@@ -113,7 +116,7 @@ class AdhanSoundStore extends ChangeNotifier {
       try {
         await _download(it.urlFor(fajr: fajr), file, key, it.sizeFor(fajr: fajr));
       } catch (_) {
-        return 'توقف التحميل. تأكد من الاتصال وحاول مجددًا';
+        return l10n.adhanSoundDownloadStopped;
       }
     }
     // the other prayer kind may already play this exact file
@@ -140,7 +143,7 @@ class AdhanSoundStore extends ChangeNotifier {
     try {
       picked = await AdhanSoundNative.pick();
     } on PlatformException catch (e) {
-      return e.message == 'too_big' ? 'الملف أكبر من 20 م.ب، اختر ملفًا أصغر' : _failMsg;
+      return e.message == 'too_big' ? l10n.adhanSoundTooBig : _failMsg;
     }
     if (picked == null) return null;
     final ext = _ext(picked.name);
@@ -165,7 +168,7 @@ class AdhanSoundStore extends ChangeNotifier {
     }
     await _apply(fajr,
         AdhanSoundChoice(SoundKind.file, label: picked.name, path: keep.path, uri: uri));
-    return 'نُسخ الملف داخل التطبيق، و${_done(fajr)}';
+    return l10n.adhanSoundCopiedSet(fajr ? 'fajr' : 'all');
   }
 
   static String _ext(String name) {
@@ -252,7 +255,7 @@ class AdhanSoundStore extends ChangeNotifier {
       final fajrUri = next.uriFor(fajr: true);
       await Notifications.ensureAdhanChannel(allUri);
       if (fajrUri != allUri) {
-        await Notifications.ensureAdhanChannel(fajrUri, name: 'أذان الفجر');
+        await Notifications.ensureAdhanChannel(fajrUri, name: l10n.adhanFajr);
       }
       await AdhanScheduler.reschedule();
       await Notifications.dropAdhanChannelsExcept(
@@ -276,7 +279,7 @@ class AdhanSoundStore extends ChangeNotifier {
   /// True between the tap and the audio actually starting.
   bool previewLoading = false;
   Timer? _giveUp;
-  static const _previewFailed = 'تعذّر تشغيل العيّنة. تأكد من الاتصال وحاول مجددًا';
+  static String get _previewFailed => l10n.adhanSoundPreviewFailed;
 
   /// Plays up to [previewSeconds] of [source]; the same [key] again stops.
   /// The clock only runs once audio starts; a remote file that hasn't

@@ -1,6 +1,5 @@
 import 'package:adhan/adhan.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:untitled/core/app_theme.dart';
 import 'package:untitled/features/prayer/cities.dart';
@@ -11,19 +10,16 @@ import 'package:untitled/features/prayer/widgets/prayer_hero_card.dart';
 import 'package:untitled/features/prayer/widgets/prayer_times_list.dart';
 import 'package:untitled/features/prayer/widgets/qibla_compass.dart';
 import 'package:untitled/features/prayer/widgets/time_format.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 // Cairo
 const s = PrayerSettings(
     30.0444, 31.2357, CalculationMethod.egyptian, Madhab.shafi, true);
 
 Widget _host(Widget child, {double textScale = 1}) => MaterialApp(
-      locale: const Locale('ar'),
-      supportedLocales: const [Locale('ar')],
-      localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
+      locale: AppSettings.instance.locale,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
       theme: AppSettings.instance.themeData,
       builder: (context, app) => MediaQuery(
         data: MediaQuery.of(context)
@@ -38,23 +34,28 @@ Widget _host(Widget child, {double textScale = 1}) => MaterialApp(
     );
 
 void main() {
+  // the screens are Arabic-first: check them in Arabic, through the same
+  // strings the app reads
+  setUpAll(() => AppSettings.instance.language = 'ar');
+  tearDownAll(() => AppSettings.instance.language = null);
+
   group('times list', () {
     final t = s.timesFor(DateTime(2026, 3, 1));
 
     testWidgets('between fajr and sunrise, dhuhr is marked next', (tester) async {
       await tester.pumpWidget(_host(PrayerTimesList(
           settings: s, now: t.fajr.add(const Duration(minutes: 5)))));
-      expect(find.text('القادمة'), findsOneWidget);
-      expect(find.text('للعلم، ليس وقت صلاة'), findsOneWidget);
+      expect(find.text(l10n.prayerUpcoming), findsOneWidget);
+      expect(find.text(l10n.prayerSunriseNote), findsOneWidget);
       // the "next" chip sits in the dhuhr row
       final row = find.ancestor(of: find.text(prayerNames[Prayer.dhuhr]!), matching: find.byType(Row)).first;
-      expect(find.descendant(of: row, matching: find.text('القادمة')), findsOneWidget);
+      expect(find.descendant(of: row, matching: find.text(l10n.prayerUpcoming)), findsOneWidget);
     });
 
     testWidgets('after isha, tomorrow\'s fajr is marked', (tester) async {
       await tester.pumpWidget(_host(PrayerTimesList(
           settings: s, now: t.isha.add(const Duration(minutes: 5)))));
-      expect(find.text('غدًا'), findsOneWidget);
+      expect(find.text(l10n.prayerTomorrow), findsOneWidget);
     });
   });
 
@@ -74,7 +75,7 @@ void main() {
         textScale: 1.3,
       ));
       expect(tester.takeException(), isNull);
-      expect(find.text('الصلاة القادمة'), findsOneWidget);
+      expect(find.text(l10n.widgetNext), findsOneWidget);
       await tester.pumpWidget(const SizedBox()); // stop the 1s ticker
     });
   }
@@ -86,7 +87,7 @@ void main() {
       return const SizedBox();
     })));
     expect(t12, contains('4:58'));
-    expect(t12, endsWith('م'));
+    expect(t12, endsWith('م')); // Arabic PM
     await tester.pumpWidget(MediaQuery(
       data: const MediaQueryData(alwaysUse24HourFormat: true),
       child: Builder(builder: (context) {
@@ -128,6 +129,8 @@ void main() {
     test('Arabic Umm al-Qura text', () {
       // 18 Nov 2026 = 8 Jumada al-Akhirah 1448 (Umm al-Qura)
       expect(HijriDate.format(DateTime(2026, 11, 18)), '8 جمادى الآخرة 1448 هـ');
+      expect(HijriDate.format(DateTime(2026, 11, 18)),
+          l10n.hijriDate(8, l10n.hijriMonth6, 1448));
     });
 
     test('adjustment moves the day', () {

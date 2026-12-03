@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 /// Compass helpers for the qibla tab.
 ///
@@ -73,13 +74,17 @@ class AlignmentLatch {
 /// Sensor accuracy as flutter_compass reports it on Android: 15/30/45
 /// degrees for high/medium/low, null when unreliable or unknown.
 enum CompassAccuracy {
-  high('عالية'),
-  medium('متوسطة'),
-  low('منخفضة'),
-  unknown('غير معروفة');
+  high,
+  medium,
+  low,
+  unknown;
 
-  final String label;
-  const CompassAccuracy(this.label);
+  String get label => switch (this) {
+        high => l10n.qiblaAccHigh,
+        medium => l10n.qiblaAccMedium,
+        low => l10n.qiblaAccLow,
+        unknown => l10n.qiblaAccUnknown,
+      };
 
   static CompassAccuracy from(double? degrees) => degrees == null
       ? CompassAccuracy.unknown

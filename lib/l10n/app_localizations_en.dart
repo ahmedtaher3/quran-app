@@ -1609,4 +1609,582 @@ class AppLocalizationsEn extends AppLocalizations {
   String homeLastReadAyahPage(int n, int page) {
     return 'Ayah $n • Page $page';
   }
+
+  @override
+  String get prayerSettingsTitle => 'Prayer settings';
+
+  @override
+  String get prayerAlertsSection => 'Alerts';
+
+  @override
+  String get prayerAlertOnTime => 'Alert when prayer time begins';
+
+  @override
+  String get prayerAlertOnTimeHint => 'The five prayers; no alert at sunrise';
+
+  @override
+  String get prayerTryAdhan => 'Try the adhan';
+
+  @override
+  String get prayerTryAdhanHint => 'A test alert arrives in a few seconds';
+
+  @override
+  String get prayerTryAdhanSent => 'A test adhan will play in a few seconds';
+
+  @override
+  String get prayerExactOn => 'Exact alarms are on';
+
+  @override
+  String get prayerExactOnHint => 'The adhan arrives right on time';
+
+  @override
+  String get prayerExactOff => 'Exact alarms are off';
+
+  @override
+  String get prayerExactOffHint => 'The adhan may be late. Tap to turn on';
+
+  @override
+  String get prayerPerPrayerSection => 'Alert for each prayer';
+
+  @override
+  String get prayerCalcSection => 'Calculation';
+
+  @override
+  String get prayerAsrTime => 'Asr time';
+
+  @override
+  String get prayerAsrHanafiHint => 'Hanafi (shadow twice the length)';
+
+  @override
+  String get prayerAsrStandardHint => 'Standard (shadow equal to the length)';
+
+  @override
+  String get prayerAsrStandard => 'Standard';
+
+  @override
+  String get prayerAsrHanafi => 'Hanafi';
+
+  @override
+  String get prayerAsrStandardShort => 'Standard Asr';
+
+  @override
+  String get prayerAsrHanafiShort => 'Hanafi Asr';
+
+  @override
+  String get prayerHijriSection => 'Hijri date';
+
+  @override
+  String get prayerHijriAdjustHint =>
+      'Adjust by a day or two to match the moon sighting in your country';
+
+  @override
+  String get prayerHijriMinusDay => 'One day less';
+
+  @override
+  String get prayerHijriPlusDay => 'One day more';
+
+  @override
+  String get prayerHomeScreenSection => 'Home screen';
+
+  @override
+  String get prayerAddWidget => 'Add the prayer times widget';
+
+  @override
+  String get prayerAddWidgetHint =>
+      'Next prayer and a countdown on your home screen';
+
+  @override
+  String get prayerLocationSection => 'Location';
+
+  @override
+  String get prayerCurrentLocation => 'Your current location';
+
+  @override
+  String get prayerUpdateFromCurrent => 'Update from my current location';
+
+  @override
+  String get prayerPickCity => 'Choose a city manually';
+
+  @override
+  String get prayerMovedTitle => 'Looks like you\'re somewhere else';
+
+  @override
+  String get prayerMovedBody =>
+      'Update your location so the prayer times and Qibla direction are correct here.';
+
+  @override
+  String get prayerMovedAction => 'Update';
+
+  @override
+  String get prayerLateTitle => 'The adhan may be a few minutes late';
+
+  @override
+  String get prayerLateBody =>
+      'Allow “Alarms & reminders” so the adhan plays exactly on time.';
+
+  @override
+  String get prayerLateAction => 'Turn on';
+
+  @override
+  String get prayerHide => 'Hide';
+
+  @override
+  String prayerHeroSemantics(
+      String prayer, String time, int hours, int minutes) {
+    return 'Next prayer $prayer at $time, in $hours h $minutes min';
+  }
+
+  @override
+  String get prayerTomorrow => 'Tomorrow';
+
+  @override
+  String prayerSince(String prayer, String time) {
+    return 'Since $prayer $time';
+  }
+
+  @override
+  String prayerElapsed(int pct) {
+    return '$pct% of the time has passed';
+  }
+
+  @override
+  String get prayerAdhanOn => 'Adhan alert on';
+
+  @override
+  String get prayerAdhanOff => 'Adhan alert off';
+
+  @override
+  String get prayerRemaining => 'left';
+
+  @override
+  String get prayerSunriseNote => 'For reference, not a prayer time';
+
+  @override
+  String get prayerUpcoming => 'Next';
+
+  @override
+  String prayerAlertTooltip(String prayer, String mode) {
+    return '$prayer alert: $mode';
+  }
+
+  @override
+  String prayerAlertTitle(String prayer) {
+    return '$prayer alert';
+  }
+
+  @override
+  String get prayerAlertAllOff =>
+      'Prayer alerts are off. Turn them on in settings for this choice to work.';
+
+  @override
+  String get prayerAlertType => 'Alert type';
+
+  @override
+  String get prayerAlertAdhan => 'Adhan';
+
+  @override
+  String get prayerAlertNotify => 'Notification';
+
+  @override
+  String get prayerAlertOff => 'Off';
+
+  @override
+  String get prayerReminderBefore => 'Reminder before the prayer';
+
+  @override
+  String get prayerReminderNone => 'None';
+
+  @override
+  String prayerMinutesShort(int n) {
+    return '$n min';
+  }
+
+  @override
+  String get prayerReminderOnly =>
+      'You\'ll get the reminder only, with no alert when the time begins.';
+
+  @override
+  String prayerAlertSummaryReminder(String mode, int n) {
+    return '$mode · reminder $n min before';
+  }
+
+  @override
+  String prayerReminderTitle(int n, String prayer) {
+    return '$prayer in $n minutes';
+  }
+
+  @override
+  String get prayerIntroTitle => 'Accurate times for where you are';
+
+  @override
+  String get prayerIntroBody =>
+      'We use your approximate location to calculate prayer times and the Qibla direction. Your location stays on your device and is never sent anywhere.';
+
+  @override
+  String get prayerUseMyLocation => 'Use my location';
+
+  @override
+  String get prayerSearchCity => 'Search for a city';
+
+  @override
+  String get prayerNoCity => 'No city by that name';
+
+  @override
+  String get adhanName => 'Adhan';
+
+  @override
+  String get adhanFajr => 'Fajr adhan';
+
+  @override
+  String get adhanTestTitle => 'Test adhan';
+
+  @override
+  String get adhanTestBody =>
+      'This is how the prayer time alert will reach you';
+
+  @override
+  String get notifAdhanChannelDesc => 'Alert when each prayer time begins';
+
+  @override
+  String get notifStopAdhan => 'Stop adhan';
+
+  @override
+  String get notifPrayerNotifyChannel => 'Prayer time (notification)';
+
+  @override
+  String get notifPrayerNotifyChannelDesc =>
+      'A regular-tone notification for prayers set to “Notification”';
+
+  @override
+  String get notifReminderChannelDesc =>
+      'A reminder a few minutes before prayer time';
+
+  @override
+  String get adhanSoundTitle => 'Adhan sound';
+
+  @override
+  String get adhanSoundAllPrayers => 'All prayers';
+
+  @override
+  String get adhanSoundFajrHint =>
+      'The Fajr adhan includes “Prayer is better than sleep”, so you can choose a sound just for it.';
+
+  @override
+  String get adhanSoundAllHint =>
+      'The sound of the adhan when each prayer time begins.';
+
+  @override
+  String get adhanSoundOnPhone => 'On your phone';
+
+  @override
+  String get adhanSoundSame => 'Same as the adhan';
+
+  @override
+  String get adhanSoundDefaultTone => 'Default notification tone';
+
+  @override
+  String get adhanSoundDefaultToneHint => 'Your phone\'s usual tone';
+
+  @override
+  String get adhanSoundFile => 'A file from your phone';
+
+  @override
+  String get adhanSoundFileHint => 'Pick any audio file you have';
+
+  @override
+  String get adhanSoundDownloadable => 'Sounds you download once';
+
+  @override
+  String get adhanSoundCatalogTip =>
+      'Tap any sound to download it once and make it the adhan; after that it works offline. The play button lets you hear a sample first.';
+
+  @override
+  String get adhanSoundLoadingList => 'Loading the sound list…';
+
+  @override
+  String get adhanSoundListFailed => 'Couldn\'t load the sound list';
+
+  @override
+  String get adhanSoundListFailedHint =>
+      'Check your internet connection and try again';
+
+  @override
+  String get retryAction => 'Retry';
+
+  @override
+  String get adhanSoundComingSoon => 'Muezzin voices coming soon';
+
+  @override
+  String get adhanSoundComingSoonHint =>
+      'They\'ll appear here without an app update';
+
+  @override
+  String get adhanSoundStopSample => 'Stop sample';
+
+  @override
+  String get adhanSoundPlaySample => 'Play sample';
+
+  @override
+  String adhanSoundPlaySampleOf(String name) {
+    return 'Play a sample of $name';
+  }
+
+  @override
+  String get adhanSoundFajrVersion => 'Fajr version';
+
+  @override
+  String get adhanSoundSample => 'Sample';
+
+  @override
+  String get adhanSoundLoading => 'Loading…';
+
+  @override
+  String get adhanSoundDownloaded => 'Downloaded sound';
+
+  @override
+  String get adhanSoundFailed => 'Something went wrong, try again';
+
+  @override
+  String get adhanSoundDenied =>
+      'We need storage permission so the phone can play the sound';
+
+  @override
+  String get adhanSoundDownloadStopped =>
+      'The download stopped. Check your connection and try again';
+
+  @override
+  String get adhanSoundTooBig =>
+      'The file is larger than 20 MB, choose a smaller one';
+
+  @override
+  String get adhanSoundPreviewFailed =>
+      'Couldn\'t play the sample. Check your connection and try again';
+
+  @override
+  String adhanSoundSet(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'fajr': 'It\'s now the Fajr adhan sound',
+        'other': 'It\'s now the adhan sound',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adhanSoundDownloadedSet(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'fajr': 'Downloaded, and it\'s now the Fajr adhan sound',
+        'other': 'Downloaded, and it\'s now the adhan sound',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adhanSoundCopiedSet(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'fajr':
+            'The file was copied into the app and is now the Fajr adhan sound',
+        'other': 'The file was copied into the app and is now the adhan sound',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String qiblaAccuracy(String level) {
+    return 'Compass accuracy: $level';
+  }
+
+  @override
+  String get qiblaAccHigh => 'high';
+
+  @override
+  String get qiblaAccMedium => 'medium';
+
+  @override
+  String get qiblaAccLow => 'low';
+
+  @override
+  String get qiblaAccUnknown => 'unknown';
+
+  @override
+  String get qiblaCalibrate => 'Calibrate';
+
+  @override
+  String get qiblaLowAccuracy =>
+      'Compass accuracy is low, so the direction may be wrong.';
+
+  @override
+  String get qiblaCalibrateTitle => 'Calibrate the compass';
+
+  @override
+  String get qiblaCalibrateTip1 =>
+      'Move the phone through the air in a figure 8, 3 to 4 times.';
+
+  @override
+  String get qiblaCalibrateTip2 =>
+      'Keep away from metal objects, magnets and magnetic cases.';
+
+  @override
+  String get qiblaCalibrateTip3 =>
+      'Hold the phone flat, parallel to the ground, while reading the direction.';
+
+  @override
+  String get qiblaNoSensor =>
+      'This device has no compass sensor, so here are other ways to find the direction.';
+
+  @override
+  String qiblaToward(String dir) {
+    return 'Toward the $dir, from true north';
+  }
+
+  @override
+  String get qiblaBySun => 'Using the sun';
+
+  @override
+  String get qiblaRight => 'right';
+
+  @override
+  String get qiblaLeft => 'left';
+
+  @override
+  String qiblaSunTurn(String dir, int deg) {
+    return 'Face the sun, then turn $dir about $deg° to face the Qibla.';
+  }
+
+  @override
+  String get qiblaSunDown =>
+      'The sun isn\'t visible now. Use the bearing in degrees or the mihrab of the nearest mosque.';
+
+  @override
+  String get qiblaAroundYou => 'Around you';
+
+  @override
+  String get qiblaMihrab =>
+      'The mihrab of any nearby mosque points to the Qibla.';
+
+  @override
+  String get qiblaReading => 'Reading the compass…';
+
+  @override
+  String qiblaTurn(String dir, int deg) {
+    return 'Turn $dir $deg°';
+  }
+
+  @override
+  String get qiblaYourHeading => 'Your heading';
+
+  @override
+  String get qiblaDeclination => 'Magnetic declination';
+
+  @override
+  String get qiblaFooter =>
+      'The Qibla is measured from true north. Hold the phone flat and away from metal and magnets.';
+
+  @override
+  String get qiblaDirN => 'north';
+
+  @override
+  String get qiblaDirNE => 'northeast';
+
+  @override
+  String get qiblaDirE => 'east';
+
+  @override
+  String get qiblaDirSE => 'southeast';
+
+  @override
+  String get qiblaDirS => 'south';
+
+  @override
+  String get qiblaDirSW => 'southwest';
+
+  @override
+  String get qiblaDirW => 'west';
+
+  @override
+  String get qiblaDirNW => 'northwest';
+
+  @override
+  String readerJuzLabel(String n) {
+    return 'Juz $n';
+  }
+
+  @override
+  String readerHizbLabel(String n) {
+    return 'Hizb $n';
+  }
+
+  @override
+  String readerHizbQuarter(String n) {
+    return '¼ Hizb $n';
+  }
+
+  @override
+  String readerHizbHalf(String n) {
+    return '½ Hizb $n';
+  }
+
+  @override
+  String readerHizbThreeQuarters(String n) {
+    return '¾ Hizb $n';
+  }
+
+  @override
+  String get readerPrevSura => 'Previous surah';
+
+  @override
+  String get readerNextSura => 'Next surah';
+
+  @override
+  String get readerMore => 'More';
+
+  @override
+  String get readerFontSize => 'Font size';
+
+  @override
+  String readerCancelDownloadPct(String pct) {
+    return 'Cancel download ($pct%)';
+  }
+
+  @override
+  String get readerSuraDownloaded => 'Surah downloaded';
+
+  @override
+  String get readerDownloadSura => 'Download surah';
+
+  @override
+  String get readerRecitationSettings => 'Recitation settings';
+
+  @override
+  String get readerPlayAyah => 'Play ayah';
+
+  @override
+  String get readerPlayFromAyah => 'Play from this ayah';
+
+  @override
+  String get readerTafsir => 'Tafsir';
+
+  @override
+  String get readerWordMeanings => 'Word meanings';
+
+  @override
+  String get readerShareAyah => 'Share ayah';
+
+  @override
+  String get readerAyahOptions => 'Ayah options';
+
+  @override
+  String get readerSajdaMark => 'Sajdah';
+
+  @override
+  String get audioAyahLoadFailed =>
+      'Couldn\'t load the ayah. Check your internet connection or download the surah.';
 }

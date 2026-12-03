@@ -11,6 +11,7 @@ import 'package:untitled/features/prayer/widgets/prayer_hero_card.dart';
 import 'package:untitled/features/prayer/widgets/prayer_settings_view.dart';
 import 'package:untitled/features/prayer/widgets/prayer_times_list.dart';
 import 'package:untitled/features/prayer/widgets/qibla_compass.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 class PrayerView extends StatefulWidget {
   final bool qibla; // open on the Qibla tab
@@ -78,15 +79,15 @@ class _PrayerViewState extends State<PrayerView> {
               title: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('مواقيت الصلاة',
-                      style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold)),
+                  Text(context.l10n.prayerTitle,
+                      style: const TextStyle(fontSize: 19, fontWeight: FontWeight.bold)),
                   if (s != null)
                     Row(
                       children: [
                         Icon(Icons.location_on_outlined, size: 14, color: AppColors.subtle),
                         const SizedBox(width: 2),
                         Flexible(
-                          child: Text(_c.place ?? 'موقعك الحالي',
+                          child: Text(_c.place ?? context.l10n.prayerCurrentLocation,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(fontSize: 12.5, color: AppColors.subtle)),
                         ),
@@ -97,7 +98,7 @@ class _PrayerViewState extends State<PrayerView> {
               actions: [
                 if (s != null)
                   IconButton(
-                    tooltip: 'تحديث الموقع',
+                    tooltip: context.l10n.prayerUpdateLocation,
                     onPressed: _c.locating ? null : _c.locate,
                     icon: _c.locating
                         ? const SizedBox(
@@ -108,7 +109,7 @@ class _PrayerViewState extends State<PrayerView> {
                   ),
                 if (s != null)
                   IconButton(
-                    tooltip: 'إعدادات الصلاة',
+                    tooltip: context.l10n.prayerSettingsTitle,
                     onPressed: _openSettings,
                     icon: const Icon(Icons.tune_rounded),
                   ),
@@ -149,18 +150,18 @@ class _PrayerViewState extends State<PrayerView> {
                       if (_c.moved)
                         _Banner(
                           icon: Icons.travel_explore_rounded,
-                          title: 'يبدو أنك في مكان آخر',
-                          body: 'حدّث الموقع لتصبح المواقيت واتجاه القبلة صحيحة هنا.',
-                          action: 'تحديث',
+                          title: context.l10n.prayerMovedTitle,
+                          body: context.l10n.prayerMovedBody,
+                          action: context.l10n.prayerMovedAction,
                           onAction: _c.locate,
                           onClose: _c.dismissMoved,
                         ),
                       if (s.notify && !_c.exactOk)
-                        const _Banner(
+                        _Banner(
                           icon: Icons.alarm_rounded,
-                          title: 'قد يتأخر الأذان بضع دقائق',
-                          body: 'اسمح بـ«المنبهات والتذكيرات» ليُرفع الأذان في وقته بالضبط.',
-                          action: 'تفعيل',
+                          title: context.l10n.prayerLateTitle,
+                          body: context.l10n.prayerLateBody,
+                          action: context.l10n.prayerLateAction,
                           onAction: Notifications.requestExactAlarms,
                         ),
                       PrayerHeroCard(settings: s, onAlertTap: _openSettings),
@@ -235,9 +236,9 @@ class _Segments extends StatelessWidget {
         unselectedLabelColor: AppColors.subtle,
         labelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14.5),
         unselectedLabelStyle: const TextStyle(fontSize: 14.5),
-        tabs: const [
-          Tab(height: 40, child: _TabLabel(Icons.schedule_rounded, 'المواقيت')),
-          Tab(height: 40, child: _TabLabel(Icons.explore_rounded, 'القبلة')),
+        tabs: [
+          Tab(height: 40, child: _TabLabel(Icons.schedule_rounded, context.l10n.prayerTabTimes)),
+          Tab(height: 40, child: _TabLabel(Icons.explore_rounded, context.l10n.prayerTabQibla)),
         ],
       ),
     );
@@ -294,7 +295,7 @@ class _Banner extends StatelessWidget {
           TextButton(onPressed: onAction, child: Text(action)),
           if (onClose != null)
             IconButton(
-              tooltip: 'إخفاء',
+              tooltip: context.l10n.prayerHide,
               visualDensity: VisualDensity.compact,
               onPressed: onClose,
               icon: Icon(Icons.close_rounded, size: 18, color: AppColors.subtle),
@@ -312,7 +313,9 @@ class _Footer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final asr = settings.madhab == Madhab.hanafi ? 'العصر الحنفي' : 'العصر الجمهور';
+    final asr = settings.madhab == Madhab.hanafi
+        ? context.l10n.prayerAsrHanafiShort
+        : context.l10n.prayerAsrStandardShort;
     return Center(
       child: TextButton.icon(
         onPressed: onTap,

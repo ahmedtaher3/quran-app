@@ -1,14 +1,18 @@
 import 'package:adhan/adhan.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:untitled/features/prayer/prayer_service.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 enum AlertMode {
-  adhan('أذان'),
-  notify('إشعار'),
-  off('إيقاف');
+  adhan,
+  notify,
+  off;
 
-  final String label;
-  const AlertMode(this.label);
+  String get label => switch (this) {
+        adhan => l10n.prayerAlertAdhan,
+        notify => l10n.prayerAlertNotify,
+        off => l10n.prayerAlertOff,
+      };
 }
 
 /// How one prayer alerts: adhan, a plain notification or nothing, plus an
@@ -23,10 +27,9 @@ class PrayerAlert {
         reminderMinutes: reminderMinutes ?? this.reminderMinutes,
       );
 
-  String get summary {
-    final r = reminderMinutes > 0 ? ' · تذكير قبلها بـ $reminderMinutes د' : '';
-    return '${mode.label}$r';
-  }
+  String get summary => reminderMinutes > 0
+      ? l10n.prayerAlertSummaryReminder(mode.label, reminderMinutes)
+      : mode.label;
 
   @override
   bool operator ==(Object other) =>

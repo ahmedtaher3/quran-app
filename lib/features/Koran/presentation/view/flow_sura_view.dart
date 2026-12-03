@@ -621,8 +621,8 @@ class _PageParagraphState extends State<_PageParagraph> {
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 child: Text(
                     widget.words.first.quarter > 0
-                        ? "${_ar(widget.words.first.page)} • الجزء ${_ar(juzOf(widget.words.first.quarter))}"
-                        : _ar(widget.words.first.page),
+                        ? "${_num(widget.words.first.page)} • ${context.l10n.readerJuzLabel(_num(juzOf(widget.words.first.quarter)))}"
+                        : _num(widget.words.first.page),
                     style: TextStyle(color: AppColors.subtle, fontSize: 13)),
               ),
               Expanded(child: Divider(color: Colors.teal.shade100)),
@@ -753,7 +753,7 @@ class _AyahSheet extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text("$suraName • آية ${_ar(verse.ayaNumber ?? 0)}",
+            Text(context.l10n.readerSuraAyah(suraName, _num(verse.ayaNumber ?? 0)),
                 style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
@@ -774,7 +774,7 @@ class _AyahSheet extends StatelessWidget {
                     Icon(Icons.bookmark_rounded, color: Color(b.color), size: 18),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: Text(b.note ?? "علامة محفوظة",
+                      child: Text(b.note ?? context.l10n.bookmarkSaved,
                           style: TextStyle(
                               fontSize: 14, color: Color(b.color), height: 1.5)),
                     ),
@@ -782,22 +782,22 @@ class _AyahSheet extends StatelessWidget {
                 ),
               ),
             const SizedBox(height: 8),
-            item(Icons.play_arrow_rounded, _teal, "تشغيل الآية",
+            item(Icons.play_arrow_rounded, _teal, context.l10n.readerPlayAyah,
                 _AyahAction.play),
-            item(Icons.playlist_play_rounded, _teal, "تشغيل من هذه الآية",
+            item(Icons.playlist_play_rounded, _teal, context.l10n.readerPlayFromAyah,
                 _AyahAction.playFrom),
-            item(Icons.auto_stories_rounded, Colors.orange.shade800, "التفسير",
+            item(Icons.auto_stories_rounded, Colors.orange.shade800, context.l10n.readerTafsir,
                 _AyahAction.tafsir),
-            item(Icons.language_rounded, Colors.blue.shade700, "معاني الكلمات",
+            item(Icons.language_rounded, Colors.blue.shade700, context.l10n.readerWordMeanings,
                 _AyahAction.words),
-            item(Icons.ios_share_rounded, Colors.purple.shade400, "مشاركة الآية",
+            item(Icons.ios_share_rounded, Colors.purple.shade400, context.l10n.readerShareAyah,
                 _AyahAction.share),
             item(
                 b != null
                     ? Icons.bookmark_rounded
                     : Icons.bookmark_border_rounded,
                 b != null ? Color(b.color) : Colors.grey.shade600,
-                b != null ? "تعديل العلامة" : "إضافة علامة",
+                b != null ? context.l10n.bookmarkEdit : context.l10n.bookmarkAdd,
                 _AyahAction.bookmark),
           ],
         ),
@@ -914,7 +914,7 @@ class _WordSheet extends StatelessWidget {
                 onAyah(word.ayahId);
               },
               icon: const Icon(Icons.more_horiz_rounded),
-              label: const Text("خيارات الآية"),
+              label: Text(context.l10n.readerAyahOptions),
             ),
           ],
         ),

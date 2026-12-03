@@ -6,6 +6,7 @@ import 'package:untitled/features/prayer/prayer_service.dart';
 import 'package:untitled/features/prayer/qibla_sensor.dart';
 import 'package:untitled/features/prayer/sun_position.dart';
 import 'package:untitled/features/prayer/widgets/qibla_compass.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 // Cairo
 const s = PrayerSettings(
@@ -64,9 +65,9 @@ void main() {
     });
 
     test('summary text', () {
-      expect(const PrayerAlert().summary, 'أذان');
+      expect(const PrayerAlert().summary, l10n.prayerAlertAdhan);
       expect(const PrayerAlert(mode: AlertMode.notify, reminderMinutes: 10).summary,
-          'إشعار · تذكير قبلها بـ 10 د');
+          l10n.prayerAlertSummaryReminder(l10n.prayerAlertNotify, 10));
     });
   });
 
@@ -118,8 +119,8 @@ void main() {
   });
 
   test('direction names', () {
-    expect(directionName(136), 'الجنوب الشرقي');
-    expect(directionName(0), 'الشمال');
-    expect(directionName(359), 'الشمال');
+    expect(directionName(136), l10n.qiblaDirSE);
+    expect(directionName(0), l10n.qiblaDirN);
+    expect(directionName(359), l10n.qiblaDirN);
   });
 }

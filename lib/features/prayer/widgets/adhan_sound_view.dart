@@ -7,6 +7,7 @@ import 'package:untitled/features/prayer/adhan_sound/adhan_catalog.dart';
 import 'package:untitled/features/prayer/adhan_sound/adhan_sound_prefs.dart';
 import 'package:untitled/features/prayer/adhan_sound/adhan_sound_store.dart';
 import 'package:untitled/features/prayer/widgets/settings_group.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 /// Picks the adhan sound: the default tone, a file from the phone, or a
 /// catalog voice (downloaded once, then it works offline). Fajr can have
@@ -61,7 +62,7 @@ class _AdhanSoundViewState extends State<AdhanSoundView> {
         return Scaffold(
           backgroundColor: AppColors.bg,
           appBar: AppBar(
-            title: const Text('صوت الأذان'),
+            title: Text(context.l10n.adhanSoundTitle),
             backgroundColor: AppColors.bg,
             foregroundColor: AppColors.text,
             surfaceTintColor: Colors.transparent,
@@ -72,9 +73,9 @@ class _AdhanSoundViewState extends State<AdhanSoundView> {
                 padding: EdgeInsets.fromLTRB(16, 4, 16, 120 + bottom),
                 children: [
                   SegmentedButton<bool>(
-                    segments: const [
-                      ButtonSegment(value: false, label: Text('كل الصلوات')),
-                      ButtonSegment(value: true, label: Text('الفجر')),
+                    segments: [
+                      ButtonSegment(value: false, label: Text(context.l10n.adhanSoundAllPrayers)),
+                      ButtonSegment(value: true, label: Text(context.l10n.prayerFajr)),
                     ],
                     selected: {fajr},
                     onSelectionChanged: (v) {
@@ -86,34 +87,34 @@ class _AdhanSoundViewState extends State<AdhanSoundView> {
                     padding: const EdgeInsets.fromLTRB(8, 10, 8, 0),
                     child: Text(
                       fajr
-                          ? 'أذان الفجر فيه «الصلاة خير من النوم»، فيمكنك اختيار صوت خاص به.'
-                          : 'الصوت الذي يُرفع به الأذان عند دخول وقت كل صلاة.',
+                          ? context.l10n.adhanSoundFajrHint
+                          : context.l10n.adhanSoundAllHint,
                       style: TextStyle(fontSize: 13, color: AppColors.subtle),
                     ),
                   ),
-                  const SettingsTitle('على هاتفك'),
+                  SettingsTitle(context.l10n.adhanSoundOnPhone),
                   SettingsGroup(children: [
                     if (fajr)
                       _ChoiceTile(
                         icon: Icons.repeat_rounded,
-                        title: 'نفس صوت الأذان',
+                        title: context.l10n.adhanSoundSame,
                         subtitle: store.sounds.labelFor(fajr: false),
                         selected: choice.kind == SoundKind.same,
                         onTap: () => _run(store.selectSame()),
                       ),
                     _ChoiceTile(
                       icon: Icons.notifications_none_rounded,
-                      title: 'نغمة الإشعار الافتراضية',
-                      subtitle: 'نغمة الهاتف المعتادة',
+                      title: context.l10n.adhanSoundDefaultTone,
+                      subtitle: context.l10n.adhanSoundDefaultToneHint,
                       selected: choice.kind == SoundKind.system,
                       onTap: () => _run(store.selectSystem(fajr: fajr)),
                     ),
                     _ChoiceTile(
                       icon: Icons.folder_open_rounded,
-                      title: 'ملف من هاتفك',
+                      title: context.l10n.adhanSoundFile,
                       subtitle: choice.kind == SoundKind.file
                           ? choice.label ?? ''
-                          : 'اختر أي ملف صوتي لديك',
+                          : context.l10n.adhanSoundFileHint,
                       selected: choice.kind == SoundKind.file,
                       onTap: () => _run(store.pickFile(fajr: fajr)),
                       previewing: store.previewing == fileKey,
@@ -122,14 +123,13 @@ class _AdhanSoundViewState extends State<AdhanSoundView> {
                           : null,
                     ),
                   ]),
-                  const SettingsTitle('أصوات تُحمَّل مرة واحدة'),
+                  SettingsTitle(context.l10n.adhanSoundDownloadable),
                   SettingsGroup(children: _catalogRows(context)),
                   if (store.catalog.isNotEmpty)
                     Padding(
                     padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
                     child: Text(
-                      'اضغط على أي صوت ليُحمَّل مرة واحدة ويصبح صوت الأذان، ثم يعمل دون إنترنت. '
-                      'زر التشغيل يُسمعك عيّنة أولًا.',
+                      context.l10n.adhanSoundCatalogTip,
                       style: TextStyle(fontSize: 13, height: 1.6, color: AppColors.subtle),
                     ),
                   ),
@@ -153,11 +153,11 @@ class _AdhanSoundViewState extends State<AdhanSoundView> {
     final primary = Theme.of(context).colorScheme.primary;
     if (store.catalog.isEmpty) {
       if (store.catalogLoading) {
-        return const [
+        return [
           ListTile(
-            leading: SizedBox(
+            leading: const SizedBox(
                 width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2)),
-            title: Text('جارٍ تحميل قائمة الأصوات…'),
+            title: Text(context.l10n.adhanSoundLoadingList),
           ),
         ];
       }
@@ -165,18 +165,18 @@ class _AdhanSoundViewState extends State<AdhanSoundView> {
         return [
           ListTile(
             leading: Icon(Icons.cloud_off_rounded, color: primary),
-            title: const Text('تعذّر تحميل قائمة الأصوات'),
-            subtitle: const Text('تأكد من الاتصال بالإنترنت وحاول مجددًا'),
+            title: Text(context.l10n.adhanSoundListFailed),
+            subtitle: Text(context.l10n.adhanSoundListFailedHint),
             trailing: TextButton(
-                onPressed: store.refreshCatalog, child: const Text('إعادة المحاولة')),
+                onPressed: store.refreshCatalog, child: Text(context.l10n.retryAction)),
           ),
         ];
       }
       return [
         ListTile(
           leading: Icon(Icons.schedule_rounded, color: primary),
-          title: const Text('أصوات المؤذنين قريبًا'),
-          subtitle: const Text('تُضاف هنا دون تحديث التطبيق'),
+          title: Text(context.l10n.adhanSoundComingSoon),
+          subtitle: Text(context.l10n.adhanSoundComingSoonHint),
         ),
       ];
     }
@@ -233,7 +233,9 @@ class _ChoiceTile extends StatelessWidget {
       trailing: Row(mainAxisSize: MainAxisSize.min, children: [
         if (onPreview != null)
           IconButton(
-            tooltip: previewing ? 'إيقاف العيّنة' : 'تشغيل عيّنة',
+            tooltip: previewing
+                ? context.l10n.adhanSoundStopSample
+                : context.l10n.adhanSoundPlaySample,
             onPressed: onPreview,
             icon: Icon(previewing ? Icons.pause_rounded : Icons.play_arrow_rounded,
                 color: primary),
@@ -265,7 +267,7 @@ class _CatalogTile extends StatelessWidget {
     final sub = [
       item.place,
       if (item.seconds > 0) item.duration,
-      if (fajr && item.hasFajr) 'نسخة الفجر',
+      if (fajr && item.hasFajr) context.l10n.adhanSoundFajrVersion,
     ].where((s) => s.isNotEmpty).join(' · ');
 
     final Widget trailing;
@@ -293,7 +295,7 @@ class _CatalogTile extends StatelessWidget {
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           Icon(Icons.download_rounded, size: 16, color: primary),
           const SizedBox(width: 6),
-          Text(size > 0 ? formatBytes(size) : 'تحميل',
+          Text(size > 0 ? formatBytes(size) : context.l10n.downloadsDownload,
               textDirection: size > 0 ? TextDirection.ltr : null,
               style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: primary)),
         ]),
@@ -305,7 +307,9 @@ class _CatalogTile extends StatelessWidget {
       selected: selected,
       selectedTileColor: primary.withValues(alpha: 0.06),
       leading: IconButton(
-        tooltip: playing ? 'إيقاف العيّنة' : 'تشغيل عيّنة من ${item.name}',
+        tooltip: playing
+            ? context.l10n.adhanSoundStopSample
+            : context.l10n.adhanSoundPlaySampleOf(item.name),
         onPressed: () => store.togglePreview(
             key, item.name, store.previewSourceFor(item, fajr: fajr)),
         icon: CircleAvatar(
@@ -386,7 +390,7 @@ class _PreviewBar extends StatelessWidget {
           Row(children: [
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Text('عيّنة', style: TextStyle(fontSize: 12, color: _soft)),
+                Text(context.l10n.adhanSoundSample, style: const TextStyle(fontSize: 12, color: _soft)),
                 Text(store.previewName,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -396,13 +400,13 @@ class _PreviewBar extends StatelessWidget {
             ),
             Text(
                 store.previewLoading
-                    ? 'جارٍ التحميل…'
+                    ? context.l10n.adhanSoundLoading
                     : '0:$secs / 0:${AdhanSoundStore.previewSeconds}',
                 textDirection: store.previewLoading ? null : TextDirection.ltr,
                 style: const TextStyle(fontSize: 13, color: _soft)),
             const SizedBox(width: 8),
             IconButton.filled(
-              tooltip: 'إيقاف العيّنة',
+              tooltip: context.l10n.adhanSoundStopSample,
               style: IconButton.styleFrom(backgroundColor: Colors.white, foregroundColor: _bg),
               onPressed: store.stopPreview,
               icon: const Icon(Icons.stop_rounded),

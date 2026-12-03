@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:untitled/core/app_theme.dart';
 import 'package:untitled/features/prayer/prayer_service.dart';
 import 'package:untitled/features/prayer/widgets/time_format.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 String _two(int n) => n.toString().padLeft(2, '0');
 
@@ -61,8 +62,8 @@ class _PrayerHeroCardState extends State<PrayerHeroCard> {
 
     return Semantics(
       container: true,
-      label: 'الصلاة القادمة ${prayerNames[next]} الساعة $time، '
-          'بعد ${left.inHours} ساعة و${left.inMinutes % 60} دقيقة',
+      label: context.l10n.prayerHeroSemantics(
+          prayerNames[next]!, time, left.inHours, left.inMinutes % 60),
       excludeSemantics: true, // the ticking digits would flood TalkBack
       child: Container(
         decoration: BoxDecoration(
@@ -90,15 +91,15 @@ class _PrayerHeroCardState extends State<PrayerHeroCard> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text('الصلاة القادمة',
-                                style: TextStyle(color: Colors.white70, fontSize: 13)),
+                            Text(context.l10n.widgetNext,
+                                style: const TextStyle(color: Colors.white70, fontSize: 13)),
                             Text(prayerNames[next]!,
                                 style: const TextStyle(
                                     color: Colors.white,
                                     fontSize: 30,
                                     height: 1.3,
                                     fontWeight: FontWeight.bold)),
-                            Text(tomorrow ? '$time · غدًا' : time,
+                            Text(tomorrow ? '$time · ${context.l10n.prayerTomorrow}' : time,
                                 style: const TextStyle(color: Colors.white, fontSize: 15)),
                             const SizedBox(height: 8),
                             _AlertChip(on: s.notify, onTap: widget.onAlertTap),
@@ -123,15 +124,15 @@ class _PrayerHeroCardState extends State<PrayerHeroCard> {
                     children: [
                       Expanded(
                         child: Text(
-                          'بعد ${prayerNames[prev]} '
-                          '${prayerTime(context, from)}',
+                          context.l10n.prayerSince(
+                              prayerNames[prev]!, prayerTime(context, from)),
                           style: const TextStyle(color: Colors.white70, fontSize: 12),
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
                       const SizedBox(width: 8),
                       Flexible(
-                        child: Text('مضى ${(progress * 100).round()}% من الوقت',
+                        child: Text(context.l10n.prayerElapsed((progress * 100).round()),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(color: Colors.white70, fontSize: 12)),
@@ -170,7 +171,7 @@ class _AlertChip extends StatelessWidget {
                   size: 14, color: Colors.white),
               const SizedBox(width: 4),
               Flexible(
-                child: Text(on ? 'تنبيه الأذان مفعّل' : 'تنبيه الأذان متوقف',
+                child: Text(on ? context.l10n.prayerAdhanOn : context.l10n.prayerAdhanOff,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(color: Colors.white, fontSize: 12)),
@@ -209,7 +210,8 @@ class _Ring extends StatelessWidget {
                         fontFamily: 'Roboto',
                         fontFeatures: [FontFeature.tabularFigures()])),
               ),
-              const Text('متبقٍ', style: TextStyle(color: Colors.white70, fontSize: 11)),
+              Text(context.l10n.prayerRemaining,
+                  style: const TextStyle(color: Colors.white70, fontSize: 11)),
             ],
           ),
         ),

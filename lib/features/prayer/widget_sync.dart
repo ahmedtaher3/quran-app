@@ -7,6 +7,7 @@ import 'package:untitled/features/prayer/cities.dart';
 import 'package:untitled/features/prayer/hijri_date.dart';
 import 'package:untitled/features/prayer/prayer_service.dart';
 import 'package:untitled/features/prayer/prayer_widget.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 /// Feeds the Android home-screen widget (PrayerWidgetProvider.kt).
 ///
@@ -41,7 +42,7 @@ class WidgetSync {
   }) {
     return {
       'v': 1,
-      'place': place ?? 'موقعك الحالي',
+      'place': place ?? l10n.prayerCurrentLocation,
       'names': [for (final p in _six) prayerNames[p]],
       'days': [
         for (var d = 0; d < days; d++)

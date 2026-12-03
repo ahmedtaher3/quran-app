@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:untitled/l10n/l10n.dart';
 
 /// Where an adhan sound comes from.
 enum SoundKind {
@@ -121,10 +122,10 @@ class AdhanSounds {
   String labelFor({required bool fajr}) {
     final c = choiceFor(fajr: fajr);
     return switch (c.kind) {
-      SoundKind.system => 'نغمة الإشعار الافتراضية',
-      SoundKind.same => 'نفس صوت الأذان',
-      SoundKind.file => 'ملف من هاتفك · ${c.label ?? ''}',
-      SoundKind.catalog => c.label ?? 'صوت محمّل',
+      SoundKind.system => l10n.adhanSoundDefaultTone,
+      SoundKind.same => l10n.adhanSoundSame,
+      SoundKind.file => '${l10n.adhanSoundFile} · ${c.label ?? ''}',
+      SoundKind.catalog => c.label ?? l10n.adhanSoundDownloaded,
     };
   }
 }
