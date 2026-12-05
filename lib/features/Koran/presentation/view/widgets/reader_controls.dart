@@ -284,13 +284,17 @@ TextStyle recitedWordStyle() => AppSettings.instance.isDark
     ? const TextStyle(color: Color(0xFFFFE082), backgroundColor: Color(0x40FFB300))
     : TextStyle(color: Colors.teal.shade900, backgroundColor: const Color(0x40FFB300));
 
-/// ﴿١٢﴾ for ayah [n]. The Quran font draws the digits tiny inside its
-/// ornate brackets, so the digits use the UI font, larger and bold.
+/// Both bundled Arabic fonts (Hafs, Nabi) draw Arabic-Indic digits tiny.
+/// A family name that doesn't exist falls back to the platform font
+/// (SF Arabic / Noto), whose digits are full size.
+const systemDigitsFont = 'SystemDigits';
+
+/// ﴿١٢﴾ for ayah [n], digits in the platform font, larger and bold.
 /// Same text length as the plain string (2 + digits), for offset math.
 TextSpan ayahNumberSpan(int n, TextStyle style, {GestureRecognizer? recognizer}) {
   final digits = TextStyle(
-      fontFamily: 'Nabi',
-      fontSize: AppSettings.instance.quranSize * 0.62,
+      fontFamily: systemDigitsFont,
+      fontSize: AppSettings.instance.quranSize * 0.6,
       fontWeight: FontWeight.bold);
   return TextSpan(style: style, children: [
     TextSpan(text: '﴿', recognizer: recognizer),
@@ -451,7 +455,10 @@ PreferredSizeWidget readerAppBar(
             builder: (_, q, __) => q <= 0
                 ? const SizedBox.shrink()
                 : Text(juzHizbLabel(q),
-                    style: const TextStyle(color: Colors.white70, fontSize: 12.5)),
+                    style: const TextStyle(
+                        fontFamily: systemDigitsFont,
+                        color: Colors.white70,
+                        fontSize: 12.5)),
           ),
         ],
       ),
