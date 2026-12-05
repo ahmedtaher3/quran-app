@@ -142,7 +142,8 @@ class _FastCardState extends State<_FastCard> {
     final iftar = prayerTime(context, s.wall(f.iftar));
     return Semantics(
       container: true,
-      label: '$label, ${f.toIftar ? iftar : imsak}',
+      label: '$label, ${f.toIftar ? iftar : imsak}. '
+          '${l.ramadanImsak} $imsak, ${l.ramadanIftar} $iftar',
       excludeSemantics: true, // the ticking digits would flood TalkBack
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -253,10 +254,13 @@ class _DuaCard extends StatelessWidget {
                 Icon(Icons.volunteer_activism_rounded,
                     size: 18, color: AppColors.amberText),
                 const SizedBox(width: 8),
-                Text(context.l10n.ramadanIftarDuaTitle,
-                    style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.amberText)),
+                // wraps at large text sizes
+                Expanded(
+                  child: Text(context.l10n.ramadanIftarDuaTitle,
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.amberText)),
+                ),
               ],
             ),
             const SizedBox(height: 6),

@@ -295,6 +295,7 @@ class _AddSheetState extends State<_AddSheet> {
             Row(
               children: [
                 IconButton(
+                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                   // points left in both directions, as in the Arabic UI
                   icon: Icon(Directionality.of(context) == TextDirection.rtl
                       ? Icons.arrow_forward_rounded

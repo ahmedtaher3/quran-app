@@ -84,7 +84,19 @@ class _PrayerRowState extends State<PrayerRow> {
                         // leaves its unused half after the button, which
                         // floated it to the middle of the card.
                         Expanded(
-                          child: Row(
+                          // spoken once, in words: the ticking digits
+                          // would be re-read every second
+                          child: Semantics(
+                            label: next == null
+                                ? null
+                                : context.l10n.prayerHeroSemantics(
+                                    prayerNames[next]!,
+                                    TimeOfDay.fromDateTime(s!.wall(at))
+                                        .format(context),
+                                    at.difference(now).inHours,
+                                    at.difference(now).inMinutes % 60),
+                            excludeSemantics: next != null,
+                            child: Row(
                             children: [
                               Icon(Icons.mosque_rounded,
                                   size: 18, color: Colors.teal.shade600),
@@ -103,7 +115,11 @@ class _PrayerRowState extends State<PrayerRow> {
                               ),
                               if (next != null) ...[
                                 const SizedBox(width: 10),
-                                Directionality(
+                                // shrinks rather than overflow at large text
+                                Flexible(
+                                  child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Directionality(
                                   textDirection: TextDirection.ltr,
                                   child: Text(_left(at.difference(now)),
                                       style: TextStyle(
@@ -114,8 +130,11 @@ class _PrayerRowState extends State<PrayerRow> {
                                             FontFeature.tabularFigures()
                                           ])),
                                 ),
+                                ),
+                                ),
                               ],
                             ],
+                          ),
                           ),
                         ),
                         // re-reading the GPS only makes sense in automatic mode
@@ -161,7 +180,12 @@ class _PrayerRowState extends State<PrayerRow> {
   }
 
   Widget _cell(BuildContext context, PrayerSettings s, Prayer p, PrayerTimes t, bool on) {
-    return Container(
+    final time = TimeOfDay.fromDateTime(s.wall(t.timeForPrayer(p)!)).format(context);
+    // "Fajr, 5:05 AM, Next"
+    return Semantics(
+      label: [prayerNames[p]!, time, if (on) context.l10n.prayerUpcoming].join(', '),
+      excludeSemantics: true,
+      child: Container(
       margin: const EdgeInsets.symmetric(horizontal: 2),
       padding: const EdgeInsets.symmetric(vertical: 8),
       decoration: BoxDecoration(
@@ -176,8 +200,7 @@ class _PrayerRowState extends State<PrayerRow> {
                   color: on ? Colors.white70 : AppColors.subtle)),
           const SizedBox(height: 2),
           FittedBox(
-            child: Text(
-                TimeOfDay.fromDateTime(s.wall(t.timeForPrayer(p)!)).format(context),
+            child: Text(time,
                 style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
@@ -185,6 +208,7 @@ class _PrayerRowState extends State<PrayerRow> {
           ),
         ],
       ),
+    ),
     );
   }
 }

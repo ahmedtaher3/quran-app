@@ -125,6 +125,7 @@ class _OptionsSheetState extends State<_OptionsSheet> {
             Row(
               children: [
                 IconButton(
+                  tooltip: context.l10n.readerPrevAyah,
                   icon: const Icon(Icons.remove_circle_outline),
                   onPressed: _aya > 1 ? () => setState(() => _aya--) : null,
                 ),
@@ -139,6 +140,7 @@ class _OptionsSheetState extends State<_OptionsSheet> {
                   ),
                 ),
                 IconButton(
+                  tooltip: context.l10n.readerNextAyah,
                   icon: const Icon(Icons.add_circle_outline),
                   onPressed: _aya < max ? () => setState(() => _aya++) : null,
                 ),

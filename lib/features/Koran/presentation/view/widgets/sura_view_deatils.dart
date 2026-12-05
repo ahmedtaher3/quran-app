@@ -70,7 +70,9 @@ class _VerseListViewState extends State<VerseListView> {
         await Scrollable.ensureVisible(
           targetContext,
           alignment: 0.5,
-          duration: Duration(milliseconds: 500 + attempt * 120),
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero // "reduce motion"
+              : Duration(milliseconds: 500 + attempt * 120),
           curve: Curves.easeInOut,
         );
         return;

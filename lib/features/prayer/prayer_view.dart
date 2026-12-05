@@ -83,7 +83,9 @@ class _PrayerViewState extends State<PrayerView> {
                   Text(context.l10n.prayerTitle,
                       style: const TextStyle(fontSize: 19, fontWeight: FontWeight.bold)),
                   if (s != null)
-                    InkWell(
+                    Semantics(
+                      button: true, // opens the places sheet
+                      child: InkWell(
                       borderRadius: BorderRadius.circular(8),
                       onTap: () => showPlacesSheet(context, _c),
                       child: Row(
@@ -100,6 +102,7 @@ class _PrayerViewState extends State<PrayerView> {
                           Icon(Icons.expand_more_rounded, size: 16, color: AppColors.subtle),
                         ],
                       ),
+                    ),
                     ),
                 ],
               ),

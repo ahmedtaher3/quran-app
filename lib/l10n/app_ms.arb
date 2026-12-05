@@ -687,5 +687,13 @@
   "mushafDownloadAll": "Muat turun seluruh mushaf ({size})",
   "mushafDelete": "Padam mushaf yang disimpan ({size})",
   "mushafDeleteTitle": "Padam halaman mushaf yang disimpan?",
-  "mushafDeleteBody": "{size} akan dipadam. Halaman dimuat turun semula apabila anda membacanya."
+  "mushafDeleteBody": "{size} akan dipadam. Halaman dimuat turun semula apabila anda membacanya.",
+  "a11yAyah": "{sura}, ayat {n}",
+  "a11yAyahOptionsFor": "Pilihan {sura}, ayat {n}",
+  "a11yPlay": "Main",
+  "a11yPause": "Jeda",
+  "a11yRemaining": "Baki {n}",
+  "a11yCount": "kira",
+  "a11yCorrect": "Jawapan betul",
+  "a11yWrong": "Jawapan salah"
 }

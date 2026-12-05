@@ -1567,5 +1567,40 @@
         "type": "String"
       }
     }
-  }
+  },
+  "a11yAyah": "{sura}، الآية {n}",
+  "@a11yAyah": {
+    "placeholders": {
+      "sura": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yAyahOptionsFor": "خيارات {sura}، الآية {n}",
+  "@a11yAyahOptionsFor": {
+    "placeholders": {
+      "sura": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yPlay": "تشغيل",
+  "a11yPause": "إيقاف مؤقت",
+  "a11yRemaining": "المتبقي {n}",
+  "@a11yRemaining": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yCount": "عُدّ",
+  "a11yCorrect": "إجابة صحيحة",
+  "a11yWrong": "إجابة خاطئة"
 }

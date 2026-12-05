@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:untitled/core/app_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:untitled/features/Koran/data/data_sources/local/db_helper.dart';
@@ -171,10 +172,16 @@ class _QuizRoundState extends State<_QuizRound> {
 
   void _pick(int i) {
     if (_picked != null) return;
+    final right = i == widget.qs[_i].answer;
     setState(() {
       _picked = i;
-      if (i == widget.qs[_i].answer) _score++;
+      if (right) _score++;
     });
+    // the result is only shown in colour and an icon
+    SemanticsService.sendAnnouncement(
+        View.of(context),
+        right ? context.l10n.a11yCorrect : context.l10n.a11yWrong,
+        Directionality.of(context));
   }
 
   Future<void> _next() async {
@@ -297,20 +304,26 @@ class _QuizRoundState extends State<_QuizRound> {
     Color border = AppColors.border;
     Color? fill;
     IconData? icon;
+    String? verdict;
     if (_picked != null) {
       if (i == q.answer) {
         border = AppColors.success;
         fill = AppColors.successSoft;
         icon = Icons.check_circle_rounded;
+        verdict = context.l10n.a11yCorrect;
       } else if (i == _picked) {
         border = AppColors.danger;
         fill = AppColors.dangerSoft;
         icon = Icons.cancel_rounded;
+        verdict = context.l10n.a11yWrong;
       }
     }
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5),
-      child: InkWell(
+      child: Semantics(
+        button: true,
+        selected: i == _picked,
+        child: InkWell(
         onTap: () => _pick(i),
         borderRadius: BorderRadius.circular(16),
         child: Container(
@@ -333,10 +346,12 @@ class _QuizRoundState extends State<_QuizRound> {
                       fontSize: isText ? 18 : 17, height: 1.8, color: AppColors.text),
                 ),
               ),
-              if (icon != null) Icon(icon, color: border),
+              if (icon != null)
+                Icon(icon, color: border, semanticLabel: verdict),
             ],
           ),
         ),
+      ),
       ),
     );
   }

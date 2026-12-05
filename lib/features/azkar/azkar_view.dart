@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:untitled/core/app_theme.dart';
@@ -165,13 +166,16 @@ class _AzkarViewState extends State<AzkarView> {
                             fontWeight: FontWeight.bold,
                             color: AppColors.text)),
                     const SizedBox(height: 8),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(4),
-                      child: LinearProgressIndicator(
-                        value: done / total,
-                        minHeight: 6,
-                        backgroundColor: AppColors.border,
-                        color: complete ? AppColors.success : _teal,
+                    // the "3 of 8" beside it says the same
+                    ExcludeSemantics(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(4),
+                        child: LinearProgressIndicator(
+                          value: done / total,
+                          minHeight: 6,
+                          backgroundColor: AppColors.border,
+                          color: complete ? AppColors.success : _teal,
+                        ),
                       ),
                     ),
                   ],
@@ -179,7 +183,10 @@ class _AzkarViewState extends State<AzkarView> {
               ),
               const SizedBox(width: 14),
               complete
-                  ? Icon(Icons.check_circle_rounded, color: AppColors.success)
+                  ? Icon(Icons.check_circle_rounded,
+                      color: AppColors.success,
+                      semanticLabel:
+                          context.l10n.azkarProgress(uiNum(done), uiNum(total)))
                   : Text(context.l10n.azkarProgress(uiNum(done), uiNum(total)),
                       style: TextStyle(color: AppColors.subtle)),
             ],
@@ -207,6 +214,15 @@ class _AzkarListViewState extends State<_AzkarListView> {
     HapticFeedback.lightImpact();
     setState(() => counts.done['${c.name}_$i'] = counts.of(c, i) + 1);
     counts.save();
+    // the card's label changes, but a screen reader doesn't re-read it
+    final l = context.l10n;
+    final list = azkar[c]!;
+    SemanticsService.sendAnnouncement(
+        View.of(context),
+        counts.finished(c) == list.length
+            ? l.azkarAllDone
+            : l.a11yRemaining(uiNum(list[i].count - counts.of(c, i))),
+        Directionality.of(context));
   }
 
   @override
@@ -222,6 +238,9 @@ class _AzkarListViewState extends State<_AzkarListView> {
           preferredSize: const Size.fromHeight(4),
           child: LinearProgressIndicator(
             value: done / list.length,
+            // "Morning adhkar: 3 of 8" (the value must stay a number)
+            semanticsLabel: '${azkarCategoryName(context.l10n, c)}: '
+                '${context.l10n.azkarProgress(uiNum(done), uiNum(list.length))}',
             backgroundColor: Colors.white24,
             color: Colors.white,
           ),
@@ -294,7 +313,9 @@ class _DhikrCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final left = dhikr.count - done;
     final finished = left <= 0;
-    const duration = Duration(milliseconds: 250);
+    final duration = MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : const Duration(milliseconds: 250);
     return AnimatedOpacity(
       duration: duration,
       opacity: finished ? 0.45 : 1,
@@ -308,63 +329,84 @@ class _DhikrCard extends StatelessWidget {
               color: finished ? AppColors.success : AppColors.border),
         ),
         clipBehavior: Clip.antiAlias,
-        child: InkWell(
+        // read as: the dhikr, its source, "3 remaining"; double tap counts
+        child: Semantics(
+          label: _spoken(context),
+          button: !finished,
           onTap: finished ? null : onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                // a finished dhikr folds to its first lines
-                AnimatedSize(
-                  duration: duration,
-                  alignment: AlignmentDirectional.topCenter,
-                  child: Text.rich(
-                    _text(),
-                    textDirection:
-                        TextDirection.rtl, // Arabic in every UI language
-                    maxLines: finished ? 2 : null,
-                    overflow: finished ? TextOverflow.ellipsis : null,
+          onTapHint: finished ? null : context.l10n.a11yCount,
+          excludeSemantics: true,
+          child: InkWell(
+            onTap: finished ? null : onTap,
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // a finished dhikr folds to its first lines
+                  AnimatedSize(
+                    duration: duration,
+                    alignment: AlignmentDirectional.topCenter,
+                    child: Text.rich(
+                      _text(),
+                      textDirection:
+                          TextDirection.rtl, // Arabic in every UI language
+                      maxLines: finished ? 2 : null,
+                      overflow: finished ? TextOverflow.ellipsis : null,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        dhikr.count > 1
-                            ? '${dhikr.source} • ${context.l10n.azkarRepeat(uiNum(dhikr.count))}'
-                            : dhikr.source,
-                        style: TextStyle(fontSize: 13, color: AppColors.subtle),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          dhikr.count > 1
+                              ? '${dhikr.source} • ${context.l10n.azkarRepeat(uiNum(dhikr.count))}'
+                              : dhikr.source,
+                          style:
+                              TextStyle(fontSize: 13, color: AppColors.subtle),
+                        ),
                       ),
-                    ),
-                    Container(
-                      constraints: const BoxConstraints(minWidth: 40),
-                      height: 40,
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: finished
-                            ? AppColors.successSoft
-                            : AppColors.tealSoft,
-                        borderRadius: BorderRadius.circular(20),
+                      Container(
+                        constraints: const BoxConstraints(minWidth: 40),
+                        height: 40,
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: finished
+                              ? AppColors.successSoft
+                              : AppColors.tealSoft,
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: finished
+                            ? Icon(Icons.check_rounded,
+                                color: AppColors.success)
+                            : Text(uiNum(left),
+                                style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                    color: AppColors.heading)),
                       ),
-                      child: finished
-                          ? Icon(Icons.check_rounded, color: AppColors.success)
-                          : Text(uiNum(left),
-                              style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppColors.heading)),
-                    ),
-                  ],
-                ),
-              ],
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),
       ),
     );
+  }
+
+  /// Text with the ayah numbers in words, the source, and what's left.
+  String _spoken(BuildContext context) {
+    final l = context.l10n;
+    final text = dhikr.text.replaceAllMapped(_ayahNumber, (m) {
+      final n = m.group(1)!.split('').map('٠١٢٣٤٥٦٧٨٩'.indexOf).join();
+      return '(${l.tafsirAyah(int.parse(n))})';
+    });
+    final left = (dhikr.count - done).clamp(0, dhikr.count);
+    return '$text\n${dhikr.source}\n${l.a11yRemaining(uiNum(left))}';
   }
 }
 

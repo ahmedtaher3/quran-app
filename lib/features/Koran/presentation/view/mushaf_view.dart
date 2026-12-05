@@ -171,7 +171,9 @@ class _MushafViewState extends State<MushafView> {
     if (c == null || !c.hasClients || page == _page) return;
     _jumping = true;
     try {
-      if ((page - _page).abs() == 1) {
+      // "reduce motion" turns the page without the slide
+      if ((page - _page).abs() == 1 &&
+          !MediaQuery.disableAnimationsOf(context)) {
         await c.animateToPage(page - 1,
             duration: const Duration(milliseconds: 350),
             curve: Curves.easeInOut);
@@ -417,6 +419,23 @@ class _MushafPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    String sura(int n) => suras[n] == null ? '' : suraTitle(suras[n]!);
+    return ayahsSemantics(
+      context,
+      [
+        for (final v in data.verses)
+          (
+            sura: sura(v.sura),
+            aya: v.ayaNumber ?? 0,
+            text: v.text,
+            open: () => onAyah(v),
+          ),
+      ],
+      _lines(),
+    );
+  }
+
+  Widget _lines() {
     final family = MushafStore.fontFamily(page);
     final widths = data.widths(family);
     final natural = [

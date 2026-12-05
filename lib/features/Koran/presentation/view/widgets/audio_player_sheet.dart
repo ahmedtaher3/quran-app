@@ -240,6 +240,9 @@ class _PlayerSheetState extends State<PlayerSheet> {
                           color: Colors.white, strokeWidth: 3),
                     )
                   : IconButton(
+                      tooltip: playing
+                          ? context.l10n.a11yPause
+                          : context.l10n.a11yPlay,
                       icon: Icon(
                           playing
                               ? Icons.pause_rounded

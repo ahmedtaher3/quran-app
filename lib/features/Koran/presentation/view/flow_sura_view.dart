@@ -218,7 +218,8 @@ class _FlowSuraViewState extends State<FlowSuraView> {
         final target =
             (pos.pixels + box.top - view.top - view.height * alignment)
                 .clamp(pos.minScrollExtent, pos.maxScrollExtent);
-        if (attempt == 0) {
+        // "reduce motion" jumps straight there
+        if (attempt == 0 && !MediaQuery.disableAnimationsOf(context)) {
           await _scroll.animateTo(target,
               duration: const Duration(milliseconds: 450),
               curve: Curves.easeInOut);
@@ -292,11 +293,12 @@ class _FlowSuraViewState extends State<FlowSuraView> {
       return; // comfortably on screen
     }
     final p = _scroll.position;
+    final to = (p.pixels + box.top - view.top - view.height * 0.3)
+        .clamp(p.minScrollExtent, p.maxScrollExtent);
+    if (MediaQuery.disableAnimationsOf(context)) return _scroll.jumpTo(to);
     _following = true;
     try {
-      await _scroll.animateTo(
-          (p.pixels + box.top - view.top - view.height * 0.3)
-              .clamp(p.minScrollExtent, p.maxScrollExtent),
+      await _scroll.animateTo(to,
           duration: const Duration(milliseconds: 400),
           curve: Curves.easeInOut);
     } finally {
@@ -459,6 +461,7 @@ class _FlowSuraViewState extends State<FlowSuraView> {
                         final p = i - (_hasBasmala ? 1 : 0);
                         return _PageParagraph(
                           key: _pageKeys.putIfAbsent(p, GlobalKey.new),
+                          suraName: widget.suraName,
                           words: pages[p],
                           selected: _selected,
                           flashAyah: _flashAyah,
@@ -482,6 +485,7 @@ class _FlowSuraViewState extends State<FlowSuraView> {
 }
 
 class _PageParagraph extends StatefulWidget {
+  final String suraName;
   final List<FlowWord> words;
   final int? selected, flashAyah, playingAyah;
   final Map<int, Bookmark> bookmarks;
@@ -490,6 +494,7 @@ class _PageParagraph extends StatefulWidget {
   final void Function(int ayahId) onAyah;
   const _PageParagraph(
       {super.key,
+      required this.suraName,
       required this.words,
       required this.selected,
       required this.flashAyah,
@@ -598,15 +603,31 @@ class _PageParagraphState extends State<_PageParagraph> {
     final recitingHere = playing != null && _ayahTaps.containsKey(playing);
     return Column(
       children: [
-        GestureDetector(
-          onLongPressStart: _onLongPress,
-          // only the page being recited rebuilds on every word
-          child: recitingHere
-              ? StreamBuilder<int?>(
-                  stream: QuranPlayer.instance.currentWord,
-                  builder: (_, snap) => _text(snap.data),
-                )
-              : _text(null),
+        ayahsSemantics(
+          context,
+          [
+            for (final (i, w) in widget.words.indexed)
+              if (i == 0 || widget.words[i - 1].ayahId != w.ayahId)
+                (
+                  sura: widget.suraName,
+                  aya: w.aya,
+                  text: widget.words
+                      .where((x) => x.ayahId == w.ayahId)
+                      .map((x) => x.text)
+                      .join(' '),
+                  open: () => widget.onAyah(w.ayahId),
+                ),
+          ],
+          GestureDetector(
+            onLongPressStart: _onLongPress,
+            // only the page being recited rebuilds on every word
+            child: recitingHere
+                ? StreamBuilder<int?>(
+                    stream: QuranPlayer.instance.currentWord,
+                    builder: (_, snap) => _text(snap.data),
+                  )
+                : _text(null),
+          ),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 10),
