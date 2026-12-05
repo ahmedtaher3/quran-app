@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "205289028771",
+    "project_id": "path-to-quran-app",
+    "storage_bucket": "path-to-quran-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:205289028771:android:28f60e4b9d37b421df5316",
+        "android_client_info": {
+          "package_name": "com.tarik.al.quran"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCpyfyspB8YKqIvlNDnUS0F8NgbmJqzcto"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'package:flutter/widgets.dart' show Locale;
+import 'package:geocoding/geocoding.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -25,10 +27,51 @@ class City {
       (j['lat'] as num).toDouble(), (j['lng'] as num).toDouble(), j['zone'] as String?);
 }
 
-/// Any town by name, through Open-Meteo's free geocoder (no key). Only the
-/// typed text is sent. Empty on no network.
+/// Any town by name. Two sources, merged:
+/// - the phone's own geocoder (Apple / Google), which matches Arabic names
+///   the way people type them ("بريدة" finds Buraydah, KSA);
+/// - Open-Meteo's free geocoder, which also gives the time zone. Its Arabic
+///   names carry tashkeel, so unvowelled queries miss many towns.
+/// Only the typed text is sent. Empty on no network.
 Future<List<City>> searchCitiesOnline(String q, String lang) async {
   if (q.trim().length < 2) return const [];
+  final r = await Future.wait([_searchPhone(q, lang), _searchOpenMeteo(q, lang)]);
+  final out = [...r[0]];
+  for (final c in r[1]) {
+    // same town from both: keep the phone's name, take Open-Meteo's zone
+    final i = out.indexWhere((o) => distanceKm(o.lat, o.lng, c.lat, c.lng) < 15);
+    if (i == -1) {
+      out.add(c);
+    } else if (out[i].zone == null) {
+      final o = out[i];
+      out[i] = City(o.name, o.lat, o.lng, c.zone, o.detail);
+    }
+  }
+  return out;
+}
+
+Future<List<City>> _searchPhone(String q, String lang) async {
+  try {
+    final g = Geocoding(locale: Locale(lang));
+    final hits = await g.locationFromAddress(q.trim()).timeout(const Duration(seconds: 8));
+    final out = <City>[];
+    for (final h in hits.take(5)) {
+      final p = (await g.placemarkFromCoordinates(h.latitude, h.longitude)).firstOrNull;
+      final name = [p?.locality, p?.subAdministrativeArea, p?.administrativeArea, q.trim()]
+          .firstWhere((x) => x != null && x.isNotEmpty)!;
+      final detail = [p?.administrativeArea, p?.country]
+          .whereType<String>()
+          .where((x) => x.isNotEmpty && x != name)
+          .join('، ');
+      out.add(City(name, h.latitude, h.longitude, null, detail));
+    }
+    return out;
+  } catch (_) {
+    return const []; // no match, offline, or no geocoder on this platform
+  }
+}
+
+Future<List<City>> _searchOpenMeteo(String q, String lang) async {
   try {
     final r = await http
         .get(Uri.https('geocoding-api.open-meteo.com', '/v1/search',
@@ -48,6 +91,24 @@ Future<List<City>> searchCitiesOnline(String q, String lang) async {
     ];
   } catch (_) {
     return const [];
+  }
+}
+
+/// IANA zone at a point (Open-Meteo), for towns the phone's geocoder found.
+Future<String?> zoneAt(double lat, double lng) async {
+  try {
+    final r = await http
+        .get(Uri.https('api.open-meteo.com', '/v1/forecast', {
+          'latitude': '$lat',
+          'longitude': '$lng',
+          'timezone': 'auto',
+          'forecast_days': '1',
+        }))
+        .timeout(const Duration(seconds: 8));
+    if (r.statusCode != 200) return null;
+    return jsonDecode(r.body)['timezone'] as String?;
+  } catch (_) {
+    return null;
   }
 }
 

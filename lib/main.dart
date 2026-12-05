@@ -1,4 +1,8 @@
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:untitled/firebase_options.dart';
 
 import 'package:just_audio_background/just_audio_background.dart';
 import 'package:untitled/features/audio/quran_player.dart';
@@ -25,6 +29,7 @@ import 'package:untitled/l10n/l10n.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await _initCrashReports();
   await AppSettings.instance.load();
   await JustAudioBackground.init(
     androidNotificationChannelId: 'com.tarik.al.quran.audio',
@@ -53,6 +58,23 @@ void main() async {
   // home-screen widget: cold start, and taps while the app is running
   HomeWidget.initiallyLaunchedFromHomeWidget().then(_openFromWidget);
   HomeWidget.widgetClicked.listen(_openFromWidget);
+}
+
+/// Crashlytics: uncaught Flutter and async errors from release builds.
+/// Never blocks the app: a Firebase problem only means no crash reports.
+Future<void> _initCrashReports() async {
+  try {
+    await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+    final c = FirebaseCrashlytics.instance;
+    await c.setCrashlyticsCollectionEnabled(!kDebugMode); // keep dev noise out
+    FlutterError.onError = c.recordFlutterFatalError;
+    PlatformDispatcher.instance.onError = (e, s) {
+      c.recordError(e, s, fatal: true);
+      return true;
+    };
+  } catch (e) {
+    debugPrint('crash reports off: $e');
+  }
 }
 
 void _openFromWidget(Uri? uri) {

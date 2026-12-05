@@ -114,11 +114,12 @@ class PrayerController extends ChangeNotifier with WidgetsBindingObserver {
 
   /// Manual mode: [c] becomes the place (and joins the saved list).
   Future<void> useCity(City c) async {
+    final zone = c.zone ?? await zoneAt(c.lat, c.lng) ?? await _deviceZone();
     if (!saved.any(c.samePlace)) {
-      saved = [...saved, City(c.name, c.lat, c.lng, c.zone)];
+      saved = [...saved, City(c.name, c.lat, c.lng, zone)];
       await PlaceStore.saveSaved(saved);
     }
-    await _saveLocation(c.lat, c.lng, c.name, zone: c.zone ?? await _deviceZone());
+    await _saveLocation(c.lat, c.lng, c.name, zone: zone);
   }
 
   Future<void> removeSaved(City c) async {
