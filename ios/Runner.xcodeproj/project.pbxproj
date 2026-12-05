@@ -102,6 +102,10 @@
 		BA3411D9D8AA18AAF4576073 /* Runner.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; };
 		E13592CDC1758D812B9AA84B /* Pods-Runner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"; sourceTree = "<group>"; };
 		EB64C9F8DD413FEE8001C901 /* PrayerWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PrayerWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		3FA4970E26CB883493C25D42 /* ur */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = ur; path = ur.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		22F53579FA42345145F11D2F /* tr */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		44AE3E9B467A0DF66C358D94 /* fr */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		C6C1D3F3EA7875A36FA27905 /* bn */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = bn; path = bn.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		F641898D935742DCCA5D325F /* id */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = id; path = id.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		F86FBEF76C0EE111675143E4 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/WidgetKit.framework; sourceTree = DEVELOPER_DIR; };
 /* End PBXFileReference section */
@@ -335,6 +339,10 @@
 				ar,
 				id,
 				ms,
+				ur,
+				tr,
+				fr,
+				bn,
 			);
 			mainGroup = 97C146E51CF9000F007C117D;
 			productRefGroup = 97C146EF1CF9000F007C117D /* Products */;
@@ -562,6 +570,10 @@
 				8A71BDE2FA392B67E39FC6E3 /* en */,
 				F641898D935742DCCA5D325F /* id */,
 				98C2566DB00BD3B6A1F18C2A /* ms */,
+				3FA4970E26CB883493C25D42 /* ur */,
+				22F53579FA42345145F11D2F /* tr */,
+				44AE3E9B467A0DF66C358D94 /* fr */,
+				C6C1D3F3EA7875A36FA27905 /* bn */,
 			);
 			name = InfoPlist.strings;
 			sourceTree = "<group>";

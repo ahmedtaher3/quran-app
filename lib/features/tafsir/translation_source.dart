@@ -12,11 +12,15 @@ const _translations = {
   'en': (20, 'Saheeh International'),
   'id': (33, 'Kementerian Agama RI'),
   'ms': (39, 'Abdullah Muhammad Basmeih'),
+  'ur': (54, 'Maulana Muhammad Junagarhi'),
+  'tr': (77, 'Diyanet İşleri'),
+  'fr': (31, 'Muhammad Hamidullah'),
+  'bn': (213, 'Dr. Abu Bakr Muhammad Zakaria'),
 };
 
-/// quran.com has no Malay word-by-word set; Indonesian reads naturally to
-/// Malay speakers, so they share it.
-const _wordLanguage = {'id': 'id', 'ms': 'id'};
+/// quran.com has no Malay or French word-by-word set; Indonesian reads
+/// naturally to Malay speakers, and French falls back to the bundled English.
+const _wordLanguage = {'id': 'id', 'ms': 'id', 'ur': 'ur', 'tr': 'tr', 'bn': 'bn'};
 
 class TranslationRepo {
   static final _mem = <String, List<String>>{};

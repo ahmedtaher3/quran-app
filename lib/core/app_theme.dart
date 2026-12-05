@@ -47,6 +47,10 @@ class AppSettings extends ChangeNotifier {
     'en': 'English',
     'id': 'Bahasa Indonesia',
     'ms': 'Bahasa Melayu',
+    'ur': 'اردو',
+    'tr': 'Türkçe',
+    'fr': 'Français',
+    'bn': 'বাংলা',
   };
 
   /// First supported device language, else English. Old Android reports

@@ -1,2 +1,5 @@
 CFBundleDisplayName = "طريق القرآن";
 CFBundleName = "طريق القرآن";
+NSLocationWhenInUseUsageDescription = "آپ کے مقام کے مطابق نماز کے اوقات اور قبلے کی سمت معلوم کرنے کے لیے";
+NSMicrophoneUsageDescription = "حفظ سنانے کے موڈ میں آپ کی تلاوت سننے کے لیے";
+NSSpeechRecognitionUsageDescription = "آپ کی تلاوت پہچاننے اور حفظ کی تصحیح کے لیے";
