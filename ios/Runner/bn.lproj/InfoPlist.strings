@@ -1,0 +1,5 @@
+CFBundleDisplayName = "طريق القرآن";
+CFBundleName = "طريق القرآن";
+NSLocationWhenInUseUsageDescription = "আপনার অবস্থান অনুযায়ী নামাজের সময় ও কিবলার দিক নির্ণয় করতে";
+NSMicrophoneUsageDescription = "মুখস্থ তিলাওয়াত মোডে আপনার তিলাওয়াত শুনতে";
+NSSpeechRecognitionUsageDescription = "আপনার তিলাওয়াত শনাক্ত করে মুখস্থ তিলাওয়াত সংশোধন করতে";
