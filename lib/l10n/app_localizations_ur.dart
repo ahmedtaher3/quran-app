@@ -2491,4 +2491,34 @@ class AppLocalizationsUr extends AppLocalizations {
   String mushafDeleteBody(String size) {
     return '$size حذف ہو جائے گا۔ پڑھتے وقت صفحات دوبارہ ڈاؤن لوڈ ہو جائیں گے۔';
   }
+
+  @override
+  String a11yAyah(String sura, String n) {
+    return '$sura، آیت $n';
+  }
+
+  @override
+  String a11yAyahOptionsFor(String sura, String n) {
+    return '$sura، آیت $n کے اختیارات';
+  }
+
+  @override
+  String get a11yPlay => 'چلائیں';
+
+  @override
+  String get a11yPause => 'روکیں';
+
+  @override
+  String a11yRemaining(String n) {
+    return 'باقی $n';
+  }
+
+  @override
+  String get a11yCount => 'گنیں';
+
+  @override
+  String get a11yCorrect => 'درست جواب';
+
+  @override
+  String get a11yWrong => 'غلط جواب';
 }

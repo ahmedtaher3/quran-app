@@ -687,5 +687,13 @@
   "mushafDownloadAll": "پورا مصحف ڈاؤن لوڈ کریں ({size})",
   "mushafDelete": "محفوظ مصحف حذف کریں ({size})",
   "mushafDeleteTitle": "مصحف کے محفوظ صفحات حذف کریں؟",
-  "mushafDeleteBody": "{size} حذف ہو جائے گا۔ پڑھتے وقت صفحات دوبارہ ڈاؤن لوڈ ہو جائیں گے۔"
+  "mushafDeleteBody": "{size} حذف ہو جائے گا۔ پڑھتے وقت صفحات دوبارہ ڈاؤن لوڈ ہو جائیں گے۔",
+  "a11yAyah": "{sura}، آیت {n}",
+  "a11yAyahOptionsFor": "{sura}، آیت {n} کے اختیارات",
+  "a11yPlay": "چلائیں",
+  "a11yPause": "روکیں",
+  "a11yRemaining": "باقی {n}",
+  "a11yCount": "گنیں",
+  "a11yCorrect": "درست جواب",
+  "a11yWrong": "غلط جواب"
 }

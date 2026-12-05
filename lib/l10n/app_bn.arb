@@ -687,5 +687,13 @@
   "mushafDownloadAll": "পুরো মুসহাফ ডাউনলোড করুন ({size})",
   "mushafDelete": "সংরক্ষিত মুসহাফ মুছুন ({size})",
   "mushafDeleteTitle": "সংরক্ষিত মুসহাফের পৃষ্ঠাগুলো মুছবেন?",
-  "mushafDeleteBody": "{size} মুছে যাবে। পড়ার সময় পৃষ্ঠাগুলো আবার ডাউনলোড হবে।"
+  "mushafDeleteBody": "{size} মুছে যাবে। পড়ার সময় পৃষ্ঠাগুলো আবার ডাউনলোড হবে।",
+  "a11yAyah": "{sura}, আয়াত {n}",
+  "a11yAyahOptionsFor": "{sura}, আয়াত {n}-এর অপশন",
+  "a11yPlay": "চালান",
+  "a11yPause": "বিরতি",
+  "a11yRemaining": "বাকি {n}",
+  "a11yCount": "গণনা করুন",
+  "a11yCorrect": "সঠিক উত্তর",
+  "a11yWrong": "ভুল উত্তর"
 }

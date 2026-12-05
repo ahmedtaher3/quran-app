@@ -2492,4 +2492,34 @@ class AppLocalizationsTr extends AppLocalizations {
   String mushafDeleteBody(String size) {
     return '$size silinecek. Sayfalar okudukça yeniden indirilir.';
   }
+
+  @override
+  String a11yAyah(String sura, String n) {
+    return '$sura, $n. ayet';
+  }
+
+  @override
+  String a11yAyahOptionsFor(String sura, String n) {
+    return '$sura, $n. ayet seçenekleri';
+  }
+
+  @override
+  String get a11yPlay => 'Oynat';
+
+  @override
+  String get a11yPause => 'Duraklat';
+
+  @override
+  String a11yRemaining(String n) {
+    return 'Kalan: $n';
+  }
+
+  @override
+  String get a11yCount => 'say';
+
+  @override
+  String get a11yCorrect => 'Doğru cevap';
+
+  @override
+  String get a11yWrong => 'Yanlış cevap';
 }

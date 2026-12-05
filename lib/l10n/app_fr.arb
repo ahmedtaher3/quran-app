@@ -687,5 +687,13 @@
   "mushafDownloadAll": "Télécharger tout le mushaf ({size})",
   "mushafDelete": "Supprimer le mushaf enregistré ({size})",
   "mushafDeleteTitle": "Supprimer les pages du mushaf enregistrées ?",
-  "mushafDeleteBody": "{size} seront supprimés. Les pages se téléchargeront à nouveau au fil de votre lecture."
+  "mushafDeleteBody": "{size} seront supprimés. Les pages se téléchargeront à nouveau au fil de votre lecture.",
+  "a11yAyah": "{sura}, verset {n}",
+  "a11yAyahOptionsFor": "Options pour {sura}, verset {n}",
+  "a11yPlay": "Lire",
+  "a11yPause": "Pause",
+  "a11yRemaining": "{n} restant(s)",
+  "a11yCount": "compter",
+  "a11yCorrect": "Bonne réponse",
+  "a11yWrong": "Mauvaise réponse"
 }

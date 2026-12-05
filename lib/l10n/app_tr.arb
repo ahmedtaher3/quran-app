@@ -687,5 +687,13 @@
   "mushafDownloadAll": "Bütün mushafı indir ({size})",
   "mushafDelete": "Kayıtlı mushafı sil ({size})",
   "mushafDeleteTitle": "Kayıtlı mushaf sayfaları silinsin mi?",
-  "mushafDeleteBody": "{size} silinecek. Sayfalar okudukça yeniden indirilir."
+  "mushafDeleteBody": "{size} silinecek. Sayfalar okudukça yeniden indirilir.",
+  "a11yAyah": "{sura}, {n}. ayet",
+  "a11yAyahOptionsFor": "{sura}, {n}. ayet seçenekleri",
+  "a11yPlay": "Oynat",
+  "a11yPause": "Duraklat",
+  "a11yRemaining": "Kalan: {n}",
+  "a11yCount": "say",
+  "a11yCorrect": "Doğru cevap",
+  "a11yWrong": "Yanlış cevap"
 }
