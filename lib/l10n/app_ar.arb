@@ -353,7 +353,8 @@
       }
     }
   },
-  "prayerRowNoLocation": "حدّث موقعك لعرض مواقيت الصلاة",
+  "prayerRowNoLocation": "حدّد موقعك لمواقيت الصلاة واتجاه القبلة",
+  "prayerRowNoLocationHint": "اضغط هنا لاستخدام موقعك أو اختيار مدينتك",
   "prayerRowRefresh": "تحديث الموقع والمواقيت",
   "notifChannelDaily": "تذكيرات يومية",
   "notifChannelPrayer": "مواقيت الصلاة",
@@ -1379,8 +1380,8 @@
   "prayerAutoLocationOff": "اختر من مدنك المحفوظة أو أضف مدينة",
   "prayerAddCity": "إضافة مدينة",
   "prayerRemoveCity": "حذف المدينة",
-  "readerModeTipTitle": "طريقتان للقراءة",
-  "readerModeTipBody": "من هذا الزر تنتقل بين عرض الآيات كبطاقات، والعرض المتصل كصفحات المصحف.",
+  "readerModeTipTitle": "ثلاث طرق للقراءة",
+  "readerModeTipBody": "من هذا الزر تختار بين بطاقات الآيات، والنص المتصل، وصفحات المصحف كما في المصحف المطبوع.",
   "readerModeTipOk": "فهمت",
   "ramadanMode": "وضع رمضان",
   "ramadanModeAuto": "تلقائي",

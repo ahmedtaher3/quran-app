@@ -138,6 +138,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
       AdhanScheduler.ensureFresh(); // also rolls the Ramadan alerts
       Ramadan.refresh(); // Ramadan may have started or ended overnight
       AzkarReminders.refillSalawat(); // cheap: at most 20 to replace
+      Push.syncTopic(); // retries a subscription that failed offline
     }
   }
 

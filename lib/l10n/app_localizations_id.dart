@@ -550,7 +550,12 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get prayerRowNoLocation => 'Perbarui lokasi untuk melihat waktu salat';
+  String get prayerRowNoLocation =>
+      'Atur lokasi untuk waktu salat dan arah kiblat';
+
+  @override
+  String get prayerRowNoLocationHint =>
+      'Ketuk di sini untuk memakai lokasi Anda atau memilih kota';
 
   @override
   String get prayerRowRefresh => 'Perbarui lokasi dan jadwal';
@@ -2131,11 +2136,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get prayerRemoveCity => 'Hapus kota';
 
   @override
-  String get readerModeTipTitle => 'Dua cara membaca';
+  String get readerModeTipTitle => 'Tiga cara membaca';
 
   @override
   String get readerModeTipBody =>
-      'Tombol ini beralih antara kartu ayat dan teks bersambung seperti mushaf.';
+      'Tombol ini beralih antara kartu ayat, teks bersambung, dan halaman mushaf cetak.';
 
   @override
   String get readerModeTipOk => 'Mengerti';

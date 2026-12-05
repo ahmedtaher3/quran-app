@@ -594,7 +594,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get prayerRowNoLocation => 'Update your location to see prayer times';
+  String get prayerRowNoLocation =>
+      'Set your location for prayer times and the Qibla';
+
+  @override
+  String get prayerRowNoLocationHint =>
+      'Tap here to use your location or pick your city';
 
   @override
   String get prayerRowRefresh => 'Update location and times';
@@ -2213,11 +2218,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get prayerRemoveCity => 'Remove city';
 
   @override
-  String get readerModeTipTitle => 'Two ways to read';
+  String get readerModeTipTitle => 'Three ways to read';
 
   @override
   String get readerModeTipBody =>
-      'This button switches between ayah cards and continuous text laid out like the mushaf.';
+      'This button switches between ayah cards, continuous text, and the printed mushaf pages.';
 
   @override
   String get readerModeTipOk => 'Got it';

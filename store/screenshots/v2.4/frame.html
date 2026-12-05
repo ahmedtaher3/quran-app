@@ -1,0 +1,81 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Store screenshot frame. Render (see render.sh):
+     chrome --headless --window-size=1320,2868 --screenshot "frame.html?l=ar&s=word"
+     1320x2868 = App Store 6.9"; 1080x2160 = Google Play phone. -->
+<style>
+@font-face{font-family:Nabi;src:url(../../../assets/font/Nabi.ttf)}
+:root{--u:calc(100vw/1320)}
+html,body{margin:0;width:100vw;height:100vh;overflow:hidden}
+body{
+  background:
+    radial-gradient(circle at 80% 8%,#1f8f7c66 0,transparent 45%),
+    radial-gradient(circle at 10% 90%,#0b3b5a88 0,transparent 50%),
+    linear-gradient(160deg,#00695C 0%,#004D40 45%,#06302b 100%);
+  color:#fff;display:flex;flex-direction:column;align-items:center;
+  box-sizing:border-box;padding:calc(150*var(--u)) calc(80*var(--u)) 0;
+  font-family:"SF Arabic","Geeza Pro",system-ui,sans-serif;position:relative}
+body.ramadan{background:
+    radial-gradient(circle at 78% 10%,#e9c46a33 0,transparent 40%),
+    linear-gradient(165deg,#0f2a44 0%,#123b4a 50%,#0a4a40 100%)}
+/* eight-point star lattice, faint */
+.pattern{position:absolute;inset:0;opacity:.07;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23fff' stroke-width='2'%3E%3Crect x='30' y='30' width='60' height='60'/%3E%3Crect x='30' y='30' width='60' height='60' transform='rotate(45 60 60)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:calc(180*var(--u))}
+.badge{position:relative;font-size:calc(40*var(--u));font-weight:700;color:#06302b;background:#E9C46A;
+  padding:calc(10*var(--u)) calc(34*var(--u));border-radius:999px;margin-bottom:calc(34*var(--u))}
+h1{position:relative;margin:0;font-family:Nabi,"SF Arabic",serif;font-weight:400;
+  font-size:calc(118*var(--u));line-height:1.25;text-align:center;color:#fff;text-wrap:balance}
+h1 em{font-style:normal;color:#E9C46A}
+p{position:relative;margin:calc(28*var(--u)) 0 0;font-size:calc(46*var(--u));line-height:1.5;
+  text-align:center;color:#d8efe9;text-wrap:balance;max-width:calc(1100*var(--u))}
+[dir=ltr] h1{font-family:"SF Pro Display",system-ui,sans-serif;font-weight:800;font-size:calc(104*var(--u));letter-spacing:-.01em}
+.phone{position:relative;margin-top:calc(80*var(--u));flex:1;min-height:0;aspect-ratio:1206/2622;
+  background:#0d0d0f;border-radius:calc(120*var(--u)) calc(120*var(--u)) 0 0;
+  padding:calc(22*var(--u)) calc(22*var(--u)) 0;box-sizing:border-box;
+  box-shadow:0 calc(40*var(--u)) calc(120*var(--u)) #0009, 0 0 0 calc(3*var(--u)) #ffffff22}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.screen{height:100%;overflow:hidden;border-radius:calc(98*var(--u)) calc(98*var(--u)) 0 0}
+</style></head>
+<body>
+<div class="pattern"></div>
+<div class="badge" id="badge" hidden></div>
+<h1 id="h"></h1>
+<p id="s"></p>
+<div class="phone"><div class="screen"><img id="shot" alt=""></div></div>
+<script>
+// headline, subline, badge (optional), per language; <em> is gold
+const T = {
+ ar: {
+  word:    ["افهم القرآن <em>كلمة كلمة</em>", "اضغط على أي كلمة لتسمع نطقها وتعرف معناها"],
+  listen:  ["اقرأ مع القارئ <em>كلمة بكلمة</em>", "تتلوّن كل كلمة مع صوت التلاوة، فلا تفوتك كلمة"],
+  ramadan: ["لرمضان <em>طلّة خاصة</em>", "عدّاد الإمساك والإفطار، دعاء الإفطار، وإمساكية الشهر وختمته", "جديد"],
+  mushaf:  ["صفحات المصحف <em>كما في المطبوع</em>", "٦٠٤ صفحة بخط مصحف المدينة، تقلّبها كأنك تمسك المصحف", "جديد"],
+  home:    ["رفيقك اليومي <em>مع القرآن</em>", "قراءة، واستماع، وحفظ، ومواقيت الصلاة — بلا إعلانات"],
+  prayer:  ["مواقيت دقيقة <em>وأذان في وقته</em>", "لمدينتك أو لأي مدينة تختارها، واتجاه القبلة"],
+  azkar:   ["أذكار الصباح <em>والمساء</em>", "عدّاد لكل ذكر، وتذكير بالصلاة على النبي ﷺ طوال اليوم", "جديد"],
+  khatma:  ["اختم القرآن <em>على مهل</em>", "نقسّم لك المصحف على الأيام التي تختارها، مع تذكير يومي"],
+ },
+ en: {
+  word:    ["Understand the Quran <em>word by word</em>", "Tap any word to hear it and see its meaning"],
+  listen:  ["Follow the reciter, <em>word by word</em>", "Each word lights up as it is recited"],
+  ramadan: ["Ramadan gets <em>its own home</em>", "Suhoor and iftar countdown, the iftar dua, a full imsakiya and a Ramadan khatma", "New"],
+  mushaf:  ["The printed <em>mushaf pages</em>", "All 604 Madinah mushaf pages, turned like a real book", "New"],
+  home:    ["Your daily companion <em>with the Quran</em>", "Read, listen, memorize and pray on time. No ads"],
+  prayer:  ["Accurate times, <em>adhan on time</em>", "For your city or any city you pick, plus the Qibla"],
+  azkar:   ["Morning and <em>evening adhkar</em>", "A counter for every dhikr, and salawat reminders through the day", "New"],
+  khatma:  ["Finish the Quran <em>at your pace</em>", "We split the mushaf over the days you choose, with a daily reminder"],
+ },
+};
+const q = new URLSearchParams(location.search);
+const l = q.get("l") || "ar", s = q.get("s") || "word";
+const [h, sub, badge] = T[l][s];
+document.documentElement.lang = l;
+document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+document.getElementById("h").innerHTML = h;
+document.getElementById("s").textContent = sub;
+if (badge) { const b = document.getElementById("badge"); b.textContent = badge; b.hidden = false; }
+if (s === "ramadan") document.body.classList.add("ramadan");
+document.getElementById("shot").src = `raw/${l}/${s}.png`;
+</script>
+</body></html>

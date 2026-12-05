@@ -595,7 +595,11 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get prayerRowNoLocation =>
-      'نماز کے اوقات دیکھنے کے لیے اپنی لوکیشن اپ ڈیٹ کریں';
+      'نماز کے اوقات اور قبلہ کی سمت کے لیے اپنا مقام منتخب کریں';
+
+  @override
+  String get prayerRowNoLocationHint =>
+      'اپنا مقام استعمال کرنے یا شہر چننے کے لیے یہاں ٹیپ کریں';
 
   @override
   String get prayerRowRefresh => 'لوکیشن اور اوقات اپ ڈیٹ کریں';
@@ -2212,11 +2216,11 @@ class AppLocalizationsUr extends AppLocalizations {
   String get prayerRemoveCity => 'شہر ہٹائیں';
 
   @override
-  String get readerModeTipTitle => 'پڑھنے کے دو طریقے';
+  String get readerModeTipTitle => 'پڑھنے کے تین طریقے';
 
   @override
   String get readerModeTipBody =>
-      'یہ بٹن آیات کے کارڈز اور مصحف کی طرح ترتیب دیے گئے مسلسل متن کے درمیان تبدیل کرتا ہے۔';
+      'یہ بٹن آیات کے کارڈز، مسلسل متن اور چھپے ہوئے مصحف کے صفحات کے درمیان تبدیل کرتا ہے۔';
 
   @override
   String get readerModeTipOk => 'سمجھ گیا';

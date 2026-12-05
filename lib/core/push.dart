@@ -16,6 +16,7 @@ class Push {
   /// messages that arrive while the app is closed land here too.
   static const channelId = 'news_v1';
   static const _topicKey = 'push_topic';
+  static const _askedKey = 'notif_permission_asked';
 
   static Future<void> init() async {
     try {
@@ -28,10 +29,27 @@ class Push {
         await Notifications.ensureChannel(channelId, l10n.notifNewsChannel);
         FirebaseMessaging.onMessage.listen(_showOpen);
       }
+      await _askOnce();
+      // iOS: the APNs token arrives after the permission; topics need it.
+      // ponytail: the token stream, not register()/onRegistered: topics are
+      // all we use, and they still ride on the token
+      // ignore: deprecated_member_use
+      m.onTokenRefresh.listen((_) => syncTopic());
       await syncTopic();
     } catch (e) {
       debugPrint('push off: $e'); // never blocks the app
     }
+  }
+
+  /// The notification prompt on the first launch (and once for people
+  /// updating from a version that only asked when a reminder was turned on).
+  /// Asked once: the OS remembers the answer, and Android would show its
+  /// dialog again on every launch until refused twice.
+  static Future<void> _askOnce() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getBool(_askedKey) == true) return;
+    await prefs.setBool(_askedKey, true);
+    await Notifications.requestPermission();
   }
 
   /// Moves the install to the topic of the current app language. Safe to
@@ -45,10 +63,14 @@ class Push {
       if (old == topic) return;
       final m = FirebaseMessaging.instance;
       // iOS topics need the APNs token, which a simulator never gets
-      if (Platform.isIOS && await m.getAPNSToken() == null) return;
+      if (Platform.isIOS && await m.getAPNSToken() == null) {
+        debugPrint('push topic: no APNs token yet');
+        return;
+      }
       await m.subscribeToTopic(topic);
       if (old != null) await m.unsubscribeFromTopic(old);
       await prefs.setString(_topicKey, topic);
+      debugPrint('push topic: $topic');
     } catch (e) {
       debugPrint('push topic: $e');
     }

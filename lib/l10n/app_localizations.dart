@@ -1073,8 +1073,14 @@ abstract class AppLocalizations {
   /// No description provided for @prayerRowNoLocation.
   ///
   /// In ar, this message translates to:
-  /// **'حدّث موقعك لعرض مواقيت الصلاة'**
+  /// **'حدّد موقعك لمواقيت الصلاة واتجاه القبلة'**
   String get prayerRowNoLocation;
+
+  /// No description provided for @prayerRowNoLocationHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط هنا لاستخدام موقعك أو اختيار مدينتك'**
+  String get prayerRowNoLocationHint;
 
   /// No description provided for @prayerRowRefresh.
   ///
@@ -3768,13 +3774,13 @@ abstract class AppLocalizations {
   /// No description provided for @readerModeTipTitle.
   ///
   /// In ar, this message translates to:
-  /// **'طريقتان للقراءة'**
+  /// **'ثلاث طرق للقراءة'**
   String get readerModeTipTitle;
 
   /// No description provided for @readerModeTipBody.
   ///
   /// In ar, this message translates to:
-  /// **'من هذا الزر تنتقل بين عرض الآيات كبطاقات، والعرض المتصل كصفحات المصحف.'**
+  /// **'من هذا الزر تختار بين بطاقات الآيات، والنص المتصل، وصفحات المصحف كما في المصحف المطبوع.'**
   String get readerModeTipBody;
 
   /// No description provided for @readerModeTipOk.

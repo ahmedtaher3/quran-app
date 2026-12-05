@@ -593,7 +593,11 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get prayerRowNoLocation =>
-      'নামাজের সময় দেখতে আপনার লোকেশন হালনাগাদ করুন';
+      'নামাজের সময় ও কিবলার দিকের জন্য আপনার অবস্থান ঠিক করুন';
+
+  @override
+  String get prayerRowNoLocationHint =>
+      'আপনার অবস্থান ব্যবহার করতে বা শহর বেছে নিতে এখানে ট্যাপ করুন';
 
   @override
   String get prayerRowRefresh => 'লোকেশন ও সময় হালনাগাদ করুন';
@@ -2214,11 +2218,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get prayerRemoveCity => 'শহর সরিয়ে দিন';
 
   @override
-  String get readerModeTipTitle => 'পড়ার দুটি উপায়';
+  String get readerModeTipTitle => 'পড়ার তিনটি উপায়';
 
   @override
   String get readerModeTipBody =>
-      'এই বোতামটি আয়াত কার্ড এবং মুসহাফের মতো সাজানো একটানা লেখার মধ্যে পরিবর্তন করে।';
+      'এই বোতামটি আয়াত কার্ড, একটানা লেখা এবং ছাপা মুসহাফের পৃষ্ঠার মধ্যে পরিবর্তন করে।';
 
   @override
   String get readerModeTipOk => 'বুঝেছি';

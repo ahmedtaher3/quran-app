@@ -595,7 +595,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get prayerRowNoLocation =>
-      'Namaz vakitlerini görmek için konumunuzu güncelleyin';
+      'Namaz vakitleri ve kıble yönü için konumunuzu belirleyin';
+
+  @override
+  String get prayerRowNoLocationHint =>
+      'Konumunuzu kullanmak veya şehrinizi seçmek için dokunun';
 
   @override
   String get prayerRowRefresh => 'Konumu ve vakitleri güncelle';
@@ -2214,11 +2218,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get prayerRemoveCity => 'Şehri kaldır';
 
   @override
-  String get readerModeTipTitle => 'İki okuma şekli';
+  String get readerModeTipTitle => 'Üç okuma şekli';
 
   @override
   String get readerModeTipBody =>
-      'Bu düğme, ayet kartları ile mushaf düzeninde kesintisiz metin arasında geçiş yapar.';
+      'Bu düğme ayet kartları, kesintisiz metin ve basılı mushaf sayfaları arasında geçiş yapar.';
 
   @override
   String get readerModeTipOk => 'Anladım';

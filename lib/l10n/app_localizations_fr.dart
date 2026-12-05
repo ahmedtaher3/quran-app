@@ -597,7 +597,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get prayerRowNoLocation =>
-      'Mettez à jour votre position pour voir les horaires de prière';
+      'Indiquez votre position pour les horaires de prière et la qibla';
+
+  @override
+  String get prayerRowNoLocationHint =>
+      'Touchez ici pour utiliser votre position ou choisir votre ville';
 
   @override
   String get prayerRowRefresh => 'Mettre à jour la position et les horaires';
@@ -2238,11 +2242,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get prayerRemoveCity => 'Retirer la ville';
 
   @override
-  String get readerModeTipTitle => 'Deux façons de lire';
+  String get readerModeTipTitle => 'Trois façons de lire';
 
   @override
   String get readerModeTipBody =>
-      'Ce bouton permet de passer des cartes de versets au texte continu présenté comme le mushaf.';
+      'Ce bouton permet de choisir entre les cartes de versets, le texte continu et les pages du mushaf imprimé.';
 
   @override
   String get readerModeTipOk => 'Compris';

@@ -103,15 +103,27 @@ class _FastCardState extends State<_FastCard> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l.ramadanKareem,
-                    style: const TextStyle(
-                        color: _gold,
-                        fontSize: 26,
-                        height: 1.3,
-                        fontWeight: FontWeight.bold)),
-                Text(subtitle,
-                    style:
-                        const TextStyle(color: Colors.white70, fontSize: 14)),
+                // keep clear of the moon and lantern painted at the end
+                // side: a long title (English) ran under the lantern
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 124),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(l.ramadanKareem,
+                        style: const TextStyle(
+                            color: _gold,
+                            fontSize: 26,
+                            height: 1.3,
+                            fontWeight: FontWeight.bold)),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 84),
+                  child: Text(subtitle,
+                      style: const TextStyle(
+                          color: Colors.white70, fontSize: 14)),
+                ),
                 const SizedBox(height: 16),
                 if (s == null)
                   _noLocation(context)

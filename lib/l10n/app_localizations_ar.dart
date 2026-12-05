@@ -544,7 +544,11 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get prayerRowNoLocation => 'حدّث موقعك لعرض مواقيت الصلاة';
+  String get prayerRowNoLocation => 'حدّد موقعك لمواقيت الصلاة واتجاه القبلة';
+
+  @override
+  String get prayerRowNoLocationHint =>
+      'اضغط هنا لاستخدام موقعك أو اختيار مدينتك';
 
   @override
   String get prayerRowRefresh => 'تحديث الموقع والمواقيت';
@@ -2104,11 +2108,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get prayerRemoveCity => 'حذف المدينة';
 
   @override
-  String get readerModeTipTitle => 'طريقتان للقراءة';
+  String get readerModeTipTitle => 'ثلاث طرق للقراءة';
 
   @override
   String get readerModeTipBody =>
-      'من هذا الزر تنتقل بين عرض الآيات كبطاقات، والعرض المتصل كصفحات المصحف.';
+      'من هذا الزر تختار بين بطاقات الآيات، والنص المتصل، وصفحات المصحف كما في المصحف المطبوع.';
 
   @override
   String get readerModeTipOk => 'فهمت';
