@@ -1,0 +1,5 @@
+CFBundleDisplayName = "طريق القرآن";
+CFBundleName = "طريق القرآن";
+NSLocationWhenInUseUsageDescription = "Pour calculer les horaires de prière et la direction de la qibla selon votre position";
+NSMicrophoneUsageDescription = "Pour écouter votre récitation en mode récitation de mémoire";
+NSSpeechRecognitionUsageDescription = "Pour reconnaître votre récitation et la corriger";
