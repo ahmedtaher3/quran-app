@@ -3742,13 +3742,13 @@ abstract class AppLocalizations {
   /// No description provided for @readerModeTipTitle.
   ///
   /// In ar, this message translates to:
-  /// **'طريقتان للقراءة'**
+  /// **'ثلاث طرق للقراءة'**
   String get readerModeTipTitle;
 
   /// No description provided for @readerModeTipBody.
   ///
   /// In ar, this message translates to:
-  /// **'من هذا الزر تنتقل بين عرض الآيات كبطاقات، والعرض المتصل كصفحات المصحف.'**
+  /// **'من هذا الزر تختار عرض الآيات كبطاقات، أو نصًّا متصلًا، أو صفحات المصحف كما طُبعت.'**
   String get readerModeTipBody;
 
   /// No description provided for @readerModeTipOk.
@@ -3756,6 +3756,60 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'فهمت'**
   String get readerModeTipOk;
+
+  /// No description provided for @readerModeChoose.
+  ///
+  /// In ar, this message translates to:
+  /// **'طريقة العرض'**
+  String get readerModeChoose;
+
+  /// No description provided for @readerModeCards.
+  ///
+  /// In ar, this message translates to:
+  /// **'بطاقات الآيات'**
+  String get readerModeCards;
+
+  /// No description provided for @readerModeFlow.
+  ///
+  /// In ar, this message translates to:
+  /// **'نص متصل'**
+  String get readerModeFlow;
+
+  /// No description provided for @readerModeMushaf.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفحات المصحف'**
+  String get readerModeMushaf;
+
+  /// No description provided for @mushafOffline.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحميل هذه الصفحة. تُحمَّل صفحات المصحف من الإنترنت أول مرة ثم تبقى محفوظة، تحقق من الاتصال وأعد المحاولة.'**
+  String get mushafOffline;
+
+  /// No description provided for @mushafDownloadAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحميل المصحف كاملًا ({size})'**
+  String mushafDownloadAll(String size);
+
+  /// No description provided for @mushafDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف المصحف المحفوظ ({size})'**
+  String mushafDelete(String size);
+
+  /// No description provided for @mushafDeleteTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف صفحات المصحف المحفوظة؟'**
+  String get mushafDeleteTitle;
+
+  /// No description provided for @mushafDeleteBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'ستُحذف {size}، وتُحمَّل الصفحات من جديد عند قراءتها.'**
+  String mushafDeleteBody(String size);
 }
 
 class _AppLocalizationsDelegate

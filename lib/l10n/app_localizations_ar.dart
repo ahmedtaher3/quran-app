@@ -2095,12 +2095,46 @@ class AppLocalizationsAr extends AppLocalizations {
   String get prayerRemoveCity => 'حذف المدينة';
 
   @override
-  String get readerModeTipTitle => 'طريقتان للقراءة';
+  String get readerModeTipTitle => 'ثلاث طرق للقراءة';
 
   @override
   String get readerModeTipBody =>
-      'من هذا الزر تنتقل بين عرض الآيات كبطاقات، والعرض المتصل كصفحات المصحف.';
+      'من هذا الزر تختار عرض الآيات كبطاقات، أو نصًّا متصلًا، أو صفحات المصحف كما طُبعت.';
 
   @override
   String get readerModeTipOk => 'فهمت';
+
+  @override
+  String get readerModeChoose => 'طريقة العرض';
+
+  @override
+  String get readerModeCards => 'بطاقات الآيات';
+
+  @override
+  String get readerModeFlow => 'نص متصل';
+
+  @override
+  String get readerModeMushaf => 'صفحات المصحف';
+
+  @override
+  String get mushafOffline =>
+      'تعذّر تحميل هذه الصفحة. تُحمَّل صفحات المصحف من الإنترنت أول مرة ثم تبقى محفوظة، تحقق من الاتصال وأعد المحاولة.';
+
+  @override
+  String mushafDownloadAll(String size) {
+    return 'تحميل المصحف كاملًا ($size)';
+  }
+
+  @override
+  String mushafDelete(String size) {
+    return 'حذف المصحف المحفوظ ($size)';
+  }
+
+  @override
+  String get mushafDeleteTitle => 'حذف صفحات المصحف المحفوظة؟';
+
+  @override
+  String mushafDeleteBody(String size) {
+    return 'ستُحذف $size، وتُحمَّل الصفحات من جديد عند قراءتها.';
+  }
 }

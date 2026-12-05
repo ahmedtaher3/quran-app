@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:untitled/core/app_theme.dart';
 import 'package:untitled/features/audio/audio_downloads.dart';
 import 'package:untitled/features/Koran/data/data_sources/local/db_helper.dart';
+import 'package:untitled/features/Koran/data/mushaf_pages.dart';
 import 'package:untitled/features/Koran/data/model/ayah.dart';
 import 'package:untitled/features/Koran/data/model/sura.dart';
 import 'package:untitled/features/Koran/data/model/bookmark.dart';
@@ -107,13 +108,28 @@ Widget? readerFab(BuildContext context, VerseState state, String suraName) {
 }
 
 /// Plays one ayah and opens the player, which offers "continue from here".
-void playSingleAyah(BuildContext context, Verse verse) {
-  final cubit = context.read<VerseCubit>();
-  QuranPlayer.instance.play([verse], suraName: cubit.suraName);
+void playSingleAyah(BuildContext context, Verse verse, {String? suraName}) {
+  final name = suraName ?? context.read<VerseCubit>().suraName ?? '';
+  QuranPlayer.instance.play([verse], suraName: name);
   showPlayerSheet(
     context,
-    onPlaySequential: () => cubit.playSequentiallyFrom(verse.id),
+    onPlaySequential: () => playSuraFrom(context, verse, name),
   );
+}
+
+/// Recites from [verse] to the end of its sura, which may not be the one
+/// the reader opened (mushaf pages run on into the next sura).
+Future<void> playSuraFrom(
+    BuildContext context, Verse verse, String suraName) async {
+  final cubit = context.read<VerseCubit>();
+  if (verse.sura == cubit.currentSuraNumber) {
+    return cubit.playSequentiallyFrom(verse.id);
+  }
+  final verses = await DBHelper.getVersesBySura(verse.sura);
+  final start = verses.indexWhere((v) => v.id == verse.id);
+  if (start != -1) {
+    QuranPlayer.instance.play(verses, start: start, suraName: suraName);
+  }
 }
 
 /// Add, recolor, re-note or remove the bookmark on [verse].
@@ -470,7 +486,7 @@ class ReadingModeButton extends StatefulWidget {
 }
 
 class _ReadingModeButtonState extends State<ReadingModeButton> {
-  static const _seenKey = 'reader_mode_tip_seen';
+  static const _seenKey = 'reader_mode_tip_seen_v2'; // v2: mushaf pages added
   static bool _shownThisRun = false;
 
   @override
@@ -492,15 +508,41 @@ class _ReadingModeButtonState extends State<ReadingModeButton> {
         title: l10n.readerModeTipTitle, body: l10n.readerModeTipBody);
   }
 
+  static IconData _icon(ReadingMode m) => switch (m) {
+        ReadingMode.cards => Icons.view_agenda_outlined,
+        ReadingMode.flow => Icons.subject_rounded,
+        ReadingMode.mushaf => Icons.menu_book_rounded,
+      };
+
+  static String _label(BuildContext context, ReadingMode m) => switch (m) {
+        ReadingMode.cards => context.l10n.readerModeCards,
+        ReadingMode.flow => context.l10n.readerModeFlow,
+        ReadingMode.mushaf => context.l10n.readerModeMushaf,
+      };
+
   @override
   Widget build(BuildContext context) {
     final s = AppSettings.instance;
-    final flow = s.flowReading;
-    return IconButton(
-      tooltip: flow ? context.l10n.readerShowCards : context.l10n.readerShowFlow,
-      icon: Icon(flow ? Icons.view_agenda_outlined : Icons.menu_book_rounded,
-          color: Colors.white),
-      onPressed: () => s.update(flowReading: !flow),
+    // a chooser, not a cycle: three modes are easier picked by name
+    return PopupMenuButton<ReadingMode>(
+      tooltip: context.l10n.readerModeChoose,
+      icon: Icon(_icon(s.readingMode), color: Colors.white),
+      onSelected: (m) => s.update(readingMode: m),
+      itemBuilder: (_) => [
+        for (final m in ReadingMode.values)
+          PopupMenuItem(
+            value: m,
+            child: Row(
+              children: [
+                Icon(_icon(m), color: _teal),
+                const SizedBox(width: 12),
+                Expanded(child: Text(_label(context, m))),
+                if (m == s.readingMode)
+                  Icon(Icons.check_rounded, color: AppColors.heading),
+              ],
+            ),
+          ),
+      ],
     );
   }
 }
@@ -603,7 +645,7 @@ class _TipScrim extends CustomPainter {
   bool shouldRepaint(_TipScrim old) => old.hole != hole;
 }
 
-enum _MenuItem { fontSize, download, recitation }
+enum _MenuItem { fontSize, download, mushafDownload, recitation }
 
 /// ⋮ menu: font size, reading mode, offline download, recitation settings.
 /// A running download also shows as a ring beside it, tap to cancel.
@@ -623,6 +665,7 @@ class _ReaderMenuState extends State<ReaderMenu> {
   void initState() {
     super.initState();
     _check();
+    _checkMushaf();
   }
 
   Future<void> _check() async {
@@ -644,8 +687,58 @@ class _ReaderMenuState extends State<ReaderMenu> {
     _check();
   }
 
+  final _mushaf = MushafStore.instance;
+  int _mushafBytes = 0; // the whole mushaf is on disk when > 0
+
+  Future<void> _checkMushaf() async {
+    final bytes = await _mushaf.isComplete() ? await _mushaf.totalBytes() : 0;
+    if (mounted) setState(() => _mushafBytes = bytes);
+  }
+
+  Future<void> _downloadMushaf() async {
+    try {
+      await _mushaf.downloadAll();
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(context.l10n.downloadsFailed)));
+      }
+    }
+    _checkMushaf();
+  }
+
+  Future<void> _deleteMushaf() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(context.l10n.mushafDeleteTitle),
+        content: Text(context.l10n.mushafDeleteBody(formatBytes(_mushafBytes))),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(dialogContext, false),
+              child: Text(context.l10n.downloadsKeep)),
+          TextButton(
+              onPressed: () => Navigator.pop(dialogContext, true),
+              child: Text(context.l10n.downloadsDelete,
+                  style: TextStyle(color: AppColors.danger))),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    await _mushaf.deleteAll();
+    _checkMushaf();
+  }
+
   void _onSelected(_MenuItem item) {
     switch (item) {
+      case _MenuItem.mushafDownload:
+        if (_mushaf.progress.value != null) {
+          _mushaf.cancel();
+        } else if (_mushafBytes > 0) {
+          _deleteMushaf();
+        } else {
+          _downloadMushaf();
+        }
       case _MenuItem.fontSize:
         showFontSizeSheet(context);
       case _MenuItem.download:
@@ -676,32 +769,41 @@ class _ReaderMenuState extends State<ReaderMenu> {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<Map<int, double>>(
-      valueListenable: _dl.progress,
-      builder: (context, progress, _) {
-        final p = progress[widget.sura];
+    return ListenableBuilder(
+      listenable: Listenable.merge([_dl.progress, _mushaf.progress]),
+      builder: (context, _) {
+        final p = _dl.progress.value[widget.sura];
+        final mp = _mushaf.progress.value;
+        final mushafMode =
+            AppSettings.instance.readingMode == ReadingMode.mushaf;
+        Widget ring(double v, String tip, VoidCallback cancel) => IconButton(
+              tooltip: tip,
+              onPressed: cancel,
+              icon: SizedBox(
+                width: 22,
+                height: 22,
+                child: CircularProgressIndicator(
+                    value: v, strokeWidth: 2.5, color: Colors.white),
+              ),
+            );
         return Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             if (p != null)
-              IconButton(
-                tooltip: context.l10n.downloadsCancelSura,
-                onPressed: () => _dl.cancel(widget.sura),
-                icon: SizedBox(
-                  width: 22,
-                  height: 22,
-                  child: CircularProgressIndicator(
-                      value: p, strokeWidth: 2.5, color: Colors.white),
-                ),
-              ),
+              ring(p, context.l10n.downloadsCancelSura,
+                  () => _dl.cancel(widget.sura))
+            else if (mp != null)
+              ring(mp, context.l10n.downloadsCancel, _mushaf.cancel),
             PopupMenuButton<_MenuItem>(
               tooltip: context.l10n.readerMore,
               icon: const Icon(Icons.more_vert_rounded, color: Colors.white),
               onSelected: _onSelected,
               itemBuilder: (_) {
                 return [
-                  _item(_MenuItem.fontSize, Icons.format_size_rounded,
-                      context.l10n.readerFontSize),
+                  // mushaf pages are sized to the screen
+                  if (!mushafMode)
+                    _item(_MenuItem.fontSize, Icons.format_size_rounded,
+                        context.l10n.readerFontSize),
                   if (p != null)
                     _item(_MenuItem.download, Icons.close_rounded,
                         context.l10n.readerCancelDownloadPct(uiNum((p * 100).round())))
@@ -711,6 +813,16 @@ class _ReaderMenuState extends State<ReaderMenu> {
                   else
                     _item(_MenuItem.download, Icons.download_rounded,
                         context.l10n.readerDownloadSura),
+                  if (mushafMode)
+                    if (mp != null)
+                      _item(_MenuItem.mushafDownload, Icons.close_rounded,
+                          context.l10n.readerCancelDownloadPct(uiNum((mp * 100).round())))
+                    else if (_mushafBytes > 0)
+                      _item(_MenuItem.mushafDownload, Icons.delete_outline_rounded,
+                          context.l10n.mushafDelete(formatBytes(_mushafBytes)))
+                    else
+                      _item(_MenuItem.mushafDownload, Icons.download_for_offline_rounded,
+                          context.l10n.mushafDownloadAll(formatBytes(mushafFullBytes))),
                   _item(_MenuItem.recitation, Icons.tune_rounded,
                       context.l10n.readerRecitationSettings),
                 ];

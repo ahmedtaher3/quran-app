@@ -1376,7 +1376,37 @@
   "prayerAutoLocationOff": "اختر من مدنك المحفوظة أو أضف مدينة",
   "prayerAddCity": "إضافة مدينة",
   "prayerRemoveCity": "حذف المدينة",
-  "readerModeTipTitle": "طريقتان للقراءة",
-  "readerModeTipBody": "من هذا الزر تنتقل بين عرض الآيات كبطاقات، والعرض المتصل كصفحات المصحف.",
-  "readerModeTipOk": "فهمت"
+  "readerModeTipTitle": "ثلاث طرق للقراءة",
+  "readerModeTipBody": "من هذا الزر تختار عرض الآيات كبطاقات، أو نصًّا متصلًا، أو صفحات المصحف كما طُبعت.",
+  "readerModeTipOk": "فهمت",
+  "readerModeChoose": "طريقة العرض",
+  "readerModeCards": "بطاقات الآيات",
+  "readerModeFlow": "نص متصل",
+  "readerModeMushaf": "صفحات المصحف",
+  "mushafOffline": "تعذّر تحميل هذه الصفحة. تُحمَّل صفحات المصحف من الإنترنت أول مرة ثم تبقى محفوظة، تحقق من الاتصال وأعد المحاولة.",
+  "mushafDownloadAll": "تحميل المصحف كاملًا ({size})",
+  "@mushafDownloadAll": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "mushafDelete": "حذف المصحف المحفوظ ({size})",
+  "@mushafDelete": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "mushafDeleteTitle": "حذف صفحات المصحف المحفوظة؟",
+  "mushafDeleteBody": "ستُحذف {size}، وتُحمَّل الصفحات من جديد عند قراءتها.",
+  "@mushafDeleteBody": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  }
 }

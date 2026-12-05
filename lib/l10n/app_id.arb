@@ -606,7 +606,16 @@
   "prayerAutoLocationOff": "Pilih salah satu kota Anda, atau tambahkan",
   "prayerAddCity": "Tambah kota",
   "prayerRemoveCity": "Hapus kota",
-  "readerModeTipTitle": "Dua cara membaca",
-  "readerModeTipBody": "Tombol ini beralih antara kartu ayat dan teks bersambung seperti mushaf.",
-  "readerModeTipOk": "Mengerti"
+  "readerModeTipTitle": "Tiga cara membaca",
+  "readerModeTipBody": "Tombol ini memilih antara kartu ayat, teks bersambung, dan halaman mushaf seperti cetakannya.",
+  "readerModeTipOk": "Mengerti",
+  "readerModeChoose": "Mode baca",
+  "readerModeCards": "Kartu ayat",
+  "readerModeFlow": "Teks bersambung",
+  "readerModeMushaf": "Halaman mushaf",
+  "mushafOffline": "Halaman ini gagal dimuat. Halaman mushaf diunduh saat pertama dibuka lalu tetap tersimpan. Periksa koneksi Anda dan coba lagi.",
+  "mushafDownloadAll": "Unduh seluruh mushaf ({size})",
+  "mushafDelete": "Hapus mushaf tersimpan ({size})",
+  "mushafDeleteTitle": "Hapus halaman mushaf tersimpan?",
+  "mushafDeleteBody": "{size} akan dihapus. Halaman diunduh lagi saat Anda membacanya."
 }

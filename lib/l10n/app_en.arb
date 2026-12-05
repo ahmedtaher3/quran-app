@@ -606,7 +606,16 @@
   "prayerAutoLocationOff": "Pick one of your cities, or add one",
   "prayerAddCity": "Add a city",
   "prayerRemoveCity": "Remove city",
-  "readerModeTipTitle": "Two ways to read",
-  "readerModeTipBody": "This button switches between ayah cards and continuous text laid out like the mushaf.",
-  "readerModeTipOk": "Got it"
+  "readerModeTipTitle": "Three ways to read",
+  "readerModeTipBody": "This button chooses between ayah cards, continuous text, and the mushaf pages as printed.",
+  "readerModeTipOk": "Got it",
+  "readerModeChoose": "Reading mode",
+  "readerModeCards": "Ayah cards",
+  "readerModeFlow": "Continuous text",
+  "readerModeMushaf": "Mushaf pages",
+  "mushafOffline": "Couldn't load this page. Mushaf pages download the first time and then stay saved. Check your connection and try again.",
+  "mushafDownloadAll": "Download the whole mushaf ({size})",
+  "mushafDelete": "Delete the saved mushaf ({size})",
+  "mushafDeleteTitle": "Delete saved mushaf pages?",
+  "mushafDeleteBody": "{size} will be deleted. Pages download again as you read them."
 }

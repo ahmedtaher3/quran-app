@@ -2122,12 +2122,46 @@ class AppLocalizationsId extends AppLocalizations {
   String get prayerRemoveCity => 'Hapus kota';
 
   @override
-  String get readerModeTipTitle => 'Dua cara membaca';
+  String get readerModeTipTitle => 'Tiga cara membaca';
 
   @override
   String get readerModeTipBody =>
-      'Tombol ini beralih antara kartu ayat dan teks bersambung seperti mushaf.';
+      'Tombol ini memilih antara kartu ayat, teks bersambung, dan halaman mushaf seperti cetakannya.';
 
   @override
   String get readerModeTipOk => 'Mengerti';
+
+  @override
+  String get readerModeChoose => 'Mode baca';
+
+  @override
+  String get readerModeCards => 'Kartu ayat';
+
+  @override
+  String get readerModeFlow => 'Teks bersambung';
+
+  @override
+  String get readerModeMushaf => 'Halaman mushaf';
+
+  @override
+  String get mushafOffline =>
+      'Halaman ini gagal dimuat. Halaman mushaf diunduh saat pertama dibuka lalu tetap tersimpan. Periksa koneksi Anda dan coba lagi.';
+
+  @override
+  String mushafDownloadAll(String size) {
+    return 'Unduh seluruh mushaf ($size)';
+  }
+
+  @override
+  String mushafDelete(String size) {
+    return 'Hapus mushaf tersimpan ($size)';
+  }
+
+  @override
+  String get mushafDeleteTitle => 'Hapus halaman mushaf tersimpan?';
+
+  @override
+  String mushafDeleteBody(String size) {
+    return '$size akan dihapus. Halaman diunduh lagi saat Anda membacanya.';
+  }
 }
