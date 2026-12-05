@@ -191,10 +191,10 @@ class AppSettings extends ChangeNotifier {
         selectedColor: AppColors.selected,
         checkmarkColor: AppColors.onSelected,
         side: BorderSide(color: AppColors.border),
-        labelStyle: WidgetStateTextStyle.resolveWith((states) => TextStyle(
-            color: states.contains(WidgetState.selected)
-                ? AppColors.onSelected
-                : _p.text)),
+        // plain styles: a WidgetStateTextStyle here lost its color and left
+        // unselected labels blank on the light theme
+        labelStyle: TextStyle(color: _p.text),
+        secondaryLabelStyle: TextStyle(color: AppColors.onSelected),
       ),
     );
   }
