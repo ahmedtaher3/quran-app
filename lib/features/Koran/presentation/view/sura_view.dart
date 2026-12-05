@@ -22,6 +22,7 @@ import 'package:untitled/features/quiz/quiz_view.dart';
 import 'package:untitled/features/recite/recite_view.dart';
 import 'package:untitled/features/audio/downloads_view.dart';
 import 'package:untitled/features/khatma/khatma_view.dart';
+import 'package:untitled/features/azkar/azkar_view.dart';
 import 'package:untitled/features/Koran/presentation/view/bookmarks_view.dart';
 import 'package:untitled/l10n/l10n.dart';
 
@@ -561,6 +562,12 @@ class _QuickActions extends StatelessWidget {
         const PrayerView(qibla: true)
       ),
       (
+        Icons.auto_awesome_rounded,
+        l.homeQuickAzkar,
+        Colors.green.shade700,
+        const AzkarView()
+      ),
+      (
         Icons.track_changes_rounded,
         l.homeQuickKhatma,
         Colors.amber.shade800,
@@ -592,8 +599,8 @@ class _QuickActions extends StatelessWidget {
         const DownloadsView()
       ),
     ];
-    // grid that grows down instead of scrolling sideways; more columns on
-    // wider screens (iPad) so tiles keep a comfortable size
+    // grid that grows down instead of scrolling sideways: 3x3 on phones,
+    // one row of 9 once there is room (iPad), so no row is left half empty
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
@@ -609,16 +616,19 @@ class _QuickActions extends StatelessWidget {
           ),
           LayoutBuilder(
             builder: (context, c) {
-              final cols = (c.maxWidth / 96).floor().clamp(4, 8);
-              return GridView.count(
-                crossAxisCount: cols,
+              final cols = c.maxWidth >= items.length * 90 ? items.length : 3;
+              return GridView(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: cols,
+                  mainAxisSpacing: 10,
+                  crossAxisSpacing: 10,
+                  // fixed height: 3 columns make wide tiles, not tall ones
+                  mainAxisExtent: 88,
+                ),
                 shrinkWrap: true,
                 // otherwise it inherits the safe-area insets as padding
                 padding: EdgeInsets.zero,
                 physics: const NeverScrollableScrollPhysics(),
-                mainAxisSpacing: 10,
-                crossAxisSpacing: 10,
-                childAspectRatio: 0.92,
                 children: [
                   for (final (icon, label, color, page) in items)
                     Material(

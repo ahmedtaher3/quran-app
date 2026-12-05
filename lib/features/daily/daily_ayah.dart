@@ -2,6 +2,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:untitled/core/notifications.dart';
 import 'package:untitled/features/Koran/data/data_sources/local/db_helper.dart';
 import 'package:untitled/features/Koran/data/model/ayah.dart';
+import 'package:untitled/features/azkar/azkar_reminders.dart';
 import 'package:untitled/features/khatma/khatma.dart';
 import 'package:untitled/features/prayer/prayer_service.dart';
 import 'package:untitled/l10n/l10n.dart';
@@ -70,4 +71,5 @@ Future<void> rescheduleLocalizedNotifications() async {
   final p = await PrayerStore.load();
   if (p != null) await PrayerStore.scheduleAdhan(p);
   await KhatmaStore.syncReminder(await KhatmaStore.load());
+  await AzkarReminders.syncDaily(); // category names in the titles
 }

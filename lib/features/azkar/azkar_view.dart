@@ -1,0 +1,548 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:untitled/core/app_theme.dart';
+import 'package:untitled/core/notifications.dart';
+import 'package:untitled/features/Koran/presentation/view/widgets/reader_controls.dart';
+import 'package:untitled/features/azkar/azkar_data.dart';
+import 'package:untitled/features/azkar/azkar_reminders.dart';
+import 'package:untitled/features/prayer/prayer_background.dart';
+import 'package:untitled/l10n/l10n.dart';
+
+const _teal = Color(0xFF00695C);
+
+String azkarCategoryName(AppLocalizations l, AzkarCategory c) => switch (c) {
+      AzkarCategory.morning => l.azkarMorning,
+      AzkarCategory.evening => l.azkarEvening,
+      AzkarCategory.afterPrayer => l.azkarAfterPrayer,
+      AzkarCategory.sleep => l.azkarSleep,
+    };
+
+const _icons = {
+  AzkarCategory.morning: Icons.wb_sunny_rounded,
+  AzkarCategory.evening: Icons.nights_stay_rounded,
+  AzkarCategory.afterPrayer: Icons.mosque_rounded,
+  AzkarCategory.sleep: Icons.bedtime_rounded,
+};
+
+/// Today's counts per dhikr ("morning_3" -> 2), under a key with today's
+/// date so they start over each day; older days are dropped on load.
+class _Counts {
+  static const _prefix = 'azkar_done_';
+  final String key;
+  final Map<String, int> done;
+  _Counts(this.key, this.done);
+
+  static Future<_Counts> load() async {
+    final p = await SharedPreferences.getInstance();
+    final n = DateTime.now();
+    final key = '$_prefix${n.year}-${n.month}-${n.day}';
+    for (final k
+        in p.getKeys().where((k) => k.startsWith(_prefix) && k != key)) {
+      await p.remove(k);
+    }
+    final s = p.getString(key);
+    return _Counts(key, s == null ? {} : Map<String, int>.from(jsonDecode(s)));
+  }
+
+  Future<void> save() async =>
+      (await SharedPreferences.getInstance()).setString(key, jsonEncode(done));
+
+  int of(AzkarCategory c, int i) => done['${c.name}_$i'] ?? 0;
+
+  /// Finished dhikr in [c].
+  int finished(AzkarCategory c) {
+    final list = azkar[c]!;
+    return [for (var i = 0; i < list.length; i++) i]
+        .where((i) => of(c, i) >= list[i].count)
+        .length;
+  }
+}
+
+AppBar _appBar(String title,
+        {List<Widget>? actions, PreferredSizeWidget? bottom}) =>
+    AppBar(
+      title: Text(title,
+          style: const TextStyle(
+              color: Colors.white, fontWeight: FontWeight.bold)),
+      centerTitle: true,
+      backgroundColor: _teal,
+      iconTheme: const IconThemeData(color: Colors.white),
+      actions: actions,
+      bottom: bottom,
+    );
+
+/// The four categories with today's progress.
+class AzkarView extends StatefulWidget {
+  const AzkarView({super.key});
+
+  @override
+  State<AzkarView> createState() => _AzkarViewState();
+}
+
+class _AzkarViewState extends State<AzkarView> {
+  _Counts? _counts;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final c = await _Counts.load();
+    if (mounted) setState(() => _counts = c);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final counts = _counts;
+    return Scaffold(
+      backgroundColor: AppColors.bg,
+      appBar: _appBar(l.azkarTitle, actions: [
+        IconButton(
+          tooltip: l.azkarRemindersTitle,
+          icon: const Icon(Icons.notifications_active_outlined),
+          onPressed: () => Navigator.push(context,
+              MaterialPageRoute(builder: (_) => const AzkarSettingsView())),
+        ),
+      ]),
+      body: counts == null
+          ? const Center(child: CircularProgressIndicator())
+          : ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                for (final c in AzkarCategory.values)
+                  _categoryCard(context, c, counts),
+              ],
+            ),
+    );
+  }
+
+  Widget _categoryCard(BuildContext context, AzkarCategory c, _Counts counts) {
+    final total = azkar[c]!.length;
+    final done = counts.finished(c);
+    final complete = done == total;
+    return Card(
+      elevation: 0,
+      color: AppColors.surface,
+      margin: const EdgeInsets.symmetric(vertical: 6),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side:
+            BorderSide(color: complete ? AppColors.success : AppColors.border),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: () async {
+          await Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (_) => _AzkarListView(category: c, counts: counts)));
+          if (mounted) setState(() {}); // same counts object, new numbers
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                    color: AppColors.tealSoft, shape: BoxShape.circle),
+                child: Icon(_icons[c], color: AppColors.heading),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(azkarCategoryName(context.l10n, c),
+                        style: TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.text)),
+                    const SizedBox(height: 8),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(4),
+                      child: LinearProgressIndicator(
+                        value: done / total,
+                        minHeight: 6,
+                        backgroundColor: AppColors.border,
+                        color: complete ? AppColors.success : _teal,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 14),
+              complete
+                  ? Icon(Icons.check_circle_rounded, color: AppColors.success)
+                  : Text(context.l10n.azkarProgress(uiNum(done), uiNum(total)),
+                      style: TextStyle(color: AppColors.subtle)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _AzkarListView extends StatefulWidget {
+  final AzkarCategory category;
+  final _Counts counts;
+  const _AzkarListView({required this.category, required this.counts});
+
+  @override
+  State<_AzkarListView> createState() => _AzkarListViewState();
+}
+
+class _AzkarListViewState extends State<_AzkarListView> {
+  void _tap(int i) {
+    final c = widget.category;
+    final counts = widget.counts;
+    if (counts.of(c, i) >= azkar[c]![i].count) return;
+    HapticFeedback.lightImpact();
+    setState(() => counts.done['${c.name}_$i'] = counts.of(c, i) + 1);
+    counts.save();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.category;
+    final list = azkar[c]!;
+    final done = widget.counts.finished(c);
+    return Scaffold(
+      backgroundColor: AppColors.bg,
+      appBar: _appBar(
+        azkarCategoryName(context.l10n, c),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(4),
+          child: LinearProgressIndicator(
+            value: done / list.length,
+            backgroundColor: Colors.white24,
+            color: Colors.white,
+          ),
+        ),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(
+              done == list.length
+                  ? context.l10n.azkarAllDone
+                  : context.l10n.azkarTapHint,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                  color: done == list.length
+                      ? AppColors.success
+                      : AppColors.subtle),
+            ),
+          ),
+          for (var i = 0; i < list.length; i++)
+            _DhikrCard(
+              dhikr: list[i],
+              done: widget.counts.of(c, i),
+              onTap: () => _tap(i),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+final _ayahNumber = RegExp('﴿([٠-٩]+)﴾');
+
+class _DhikrCard extends StatelessWidget {
+  final Dhikr dhikr;
+  final int done;
+  final VoidCallback onTap;
+  const _DhikrCard(
+      {required this.dhikr, required this.done, required this.onTap});
+
+  /// Quran text in the mushaf font, its ﴿n﴾ drawn like the reader does.
+  InlineSpan _text() {
+    if (!dhikr.quran) {
+      // the UI font is Latin-only outside Arabic, so name the Arabic one
+      return TextSpan(
+          text: dhikr.text,
+          style: TextStyle(
+              fontFamily: 'Nabi',
+              fontSize: 20,
+              height: 1.9,
+              color: AppColors.text));
+    }
+    final style = AppSettings.instance.quranStyle(scale: 0.85);
+    final spans = <InlineSpan>[];
+    var at = 0;
+    for (final m in _ayahNumber.allMatches(dhikr.text)) {
+      spans.add(TextSpan(text: dhikr.text.substring(at, m.start)));
+      final n = int.parse(
+          m.group(1)!.split('').map((d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).join());
+      spans.add(ayahNumberSpan(n, style));
+      at = m.end;
+    }
+    spans.add(TextSpan(text: dhikr.text.substring(at)));
+    return TextSpan(style: style, children: spans);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final left = dhikr.count - done;
+    final finished = left <= 0;
+    const duration = Duration(milliseconds: 250);
+    return AnimatedOpacity(
+      duration: duration,
+      opacity: finished ? 0.45 : 1,
+      child: Card(
+        elevation: 0,
+        color: AppColors.surface,
+        margin: const EdgeInsets.symmetric(vertical: 6),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(
+              color: finished ? AppColors.success : AppColors.border),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: finished ? null : onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // a finished dhikr folds to its first lines
+                AnimatedSize(
+                  duration: duration,
+                  alignment: AlignmentDirectional.topCenter,
+                  child: Text.rich(
+                    _text(),
+                    textDirection:
+                        TextDirection.rtl, // Arabic in every UI language
+                    maxLines: finished ? 2 : null,
+                    overflow: finished ? TextOverflow.ellipsis : null,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        dhikr.count > 1
+                            ? '${dhikr.source} • ${context.l10n.azkarRepeat(uiNum(dhikr.count))}'
+                            : dhikr.source,
+                        style: TextStyle(fontSize: 13, color: AppColors.subtle),
+                      ),
+                    ),
+                    Container(
+                      constraints: const BoxConstraints(minWidth: 40),
+                      height: 40,
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: finished
+                            ? AppColors.successSoft
+                            : AppColors.tealSoft,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: finished
+                          ? Icon(Icons.check_rounded, color: AppColors.success)
+                          : Text(uiNum(left),
+                              style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.heading)),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Morning/evening reminders and the salawat reminder.
+class AzkarSettingsView extends StatefulWidget {
+  const AzkarSettingsView({super.key});
+
+  @override
+  State<AzkarSettingsView> createState() => _AzkarSettingsViewState();
+}
+
+class _AzkarSettingsViewState extends State<AzkarSettingsView> {
+  AzkarPrefs? _p;
+
+  @override
+  void initState() {
+    super.initState();
+    AzkarPrefs.load().then((p) {
+      if (mounted) setState(() => _p = p);
+    });
+  }
+
+  Future<void> _apply({bool daily = false, bool salawat = false}) async {
+    final p = _p!;
+    setState(() {});
+    await p.save();
+    if (p.morningOn || p.eveningOn || p.salawatOn) {
+      await Notifications.requestPermission();
+    }
+    if (daily) await AzkarReminders.syncDaily(p);
+    if (salawat) {
+      await AzkarReminders.refillSalawat();
+      await PrayerBackground.ensurePeriodic(); // keeps salawat topped up
+    }
+  }
+
+  String _time(int minute) => MaterialLocalizations.of(context)
+      .formatTimeOfDay(TimeOfDay(hour: minute ~/ 60, minute: minute % 60));
+
+  /// Picking a time also turns the reminder on.
+  Future<void> _pickTime(bool morning) async {
+    final p = _p!;
+    final m = morning ? p.morningMinute : p.eveningMinute;
+    final t = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: m ~/ 60, minute: m % 60),
+      helpText: context.l10n.azkarReminderTime,
+    );
+    if (t == null) return;
+    if (morning) {
+      p
+        ..morningMinute = t.hour * 60 + t.minute
+        ..morningOn = true;
+    } else {
+      p
+        ..eveningMinute = t.hour * 60 + t.minute
+        ..eveningOn = true;
+    }
+    await _apply(daily: true);
+  }
+
+  String _interval(int m) => switch (m) {
+        60 => context.l10n.salawatHour,
+        120 => context.l10n.salawatTwoHours,
+        _ => context.l10n.salawatMinutes(uiNum(m)),
+      };
+
+  Widget _hourPicker(String label, int value, Iterable<int> hours,
+          ValueChanged<int> onChanged) =>
+      ListTile(
+        title: Text(label),
+        trailing: DropdownButton<int>(
+          value: value,
+          underline: const SizedBox(),
+          items: [
+            for (final h in hours)
+              DropdownMenuItem(value: h, child: Text(_time(h * 60))),
+          ],
+          onChanged: (h) {
+            if (h != null) onChanged(h);
+          },
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final p = _p;
+    return Scaffold(
+      backgroundColor: AppColors.bg,
+      appBar: _appBar(l.azkarRemindersTitle),
+      body: p == null
+          ? const Center(child: CircularProgressIndicator())
+          : ListView(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              children: [
+                ListTile(
+                  leading: Icon(_icons[AzkarCategory.morning],
+                      color: AppColors.heading),
+                  title: Text(l.azkarMorningReminder),
+                  subtitle: Text(_time(p.morningMinute)),
+                  onTap: () => _pickTime(true),
+                  trailing: Switch(
+                    value: p.morningOn,
+                    onChanged: (v) {
+                      p.morningOn = v;
+                      _apply(daily: true);
+                    },
+                  ),
+                ),
+                ListTile(
+                  leading: Icon(_icons[AzkarCategory.evening],
+                      color: AppColors.heading),
+                  title: Text(l.azkarEveningReminder),
+                  subtitle: Text(_time(p.eveningMinute)),
+                  onTap: () => _pickTime(false),
+                  trailing: Switch(
+                    value: p.eveningOn,
+                    onChanged: (v) {
+                      p.eveningOn = v;
+                      _apply(daily: true);
+                    },
+                  ),
+                ),
+                Divider(color: AppColors.border),
+                SwitchListTile(
+                  secondary:
+                      Icon(Icons.favorite_rounded, color: AppColors.heading),
+                  title: Text(l.salawatReminder),
+                  subtitle: Text(l.salawatHint),
+                  value: p.salawatOn,
+                  onChanged: (v) {
+                    p.salawatOn = v;
+                    _apply(salawat: true);
+                  },
+                ),
+                if (p.salawatOn) ...[
+                  Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 16, 4),
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(l.salawatEvery),
+                        for (final m in AzkarReminders.salawatIntervals)
+                          ChoiceChip(
+                            label: Text(_interval(m)),
+                            selected: p.salawatEvery == m,
+                            selectedColor: AppColors.selected,
+                            backgroundColor: AppColors.surface,
+                            side: BorderSide(color: AppColors.border),
+                            labelStyle: TextStyle(
+                                color: p.salawatEvery == m
+                                    ? AppColors.onSelected
+                                    : AppColors.text),
+                            onSelected: (_) {
+                              p.salawatEvery = m;
+                              _apply(salawat: true);
+                            },
+                          ),
+                      ],
+                    ),
+                  ),
+                  _hourPicker(l.salawatFrom, p.salawatFrom,
+                      [for (var h = 0; h < 23; h++) h], (h) {
+                    p.salawatFrom = h;
+                    if (p.salawatTo <= h) p.salawatTo = h + 1;
+                    _apply(salawat: true);
+                  }),
+                  _hourPicker(l.salawatTo, p.salawatTo,
+                      [for (var h = p.salawatFrom + 1; h < 24; h++) h], (h) {
+                    p.salawatTo = h;
+                    _apply(salawat: true);
+                  }),
+                ],
+              ],
+            ),
+    );
+  }
+}

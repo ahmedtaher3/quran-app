@@ -2212,4 +2212,87 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get readerModeTipOk => 'Got it';
+
+  @override
+  String get homeQuickAzkar => 'Adhkar';
+
+  @override
+  String get azkarTitle => 'Adhkar';
+
+  @override
+  String get azkarMorning => 'Morning adhkar';
+
+  @override
+  String get azkarEvening => 'Evening adhkar';
+
+  @override
+  String get azkarAfterPrayer => 'After prayer';
+
+  @override
+  String get azkarSleep => 'Before sleep';
+
+  @override
+  String azkarProgress(String done, String total) {
+    return '$done of $total';
+  }
+
+  @override
+  String azkarRepeat(String count) {
+    return 'Repeat: $count';
+  }
+
+  @override
+  String get azkarTapHint => 'Tap a dhikr to count it';
+
+  @override
+  String get azkarAllDone => 'All done. May Allah accept it from you';
+
+  @override
+  String get azkarRemindersTitle => 'Adhkar reminders';
+
+  @override
+  String get azkarMorningReminder => 'Morning adhkar reminder';
+
+  @override
+  String get azkarEveningReminder => 'Evening adhkar reminder';
+
+  @override
+  String get azkarReminderTime => 'Reminder time';
+
+  @override
+  String get azkarReminderBody =>
+      'Time for your adhkar: a few minutes with the remembrance of Allah';
+
+  @override
+  String get salawatReminder => 'Salawat reminder';
+
+  @override
+  String get salawatHint =>
+      'A gentle nudge through the day to send blessings on the Prophet ﷺ';
+
+  @override
+  String get salawatEvery => 'Every';
+
+  @override
+  String salawatMinutes(String n) {
+    return '$n min';
+  }
+
+  @override
+  String get salawatHour => '1 hour';
+
+  @override
+  String get salawatTwoHours => '2 hours';
+
+  @override
+  String get salawatFrom => 'From';
+
+  @override
+  String get salawatTo => 'Until';
+
+  @override
+  String get notifAzkarChannel => 'Adhkar reminders';
+
+  @override
+  String get notifSalawatChannel => 'Salawat on the Prophet ﷺ';
 }

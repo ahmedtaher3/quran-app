@@ -3756,6 +3756,156 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'فهمت'**
   String get readerModeTipOk;
+
+  /// No description provided for @homeQuickAzkar.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأذكار'**
+  String get homeQuickAzkar;
+
+  /// No description provided for @azkarTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأذكار'**
+  String get azkarTitle;
+
+  /// No description provided for @azkarMorning.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار الصباح'**
+  String get azkarMorning;
+
+  /// No description provided for @azkarEvening.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار المساء'**
+  String get azkarEvening;
+
+  /// No description provided for @azkarAfterPrayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار بعد الصلاة'**
+  String get azkarAfterPrayer;
+
+  /// No description provided for @azkarSleep.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار النوم'**
+  String get azkarSleep;
+
+  /// No description provided for @azkarProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'{done} من {total}'**
+  String azkarProgress(String done, String total);
+
+  /// No description provided for @azkarRepeat.
+  ///
+  /// In ar, this message translates to:
+  /// **'التكرار: {count}'**
+  String azkarRepeat(String count);
+
+  /// No description provided for @azkarTapHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط على الذكر لتعدّه'**
+  String get azkarTapHint;
+
+  /// No description provided for @azkarAllDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'أتممتَ أذكار هذا القسم، تقبّل الله منك'**
+  String get azkarAllDone;
+
+  /// No description provided for @azkarRemindersTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكيرات الأذكار'**
+  String get azkarRemindersTitle;
+
+  /// No description provided for @azkarMorningReminder.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير أذكار الصباح'**
+  String get azkarMorningReminder;
+
+  /// No description provided for @azkarEveningReminder.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير أذكار المساء'**
+  String get azkarEveningReminder;
+
+  /// No description provided for @azkarReminderTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت التذكير'**
+  String get azkarReminderTime;
+
+  /// No description provided for @azkarReminderBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'حان وقت أذكارك، دقائق مع ذكر الله'**
+  String get azkarReminderBody;
+
+  /// No description provided for @salawatReminder.
+  ///
+  /// In ar, this message translates to:
+  /// **'التذكير بالصلاة على النبي ﷺ'**
+  String get salawatReminder;
+
+  /// No description provided for @salawatHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنبيه لطيف خلال اليوم لتصلّي على النبي ﷺ'**
+  String get salawatHint;
+
+  /// No description provided for @salawatEvery.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل'**
+  String get salawatEvery;
+
+  /// No description provided for @salawatMinutes.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n} دقيقة'**
+  String salawatMinutes(String n);
+
+  /// No description provided for @salawatHour.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعة'**
+  String get salawatHour;
+
+  /// No description provided for @salawatTwoHours.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعتان'**
+  String get salawatTwoHours;
+
+  /// No description provided for @salawatFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'من الساعة'**
+  String get salawatFrom;
+
+  /// No description provided for @salawatTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلى الساعة'**
+  String get salawatTo;
+
+  /// No description provided for @notifAzkarChannel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير الأذكار'**
+  String get notifAzkarChannel;
+
+  /// No description provided for @notifSalawatChannel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلاة على النبي ﷺ'**
+  String get notifSalawatChannel;
 }
 
 class _AppLocalizationsDelegate

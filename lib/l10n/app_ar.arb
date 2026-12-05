@@ -1378,5 +1378,54 @@
   "prayerRemoveCity": "حذف المدينة",
   "readerModeTipTitle": "طريقتان للقراءة",
   "readerModeTipBody": "من هذا الزر تنتقل بين عرض الآيات كبطاقات، والعرض المتصل كصفحات المصحف.",
-  "readerModeTipOk": "فهمت"
+  "readerModeTipOk": "فهمت",
+  "homeQuickAzkar": "الأذكار",
+  "azkarTitle": "الأذكار",
+  "azkarMorning": "أذكار الصباح",
+  "azkarEvening": "أذكار المساء",
+  "azkarAfterPrayer": "أذكار بعد الصلاة",
+  "azkarSleep": "أذكار النوم",
+  "azkarProgress": "{done} من {total}",
+  "@azkarProgress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "azkarRepeat": "التكرار: {count}",
+  "@azkarRepeat": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "azkarTapHint": "اضغط على الذكر لتعدّه",
+  "azkarAllDone": "أتممتَ أذكار هذا القسم، تقبّل الله منك",
+  "azkarRemindersTitle": "تذكيرات الأذكار",
+  "azkarMorningReminder": "تذكير أذكار الصباح",
+  "azkarEveningReminder": "تذكير أذكار المساء",
+  "azkarReminderTime": "وقت التذكير",
+  "azkarReminderBody": "حان وقت أذكارك، دقائق مع ذكر الله",
+  "salawatReminder": "التذكير بالصلاة على النبي ﷺ",
+  "salawatHint": "تنبيه لطيف خلال اليوم لتصلّي على النبي ﷺ",
+  "salawatEvery": "كل",
+  "salawatMinutes": "{n} دقيقة",
+  "@salawatMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "salawatHour": "ساعة",
+  "salawatTwoHours": "ساعتان",
+  "salawatFrom": "من الساعة",
+  "salawatTo": "إلى الساعة",
+  "notifAzkarChannel": "تذكير الأذكار",
+  "notifSalawatChannel": "الصلاة على النبي ﷺ"
 }

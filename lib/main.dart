@@ -9,6 +9,7 @@ import 'package:untitled/core/app_theme.dart';
 import 'package:untitled/core/app_update.dart';
 import 'package:untitled/core/notifications.dart';
 import 'package:untitled/features/prayer/adhan_scheduler.dart';
+import 'package:untitled/features/azkar/azkar_reminders.dart';
 import 'package:untitled/features/prayer/prayer_background.dart';
 import 'package:untitled/features/prayer/prayer_launch.dart';
 import 'package:untitled/features/prayer/widget_sync.dart';
@@ -42,6 +43,7 @@ void main() async {
   PrayerWidget.init();
   DailyAyahPrefs.reschedule(); // keeps the next 7 days planned
   AdhanScheduler.reschedule(); // same for the adhan window
+  AzkarReminders.refillSalawat(); // and the next salawat batch
   PrayerBackground.init(); // and keeps it rolling while the app is closed
   Notifications.launchPayload().then(PrayerLaunch.handlePayload);
   // home-screen widget: cold start, and taps while the app is running
@@ -99,9 +101,14 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
   @override
   void didChangeLocales(List<Locale>? locales) =>
       AppSettings.instance.localeChanged();
+
+  @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     // picks up an exact-alarm grant from system settings, or a stale window
-    if (state == AppLifecycleState.resumed) AdhanScheduler.ensureFresh();
+    if (state == AppLifecycleState.resumed) {
+      AdhanScheduler.ensureFresh();
+      AzkarReminders.refillSalawat(); // cheap: at most 20 to replace
+    }
   }
 
   @override
