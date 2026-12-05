@@ -9,9 +9,11 @@ import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:untitled/core/app_theme.dart';
 import 'package:untitled/features/ramadan/imsakiya_view.dart';
+import 'package:untitled/features/ramadan/ramadan.dart';
 import 'package:untitled/features/Koran/data/data_sources/local/db_helper.dart';
 import 'package:untitled/features/Koran/presentation/view/sura_view.dart';
 import 'package:untitled/features/audio/quran_player.dart';
+import 'package:untitled/features/azkar/azkar_reminders.dart';
 import 'package:untitled/features/daily/daily_ayah.dart';
 import 'package:untitled/features/prayer/adhan_sound/adhan_sound_prefs.dart';
 import 'package:untitled/features/prayer/adhan_sound/adhan_sound_store.dart';
@@ -237,6 +239,8 @@ class SettingsView extends StatelessWidget {
     final prayer = PrayerStore.current.value = await PrayerStore.load();
     if (prayer != null) await PrayerWidget.push(prayer);
     await rescheduleLocalizedNotifications();
+    await AzkarReminders.refillSalawat();
+    await Ramadan.refresh();
   }
 
   Widget _label(String t) => Padding(

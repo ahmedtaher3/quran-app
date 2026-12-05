@@ -2457,4 +2457,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifSalawatChannel => 'Salawat on the Prophet ﷺ';
+
+  @override
+  String get readerModeChoose => 'Reading mode';
+
+  @override
+  String get readerModeCards => 'Ayah cards';
+
+  @override
+  String get readerModeFlow => 'Continuous text';
+
+  @override
+  String get readerModeMushaf => 'Mushaf pages';
+
+  @override
+  String get mushafOffline =>
+      'Couldn\'t load this page. Mushaf pages download the first time and then stay saved. Check your connection and try again.';
+
+  @override
+  String mushafDownloadAll(String size) {
+    return 'Download the whole mushaf ($size)';
+  }
+
+  @override
+  String mushafDelete(String size) {
+    return 'Delete the saved mushaf ($size)';
+  }
+
+  @override
+  String get mushafDeleteTitle => 'Delete saved mushaf pages?';
+
+  @override
+  String mushafDeleteBody(String size) {
+    return '$size will be deleted. Pages download again as you read them.';
+  }
 }

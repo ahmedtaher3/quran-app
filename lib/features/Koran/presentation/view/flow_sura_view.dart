@@ -402,35 +402,10 @@ class _FlowSuraViewState extends State<FlowSuraView> {
     if (state is! VerseLoaded) return;
     final verse = state.verses.where((v) => v.id == ayahId).firstOrNull;
     if (verse == null) return;
-    final bookmark = state.bookmarks[ayahId];
     setState(() => _flashAyah = ayahId);
-    final action = await showModalBottomSheet<_AyahAction>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (_) => _AyahSheet(
-          verse: verse, suraName: widget.suraName, bookmark: bookmark),
-    );
-    if (!mounted) return;
-    setState(() => _flashAyah = null);
-    switch (action) {
-      case null:
-        return;
-      case _AyahAction.play:
-        playSingleAyah(context, verse);
-      case _AyahAction.playFrom:
-        context.read<VerseCubit>().playSequentiallyFrom(verse.id);
-      case _AyahAction.tafsir:
-        showTafsirSheet(context, verse);
-      case _AyahAction.words:
-        final words = await DBHelper.getWordsByAyah(verse.id);
-        if (!mounted) return;
-        showDialog(context: context, builder: (_) => WordsDialog(words: words));
-      case _AyahAction.share:
-        showShareAyah(context, verse, suraName: widget.suraName);
-      case _AyahAction.bookmark:
-        await editAyahBookmark(context, verse, bookmark);
-    }
+    await showAyahActions(context, verse,
+        suraName: widget.suraName, bookmark: state.bookmarks[ayahId]);
+    if (mounted) setState(() => _flashAyah = null);
   }
 
   // ---- build ---------------------------------------------------------------
@@ -739,6 +714,39 @@ class _PageParagraphState extends State<_PageParagraph> {
 }
 
 enum _AyahAction { play, playFrom, tafsir, words, share, bookmark }
+
+/// The ayah card's actions as a menu, then the chosen one. Any sura's ayah
+/// works (mushaf pages also show the suras around the one opened); needs
+/// the reader's [VerseCubit].
+Future<void> showAyahActions(BuildContext context, Verse verse,
+    {required String suraName, Bookmark? bookmark}) async {
+  final action = await showModalBottomSheet<_AyahAction>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    builder: (_) =>
+        _AyahSheet(verse: verse, suraName: suraName, bookmark: bookmark),
+  );
+  if (!context.mounted) return;
+  switch (action) {
+    case null:
+      return;
+    case _AyahAction.play:
+      playSingleAyah(context, verse, suraName: suraName);
+    case _AyahAction.playFrom:
+      playSuraFrom(context, verse, suraName);
+    case _AyahAction.tafsir:
+      showTafsirSheet(context, verse);
+    case _AyahAction.words:
+      final words = await DBHelper.getWordsByAyah(verse.id);
+      if (!context.mounted) return;
+      showDialog(context: context, builder: (_) => WordsDialog(words: words));
+    case _AyahAction.share:
+      showShareAyah(context, verse, suraName: suraName);
+    case _AyahAction.bookmark:
+      await editAyahBookmark(context, verse, bookmark);
+  }
+}
 
 /// Same actions as the ayah card's bar, as a menu.
 class _AyahSheet extends StatelessWidget {

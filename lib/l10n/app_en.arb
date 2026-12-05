@@ -678,5 +678,14 @@
   "salawatFrom": "From",
   "salawatTo": "Until",
   "notifAzkarChannel": "Adhkar reminders",
-  "notifSalawatChannel": "Salawat on the Prophet ﷺ"
+  "notifSalawatChannel": "Salawat on the Prophet ﷺ",
+  "readerModeChoose": "Reading mode",
+  "readerModeCards": "Ayah cards",
+  "readerModeFlow": "Continuous text",
+  "readerModeMushaf": "Mushaf pages",
+  "mushafOffline": "Couldn't load this page. Mushaf pages download the first time and then stay saved. Check your connection and try again.",
+  "mushafDownloadAll": "Download the whole mushaf ({size})",
+  "mushafDelete": "Delete the saved mushaf ({size})",
+  "mushafDeleteTitle": "Delete saved mushaf pages?",
+  "mushafDeleteBody": "{size} will be deleted. Pages download again as you read them."
 }

@@ -13,7 +13,8 @@ const backupTables = ['bookmarks', 'reading_log', 'hifz_cards'];
 // default; a new user setting has to be added here to be backed up.
 const _prefKeys = {
   // look and reader
-  'theme', 'quran_font', 'quran_size', 'flow_reading', 'language',
+  'theme', 'quran_font', 'quran_size', 'flow_reading', 'reading_mode',
+  'language',
   // recitation
   'reciter', 'play_speed', 'repeat_each', 'loop_range',
   // where reading stopped (per sura under last_ayah_<n>)
@@ -23,6 +24,12 @@ const _prefKeys = {
   'daily_ayah_on', 'daily_ayah_hour',
   'prayer_lat', 'prayer_lng', 'prayer_method', 'prayer_madhab',
   'prayer_notify', 'prayer_place', 'prayer_hijri_adj',
+  'prayer_zone', 'prayer_saved_places',
+  // azkar, salawat and Ramadan reminders
+  'azkar_morning_on', 'azkar_morning_at', 'azkar_evening_on',
+  'azkar_evening_at', 'salawat_on', 'salawat_every', 'salawat_from',
+  'salawat_to', 'ramadan_mode', 'ramadan_imsak', 'ramadan_suhoor',
+  'ramadan_suhoor_min', 'ramadan_iftar',
   'adhan_sound_all', 'adhan_sound_fajr',
 };
 const _prefPrefixes = ['last_ayah_', 'prayer_alert_'];

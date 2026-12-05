@@ -157,6 +157,22 @@ class DBHelper {
     return maps.isEmpty ? null : Verse.fromJson(maps.first);
   }
 
+  /// Verses from sura:aya [from] to [to] in reading order (ids follow it),
+  /// with sura names: what a mushaf page holds.
+  static Future<List<Verse>> getVerseRange(
+      ({int sura, int aya}) from, ({int sura, int aya}) to) async {
+    final db = await database;
+    final maps = await db.rawQuery('''
+      SELECT v.*, s.name AS suraName
+      FROM verses v JOIN suras s ON v.sura = s.number
+      WHERE v.id BETWEEN
+        (SELECT id FROM verses WHERE sura = ? AND ayaNumber = ?) AND
+        (SELECT id FROM verses WHERE sura = ? AND ayaNumber = ?)
+      ORDER BY v.id
+    ''', [from.sura, from.aya, to.sura, to.aya]);
+    return maps.map(Verse.fromJson).toList();
+  }
+
   /// Verses with sura names: given suras, memorized ones, or everything.
   static Future<List<Verse>> getVersesWithNames(
       {List<int>? suras, bool memorizedOnly = false}) async {

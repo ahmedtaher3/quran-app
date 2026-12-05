@@ -6,6 +6,16 @@ import 'package:untitled/l10n/app_localizations.dart';
 
 enum ThemeChoice { system, light, dark, sepia }
 
+/// How the reader shows a sura: ayah cards, continuous reflowed text, or
+/// the printed mushaf's pages.
+enum ReadingMode { cards, flow, mushaf }
+
+/// Saved mode, or the old on/off flow switch for users from before
+/// [ReadingMode] existed.
+ReadingMode readingModeFrom(String? saved, bool? legacyFlow) =>
+    ReadingMode.values.asNameMap()[saved] ??
+    (legacyFlow == true ? ReadingMode.flow : ReadingMode.cards);
+
 class _Palette {
   final Color bg, surface, text, subtle;
   const _Palette(this.bg, this.surface, this.text, this.subtle);
@@ -27,7 +37,7 @@ class AppSettings extends ChangeNotifier {
   ThemeChoice theme = ThemeChoice.system;
   String quranFont = 'Hafs';
   double quranSize = 26;
-  bool flowReading = false; // mushaf-style continuous text vs ayah cards
+  ReadingMode readingMode = ReadingMode.cards;
   /// Saved choice: null = never picked (Arabic), [followDevice] = device language.
   String? language;
   static const followDevice = 'device';
@@ -85,7 +95,8 @@ class AppSettings extends ChangeNotifier {
     theme = ThemeChoice.values.byName(p.getString('theme') ?? 'system');
     quranFont = p.getString('quran_font') ?? 'Hafs';
     quranSize = p.getDouble('quran_size') ?? 26;
-    flowReading = p.getBool('flow_reading') ?? false;
+    readingMode =
+        readingModeFrom(p.getString('reading_mode'), p.getBool('flow_reading'));
     language = p.getString('language');
   }
 
@@ -100,8 +111,8 @@ class AppSettings extends ChangeNotifier {
       {ThemeChoice? theme,
       String? quranFont,
       double? quranSize,
-      bool? flowReading}) async {
-    this.flowReading = flowReading ?? this.flowReading;
+      ReadingMode? readingMode}) async {
+    this.readingMode = readingMode ?? this.readingMode;
     this.theme = theme ?? this.theme;
     this.quranFont = quranFont ?? this.quranFont;
     this.quranSize = quranSize ?? this.quranSize;
@@ -111,7 +122,7 @@ class AppSettings extends ChangeNotifier {
     await p.setString('theme', this.theme.name);
     await p.setString('quran_font', this.quranFont);
     await p.setDouble('quran_size', this.quranSize);
-    await p.setBool('flow_reading', this.flowReading);
+    await p.setString('reading_mode', this.readingMode.name);
   }
 
   /// Called when the OS switches light/dark while on "system".
@@ -201,6 +212,11 @@ class AppColors {
       _dark ? const Color(0xFF1F3A36) : const Color(0xFFE0F2F1);
   static Color get amberSoft =>
       _dark ? const Color(0xFF3A3220) : const Color(0xFFFFF8E1);
+  /// Mushaf page: warm paper in light, the theme's own surface otherwise.
+  static Color get paper =>
+      _dark || AppSettings.instance.theme == ThemeChoice.sepia
+          ? _p.surface
+          : const Color(0xFFFFF9EE);
 
   // Design tokens: pick from these instead of Colors.x.shade50 / white,
   // which only work on the light theme.

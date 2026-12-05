@@ -14,6 +14,7 @@ import 'package:untitled/features/Koran/presentation/manager/cubit/verse_state.d
 import 'package:untitled/features/Koran/presentation/view/widgets/verse_card.dart';
 import 'package:untitled/features/Koran/presentation/view/widgets/reader_controls.dart';
 import 'package:untitled/features/Koran/presentation/view/flow_sura_view.dart';
+import 'package:untitled/features/Koran/presentation/view/mushaf_view.dart';
 import 'package:untitled/l10n/l10n.dart';
 
 class VerseListView extends StatefulWidget {
@@ -243,7 +244,7 @@ class _VerseListViewState extends State<VerseListView> {
     ..loadVerses(widget.suraNumber,
         skipContinueDialog: widget.ayaNumber != null);
 
-  bool? _wasFlow;
+  ReadingMode? _wasMode;
 
   /// Ayah number of the saved reading spot, to reopen there after the
   /// reader switches mode.
@@ -258,30 +259,38 @@ class _VerseListViewState extends State<VerseListView> {
 
   @override
   Widget build(BuildContext context) {
-    final flow = AppSettings.instance.flowReading;
-    final switched = _wasFlow != null && _wasFlow != flow;
-    _wasFlow = flow;
-    if (switched && !flow) {
+    final mode = AppSettings.instance.readingMode;
+    final switched = _wasMode != null && _wasMode != mode;
+    _wasMode = mode;
+    if (switched && mode == ReadingMode.cards) {
       // resume at the spot, not the ayah the screen was first opened at
       _hasScrolledToInitialAyah = true;
       _resumeCardsAtSpot();
     }
+    // only read when the flow / mushaf view is created, i.e. on a switch
+    final startAya = (switched ? _spotAya() : null) ?? widget.ayaNumber;
     return BlocProvider.value(
       value: _cubit,
-      child: flow
-          ? FlowSuraView(
-              sura: widget.suraNumber,
-              suraName: widget.SuraName,
-              // only read when the flow view is created, i.e. on a switch
-              ayaNumber: (switched ? _spotAya() : null) ?? widget.ayaNumber,
-              footer: _footer(),
-              quarter: _quarter,
-            )
-          : _cards(),
+      child: switch (mode) {
+        ReadingMode.cards => _cards(),
+        ReadingMode.flow => FlowSuraView(
+            sura: widget.suraNumber,
+            suraName: widget.SuraName,
+            ayaNumber: startAya,
+            footer: _footer(),
+            quarter: _quarter,
+          ),
+        ReadingMode.mushaf => MushafView(
+            sura: widget.suraNumber,
+            suraName: widget.SuraName,
+            ayaNumber: startAya,
+            quarter: _quarter,
+          ),
+      },
     );
   }
 
-  /// Switched from the flow view: open the cards where the reader was.
+  /// Switched from another mode: open the cards where the reader was.
   void _resumeCardsAtSpot() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final s = _cubit.state;

@@ -2381,4 +2381,38 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get notifSalawatChannel => 'Selawat Nabi ﷺ';
+
+  @override
+  String get readerModeChoose => 'Mod bacaan';
+
+  @override
+  String get readerModeCards => 'Kad ayat';
+
+  @override
+  String get readerModeFlow => 'Teks bersambung';
+
+  @override
+  String get readerModeMushaf => 'Halaman mushaf';
+
+  @override
+  String get mushafOffline =>
+      'Halaman ini gagal dimuatkan. Halaman mushaf dimuat turun kali pertama dan kemudian kekal disimpan. Semak sambungan anda dan cuba lagi.';
+
+  @override
+  String mushafDownloadAll(String size) {
+    return 'Muat turun seluruh mushaf ($size)';
+  }
+
+  @override
+  String mushafDelete(String size) {
+    return 'Padam mushaf yang disimpan ($size)';
+  }
+
+  @override
+  String get mushafDeleteTitle => 'Padam halaman mushaf yang disimpan?';
+
+  @override
+  String mushafDeleteBody(String size) {
+    return '$size akan dipadam. Halaman dimuat turun semula apabila anda membacanya.';
+  }
 }

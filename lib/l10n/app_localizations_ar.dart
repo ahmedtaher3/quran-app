@@ -2344,4 +2344,38 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notifSalawatChannel => 'الصلاة على النبي ﷺ';
+
+  @override
+  String get readerModeChoose => 'طريقة العرض';
+
+  @override
+  String get readerModeCards => 'بطاقات الآيات';
+
+  @override
+  String get readerModeFlow => 'نص متصل';
+
+  @override
+  String get readerModeMushaf => 'صفحات المصحف';
+
+  @override
+  String get mushafOffline =>
+      'تعذّر تحميل هذه الصفحة. تُحمَّل صفحات المصحف من الإنترنت أول مرة ثم تبقى محفوظة، تحقق من الاتصال وأعد المحاولة.';
+
+  @override
+  String mushafDownloadAll(String size) {
+    return 'تحميل المصحف كاملًا ($size)';
+  }
+
+  @override
+  String mushafDelete(String size) {
+    return 'حذف المصحف المحفوظ ($size)';
+  }
+
+  @override
+  String get mushafDeleteTitle => 'حذف صفحات المصحف المحفوظة؟';
+
+  @override
+  String mushafDeleteBody(String size) {
+    return 'ستُحذف $size، وتُحمَّل الصفحات من جديد عند قراءتها.';
+  }
 }

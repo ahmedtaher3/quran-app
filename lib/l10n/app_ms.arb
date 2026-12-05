@@ -678,5 +678,14 @@
   "salawatFrom": "Dari",
   "salawatTo": "Hingga",
   "notifAzkarChannel": "Peringatan zikir",
-  "notifSalawatChannel": "Selawat Nabi ﷺ"
+  "notifSalawatChannel": "Selawat Nabi ﷺ",
+  "readerModeChoose": "Mod bacaan",
+  "readerModeCards": "Kad ayat",
+  "readerModeFlow": "Teks bersambung",
+  "readerModeMushaf": "Halaman mushaf",
+  "mushafOffline": "Halaman ini gagal dimuatkan. Halaman mushaf dimuat turun kali pertama dan kemudian kekal disimpan. Semak sambungan anda dan cuba lagi.",
+  "mushafDownloadAll": "Muat turun seluruh mushaf ({size})",
+  "mushafDelete": "Padam mushaf yang disimpan ({size})",
+  "mushafDeleteTitle": "Padam halaman mushaf yang disimpan?",
+  "mushafDeleteBody": "{size} akan dipadam. Halaman dimuat turun semula apabila anda membacanya."
 }
