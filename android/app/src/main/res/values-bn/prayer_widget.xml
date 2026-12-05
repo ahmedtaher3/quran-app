@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_widget_label">নামাজের সময়</string>
+    <string name="prayer_widget_description">পরবর্তী নামাজ, কাউন্টডাউন ও আজকের সময়সূচি</string>
+    <string name="prayer_widget_stale">সময় হালনাগাদ করতে অ্যাপটি খুলুন</string>
+    <string name="prayer_widget_next">পরবর্তী নামাজ</string>
+    <string name="prayer_widget_left">বাকি</string>
+    <string name="prayer_widget_tomorrow">আগামীকাল</string>
+    <string name="prayer_widget_am">AM</string>
+    <string name="prayer_widget_pm">PM</string>
+</resources>
