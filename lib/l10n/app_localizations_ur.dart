@@ -2459,6 +2459,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get notifSalawatChannel => 'نبی کریم ﷺ پر درود';
 
   @override
+  String get notifNewsChannel => 'مواقع اور خبریں';
+
+  @override
   String get readerModeChoose => 'پڑھنے کا انداز';
 
   @override

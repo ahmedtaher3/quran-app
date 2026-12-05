@@ -2460,6 +2460,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get notifSalawatChannel => 'নবী ﷺ-এর ওপর দরুদ';
 
   @override
+  String get notifNewsChannel => 'বিশেষ দিন ও খবর';
+
+  @override
   String get readerModeChoose => 'পড়ার ধরন';
 
   @override

@@ -2460,6 +2460,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get notifSalawatChannel => 'Peygamber Efendimiz\'e ﷺ salavat';
 
   @override
+  String get notifNewsChannel => 'Özel günler ve haberler';
+
+  @override
   String get readerModeChoose => 'Okuma modu';
 
   @override

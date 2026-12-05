@@ -122,6 +122,11 @@
                 android:resource="@xml/prayer_widget_info" />
         </receiver>
         <!-- Meta SDK: counts installs/opens from our ads. No advertising ID, no event metadata. -->
+        <!-- Firebase console messages that arrive while the app is closed;
+             lib/core/push.dart creates this channel -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="news_v1" />
         <meta-data android:name="com.facebook.sdk.ApplicationId" android:value="@string/facebook_app_id"/>
         <meta-data android:name="com.facebook.sdk.ClientToken" android:value="@string/facebook_client_token"/>
         <meta-data android:name="com.facebook.sdk.AdvertiserIDCollectionEnabled" android:value="false"/>

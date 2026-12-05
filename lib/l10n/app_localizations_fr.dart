@@ -2486,6 +2486,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notifSalawatChannel => 'Prière sur le Prophète ﷺ';
 
   @override
+  String get notifNewsChannel => 'Occasions et actualités';
+
+  @override
   String get readerModeChoose => 'Mode de lecture';
 
   @override

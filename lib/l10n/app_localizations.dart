@@ -4186,6 +4186,12 @@ abstract class AppLocalizations {
   /// **'الصلاة على النبي ﷺ'**
   String get notifSalawatChannel;
 
+  /// No description provided for @notifNewsChannel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المناسبات والأخبار'**
+  String get notifNewsChannel;
+
   /// No description provided for @readerModeChoose.
   ///
   /// In ar, this message translates to:

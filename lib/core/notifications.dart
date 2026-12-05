@@ -327,4 +327,23 @@ class Notifications {
     await init();
     await _plugin.cancel(id: id);
   }
+
+  /// Android: a channel that must exist before something outside the
+  /// plugin (FCM) posts to it.
+  static Future<void> ensureChannel(String id, String name) async {
+    await init();
+    await _android?.createNotificationChannel(
+        AndroidNotificationChannel(id, name, importance: Importance.high));
+  }
+
+  static Future<void> show({
+    required int id,
+    required String title,
+    required String body,
+    NotificationDetails? details,
+  }) async {
+    await init();
+    await _plugin.show(
+        id: id, title: title, body: body, notificationDetails: details);
+  }
 }

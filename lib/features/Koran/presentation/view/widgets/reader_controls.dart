@@ -561,7 +561,9 @@ class _ReadingModeButtonState extends State<ReadingModeButton> {
     // a chooser, not a cycle: three modes are easier picked by name
     return PopupMenuButton<ReadingMode>(
       tooltip: context.l10n.readerModeChoose,
-      icon: Icon(_icon(s.readingMode), color: Colors.white),
+      // always the mushaf icon: the button reads as "reading mode", the
+      // menu's check mark shows which one is on
+      icon: const Icon(Icons.menu_book_rounded, color: Colors.white),
       onSelected: (m) => s.update(readingMode: m),
       itemBuilder: (_) => [
         for (final m in ReadingMode.values)

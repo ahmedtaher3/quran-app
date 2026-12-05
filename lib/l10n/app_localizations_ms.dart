@@ -2383,6 +2383,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get notifSalawatChannel => 'Selawat Nabi ﷺ';
 
   @override
+  String get notifNewsChannel => 'Sambutan & berita';
+
+  @override
   String get readerModeChoose => 'Mod bacaan';
 
   @override

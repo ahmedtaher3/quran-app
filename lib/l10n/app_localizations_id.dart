@@ -2377,6 +2377,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get notifSalawatChannel => 'Salawat Nabi ﷺ';
 
   @override
+  String get notifNewsChannel => 'Momen & kabar';
+
+  @override
   String get readerModeChoose => 'Mode baca';
 
   @override
