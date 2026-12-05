@@ -40,11 +40,11 @@ class SuraView extends StatelessWidget {
             backgroundColor: AppColors.bg,
             body: CustomScrollView(
               slivers: [
-                // tight header icons so the dates get the room
+                // tight header icons so the dates get the room; the tap
+                // target is still padded to 48x48 (no compact density)
                 IconButtonTheme(
                   data: IconButtonThemeData(
                     style: IconButton.styleFrom(
-                      visualDensity: VisualDensity.compact,
                       padding: const EdgeInsets.all(6),
                       minimumSize: const Size(36, 36),
                     ),
@@ -117,42 +117,46 @@ class SuraView extends StatelessWidget {
                         // Search Bar - NOW WRAPPED CAREFULLY
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 20),
-                          child: InkWell(
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (_) => const SearchScreen()),
-                              );
-                            },
-                            borderRadius: BorderRadius.circular(16),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 16, vertical: 12),
-                              decoration: BoxDecoration(
-                                color: AppColors.surface,
-                                borderRadius: BorderRadius.circular(16),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.black.withOpacity(0.03),
-                                    blurRadius: 10,
-                                    offset: const Offset(0, 4),
-                                  ),
-                                ],
-                                border: Border.all(color: AppColors.tealSoft),
-                              ),
-                              child: Row(
-                                children: [
-                                  Icon(Icons.search,
-                                      color: Colors.teal.shade700),
-                                  const SizedBox(width: 12),
-                                  Text(
-                                    context.l10n.homeSearchHint,
-                                    style: TextStyle(
-                                        color: Colors.grey.shade500,
-                                        fontSize: 16),
-                                  ),
-                                ],
+                          // read as a button, not as placeholder text
+                          child: Semantics(
+                            button: true,
+                            child: InkWell(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (_) => const SearchScreen()),
+                                );
+                              },
+                              borderRadius: BorderRadius.circular(16),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 16, vertical: 12),
+                                decoration: BoxDecoration(
+                                  color: AppColors.surface,
+                                  borderRadius: BorderRadius.circular(16),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withOpacity(0.03),
+                                      blurRadius: 10,
+                                      offset: const Offset(0, 4),
+                                    ),
+                                  ],
+                                  border: Border.all(color: AppColors.tealSoft),
+                                ),
+                                child: Row(
+                                  children: [
+                                    Icon(Icons.search,
+                                        color: Colors.teal.shade700),
+                                    const SizedBox(width: 12),
+                                    Text(
+                                      context.l10n.homeSearchHint,
+                                      style: TextStyle(
+                                          color: Colors.grey.shade500,
+                                          fontSize: 16),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                           ),
@@ -287,7 +291,9 @@ class _LastReadWidget extends StatelessWidget {
         } catch (_) {}
 
         return TweenAnimationBuilder<double>(
-          duration: const Duration(milliseconds: 800),
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 800),
           tween: Tween(begin: 0.0, end: 1.0),
           curve: Curves.easeOutBack,
           builder: (context, value, child) {
@@ -299,118 +305,122 @@ class _LastReadWidget extends StatelessWidget {
               ),
             );
           },
-          child: Container(
-            margin: const EdgeInsets.symmetric(horizontal: 20),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(24),
-              gradient: const LinearGradient(
-                colors: [Color(0xFF00695C), Color(0xFF00897B)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.teal.withOpacity(0.2),
-                  blurRadius: 15,
-                  offset: const Offset(0, 8),
+          // one unit for screen readers: "Continue reading, sura, ayah", then
+          // the Continue button's action
+          child: MergeSemantics(
+            child: Container(
+              margin: const EdgeInsets.symmetric(horizontal: 20),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(24),
+                gradient: const LinearGradient(
+                  colors: [Color(0xFF00695C), Color(0xFF00897B)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
                 ),
-              ],
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(24),
-              child: Stack(
-                children: [
-                  Positioned(
-                    right: -30,
-                    bottom: -30,
-                    child: Icon(
-                      Icons.auto_stories,
-                      size: 120,
-                      color: Colors.white.withOpacity(0.1),
-                    ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.teal.withOpacity(0.2),
+                    blurRadius: 15,
+                    offset: const Offset(0, 8),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  const Icon(Icons.menu_book_rounded,
-                                      color: Colors.white70, size: 18),
-                                  const SizedBox(width: 8),
+                ],
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(24),
+                child: Stack(
+                  children: [
+                    Positioned(
+                      right: -30,
+                      bottom: -30,
+                      child: Icon(
+                        Icons.auto_stories,
+                        size: 120,
+                        color: Colors.white.withOpacity(0.1),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    const Icon(Icons.menu_book_rounded,
+                                        color: Colors.white70, size: 18),
+                                    const SizedBox(width: 8),
+                                    Text(
+                                      context.l10n.homeContinueReading,
+                                      style: TextStyle(
+                                        color: Colors.white70,
+                                        fontSize: 14,
+                                        letterSpacing: 0.5,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 12),
+                                Text(
+                                  suraName,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 24,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                if (lastAya != null)
                                   Text(
-                                    context.l10n.homeContinueReading,
-                                    style: TextStyle(
-                                      color: Colors.white70,
-                                      fontSize: 14,
-                                      letterSpacing: 0.5,
+                                    state.lastReadPage == null
+                                        ? context.l10n.homeLastReadAyah(lastAya)
+                                        : context.l10n.homeLastReadAyahPage(
+                                            lastAya, state.lastReadPage!),
+                                    style: const TextStyle(
+                                        color: Colors.white70, fontSize: 14),
+                                  ),
+                              ],
+                            ),
+                          ),
+                          Material(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(12),
+                            child: InkWell(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => VerseListView(
+                                      suraNumber: lastSuraNum,
+                                      SuraName: suraName,
+                                      ayaNumber: lastAya,
                                     ),
                                   ),
-                                ],
-                              ),
-                              const SizedBox(height: 12),
-                              Text(
-                                suraName,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 24,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              if (lastAya != null)
-                                Text(
-                                  state.lastReadPage == null
-                                      ? context.l10n.homeLastReadAyah(lastAya)
-                                      : context.l10n.homeLastReadAyahPage(
-                                          lastAya, state.lastReadPage!),
-                                  style: const TextStyle(
-                                      color: Colors.white70, fontSize: 14),
-                                ),
-                            ],
-                          ),
-                        ),
-                        Material(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(12),
-                          child: InkWell(
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) => VerseListView(
-                                    suraNumber: lastSuraNum,
-                                    SuraName: suraName,
-                                    ayaNumber: lastAya,
+                                ).then((_) {
+                                  // تحديث البيانات فور العودة من القراءة
+                                  context.read<SuraCubit>().refreshLastRead();
+                                });
+                              },
+                              borderRadius: BorderRadius.circular(12),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 16, vertical: 10),
+                                child: Text(
+                                  context.l10n.homeContinue,
+                                  style: TextStyle(
+                                    color: Colors.teal.shade800,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 14,
                                   ),
-                                ),
-                              ).then((_) {
-                                // تحديث البيانات فور العودة من القراءة
-                                context.read<SuraCubit>().refreshLastRead();
-                              });
-                            },
-                            borderRadius: BorderRadius.circular(12),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 16, vertical: 10),
-                              child: Text(
-                                context.l10n.homeContinue,
-                                style: TextStyle(
-                                  color: Colors.teal.shade800,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 14,
                                 ),
                               ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -796,7 +806,9 @@ class SuraItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TweenAnimationBuilder<double>(
-      duration: const Duration(milliseconds: 500),
+      duration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : const Duration(milliseconds: 500),
       tween: Tween(begin: 0.0, end: 1.0),
       builder: (context, value, child) {
         return Opacity(
@@ -835,24 +847,28 @@ class SuraItemCard extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             child: Row(
               children: [
-                // Number Badge
-                Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    Icon(
-                      Icons.brightness_7_rounded,
-                      size: 50,
-                      color: AppColors.tealSoft.withOpacity(0.5),
-                    ),
-                    Text(
-                      sura.number.toString(),
-                      style: TextStyle(
-                        color: Colors.teal.shade800,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 14,
+                // Number Badge, read as "Surah 2"
+                Semantics(
+                  label: context.l10n.readerSuraNumber(sura.number),
+                  excludeSemantics: true,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      Icon(
+                        Icons.brightness_7_rounded,
+                        size: 50,
+                        color: AppColors.tealSoft.withOpacity(0.5),
                       ),
-                    ),
-                  ],
+                      Text(
+                        sura.number.toString(),
+                        style: TextStyle(
+                          color: Colors.teal.shade800,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
                 const SizedBox(width: 16),
                 // Details
@@ -877,16 +893,13 @@ class SuraItemCard extends StatelessWidget {
                               fontSize: 13, color: Colors.grey.shade600),
                         ),
                       const SizedBox(height: 4),
-                      Row(
-                        children: [
-                          Text(
-                            "${sura.revelationType == 'Meccan' ? context.l10n.homeMeccan : context.l10n.homeMedinan} • ${context.l10n.readerAyahCount(sura.ayahs)}",
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: Colors.grey.shade500,
-                            ),
-                          ),
-                        ],
+                      // wraps at large text sizes
+                      Text(
+                        "${sura.revelationType == 'Meccan' ? context.l10n.homeMeccan : context.l10n.homeMedinan} • ${context.l10n.readerAyahCount(sura.ayahs)}",
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Colors.grey.shade500,
+                        ),
                       ),
                     ],
                   ),

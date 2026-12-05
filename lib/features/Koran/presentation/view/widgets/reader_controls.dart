@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:untitled/core/app_theme.dart';
@@ -263,6 +264,9 @@ class MiniPlayer extends StatelessWidget {
                   stream: qp.player.playingStream,
                   initialData: qp.player.playing,
                   builder: (_, snap) => IconButton(
+                    tooltip: snap.data == true
+                        ? context.l10n.a11yPause
+                        : context.l10n.a11yPlay,
                     icon: Icon(
                         snap.data == true
                             ? Icons.pause_circle_filled_rounded
@@ -317,6 +321,30 @@ TextSpan ayahNumberSpan(int n, TextStyle style, {GestureRecognizer? recognizer})
     TextSpan(text: arNum(n), style: digits, recognizer: recognizer),
     TextSpan(text: '﴾', recognizer: recognizer),
   ]);
+}
+
+typedef SpokenAyah = ({String sura, int aya, String text, VoidCallback open});
+
+/// What a screen reader gets for a run of ayahs (a flow paragraph, a mushaf
+/// page): the text in one piece with each number spoken ("Ayah 5") instead
+/// of the ornate ﴿٥﴾, and each ayah's menu as a custom action. Underneath,
+/// every word is its own tap target (read one by one) or a mushaf glyph
+/// code (read as noise).
+Widget ayahsSemantics(
+    BuildContext context, List<SpokenAyah> ayahs, Widget child) {
+  final l = context.l10n;
+  return Semantics(
+    container: true,
+    textDirection: TextDirection.rtl,
+    label: [for (final a in ayahs) '${a.text} (${l.tafsirAyah(a.aya)})']
+        .join(' '),
+    customSemanticsActions: {
+      for (final a in ayahs)
+        CustomSemanticsAction(
+            label: l.a11yAyahOptionsFor(a.sura, uiNum(a.aya))): a.open,
+    },
+    child: ExcludeSemantics(child: child),
+  );
 }
 
 const _arDigits = '٠١٢٣٤٥٦٧٨٩';

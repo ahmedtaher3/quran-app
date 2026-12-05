@@ -113,6 +113,7 @@ class _SearchScreenState extends State<SearchScreen> {
         actions: [
           if (_controller.text.isNotEmpty)
             IconButton(
+              tooltip: MaterialLocalizations.of(context).clearButtonTooltip,
               icon: const Icon(Icons.close_rounded),
               onPressed: () {
                 _controller.clear();

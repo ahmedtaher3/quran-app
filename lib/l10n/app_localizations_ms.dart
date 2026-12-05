@@ -2415,4 +2415,34 @@ class AppLocalizationsMs extends AppLocalizations {
   String mushafDeleteBody(String size) {
     return '$size akan dipadam. Halaman dimuat turun semula apabila anda membacanya.';
   }
+
+  @override
+  String a11yAyah(String sura, String n) {
+    return '$sura, ayat $n';
+  }
+
+  @override
+  String a11yAyahOptionsFor(String sura, String n) {
+    return 'Pilihan $sura, ayat $n';
+  }
+
+  @override
+  String get a11yPlay => 'Main';
+
+  @override
+  String get a11yPause => 'Jeda';
+
+  @override
+  String a11yRemaining(String n) {
+    return 'Baki $n';
+  }
+
+  @override
+  String get a11yCount => 'kira';
+
+  @override
+  String get a11yCorrect => 'Jawapan betul';
+
+  @override
+  String get a11yWrong => 'Jawapan salah';
 }

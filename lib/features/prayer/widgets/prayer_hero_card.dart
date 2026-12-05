@@ -64,7 +64,8 @@ class _PrayerHeroCardState extends State<PrayerHeroCard> {
       container: true,
       label: context.l10n.prayerHeroSemantics(
           prayerNames[next]!, time, left.inHours, left.inMinutes % 60),
-      excludeSemantics: true, // the ticking digits would flood TalkBack
+      // the ticking digits would flood TalkBack: only the label and the
+      // alert chip (a button of its own) are exposed
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(28),
@@ -91,6 +92,10 @@ class _PrayerHeroCardState extends State<PrayerHeroCard> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                            ExcludeSemantics(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
                             Text(context.l10n.widgetNext,
                                 style: const TextStyle(color: Colors.white70, fontSize: 13)),
                             Text(prayerNames[next]!,
@@ -101,13 +106,17 @@ class _PrayerHeroCardState extends State<PrayerHeroCard> {
                                     fontWeight: FontWeight.bold)),
                             Text(tomorrow ? '$time · ${context.l10n.prayerTomorrow}' : time,
                                 style: const TextStyle(color: Colors.white, fontSize: 15)),
+                                ],
+                              ),
+                            ),
                             const SizedBox(height: 8),
                             _AlertChip(on: s.notify, onTap: widget.onAlertTap),
                           ],
                         ),
                       ),
                       const SizedBox(width: 8),
-                      TweenAnimationBuilder<double>(
+                      ExcludeSemantics(
+                        child: TweenAnimationBuilder<double>(
                         tween: Tween(end: progress),
                         duration: noMotion
                             ? Duration.zero
@@ -117,10 +126,12 @@ class _PrayerHeroCardState extends State<PrayerHeroCard> {
                           countdown: formatCountdown(left),
                         ),
                       ),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 8),
-                  Row(
+                  ExcludeSemantics(
+                    child: Row(
                     children: [
                       Expanded(
                         child: Text(
@@ -139,6 +150,7 @@ class _PrayerHeroCardState extends State<PrayerHeroCard> {
                       ),
                     ],
                   ),
+                  ),
                 ],
               ),
             ),
@@ -156,7 +168,11 @@ class _AlertChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
+    // its own node: otherwise it merges into the card's label
+    return Semantics(
+      container: true,
+      button: true,
+      child: Material(
       color: Colors.white.withValues(alpha: 0.16),
       shape: const StadiumBorder(),
       child: InkWell(
@@ -180,6 +196,7 @@ class _AlertChip extends StatelessWidget {
           ),
         ),
       ),
+    ),
     );
   }
 }
@@ -196,7 +213,11 @@ class _Ring extends StatelessWidget {
       height: 116,
       child: CustomPaint(
         painter: _RingPainter(progress),
-        child: Center(
+        // large text shrinks the countdown to the ring instead of overflowing
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: FittedBox(
+          fit: BoxFit.scaleDown,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -213,6 +234,7 @@ class _Ring extends StatelessWidget {
               Text(context.l10n.prayerRemaining,
                   style: const TextStyle(color: Colors.white70, fontSize: 11)),
             ],
+          ),
           ),
         ),
       ),

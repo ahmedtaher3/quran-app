@@ -687,5 +687,13 @@
   "mushafDownloadAll": "Download the whole mushaf ({size})",
   "mushafDelete": "Delete the saved mushaf ({size})",
   "mushafDeleteTitle": "Delete saved mushaf pages?",
-  "mushafDeleteBody": "{size} will be deleted. Pages download again as you read them."
+  "mushafDeleteBody": "{size} will be deleted. Pages download again as you read them.",
+  "a11yAyah": "{sura}, ayah {n}",
+  "a11yAyahOptionsFor": "Options for {sura}, ayah {n}",
+  "a11yPlay": "Play",
+  "a11yPause": "Pause",
+  "a11yRemaining": "{n} remaining",
+  "a11yCount": "count",
+  "a11yCorrect": "Correct answer",
+  "a11yWrong": "Wrong answer"
 }

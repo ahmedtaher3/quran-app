@@ -2378,4 +2378,34 @@ class AppLocalizationsAr extends AppLocalizations {
   String mushafDeleteBody(String size) {
     return 'ستُحذف $size، وتُحمَّل الصفحات من جديد عند قراءتها.';
   }
+
+  @override
+  String a11yAyah(String sura, String n) {
+    return '$sura، الآية $n';
+  }
+
+  @override
+  String a11yAyahOptionsFor(String sura, String n) {
+    return 'خيارات $sura، الآية $n';
+  }
+
+  @override
+  String get a11yPlay => 'تشغيل';
+
+  @override
+  String get a11yPause => 'إيقاف مؤقت';
+
+  @override
+  String a11yRemaining(String n) {
+    return 'المتبقي $n';
+  }
+
+  @override
+  String get a11yCount => 'عُدّ';
+
+  @override
+  String get a11yCorrect => 'إجابة صحيحة';
+
+  @override
+  String get a11yWrong => 'إجابة خاطئة';
 }

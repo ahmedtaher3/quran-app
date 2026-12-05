@@ -140,6 +140,8 @@ class _HijriCalendarViewState extends State<HijriCalendarView> {
             children: [
               // chevrons mirror in RTL: chevron_left points right here (outward)
               IconButton(
+                  tooltip:
+                      MaterialLocalizations.of(context).previousMonthTooltip,
                   onPressed: () => _shift(-1),
                   icon: const Icon(Icons.chevron_left_rounded)),
               Expanded(
@@ -160,6 +162,7 @@ class _HijriCalendarViewState extends State<HijriCalendarView> {
                 ),
               ),
               IconButton(
+                  tooltip: MaterialLocalizations.of(context).nextMonthTooltip,
                   onPressed: () => _shift(1),
                   icon: const Icon(Icons.chevron_right_rounded)),
             ],

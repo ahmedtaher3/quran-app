@@ -94,7 +94,11 @@ class _Row extends StatelessWidget {
     final primary = Theme.of(context).colorScheme.primary;
     final sunrise = prayer == Prayer.sunrise;
     final fade = past ? 0.5 : 1.0;
-    return AnimatedContainer(
+    final l = context.l10n;
+    // one unit for screen readers: "Fajr, 5:05 AM, Next, Fajr alert: Adhan";
+    // a double tap opens the alert settings
+    return MergeSemantics(
+      child: AnimatedContainer(
       duration: MediaQuery.disableAnimationsOf(context)
           ? Duration.zero
           : const Duration(milliseconds: 300),
@@ -121,7 +125,15 @@ class _Row extends StatelessWidget {
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: Wrap(
+              child: Semantics(
+                label: [
+                  prayerNames[prayer]!,
+                  prayerTime(context, time),
+                  if (isNext) tomorrow ? l.prayerTomorrow : l.prayerUpcoming,
+                  if (sunrise) l.prayerSunriseNote,
+                ].join(', '),
+                excludeSemantics: true,
+                child: Wrap(
                 crossAxisAlignment: WrapCrossAlignment.center,
                 spacing: 8,
                 children: [
@@ -148,13 +160,16 @@ class _Row extends StatelessWidget {
                     ),
                 ],
               ),
+              ),
             ),
-            Text(prayerTime(context, time),
+            ExcludeSemantics(
+              child: Text(prayerTime(context, time),
                 style: TextStyle(
                     fontSize: 15,
                     fontWeight: isNext ? FontWeight.bold : FontWeight.w500,
                     color: AppColors.text,
                     fontFeatures: const [FontFeature.tabularFigures()])),
+            ),
             if (onAlertTap != null)
               IconButton(
                 tooltip: context.l10n.prayerAlertTooltip(prayerNames[prayer]!, alert.label),
@@ -175,6 +190,7 @@ class _Row extends StatelessWidget {
           ],
         ),
       ),
+    ),
     );
   }
 }

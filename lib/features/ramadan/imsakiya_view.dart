@@ -24,7 +24,6 @@ class ImsakiyaView extends StatefulWidget {
 }
 
 class _ImsakiyaViewState extends State<ImsakiyaView> {
-  static const _rowHeight = 58.0;
   late Future<(PrayerSettings?, RamadanPrefs, int)> _data = _load();
 
   Future<(PrayerSettings?, RamadanPrefs, int)> _load() async => (
@@ -94,6 +93,8 @@ class _ImsakiyaViewState extends State<ImsakiyaView> {
     final today = days.indexWhere((r) => DateUtils.isSameDay(r.date, now));
     final head = TextStyle(
         fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.heading);
+    // 58 at normal size; the two date lines grow with the text size
+    final rowHeight = 30 + MediaQuery.textScalerOf(context).scale(28);
     return Column(
       children: [
         Padding(
@@ -114,10 +115,10 @@ class _ImsakiyaViewState extends State<ImsakiyaView> {
         ),
         Expanded(
           child: ListView.builder(
-            itemExtent: _rowHeight,
+            itemExtent: rowHeight,
             // open on today, a couple of rows down from the top
             controller: ScrollController(
-                initialScrollOffset: today > 2 ? (today - 2) * _rowHeight : 0),
+                initialScrollOffset: today > 2 ? (today - 2) * rowHeight : 0),
             padding: EdgeInsets.fromLTRB(
                 12, 0, 12, 16 + MediaQuery.paddingOf(context).bottom),
             itemCount: days.length,
@@ -140,47 +141,59 @@ class _ImsakiyaViewState extends State<ImsakiyaView> {
                   color: fg,
                   fontWeight: bold ? FontWeight.bold : FontWeight.normal)),
         );
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 2),
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      decoration: BoxDecoration(
-        color: on ? AppColors.selected : AppColors.surface,
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: _cells([
-        Row(
-          children: [
-            SizedBox(
-              width: 26,
-              child: Text(uiNum(r.day),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                      fontSize: 16, fontWeight: FontWeight.bold, color: fg)),
-            ),
-            const SizedBox(width: 4),
-            Expanded(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(weekdays[r.date.weekday - 1],
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 12, color: fg)),
-                  Text('${r.date.day} ${gregorianMonths[r.date.month - 1]}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 11, color: sub)),
-                ],
-              ),
-            ),
-          ],
+    final l = context.l10n;
+    String at(DateTime t) => prayerTime(context, s.wall(t));
+    // a row is read as one line, column names included, not cell by cell
+    return Semantics(
+      container: true,
+      label:
+          '${l.ramadanDayCol} ${uiNum(r.day)}, ${weekdays[r.date.weekday - 1]} '
+          '${r.date.day} ${gregorianMonths[r.date.month - 1]}. '
+          '${l.ramadanImsak} ${at(r.imsak)}, ${prayerNames[Prayer.fajr]} ${at(r.fajr)}, '
+          '${prayerNames[Prayer.maghrib]} ${at(r.maghrib)}, ${prayerNames[Prayer.isha]} ${at(r.isha)}',
+      excludeSemantics: true,
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 2),
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        decoration: BoxDecoration(
+          color: on ? AppColors.selected : AppColors.surface,
+          borderRadius: BorderRadius.circular(14),
         ),
-        time(r.imsak, bold: true),
-        time(r.fajr),
-        time(r.maghrib, bold: true),
-        time(r.isha),
-      ]),
+        child: _cells([
+          Row(
+            children: [
+              SizedBox(
+                width: 26,
+                child: Text(uiNum(r.day),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                        fontSize: 16, fontWeight: FontWeight.bold, color: fg)),
+              ),
+              const SizedBox(width: 4),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(weekdays[r.date.weekday - 1],
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontSize: 12, color: fg)),
+                    Text('${r.date.day} ${gregorianMonths[r.date.month - 1]}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontSize: 11, color: sub)),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          time(r.imsak, bold: true),
+          time(r.fajr),
+          time(r.maghrib, bold: true),
+          time(r.isha),
+        ]),
+      ),
     );
   }
 

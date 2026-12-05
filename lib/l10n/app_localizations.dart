@@ -4239,6 +4239,54 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'ستُحذف {size}، وتُحمَّل الصفحات من جديد عند قراءتها.'**
   String mushafDeleteBody(String size);
+
+  /// No description provided for @a11yAyah.
+  ///
+  /// In ar, this message translates to:
+  /// **'{sura}، الآية {n}'**
+  String a11yAyah(String sura, String n);
+
+  /// No description provided for @a11yAyahOptionsFor.
+  ///
+  /// In ar, this message translates to:
+  /// **'خيارات {sura}، الآية {n}'**
+  String a11yAyahOptionsFor(String sura, String n);
+
+  /// No description provided for @a11yPlay.
+  ///
+  /// In ar, this message translates to:
+  /// **'تشغيل'**
+  String get a11yPlay;
+
+  /// No description provided for @a11yPause.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف مؤقت'**
+  String get a11yPause;
+
+  /// No description provided for @a11yRemaining.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتبقي {n}'**
+  String a11yRemaining(String n);
+
+  /// No description provided for @a11yCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'عُدّ'**
+  String get a11yCount;
+
+  /// No description provided for @a11yCorrect.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجابة صحيحة'**
+  String get a11yCorrect;
+
+  /// No description provided for @a11yWrong.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجابة خاطئة'**
+  String get a11yWrong;
 }
 
 class _AppLocalizationsDelegate

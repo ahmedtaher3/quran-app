@@ -687,5 +687,13 @@
   "mushafDownloadAll": "Unduh seluruh mushaf ({size})",
   "mushafDelete": "Hapus mushaf tersimpan ({size})",
   "mushafDeleteTitle": "Hapus halaman mushaf tersimpan?",
-  "mushafDeleteBody": "{size} akan dihapus. Halaman diunduh lagi saat Anda membacanya."
+  "mushafDeleteBody": "{size} akan dihapus. Halaman diunduh lagi saat Anda membacanya.",
+  "a11yAyah": "{sura}, ayat {n}",
+  "a11yAyahOptionsFor": "Opsi {sura}, ayat {n}",
+  "a11yPlay": "Putar",
+  "a11yPause": "Jeda",
+  "a11yRemaining": "Tersisa {n}",
+  "a11yCount": "hitung",
+  "a11yCorrect": "Jawaban benar",
+  "a11yWrong": "Jawaban salah"
 }

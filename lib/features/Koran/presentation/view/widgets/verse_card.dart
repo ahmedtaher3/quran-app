@@ -101,6 +101,10 @@ class VerseCard extends StatelessWidget {
       );
     }
 
+    final l = context.l10n;
+    // no cubit in tests that build a card on its own
+    final suraName =
+        context.read<VerseCubit?>()?.suraName ?? verse.suraName ?? '';
     return AnimatedContainer(
       duration: const Duration(milliseconds: 400),
       curve: Curves.easeInOut,
@@ -139,14 +143,19 @@ class VerseCard extends StatelessWidget {
                 if (bookmark != null)
                   _BookmarkBadge(bookmark: bookmark!),
                 // Arabic text, RTL in every UI language, ending with its
-                // number in the mushaf's ornate brackets ﴿١٢﴾
-                Directionality(
-                  textDirection: TextDirection.rtl,
-                  child: _AyahText(
-                      text: verse.text,
-                      number: verse.ayaNumber ?? 0,
-                      style: _verseStyle,
-                      recited: isPlaying),
+                // number in the mushaf's ornate brackets ﴿١٢﴾. Screen readers
+                // get "Al-Baqara, ayah 5" and the text instead of the glyphs.
+                Semantics(
+                  label: '${l.a11yAyah(suraName, uiNum(verse.ayaNumber ?? 0))}\n${verse.text}',
+                  excludeSemantics: true,
+                  child: Directionality(
+                    textDirection: TextDirection.rtl,
+                    child: _AyahText(
+                        text: verse.text,
+                        number: verse.ayaNumber ?? 0,
+                        style: _verseStyle,
+                        recited: isPlaying),
+                  ),
                 ),
                 AyahTranslation(sura: verse.sura, aya: verse.ayaNumber ?? 0),
                 // the juz / hizb is in the header; only a sajda is noted here
@@ -170,12 +179,14 @@ class VerseCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 _ActionButton(
+                  label: l.readerShareAyah,
                   icon: Icons.ios_share_rounded,
                   color: Colors.purple.shade400,
                   onTap: () => showShareAyah(context, verse,
                       suraName: context.read<VerseCubit>().suraName),
                 ),
                 _ActionButton(
+                  label: l.readerWordMeanings,
                   icon: Icons.language_rounded,
                   color: Colors.blue.shade700,
                   onTap: () async {
@@ -187,11 +198,13 @@ class VerseCard extends StatelessWidget {
                   },
                 ),
                 _ActionButton(
+                  label: l.readerTafsir,
                   icon: Icons.auto_stories_rounded,
                   color: Colors.orange.shade800,
                   onTap: () => showTafsirSheet(context, verse),
                 ),
                 _ActionButton(
+                  label: bookmark != null ? l.bookmarkEdit : l.bookmarkAdd,
                   icon: bookmark != null
                       ? Icons.bookmark_rounded
                       : Icons.bookmark_border_rounded,
@@ -201,6 +214,7 @@ class VerseCard extends StatelessWidget {
                   onTap: () => editAyahBookmark(context, verse, bookmark),
                 ),
                 IconButton.filled(
+                  tooltip: l.readerPlayAyah,
                   icon: const Icon(Icons.play_arrow_rounded),
                   onPressed: () => playSingleAyah(context, verse),
                   style: IconButton.styleFrom(
@@ -241,11 +255,13 @@ class _Mark extends StatelessWidget {
 }
 
 class _ActionButton extends StatelessWidget {
+  final String label;
   final IconData icon;
   final Color color;
   final VoidCallback onTap;
 
   const _ActionButton({
+    required this.label,
     required this.icon,
     required this.color,
     required this.onTap,
@@ -253,16 +269,25 @@ class _ActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
-      child: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: color.withOpacity(0.08),
-          borderRadius: BorderRadius.circular(12),
+    // 48x48 tap target around the same 42px tile
+    return Tooltip(
+      message: label,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: SizedBox.square(
+          dimension: 48,
+          child: Center(
+            child: Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: color.withOpacity(0.08),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Icon(icon, color: color, size: 22),
+            ),
+          ),
         ),
-        child: Icon(icon, color: color, size: 22),
       ),
     );
   }
