@@ -23,6 +23,8 @@ import 'package:untitled/features/recite/recite_view.dart';
 import 'package:untitled/features/audio/downloads_view.dart';
 import 'package:untitled/features/khatma/khatma_view.dart';
 import 'package:untitled/features/Koran/presentation/view/bookmarks_view.dart';
+import 'package:untitled/features/ramadan/ramadan.dart';
+import 'package:untitled/features/ramadan/ramadan_home.dart';
 import 'package:untitled/l10n/l10n.dart';
 
 class SuraView extends StatelessWidget {
@@ -31,8 +33,9 @@ class SuraView extends StatelessWidget {
     return BlocProvider(
       create: (_) => SuraCubit(QuranRepository())..loadSuras(),
       child: Builder(
-        builder: (builderContext) {
-          return Scaffold(
+        builder: (builderContext) => ValueListenableBuilder<bool>(
+          valueListenable: Ramadan.active,
+          builder: (_, ramadan, __) => Scaffold(
             backgroundColor: AppColors.bg,
             body: CustomScrollView(
               slivers: [
@@ -87,9 +90,11 @@ class SuraView extends StatelessWidget {
                       ),
                     ],
                     flexibleSpace: Container(
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         gradient: LinearGradient(
-                          colors: [Color(0xFF004D40), Color(0xFF00796B)],
+                          colors: ramadan
+                              ? ramadanSky()
+                              : const [Color(0xFF004D40), Color(0xFF00796B)],
                           begin: Alignment.topRight,
                           end: Alignment.bottomLeft,
                         ),
@@ -103,6 +108,11 @@ class SuraView extends StatelessWidget {
                     padding: const EdgeInsets.only(top: 20, bottom: 10),
                     child: Column(
                       children: [
+                        // Ramadan mode: its own top, regular home below
+                        if (ramadan) ...[
+                          const RamadanHome(),
+                          const SizedBox(height: 16),
+                        ],
                         // Search Bar - NOW WRAPPED CAREFULLY
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -152,8 +162,11 @@ class SuraView extends StatelessWidget {
                         const _LastReadWidget(),
                         const SizedBox(height: 12),
                         const PrayerRow(),
-                        const SizedBox(height: 12),
-                        const _KhatmaCard(),
+                        // Ramadan home has its own khatma card
+                        if (!ramadan) ...[
+                          const SizedBox(height: 12),
+                          const _KhatmaCard(),
+                        ],
                         const SizedBox(height: 12),
                         const _DailyAyahCard(),
                         const SizedBox(height: 4),
@@ -212,8 +225,8 @@ class SuraView extends StatelessWidget {
                 const SliverToBoxAdapter(child: SizedBox(height: 30)),
               ],
             ),
-          );
-        },
+          ),
+        ),
       ),
     );
   }

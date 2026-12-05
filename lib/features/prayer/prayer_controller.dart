@@ -7,6 +7,7 @@ import 'package:untitled/features/prayer/adhan_prefs.dart';
 import 'package:untitled/features/prayer/adhan_scheduler.dart';
 import 'package:untitled/features/prayer/cities.dart';
 import 'package:untitled/features/prayer/hijri_date.dart';
+import 'package:untitled/features/ramadan/ramadan.dart';
 import 'package:untitled/features/prayer/prayer_background.dart';
 import 'package:untitled/features/prayer/prayer_clock.dart';
 import 'package:untitled/features/prayer/prayer_service.dart';
@@ -181,6 +182,9 @@ class PrayerController extends ChangeNotifier with WidgetsBindingObserver {
     _notify();
     await HijriDate.saveAdjust(hijriAdjust);
     await WidgetSync.update();
+    // the month may start a day earlier or later
+    Ramadan.refresh();
+    if (settings != null) await AdhanScheduler.scheduleFor(settings!);
   }
 
   /// Automatic mode only: follows the phone to a new town, using the last
