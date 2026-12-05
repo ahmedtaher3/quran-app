@@ -543,7 +543,8 @@ class _DailyAyahCardState extends State<_DailyAyahCard> {
                       textDirection: TextDirection.rtl,
                       maxLines: 4,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 20, height: 1.9),
+                      style: TextStyle(
+                          fontFamily: AppSettings.instance.quranFont, fontSize: 20, height: 1.9),
                     ),
                   ),
                 ),
@@ -884,7 +885,7 @@ class SuraItemCard extends StatelessWidget {
                           color: AppColors.text,
                         ),
                       ),
-                      if (!AppSettings.instance.isArabic)
+                      if (!AppSettings.instance.arabicSuraNames)
                         Text(
                           sura.englishNameTranslation,
                           maxLines: 1,

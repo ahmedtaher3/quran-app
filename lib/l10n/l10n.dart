@@ -13,4 +13,6 @@ extension L10nX on BuildContext {
 AppLocalizations get l10n => AppSettings.instance.l10n;
 
 /// Sura title in the UI language: the Arabic name, or its transliteration.
-String suraTitle(Sura s) => AppSettings.instance.isArabic ? s.name : s.englishName;
+/// Arabic names for Arabic and Urdu readers (Urdu uses them as they are),
+/// transliterated names elsewhere.
+String suraTitle(Sura s) => AppSettings.instance.arabicSuraNames ? s.name : s.englishName;

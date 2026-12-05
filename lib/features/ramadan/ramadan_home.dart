@@ -269,7 +269,8 @@ class _DuaCard extends StatelessWidget {
               width: double.infinity,
               child: Text(iftarDua,
                   textDirection: TextDirection.rtl,
-                  style: TextStyle(
+                  // a dua, not Quran: the Arabic UI font in every language
+                  style: TextStyle(fontFamily: 'Nabi',
                       fontSize: 19, height: 1.8, color: AppColors.text)),
             ),
             Text(context.l10n.ramadanIftarDuaMeaning,

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:untitled/core/app_theme.dart';
 import 'package:untitled/features/prayer/prayer_service.dart';
 import 'package:untitled/features/prayer/prayer_view.dart';
+import 'package:untitled/features/prayer/widgets/time_format.dart';
 import 'package:untitled/l10n/l10n.dart';
 
 const _five = [Prayer.fajr, Prayer.dhuhr, Prayer.asr, Prayer.maghrib, Prayer.isha];
@@ -180,10 +181,14 @@ class _PrayerRowState extends State<PrayerRow> {
   }
 
   Widget _cell(BuildContext context, PrayerSettings s, Prayer p, PrayerTimes t, bool on) {
-    final time = TimeOfDay.fromDateTime(s.wall(t.timeForPrayer(p)!)).format(context);
-    // "Fajr, 5:05 AM, Next"
+    final at = s.wall(t.timeForPrayer(p)!);
+    // shown with an LTR isolate so RTL UIs keep "5:05 PM" in order; the
+    // screen reader gets the plain form: "Fajr, 5:05 AM, Next"
+    final time = prayerTime(context, at);
     return Semantics(
-      label: [prayerNames[p]!, time, if (on) context.l10n.prayerUpcoming].join(', '),
+      label: [prayerNames[p]!, TimeOfDay.fromDateTime(at).format(context),
+              if (on) context.l10n.prayerUpcoming]
+          .join(', '),
       excludeSemantics: true,
       child: Container(
       margin: const EdgeInsets.symmetric(horizontal: 2),

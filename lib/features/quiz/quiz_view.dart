@@ -265,7 +265,7 @@ class _QuizRoundState extends State<_QuizRound> {
               child: Text(q.prompt,
                   textAlign: TextAlign.center,
                   textDirection: TextDirection.rtl, // Quran text
-                  style: TextStyle(fontSize: 22, height: 1.9, color: AppColors.text)),
+                  style: TextStyle(fontFamily: AppSettings.instance.quranFont, fontSize: 22, height: 1.9, color: AppColors.text)),
             ),
             const SizedBox(height: 20),
             for (var i = 0; i < q.options.length; i++) _optionTile(q, i, isText),
@@ -343,6 +343,7 @@ class _QuizRoundState extends State<_QuizRound> {
                   maxLines: isText ? 3 : 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
+                      fontFamily: isText ? AppSettings.instance.quranFont : null,
                       fontSize: isText ? 18 : 17, height: 1.8, color: AppColors.text),
                 ),
               ),

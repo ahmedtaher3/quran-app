@@ -190,7 +190,7 @@ class _BookmarksViewState extends State<BookmarksView> {
                     textDirection: TextDirection.rtl, // ayah text
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 18, height: 1.8),
+                    style: TextStyle(fontFamily: AppSettings.instance.quranFont, fontSize: 18, height: 1.8),
                   ),
                 ),
                 if (b.note != null) ...[

@@ -454,7 +454,7 @@ class _ReviewSessionState extends State<ReviewSession> {
                   _prev!.text,
                   textAlign: TextAlign.center,
                   textDirection: TextDirection.rtl,
-                  style: TextStyle(
+                  style: TextStyle(fontFamily: AppSettings.instance.quranFont, 
                       fontSize: 20, height: 1.9, color: Colors.grey.shade500),
                 ),
               const SizedBox(height: 12),
@@ -472,12 +472,13 @@ class _ReviewSessionState extends State<ReviewSession> {
                           ? Text(verse.text,
                               textAlign: TextAlign.center,
                               textDirection: TextDirection.rtl,
-                              style: const TextStyle(fontSize: 26, height: 2))
+                              style: TextStyle(fontFamily: AppSettings.instance.quranFont, fontSize: 26, height: 2))
                           : _hint
                               ? Text(openingHint(verse.text),
                                   textAlign: TextAlign.center,
                                   textDirection: TextDirection.rtl,
                                   style: TextStyle(
+                                      fontFamily: AppSettings.instance.quranFont,
                                       fontSize: 26,
                                       height: 2,
                                       color: Colors.teal.shade700))

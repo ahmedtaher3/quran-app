@@ -69,6 +69,9 @@ class AppSettings extends ChangeNotifier {
         final c => c,
       });
   bool get isArabic => locale.languageCode == 'ar';
+
+  /// Sura names in Arabic script, without an English meaning line.
+  bool get arabicSuraNames => isArabic || locale.languageCode == 'ur';
   AppLocalizations get l10n => lookupAppLocalizations(locale);
 
   /// Device language changed while following the device.

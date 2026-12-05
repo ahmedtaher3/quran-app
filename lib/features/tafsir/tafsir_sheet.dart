@@ -79,7 +79,7 @@ class _TafsirSheetState extends State<_TafsirSheet> {
             v.text,
             textAlign: TextAlign.center,
             textDirection: TextDirection.rtl,
-            style: TextStyle(fontSize: 24, height: 2.0, color: AppColors.text),
+            style: TextStyle(fontFamily: AppSettings.instance.quranFont, fontSize: 24, height: 2.0, color: AppColors.text),
           ),
           AyahTranslation(sura: v.sura, aya: v.ayaNumber ?? 0, detailed: true),
           Text(

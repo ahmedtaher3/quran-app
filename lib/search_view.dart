@@ -264,7 +264,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     style: const TextStyle(color: _teal, fontSize: 13)),
               ),
               title: Text(suraTitle(s)),
-              subtitle: Text(AppSettings.instance.isArabic
+              subtitle: Text(AppSettings.instance.arabicSuraNames
                   ? context.l10n.readerAyahCount(s.ayahs)
                   : "${s.englishNameTranslation} • ${context.l10n.readerAyahCount(s.ayahs)}"),
               onTap: () => _open(s.number, null),
@@ -323,7 +323,8 @@ class _SearchScreenState extends State<SearchScreen> {
                       const TextSpan(text: ' '),
                     ],
                   ]),
-                  style: const TextStyle(fontSize: 19, height: 1.9),
+                  style: TextStyle(
+                      fontFamily: AppSettings.instance.quranFont, fontSize: 19, height: 1.9),
                 ),
               ),
               const SizedBox(height: 4),
