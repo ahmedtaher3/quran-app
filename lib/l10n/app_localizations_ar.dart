@@ -2263,4 +2263,85 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get backupRestoreFailed => 'تعذّرت الاستعادة، ولم تتغير بياناتك.';
+
+  @override
+  String get homeQuickAzkar => 'الأذكار';
+
+  @override
+  String get azkarTitle => 'الأذكار';
+
+  @override
+  String get azkarMorning => 'أذكار الصباح';
+
+  @override
+  String get azkarEvening => 'أذكار المساء';
+
+  @override
+  String get azkarAfterPrayer => 'أذكار بعد الصلاة';
+
+  @override
+  String get azkarSleep => 'أذكار النوم';
+
+  @override
+  String azkarProgress(String done, String total) {
+    return '$done من $total';
+  }
+
+  @override
+  String azkarRepeat(String count) {
+    return 'التكرار: $count';
+  }
+
+  @override
+  String get azkarTapHint => 'اضغط على الذكر لتعدّه';
+
+  @override
+  String get azkarAllDone => 'أتممتَ أذكار هذا القسم، تقبّل الله منك';
+
+  @override
+  String get azkarRemindersTitle => 'تذكيرات الأذكار';
+
+  @override
+  String get azkarMorningReminder => 'تذكير أذكار الصباح';
+
+  @override
+  String get azkarEveningReminder => 'تذكير أذكار المساء';
+
+  @override
+  String get azkarReminderTime => 'وقت التذكير';
+
+  @override
+  String get azkarReminderBody => 'حان وقت أذكارك، دقائق مع ذكر الله';
+
+  @override
+  String get salawatReminder => 'التذكير بالصلاة على النبي ﷺ';
+
+  @override
+  String get salawatHint => 'تنبيه لطيف خلال اليوم لتصلّي على النبي ﷺ';
+
+  @override
+  String get salawatEvery => 'كل';
+
+  @override
+  String salawatMinutes(String n) {
+    return '$n دقيقة';
+  }
+
+  @override
+  String get salawatHour => 'ساعة';
+
+  @override
+  String get salawatTwoHours => 'ساعتان';
+
+  @override
+  String get salawatFrom => 'من الساعة';
+
+  @override
+  String get salawatTo => 'إلى الساعة';
+
+  @override
+  String get notifAzkarChannel => 'تذكير الأذكار';
+
+  @override
+  String get notifSalawatChannel => 'الصلاة على النبي ﷺ';
 }

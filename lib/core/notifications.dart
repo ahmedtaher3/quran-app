@@ -244,6 +244,7 @@ class Notifications {
     required int minute,
     required String title,
     required String body,
+    NotificationDetails? details,
   }) async {
     await init();
     final now = tz.TZDateTime.now(tz.local);
@@ -255,7 +256,7 @@ class Notifications {
       scheduledDate: at,
       title: title,
       body: body,
-      notificationDetails: NotificationDetails(
+      notificationDetails: details ?? NotificationDetails(
         android: AndroidNotificationDetails(
           'daily_reminders',
           l10n.notifChannelDaily,
@@ -275,6 +276,7 @@ class Notifications {
     required DateTime at,
     required String title,
     required String body,
+    NotificationDetails? details,
   }) async {
     await init();
     final when = tz.TZDateTime.from(at, tz.local);
@@ -284,7 +286,7 @@ class Notifications {
       scheduledDate: when,
       title: title,
       body: body,
-      notificationDetails: NotificationDetails(
+      notificationDetails: details ?? NotificationDetails(
         android: AndroidNotificationDetails(
           'daily_ayah',
           l10n.notifChannelDailyAyah,
@@ -296,6 +298,30 @@ class Notifications {
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
     );
   }
+
+  /// Morning/evening azkar reminders.
+  static NotificationDetails get azkarDetails => NotificationDetails(
+        android: AndroidNotificationDetails(
+          'azkar_v1',
+          l10n.notifAzkarChannel,
+          importance: Importance.high,
+          priority: Priority.high,
+          category: AndroidNotificationCategory.reminder,
+        ),
+        iOS: const DarwinNotificationDetails(),
+      );
+
+  /// Salawat gets its own quieter channel: it fires many times a day, so
+  /// people can mute or silence it without losing the azkar reminders.
+  static NotificationDetails get salawatDetails => NotificationDetails(
+        android: AndroidNotificationDetails(
+          'salawat_v1',
+          l10n.notifSalawatChannel,
+          importance: Importance.defaultImportance,
+          category: AndroidNotificationCategory.reminder,
+        ),
+        iOS: const DarwinNotificationDetails(),
+      );
 
   static Future<void> cancel(int id) async {
     await init();

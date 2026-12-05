@@ -2297,4 +2297,88 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get backupRestoreFailed =>
       'Gagal memulihkan; data anda tidak berubah.';
+
+  @override
+  String get homeQuickAzkar => 'Zikir';
+
+  @override
+  String get azkarTitle => 'Zikir';
+
+  @override
+  String get azkarMorning => 'Zikir pagi';
+
+  @override
+  String get azkarEvening => 'Zikir petang';
+
+  @override
+  String get azkarAfterPrayer => 'Zikir selepas solat';
+
+  @override
+  String get azkarSleep => 'Zikir sebelum tidur';
+
+  @override
+  String azkarProgress(String done, String total) {
+    return '$done daripada $total';
+  }
+
+  @override
+  String azkarRepeat(String count) {
+    return 'Ulang: $count';
+  }
+
+  @override
+  String get azkarTapHint => 'Ketik zikir untuk mengiranya';
+
+  @override
+  String get azkarAllDone =>
+      'Semua selesai. Semoga Allah menerimanya daripadamu';
+
+  @override
+  String get azkarRemindersTitle => 'Peringatan zikir';
+
+  @override
+  String get azkarMorningReminder => 'Peringatan zikir pagi';
+
+  @override
+  String get azkarEveningReminder => 'Peringatan zikir petang';
+
+  @override
+  String get azkarReminderTime => 'Masa peringatan';
+
+  @override
+  String get azkarReminderBody =>
+      'Masa untuk berzikir: beberapa minit mengingati Allah';
+
+  @override
+  String get salawatReminder => 'Peringatan selawat';
+
+  @override
+  String get salawatHint =>
+      'Peringatan ringkas sepanjang hari untuk berselawat ke atas Nabi ﷺ';
+
+  @override
+  String get salawatEvery => 'Setiap';
+
+  @override
+  String salawatMinutes(String n) {
+    return '$n minit';
+  }
+
+  @override
+  String get salawatHour => '1 jam';
+
+  @override
+  String get salawatTwoHours => '2 jam';
+
+  @override
+  String get salawatFrom => 'Dari';
+
+  @override
+  String get salawatTo => 'Hingga';
+
+  @override
+  String get notifAzkarChannel => 'Peringatan zikir';
+
+  @override
+  String get notifSalawatChannel => 'Selawat Nabi ﷺ';
 }

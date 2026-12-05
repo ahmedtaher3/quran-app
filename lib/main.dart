@@ -10,6 +10,7 @@ import 'package:untitled/core/app_update.dart';
 import 'package:untitled/core/notifications.dart';
 import 'package:untitled/core/review_prompt.dart';
 import 'package:untitled/features/prayer/adhan_scheduler.dart';
+import 'package:untitled/features/azkar/azkar_reminders.dart';
 import 'package:untitled/features/prayer/prayer_background.dart';
 import 'package:untitled/features/prayer/prayer_launch.dart';
 import 'package:untitled/features/prayer/widget_sync.dart';
@@ -45,6 +46,7 @@ void main() async {
   PrayerWidget.init();
   DailyAyahPrefs.reschedule(); // keeps the next 7 days planned
   AdhanScheduler.reschedule(); // same for the adhan window
+  AzkarReminders.refillSalawat(); // and the next salawat batch
   PrayerBackground.init(); // and keeps it rolling while the app is closed
   ReviewPrompt.recordFirstLaunch(); // the rating prompt waits a week from here
   Notifications.launchPayload().then(PrayerLaunch.handlePayload);
@@ -110,6 +112,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
     if (state == AppLifecycleState.resumed) {
       AdhanScheduler.ensureFresh(); // also rolls the Ramadan alerts
       Ramadan.refresh(); // Ramadan may have started or ended overnight
+      AzkarReminders.refillSalawat(); // cheap: at most 20 to replace
     }
   }
 

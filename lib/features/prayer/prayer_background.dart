@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:workmanager/workmanager.dart';
+import 'package:untitled/features/azkar/azkar_reminders.dart';
 import 'package:untitled/features/prayer/adhan_scheduler.dart';
 import 'package:untitled/features/prayer/prayer_service.dart';
 
@@ -14,6 +15,7 @@ void prayerBackgroundDispatcher() {
   Workmanager().executeTask((task, _) async {
     try {
       await AdhanScheduler.reschedule();
+      await AzkarReminders.refillSalawat(); // the next salawat batch
       return true;
     } catch (_) {
       return false; // WorkManager retries with backoff
@@ -31,11 +33,13 @@ class PrayerBackground {
   }
 
   /// The 12-hour job only for people who use prayer times (a saved
-  /// location); otherwise it would start a Flutter engine twice a day for
-  /// nothing. Called again once a location is first saved.
+  /// location) or the salawat reminder; otherwise it would start a Flutter
+  /// engine twice a day for nothing. Called again once a location is first
+  /// saved or salawat is switched.
   static Future<void> ensurePeriodic() async {
     if (!Platform.isAndroid) return;
-    if (await PrayerStore.load() == null) {
+    if (await PrayerStore.load() == null &&
+        !(await AzkarPrefs.load()).salawatOn) {
       await Workmanager().cancelByUniqueName('prayer_daily');
       return;
     }
