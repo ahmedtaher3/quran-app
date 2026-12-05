@@ -1363,6 +1363,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeQuickAccess => 'Quick access';
 
   @override
+  String get homeStartReading => 'Start reading';
+
+  @override
+  String get homeStart => 'Start';
+
+  @override
+  String get homeQuickHifzRecite => 'Memorize & recite';
+
+  @override
   String get homeKhatmaStart => 'Start a new Khatma';
 
   @override

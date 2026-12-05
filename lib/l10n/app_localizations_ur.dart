@@ -1362,6 +1362,15 @@ class AppLocalizationsUr extends AppLocalizations {
   String get homeQuickAccess => 'فوری رسائی';
 
   @override
+  String get homeStartReading => 'پڑھنا شروع کریں';
+
+  @override
+  String get homeStart => 'شروع کریں';
+
+  @override
+  String get homeQuickHifzRecite => 'حفظ اور سنانا';
+
+  @override
   String get homeKhatmaStart => 'نیا ختم شروع کریں';
 
   @override

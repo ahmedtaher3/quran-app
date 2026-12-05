@@ -1280,6 +1280,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get homeQuickAccess => 'Akses cepat';
 
   @override
+  String get homeStartReading => 'Mulai membaca';
+
+  @override
+  String get homeStart => 'Mulai';
+
+  @override
+  String get homeQuickHifzRecite => 'Hafalan & setoran';
+
+  @override
   String get homeKhatmaStart => 'Mulai khatam baru';
 
   @override

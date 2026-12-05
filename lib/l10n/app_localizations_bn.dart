@@ -1363,6 +1363,15 @@ class AppLocalizationsBn extends AppLocalizations {
   String get homeQuickAccess => 'দ্রুত প্রবেশ';
 
   @override
+  String get homeStartReading => 'পড়া শুরু করুন';
+
+  @override
+  String get homeStart => 'শুরু করুন';
+
+  @override
+  String get homeQuickHifzRecite => 'হিফজ ও শোনানো';
+
+  @override
   String get homeKhatmaStart => 'নতুন খতম শুরু করুন';
 
   @override

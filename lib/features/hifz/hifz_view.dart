@@ -6,6 +6,7 @@ import 'package:untitled/features/Koran/data/model/sura.dart';
 import 'package:untitled/features/audio/quran_player.dart';
 import 'package:untitled/features/hifz/hifz_store.dart';
 import 'package:untitled/features/hifz/srs.dart';
+import 'package:untitled/features/recite/recite_view.dart';
 import 'package:untitled/l10n/l10n.dart';
 
 const _teal = Color(0xFF00695C);
@@ -85,6 +86,17 @@ class _HifzViewState extends State<HifzView> {
         centerTitle: true,
         backgroundColor: _teal,
         iconTheme: const IconThemeData(color: Colors.white),
+        // memorizing and reciting share one home tile: reciting starts here
+        actions: [
+          TextButton.icon(
+            onPressed: () => Navigator.push(context,
+                MaterialPageRoute(builder: (_) => const ReciteStartView())),
+            style: TextButton.styleFrom(foregroundColor: Colors.white),
+            icon: const Icon(Icons.mic_rounded),
+            label: Text(context.l10n.homeQuickRecite),
+          ),
+          const SizedBox(width: 4),
+        ],
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _loading ? null : _addSura,

@@ -1282,6 +1282,15 @@ class AppLocalizationsMs extends AppLocalizations {
   String get homeQuickAccess => 'Akses pantas';
 
   @override
+  String get homeStartReading => 'Mula membaca';
+
+  @override
+  String get homeStart => 'Mula';
+
+  @override
+  String get homeQuickHifzRecite => 'Hafazan & tasmik';
+
+  @override
   String get homeKhatmaStart => 'Mulakan khatam baharu';
 
   @override

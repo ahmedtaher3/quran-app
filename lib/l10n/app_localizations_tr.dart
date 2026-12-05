@@ -1362,6 +1362,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get homeQuickAccess => 'Hızlı erişim';
 
   @override
+  String get homeStartReading => 'Okumaya başla';
+
+  @override
+  String get homeStart => 'Başla';
+
+  @override
+  String get homeQuickHifzRecite => 'Ezber ve dinletme';
+
+  @override
   String get homeKhatmaStart => 'Yeni hatme başla';
 
   @override

@@ -1268,6 +1268,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeQuickAccess => 'الوصول السريع';
 
   @override
+  String get homeStartReading => 'ابدأ القراءة';
+
+  @override
+  String get homeStart => 'ابدأ';
+
+  @override
+  String get homeQuickHifzRecite => 'الحفظ والتسميع';
+
+  @override
   String get homeKhatmaStart => 'ابدأ ختمة جديدة';
 
   @override

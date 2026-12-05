@@ -1375,6 +1375,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get homeQuickAccess => 'Accès rapide';
 
   @override
+  String get homeStartReading => 'Commencer la lecture';
+
+  @override
+  String get homeStart => 'Commencer';
+
+  @override
+  String get homeQuickHifzRecite => 'Mémoriser et réciter';
+
+  @override
   String get homeKhatmaStart => 'Commencer un nouveau khatm';
 
   @override

@@ -14,12 +14,10 @@ import 'package:untitled/features/Koran/data/model/ayah.dart';
 import 'package:untitled/features/stats/stats_view.dart';
 import 'package:untitled/features/hifz/hifz_view.dart';
 import 'package:untitled/features/settings/settings_view.dart';
-import 'package:untitled/features/prayer/prayer_view.dart';
 import 'package:untitled/features/prayer/prayer_row.dart';
 import 'package:untitled/features/hijri/hijri_calendar_view.dart';
 import 'package:hijri/hijri_calendar.dart';
 import 'package:untitled/features/quiz/quiz_view.dart';
-import 'package:untitled/features/recite/recite_view.dart';
 import 'package:untitled/features/audio/downloads_view.dart';
 import 'package:untitled/features/khatma/khatma_view.dart';
 import 'package:untitled/features/azkar/azkar_view.dart';
@@ -29,6 +27,11 @@ import 'package:untitled/features/ramadan/ramadan_home.dart';
 import 'package:untitled/l10n/l10n.dart';
 
 class SuraView extends StatelessWidget {
+  SuraView({super.key});
+
+  /// The «فهرس السور» heading, for the Quran card's index button.
+  final _indexKey = GlobalKey();
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -162,9 +165,17 @@ class SuraView extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 16),
+                        // the Quran first: continue, start, or the index
+                        _LastReadWidget(onIndex: () {
+                          final c = _indexKey.currentContext;
+                          if (c != null) {
+                            Scrollable.ensureVisible(c,
+                                duration: const Duration(milliseconds: 400),
+                                curve: Curves.easeOutCubic);
+                          }
+                        }),
+                        const SizedBox(height: 16),
                         const _QuickActions(),
-                        const SizedBox(height: 12),
-                        const _LastReadWidget(),
                         const SizedBox(height: 12),
                         const PrayerRow(),
                         // Ramadan home has its own khatma card
@@ -180,6 +191,7 @@ class SuraView extends StatelessWidget {
                   ),
                 ),
                 SliverToBoxAdapter(
+                  key: _indexKey,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
                         horizontal: 24, vertical: 12),
@@ -270,19 +282,20 @@ class _TodayDates extends StatelessWidget {
   }
 }
 
+/// The Quran card at the top of home: continue where the reader stopped,
+/// or start at al-Fatiha on a fresh install; plus a jump to the index.
 class _LastReadWidget extends StatelessWidget {
-  const _LastReadWidget();
+  final VoidCallback onIndex;
+  const _LastReadWidget({required this.onIndex});
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<SuraCubit, SuraState>(
       builder: (context, state) {
-        if (state is! SuraLoaded || state.lastReadSura == null) {
-          return const SizedBox();
-        }
-
-        final lastSuraNum = state.lastReadSura!;
-        final lastAya = state.lastReadAya;
+        if (state is! SuraLoaded) return const SizedBox();
+        final fresh = state.lastReadSura == null;
+        final lastSuraNum = state.lastReadSura ?? 1;
+        final lastAya = fresh ? null : state.lastReadAya;
         String suraName = context.l10n.homeSuraNumber(lastSuraNum);
 
         try {
@@ -352,7 +365,9 @@ class _LastReadWidget extends StatelessWidget {
                                         color: Colors.white70, size: 18),
                                     const SizedBox(width: 8),
                                     Text(
-                                      context.l10n.homeContinueReading,
+                                      fresh
+                                          ? context.l10n.homeStartReading
+                                          : context.l10n.homeContinueReading,
                                       style: TextStyle(
                                         color: Colors.white70,
                                         fontSize: 14,
@@ -382,38 +397,67 @@ class _LastReadWidget extends StatelessWidget {
                               ],
                             ),
                           ),
-                          Material(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(12),
-                            child: InkWell(
-                              onTap: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (_) => VerseListView(
-                                      suraNumber: lastSuraNum,
-                                      SuraName: suraName,
-                                      ayaNumber: lastAya,
+                          // both buttons as wide as the wider one
+                          IntrinsicWidth(
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Material(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(12),
+                                  child: InkWell(
+                                    onTap: () {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (_) => VerseListView(
+                                            suraNumber: lastSuraNum,
+                                            SuraName: suraName,
+                                            ayaNumber: lastAya,
+                                          ),
+                                        ),
+                                      ).then((_) {
+                                        // تحديث البيانات فور العودة من القراءة
+                                        context
+                                            .read<SuraCubit>()
+                                            .refreshLastRead();
+                                      });
+                                    },
+                                    borderRadius: BorderRadius.circular(12),
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 16, vertical: 10),
+                                      child: Text(
+                                        textAlign: TextAlign.center,
+                                        fresh
+                                            ? context.l10n.homeStart
+                                            : context.l10n.homeContinue,
+                                        style: TextStyle(
+                                          color: Colors.teal.shade800,
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 14,
+                                        ),
+                                      ),
                                     ),
                                   ),
-                                ).then((_) {
-                                  // تحديث البيانات فور العودة من القراءة
-                                  context.read<SuraCubit>().refreshLastRead();
-                                });
-                              },
-                              borderRadius: BorderRadius.circular(12),
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 16, vertical: 10),
-                                child: Text(
-                                  context.l10n.homeContinue,
-                                  style: TextStyle(
-                                    color: Colors.teal.shade800,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 14,
-                                  ),
                                 ),
-                              ),
+                                const SizedBox(height: 8),
+                                OutlinedButton(
+                                  onPressed: onIndex,
+                                  style: OutlinedButton.styleFrom(
+                                    foregroundColor: Colors.white,
+                                    side:
+                                        const BorderSide(color: Colors.white54),
+                                    shape: RoundedRectangleBorder(
+                                        borderRadius:
+                                            BorderRadius.circular(12)),
+                                    visualDensity: VisualDensity.compact,
+                                  ),
+                                  child: Text(context.l10n.homeSuraIndex,
+                                      style: const TextStyle(fontSize: 13)),
+                                ),
+                              ],
                             ),
                           ),
                         ],
@@ -544,7 +588,9 @@ class _DailyAyahCardState extends State<_DailyAyahCard> {
                       maxLines: 4,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                          fontFamily: AppSettings.instance.quranFont, fontSize: 20, height: 1.9),
+                          fontFamily: AppSettings.instance.quranFont,
+                          fontSize: 20,
+                          height: 1.9),
                     ),
                   ),
                 ),
@@ -572,19 +618,9 @@ class _QuickActions extends StatelessWidget {
           if (context.mounted) context.read<SuraCubit>().refreshLastRead();
         });
     final l = context.l10n;
+    // two rows of three; prayer and qibla live in the prayer card, the
+    // index behind the Quran card
     final items = <(IconData, String, Color, Widget)>[
-      (
-        Icons.mosque_rounded,
-        l.homeQuickPrayer,
-        Colors.teal.shade700,
-        const PrayerView()
-      ),
-      (
-        Icons.explore_rounded,
-        l.homeQuickQibla,
-        Colors.cyan.shade700,
-        const PrayerView(qibla: true)
-      ),
       (
         Icons.auto_awesome_rounded,
         l.homeQuickAzkar,
@@ -599,17 +635,11 @@ class _QuickActions extends StatelessWidget {
       ),
       (
         Icons.psychology_rounded,
-        l.homeQuickHifz,
+        l.homeQuickHifzRecite,
         Colors.indigo,
         const HifzView()
       ),
       (Icons.quiz_rounded, l.homeQuickQuiz, Colors.purple, const QuizView()),
-      (
-        Icons.mic_rounded,
-        l.homeQuickRecite,
-        Colors.red.shade400,
-        const ReciteStartView()
-      ),
       (
         Icons.insights_rounded,
         l.homeQuickStats,
@@ -623,8 +653,8 @@ class _QuickActions extends StatelessWidget {
         const DownloadsView()
       ),
     ];
-    // grid that grows down instead of scrolling sideways: 3x3 on phones,
-    // one row of 9 once there is room (iPad), so no row is left half empty
+    // grid that grows down instead of scrolling sideways: 3x2 on phones,
+    // one row of 6 once there is room (iPad), so no row is left half empty
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
@@ -678,12 +708,20 @@ class _QuickActions extends StatelessWidget {
                                 child: Icon(icon, color: color, size: 24),
                               ),
                               const SizedBox(height: 6),
-                              Text(label,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w600)),
+                              // shrinks a long name (Bengali, Urdu) rather
+                              // than cut it
+                              Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 4),
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(label,
+                                      maxLines: 1,
+                                      style: const TextStyle(
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w600)),
+                                ),
+                              ),
                             ],
                           ),
                         ),

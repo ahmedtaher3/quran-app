@@ -2318,6 +2318,24 @@ abstract class AppLocalizations {
   /// **'الوصول السريع'**
   String get homeQuickAccess;
 
+  /// No description provided for @homeStartReading.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ القراءة'**
+  String get homeStartReading;
+
+  /// No description provided for @homeStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ'**
+  String get homeStart;
+
+  /// No description provided for @homeQuickHifzRecite.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحفظ والتسميع'**
+  String get homeQuickHifzRecite;
+
   /// No description provided for @homeKhatmaStart.
   ///
   /// In ar, this message translates to:
