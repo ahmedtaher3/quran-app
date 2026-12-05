@@ -305,7 +305,9 @@ class _VerseListViewState extends State<VerseListView> {
                   return NotificationListener<ScrollEndNotification>(
                     onNotification: (_) {
                       if (state is VerseLoaded) {
-                        DBHelper.logVerses(_visibleAyahIds(state.verses));
+                        final seen = _visibleAyahIds(state.verses);
+                        DBHelper.logVerses(seen);
+                        innerContext.read<VerseCubit>().sawAyahs(seen);
                         final midAyah = _getMiddleAyahId(state.verses);
                         if (midAyah != null) {
                           innerContext.read<VerseCubit>().updateReadingPosition(

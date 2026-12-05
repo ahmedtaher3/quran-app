@@ -89,6 +89,13 @@ class AppSettings extends ChangeNotifier {
     language = p.getString('language');
   }
 
+  /// After a backup restore: re-read the saved choices and redraw.
+  Future<void> reload() async {
+    await load();
+    notifyListeners();
+    _rebuildAll();
+  }
+
   Future<void> update(
       {ThemeChoice? theme,
       String? quranFont,

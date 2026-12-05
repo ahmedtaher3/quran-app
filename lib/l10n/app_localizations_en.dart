@@ -2187,4 +2187,57 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get audioAyahLoadFailed =>
       'Couldn\'t load the ayah. Check your internet connection or download the surah.';
+
+  @override
+  String get backupTitle => 'Backup';
+
+  @override
+  String get backupHint =>
+      'Save your bookmarks, khatm, memorization, reading position and settings in one file, to bring them to a new phone or after reinstalling.';
+
+  @override
+  String get backupExport => 'Export backup';
+
+  @override
+  String get backupExportHint =>
+      'Save the file to Files, iCloud Drive or Google Drive, or send it to yourself';
+
+  @override
+  String get backupRestore => 'Restore from file';
+
+  @override
+  String get backupRestoreHint =>
+      'The file\'s data replaces your current data on this phone';
+
+  @override
+  String get backupExportFailed => 'Could not export the backup.';
+
+  @override
+  String get backupInvalid => 'This file isn\'t a backup from this app.';
+
+  @override
+  String get backupTooNew =>
+      'This backup was made by a newer version of the app. Update the app and try again.';
+
+  @override
+  String get backupConfirmTitle => 'Restore this backup?';
+
+  @override
+  String backupConfirmBody(
+      DateTime date, int bookmarks, int cards, int days, int settings) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Backup from $dateString\n\nBookmarks: $bookmarks\nMemorized ayahs: $cards\nReading days: $days\nSettings: $settings\n\nIt replaces your current data on this phone. This cannot be undone.';
+  }
+
+  @override
+  String get backupConfirmAction => 'Restore';
+
+  @override
+  String get backupRestored => 'Your data was restored.';
+
+  @override
+  String get backupRestoreFailed =>
+      'Restore failed; your data wasn\'t changed.';
 }

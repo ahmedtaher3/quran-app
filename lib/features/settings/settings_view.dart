@@ -1,5 +1,22 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:untitled/core/app_theme.dart';
+import 'package:untitled/features/Koran/data/data_sources/local/db_helper.dart';
+import 'package:untitled/features/Koran/presentation/view/sura_view.dart';
+import 'package:untitled/features/audio/quran_player.dart';
+import 'package:untitled/features/daily/daily_ayah.dart';
+import 'package:untitled/features/prayer/adhan_sound/adhan_sound_prefs.dart';
+import 'package:untitled/features/prayer/adhan_sound/adhan_sound_store.dart';
+import 'package:untitled/features/prayer/prayer_service.dart';
+import 'package:untitled/features/prayer/prayer_widget.dart';
+import 'package:untitled/features/settings/backup.dart';
 import 'package:untitled/l10n/l10n.dart';
 
 const _teal = Color(0xFF00695C);
@@ -111,10 +128,112 @@ class SettingsView extends StatelessWidget {
               label: "${s.quranSize.round()}",
               onChanged: (v) => s.update(quranSize: v),
             ),
+            const SizedBox(height: 24),
+            _label(context.l10n.backupTitle),
+            Text(context.l10n.backupHint,
+                style: TextStyle(color: AppColors.subtle)),
+            Builder(
+              // its own context: the iPad share sheet anchors to this tile
+              builder: (context) => ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(Icons.ios_share_rounded, color: AppColors.heading),
+                title: Text(context.l10n.backupExport),
+                subtitle: Text(context.l10n.backupExportHint),
+                onTap: () => _export(context),
+              ),
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(Icons.restore_rounded, color: AppColors.heading),
+              title: Text(context.l10n.backupRestore),
+              subtitle: Text(context.l10n.backupRestoreHint),
+              onTap: () => _restore(context),
+            ),
           ],
         ),
       ),
     );
+  }
+
+  Future<void> _export(BuildContext context) async {
+    final box = context.findRenderObject() as RenderBox?;
+    final origin = box == null ? null : box.localToGlobal(Offset.zero) & box.size;
+    final messenger = ScaffoldMessenger.of(context);
+    final failed = context.l10n.backupExportFailed;
+    try {
+      final now = DateTime.now();
+      final data = await collectBackup(
+          await DBHelper.database, await SharedPreferences.getInstance(),
+          appVersion: (await PackageInfo.fromPlatform()).version, now: now);
+      final file = File(
+          '${(await getTemporaryDirectory()).path}/${backupFileName(now)}');
+      await file.writeAsString(data.toJson());
+      await SharePlus.instance.share(ShareParams(
+        files: [XFile(file.path, mimeType: 'application/json')],
+        sharePositionOrigin: origin, // required on iPad
+      ));
+    } catch (_) {
+      messenger.showSnackBar(SnackBar(content: Text(failed)));
+    }
+  }
+
+  Future<void> _restore(BuildContext context) async {
+    final t = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final nav = Navigator.of(context);
+    void say(String m) => messenger.showSnackBar(SnackBar(content: Text(m)));
+
+    // any type: a file passed through chat apps or drives can lose its .json
+    final files = await FilePicker.pickFiles();
+    if (files.isEmpty) return;
+    final BackupData d;
+    try {
+      d = BackupData.parse(utf8.decode(await files.first.readAsBytes()));
+    } on BackupTooNew {
+      return say(t.backupTooNew);
+    } catch (_) {
+      return say(t.backupInvalid);
+    }
+    if (!context.mounted) return;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(t.backupConfirmTitle),
+        content: Text(t.backupConfirmBody(d.createdAt, d.bookmarks,
+            d.hifzCards, d.readingDays, d.prefs.length)),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(c, false),
+              child: Text(MaterialLocalizations.of(c).cancelButtonLabel)),
+          FilledButton(
+              onPressed: () => Navigator.pop(c, true),
+              child: Text(t.backupConfirmAction)),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    try {
+      await restoreBackup(
+          d, await DBHelper.database, await SharedPreferences.getInstance());
+    } catch (_) {
+      return say(t.backupRestoreFailed);
+    }
+    await _reloadAfterRestore();
+    // a fresh home reads the restored position, khatma and prayer settings
+    nav.pushAndRemoveUntil(
+        MaterialPageRoute(builder: (_) => SuraView()), (_) => false);
+    say(l10n.backupRestored); // in the restored language
+  }
+
+  /// What the running app holds in memory from prefs, and the notifications
+  /// planned from them (daily ayah, adhan, khatma reminder).
+  static Future<void> _reloadAfterRestore() async {
+    await AppSettings.instance.reload();
+    await QuranPlayer.instance.loadPrefs();
+    AdhanSoundStore.instance.sounds = await AdhanSounds.load();
+    final prayer = PrayerStore.current.value = await PrayerStore.load();
+    if (prayer != null) await PrayerWidget.push(prayer);
+    await rescheduleLocalizedNotifications();
   }
 
   Widget _label(String t) => Padding(

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and older: Google auto backup (25 MB cap; going over it skips
+     the whole backup). The database (bookmarks, reading log, memorization)
+     and shared prefs are kept; downloaded recitations and translations are
+     left out because they are large and can be downloaded again. -->
+<full-backup-content>
+    <exclude domain="root" path="app_flutter/audio/" />
+    <exclude domain="file" path="translations/" />
+</full-backup-content>

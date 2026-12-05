@@ -600,5 +600,19 @@
   "readerShareAyah": "Bagikan ayat",
   "readerAyahOptions": "Opsi ayat",
   "readerSajdaMark": "Ayat sajdah",
-  "audioAyahLoadFailed": "Tidak dapat memuat ayat. Periksa koneksi internet atau unduh suratnya."
+  "audioAyahLoadFailed": "Tidak dapat memuat ayat. Periksa koneksi internet atau unduh suratnya.",
+  "backupTitle": "Cadangan",
+  "backupHint": "Simpan penanda, khatam, hafalan, posisi bacaan, dan pengaturan Anda dalam satu berkas, untuk dipindahkan ke ponsel baru atau setelah memasang ulang.",
+  "backupExport": "Ekspor cadangan",
+  "backupExportHint": "Simpan berkas ke Files, iCloud Drive atau Google Drive, atau kirim ke diri sendiri",
+  "backupRestore": "Pulihkan dari berkas",
+  "backupRestoreHint": "Data dalam berkas menggantikan data Anda saat ini di ponsel ini",
+  "backupExportFailed": "Gagal mengekspor cadangan.",
+  "backupInvalid": "Berkas ini bukan cadangan dari aplikasi ini.",
+  "backupTooNew": "Cadangan ini dibuat oleh versi aplikasi yang lebih baru. Perbarui aplikasi lalu coba lagi.",
+  "backupConfirmTitle": "Pulihkan cadangan ini?",
+  "backupConfirmBody": "Cadangan dari {date}\n\nPenanda: {bookmarks}\nAyat hafalan: {cards}\nHari membaca: {days}\nPengaturan: {settings}\n\nIni menggantikan data Anda saat ini di ponsel ini dan tidak dapat dibatalkan.",
+  "backupConfirmAction": "Pulihkan",
+  "backupRestored": "Data Anda telah dipulihkan.",
+  "backupRestoreFailed": "Gagal memulihkan; data Anda tidak berubah."
 }

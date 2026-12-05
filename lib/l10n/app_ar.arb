@@ -1370,5 +1370,39 @@
   "readerShareAyah": "مشاركة الآية",
   "readerAyahOptions": "خيارات الآية",
   "readerSajdaMark": "موضع سجدة",
-  "audioAyahLoadFailed": "تعذّر تحميل الآية. تأكد من الاتصال بالإنترنت أو حمّل السورة."
+  "audioAyahLoadFailed": "تعذّر تحميل الآية. تأكد من الاتصال بالإنترنت أو حمّل السورة.",
+  "backupTitle": "النسخ الاحتياطي",
+  "backupHint": "احفظ علاماتك وختمتك وحفظك وموضع قراءتك وإعداداتك في ملف واحد، لتنقلها إلى هاتف جديد أو بعد إعادة التثبيت.",
+  "backupExport": "تصدير نسخة",
+  "backupExportHint": "احفظ الملف في «الملفات» أو iCloud Drive أو Google Drive، أو أرسله لنفسك",
+  "backupRestore": "استعادة من ملف",
+  "backupRestoreHint": "تحل بيانات الملف محل بياناتك الحالية على هذا الهاتف",
+  "backupExportFailed": "تعذّر تصدير النسخة.",
+  "backupInvalid": "هذا الملف ليس نسخة احتياطية من التطبيق.",
+  "backupTooNew": "هذه النسخة من إصدار أحدث من التطبيق. حدّث التطبيق ثم أعد المحاولة.",
+  "backupConfirmTitle": "استعادة هذه النسخة؟",
+  "backupConfirmBody": "نسخة بتاريخ {date}\n\nالعلامات: {bookmarks}\nآيات الحفظ: {cards}\nأيام القراءة: {days}\nالإعدادات: {settings}\n\nستحل محل بياناتك الحالية على هذا الهاتف، ولا يمكن التراجع.",
+  "@backupConfirmBody": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      },
+      "bookmarks": {
+        "type": "int"
+      },
+      "cards": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      },
+      "settings": {
+        "type": "int"
+      }
+    }
+  },
+  "backupConfirmAction": "استعادة",
+  "backupRestored": "تمت استعادة بياناتك.",
+  "backupRestoreFailed": "تعذّرت الاستعادة، ولم تتغير بياناتك."
 }

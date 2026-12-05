@@ -2104,4 +2104,57 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get audioAyahLoadFailed =>
       'Tidak dapat memuat ayat. Periksa koneksi internet atau unduh suratnya.';
+
+  @override
+  String get backupTitle => 'Cadangan';
+
+  @override
+  String get backupHint =>
+      'Simpan penanda, khatam, hafalan, posisi bacaan, dan pengaturan Anda dalam satu berkas, untuk dipindahkan ke ponsel baru atau setelah memasang ulang.';
+
+  @override
+  String get backupExport => 'Ekspor cadangan';
+
+  @override
+  String get backupExportHint =>
+      'Simpan berkas ke Files, iCloud Drive atau Google Drive, atau kirim ke diri sendiri';
+
+  @override
+  String get backupRestore => 'Pulihkan dari berkas';
+
+  @override
+  String get backupRestoreHint =>
+      'Data dalam berkas menggantikan data Anda saat ini di ponsel ini';
+
+  @override
+  String get backupExportFailed => 'Gagal mengekspor cadangan.';
+
+  @override
+  String get backupInvalid => 'Berkas ini bukan cadangan dari aplikasi ini.';
+
+  @override
+  String get backupTooNew =>
+      'Cadangan ini dibuat oleh versi aplikasi yang lebih baru. Perbarui aplikasi lalu coba lagi.';
+
+  @override
+  String get backupConfirmTitle => 'Pulihkan cadangan ini?';
+
+  @override
+  String backupConfirmBody(
+      DateTime date, int bookmarks, int cards, int days, int settings) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Cadangan dari $dateString\n\nPenanda: $bookmarks\nAyat hafalan: $cards\nHari membaca: $days\nPengaturan: $settings\n\nIni menggantikan data Anda saat ini di ponsel ini dan tidak dapat dibatalkan.';
+  }
+
+  @override
+  String get backupConfirmAction => 'Pulihkan';
+
+  @override
+  String get backupRestored => 'Data Anda telah dipulihkan.';
+
+  @override
+  String get backupRestoreFailed =>
+      'Gagal memulihkan; data Anda tidak berubah.';
 }

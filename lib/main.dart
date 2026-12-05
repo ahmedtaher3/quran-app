@@ -8,6 +8,7 @@ import 'package:untitled/core/app_nav.dart';
 import 'package:untitled/core/app_theme.dart';
 import 'package:untitled/core/app_update.dart';
 import 'package:untitled/core/notifications.dart';
+import 'package:untitled/core/review_prompt.dart';
 import 'package:untitled/features/prayer/adhan_scheduler.dart';
 import 'package:untitled/features/prayer/prayer_background.dart';
 import 'package:untitled/features/prayer/prayer_launch.dart';
@@ -43,6 +44,7 @@ void main() async {
   DailyAyahPrefs.reschedule(); // keeps the next 7 days planned
   AdhanScheduler.reschedule(); // same for the adhan window
   PrayerBackground.init(); // and keeps it rolling while the app is closed
+  ReviewPrompt.recordFirstLaunch(); // the rating prompt waits a week from here
   Notifications.launchPayload().then(PrayerLaunch.handlePayload);
   // home-screen widget: cold start, and taps while the app is running
   HomeWidget.initiallyLaunchedFromHomeWidget().then(_openFromWidget);

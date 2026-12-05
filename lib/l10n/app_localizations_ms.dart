@@ -2109,4 +2109,57 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get audioAyahLoadFailed =>
       'Tidak dapat memuatkan ayat. Semak sambungan internet atau muat turun surah.';
+
+  @override
+  String get backupTitle => 'Sandaran';
+
+  @override
+  String get backupHint =>
+      'Simpan penanda, khatam, hafazan, kedudukan bacaan dan tetapan anda dalam satu fail, untuk dibawa ke telefon baharu atau selepas memasang semula.';
+
+  @override
+  String get backupExport => 'Eksport sandaran';
+
+  @override
+  String get backupExportHint =>
+      'Simpan fail ke Files, iCloud Drive atau Google Drive, atau hantar kepada diri sendiri';
+
+  @override
+  String get backupRestore => 'Pulihkan daripada fail';
+
+  @override
+  String get backupRestoreHint =>
+      'Data dalam fail menggantikan data semasa anda pada telefon ini';
+
+  @override
+  String get backupExportFailed => 'Gagal mengeksport sandaran.';
+
+  @override
+  String get backupInvalid => 'Fail ini bukan sandaran daripada aplikasi ini.';
+
+  @override
+  String get backupTooNew =>
+      'Sandaran ini dibuat oleh versi aplikasi yang lebih baharu. Kemas kini aplikasi dan cuba lagi.';
+
+  @override
+  String get backupConfirmTitle => 'Pulihkan sandaran ini?';
+
+  @override
+  String backupConfirmBody(
+      DateTime date, int bookmarks, int cards, int days, int settings) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Sandaran daripada $dateString\n\nPenanda: $bookmarks\nAyat hafazan: $cards\nHari membaca: $days\nTetapan: $settings\n\nIa menggantikan data semasa anda pada telefon ini dan tidak boleh dibatalkan.';
+  }
+
+  @override
+  String get backupConfirmAction => 'Pulihkan';
+
+  @override
+  String get backupRestored => 'Data anda telah dipulihkan.';
+
+  @override
+  String get backupRestoreFailed =>
+      'Gagal memulihkan; data anda tidak berubah.';
 }

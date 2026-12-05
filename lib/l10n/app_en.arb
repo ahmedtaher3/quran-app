@@ -600,5 +600,19 @@
   "readerShareAyah": "Share ayah",
   "readerAyahOptions": "Ayah options",
   "readerSajdaMark": "Sajdah",
-  "audioAyahLoadFailed": "Couldn't load the ayah. Check your internet connection or download the surah."
+  "audioAyahLoadFailed": "Couldn't load the ayah. Check your internet connection or download the surah.",
+  "backupTitle": "Backup",
+  "backupHint": "Save your bookmarks, khatm, memorization, reading position and settings in one file, to bring them to a new phone or after reinstalling.",
+  "backupExport": "Export backup",
+  "backupExportHint": "Save the file to Files, iCloud Drive or Google Drive, or send it to yourself",
+  "backupRestore": "Restore from file",
+  "backupRestoreHint": "The file's data replaces your current data on this phone",
+  "backupExportFailed": "Could not export the backup.",
+  "backupInvalid": "This file isn't a backup from this app.",
+  "backupTooNew": "This backup was made by a newer version of the app. Update the app and try again.",
+  "backupConfirmTitle": "Restore this backup?",
+  "backupConfirmBody": "Backup from {date}\n\nBookmarks: {bookmarks}\nMemorized ayahs: {cards}\nReading days: {days}\nSettings: {settings}\n\nIt replaces your current data on this phone. This cannot be undone.",
+  "backupConfirmAction": "Restore",
+  "backupRestored": "Your data was restored.",
+  "backupRestoreFailed": "Restore failed; your data wasn't changed."
 }

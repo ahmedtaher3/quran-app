@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+: same rules as backup_rules.xml for the cloud backup.
+     Phone-to-phone transfer has no size cap, so it keeps everything. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" path="app_flutter/audio/" />
+        <exclude domain="file" path="translations/" />
+    </cloud-backup>
+</data-extraction-rules>
