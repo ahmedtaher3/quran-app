@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">طريق القرآن</string>
+    <string name="prayer_widget_desc">Horaires de prière et compte à rebours jusqu\'à la prochaine prière</string>
+    <string name="prayer_widget_empty">Ouvrez l\'application pour définir votre position</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_widget_label">Horaires de prière</string>
+    <string name="prayer_widget_description">Prochaine prière, compte à rebours et horaires du jour</string>
+    <string name="prayer_widget_stale">Ouvrez l\'application pour mettre à jour les horaires</string>
+    <string name="prayer_widget_next">Prochaine prière</string>
+    <string name="prayer_widget_left">Restant</string>
+    <string name="prayer_widget_tomorrow">demain</string>
+    <string name="prayer_widget_am">AM</string>
+    <string name="prayer_widget_pm">PM</string>
+</resources>
