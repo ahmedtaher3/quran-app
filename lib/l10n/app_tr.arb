@@ -355,7 +355,7 @@
   "homeLastReadAyah": "Ayet {n}",
   "homeContinue": "Devam et",
   "homeDailyAyahTime": "Günün ayeti bildirim saati",
-  "homeDailyAyahScheduled": "Her gün saat {time}'da bir ayet alacaksınız",
+  "homeDailyAyahScheduled": "Her gün saat {time} olduğunda bir ayet alacaksınız",
   "homeDailyAyah": "Günün ayeti",
   "homeDailyAyahOff": "Günlük bildirimi kapat",
   "homeDailyAyahOn": "Günlük bildirim",

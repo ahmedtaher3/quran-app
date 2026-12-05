@@ -1,2 +1,5 @@
 CFBundleDisplayName = "طريق القرآن";
 CFBundleName = "طريق القرآن";
+NSLocationWhenInUseUsageDescription = "To calculate prayer times and the qibla direction for your location";
+NSMicrophoneUsageDescription = "To listen to your recitation in memorization check mode";
+NSSpeechRecognitionUsageDescription = "To recognize your recitation and correct your memorization";

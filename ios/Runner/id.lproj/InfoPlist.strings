@@ -1,2 +1,5 @@
 CFBundleDisplayName = "طريق القرآن";
 CFBundleName = "طريق القرآن";
+NSLocationWhenInUseUsageDescription = "Untuk menghitung waktu salat dan arah kiblat sesuai lokasi Anda";
+NSMicrophoneUsageDescription = "Untuk mendengarkan bacaan Anda dalam mode setoran hafalan";
+NSSpeechRecognitionUsageDescription = "Untuk mengenali bacaan Anda dan mengoreksi hafalan";
