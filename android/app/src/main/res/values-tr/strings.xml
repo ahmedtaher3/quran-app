@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">طريق القرآن</string>
+    <string name="prayer_widget_desc">Sıradaki namaza geri sayımla namaz vakitleri</string>
+    <string name="prayer_widget_empty">Konumunuzu belirlemek için uygulamayı açın</string>
+</resources>
