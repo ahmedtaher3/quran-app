@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">طريق القرآن</string>
+    <string name="prayer_widget_desc">نماز کے اوقات اور اگلی نماز کی الٹی گنتی</string>
+    <string name="prayer_widget_empty">اپنی لوکیشن سیٹ کرنے کے لیے ایپ کھولیں</string>
+</resources>
