@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_widget_label">نماز کے اوقات</string>
+    <string name="prayer_widget_description">اگلی نماز، الٹی گنتی اور آج کے اوقات</string>
+    <string name="prayer_widget_stale">اوقات اپ ڈیٹ کرنے کے لیے ایپ کھولیں</string>
+    <string name="prayer_widget_next">اگلی نماز</string>
+    <string name="prayer_widget_left">باقی</string>
+    <string name="prayer_widget_tomorrow">کل</string>
+    <string name="prayer_widget_am">صبح</string>
+    <string name="prayer_widget_pm">شام</string>
+</resources>
