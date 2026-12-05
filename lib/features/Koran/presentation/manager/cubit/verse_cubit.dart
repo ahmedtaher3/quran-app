@@ -8,6 +8,7 @@ import 'package:untitled/features/Koran/data/data_sources/local/db_helper.dart';
 import 'package:untitled/features/Koran/data/model/ayah.dart';
 import 'package:untitled/features/Koran/data/model/bookmark.dart';
 import 'package:untitled/features/audio/quran_player.dart';
+import 'package:untitled/core/review_prompt.dart';
 import '../../../data/repo/quran_repository.dart';
 
 class VerseCubit extends Cubit<VerseState> {
@@ -39,6 +40,7 @@ class VerseCubit extends Cubit<VerseState> {
     if (here) {
       // تحديث آخر آية تم الوصول إليها تلقائياً مع التشغيل
       updateReadingPosition(v.sura, v.id);
+      sawAyahs([v.id]);
     } else {
       _emit();
     }
@@ -127,6 +129,14 @@ class VerseCubit extends Cubit<VerseState> {
     await prefs.setInt("global_last_sura", suraNumber);
     await prefs.setInt("global_last_ayah_id", ayahId);
     positionSaved.value++;
+  }
+
+  /// Ayahs the reader scrolled to (or heard): reaching the sura's last one
+  /// counts as finishing it, which may ask for a store rating.
+  void sawAyahs(Iterable<int> ids) {
+    if (_verses.isNotEmpty && ids.contains(_verses.last.id)) {
+      ReviewPrompt.suraFinished();
+    }
   }
 
   void startSequentialPlay() {

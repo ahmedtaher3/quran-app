@@ -3942,6 +3942,91 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'ذهب الظمأ وابتلّت العروق وثبت الأجر إن شاء الله'**
   String get ramadanIftarNotifBody;
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'النسخ الاحتياطي'**
+  String get backupTitle;
+
+  /// No description provided for @backupHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ علاماتك وختمتك وحفظك وموضع قراءتك وإعداداتك في ملف واحد، لتنقلها إلى هاتف جديد أو بعد إعادة التثبيت.'**
+  String get backupHint;
+
+  /// No description provided for @backupExport.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصدير نسخة'**
+  String get backupExport;
+
+  /// No description provided for @backupExportHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ الملف في «الملفات» أو iCloud Drive أو Google Drive، أو أرسله لنفسك'**
+  String get backupExportHint;
+
+  /// No description provided for @backupRestore.
+  ///
+  /// In ar, this message translates to:
+  /// **'استعادة من ملف'**
+  String get backupRestore;
+
+  /// No description provided for @backupRestoreHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحل بيانات الملف محل بياناتك الحالية على هذا الهاتف'**
+  String get backupRestoreHint;
+
+  /// No description provided for @backupExportFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تصدير النسخة.'**
+  String get backupExportFailed;
+
+  /// No description provided for @backupInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الملف ليس نسخة احتياطية من التطبيق.'**
+  String get backupInvalid;
+
+  /// No description provided for @backupTooNew.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه النسخة من إصدار أحدث من التطبيق. حدّث التطبيق ثم أعد المحاولة.'**
+  String get backupTooNew;
+
+  /// No description provided for @backupConfirmTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'استعادة هذه النسخة؟'**
+  String get backupConfirmTitle;
+
+  /// No description provided for @backupConfirmBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخة بتاريخ {date}\n\nالعلامات: {bookmarks}\nآيات الحفظ: {cards}\nأيام القراءة: {days}\nالإعدادات: {settings}\n\nستحل محل بياناتك الحالية على هذا الهاتف، ولا يمكن التراجع.'**
+  String backupConfirmBody(
+      DateTime date, int bookmarks, int cards, int days, int settings);
+
+  /// No description provided for @backupConfirmAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'استعادة'**
+  String get backupConfirmAction;
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت استعادة بياناتك.'**
+  String get backupRestored;
+
+  /// No description provided for @backupRestoreFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّرت الاستعادة، ولم تتغير بياناتك.'**
+  String get backupRestoreFailed;
 }
 
 class _AppLocalizationsDelegate

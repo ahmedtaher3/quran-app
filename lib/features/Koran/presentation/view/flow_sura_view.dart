@@ -341,7 +341,8 @@ class _FlowSuraViewState extends State<FlowSuraView> {
     final ayahs = _onScreenAyahs(view);
     if (ayahs.isEmpty) return;
     DBHelper.logVerses(ayahs.map((a) => a.id));
-    if (!saveSpot) return;
+    if (!saveSpot) return; // a jump the app made, not the reader's scroll
+    context.read<VerseCubit>().sawAyahs(ayahs.map((a) => a.id));
     final line = view.top + view.height * 0.25;
     final atTop = _scroll.position.pixels <= _scroll.position.minScrollExtent;
     final spot = atTop

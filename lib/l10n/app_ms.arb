@@ -639,5 +639,19 @@
   "ramadanSuhoorNotifTitle": "Sahur",
   "ramadanSuhoorNotifBody": "{m} minit lagi sebelum imsak. Bersahurlah, kerana pada sahur itu ada keberkatan.",
   "ramadanIftarNotifTitle": "Waktu berbuka puasa",
-  "ramadanIftarNotifBody": "Telah hilang dahaga, telah basah urat-urat, dan telah tetap pahala, insya-Allah."
+  "ramadanIftarNotifBody": "Telah hilang dahaga, telah basah urat-urat, dan telah tetap pahala, insya-Allah.",
+  "backupTitle": "Sandaran",
+  "backupHint": "Simpan penanda, khatam, hafazan, kedudukan bacaan dan tetapan anda dalam satu fail, untuk dibawa ke telefon baharu atau selepas memasang semula.",
+  "backupExport": "Eksport sandaran",
+  "backupExportHint": "Simpan fail ke Files, iCloud Drive atau Google Drive, atau hantar kepada diri sendiri",
+  "backupRestore": "Pulihkan daripada fail",
+  "backupRestoreHint": "Data dalam fail menggantikan data semasa anda pada telefon ini",
+  "backupExportFailed": "Gagal mengeksport sandaran.",
+  "backupInvalid": "Fail ini bukan sandaran daripada aplikasi ini.",
+  "backupTooNew": "Sandaran ini dibuat oleh versi aplikasi yang lebih baharu. Kemas kini aplikasi dan cuba lagi.",
+  "backupConfirmTitle": "Pulihkan sandaran ini?",
+  "backupConfirmBody": "Sandaran daripada {date}\n\nPenanda: {bookmarks}\nAyat hafazan: {cards}\nHari membaca: {days}\nTetapan: {settings}\n\nIa menggantikan data semasa anda pada telefon ini dan tidak boleh dibatalkan.",
+  "backupConfirmAction": "Pulihkan",
+  "backupRestored": "Data anda telah dipulihkan.",
+  "backupRestoreFailed": "Gagal memulihkan; data anda tidak berubah."
 }

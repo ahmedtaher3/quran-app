@@ -2211,4 +2211,56 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get ramadanIftarNotifBody =>
       'ذهب الظمأ وابتلّت العروق وثبت الأجر إن شاء الله';
+
+  @override
+  String get backupTitle => 'النسخ الاحتياطي';
+
+  @override
+  String get backupHint =>
+      'احفظ علاماتك وختمتك وحفظك وموضع قراءتك وإعداداتك في ملف واحد، لتنقلها إلى هاتف جديد أو بعد إعادة التثبيت.';
+
+  @override
+  String get backupExport => 'تصدير نسخة';
+
+  @override
+  String get backupExportHint =>
+      'احفظ الملف في «الملفات» أو iCloud Drive أو Google Drive، أو أرسله لنفسك';
+
+  @override
+  String get backupRestore => 'استعادة من ملف';
+
+  @override
+  String get backupRestoreHint =>
+      'تحل بيانات الملف محل بياناتك الحالية على هذا الهاتف';
+
+  @override
+  String get backupExportFailed => 'تعذّر تصدير النسخة.';
+
+  @override
+  String get backupInvalid => 'هذا الملف ليس نسخة احتياطية من التطبيق.';
+
+  @override
+  String get backupTooNew =>
+      'هذه النسخة من إصدار أحدث من التطبيق. حدّث التطبيق ثم أعد المحاولة.';
+
+  @override
+  String get backupConfirmTitle => 'استعادة هذه النسخة؟';
+
+  @override
+  String backupConfirmBody(
+      DateTime date, int bookmarks, int cards, int days, int settings) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'نسخة بتاريخ $dateString\n\nالعلامات: $bookmarks\nآيات الحفظ: $cards\nأيام القراءة: $days\nالإعدادات: $settings\n\nستحل محل بياناتك الحالية على هذا الهاتف، ولا يمكن التراجع.';
+  }
+
+  @override
+  String get backupConfirmAction => 'استعادة';
+
+  @override
+  String get backupRestored => 'تمت استعادة بياناتك.';
+
+  @override
+  String get backupRestoreFailed => 'تعذّرت الاستعادة، ولم تتغير بياناتك.';
 }

@@ -320,7 +320,9 @@ class _VerseListViewState extends State<VerseListView> {
                       if (state is VerseLoaded) _trackQuarter(state.verses);
                       if (n is! ScrollEndNotification) return false;
                       if (state is VerseLoaded) {
-                        DBHelper.logVerses(_visibleAyahIds(state.verses));
+                        final seen = _visibleAyahIds(state.verses);
+                        DBHelper.logVerses(seen);
+                        innerContext.read<VerseCubit>().sawAyahs(seen);
                         final midAyah = _getMiddleAyahId(state.verses);
                         if (midAyah != null) {
                           innerContext.read<VerseCubit>().updateReadingPosition(

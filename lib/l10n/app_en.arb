@@ -639,5 +639,19 @@
   "ramadanSuhoorNotifTitle": "Suhoor",
   "ramadanSuhoorNotifBody": "{m} minutes left until imsak. Take suhoor, for in suhoor there is blessing.",
   "ramadanIftarNotifTitle": "Time to break your fast",
-  "ramadanIftarNotifBody": "The thirst is gone, the veins are moistened, and the reward is confirmed, if Allah wills."
+  "ramadanIftarNotifBody": "The thirst is gone, the veins are moistened, and the reward is confirmed, if Allah wills.",
+  "backupTitle": "Backup",
+  "backupHint": "Save your bookmarks, khatm, memorization, reading position and settings in one file, to bring them to a new phone or after reinstalling.",
+  "backupExport": "Export backup",
+  "backupExportHint": "Save the file to Files, iCloud Drive or Google Drive, or send it to yourself",
+  "backupRestore": "Restore from file",
+  "backupRestoreHint": "The file's data replaces your current data on this phone",
+  "backupExportFailed": "Could not export the backup.",
+  "backupInvalid": "This file isn't a backup from this app.",
+  "backupTooNew": "This backup was made by a newer version of the app. Update the app and try again.",
+  "backupConfirmTitle": "Restore this backup?",
+  "backupConfirmBody": "Backup from {date}\n\nBookmarks: {bookmarks}\nMemorized ayahs: {cards}\nReading days: {days}\nSettings: {settings}\n\nIt replaces your current data on this phone. This cannot be undone.",
+  "backupConfirmAction": "Restore",
+  "backupRestored": "Your data was restored.",
+  "backupRestoreFailed": "Restore failed; your data wasn't changed."
 }

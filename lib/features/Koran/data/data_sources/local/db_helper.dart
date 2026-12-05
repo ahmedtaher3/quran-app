@@ -28,45 +28,49 @@ class DBHelper {
       },
       // ponytail: user tables live outside the versioned schema, so bumping
       // the version (which drops & re-imports content) never wipes user data.
-      onOpen: (db) async {
-        await db.execute('''
-          CREATE TABLE IF NOT EXISTS bookmarks (
-            verse_id INTEGER PRIMARY KEY,
-            sura INTEGER,
-            aya INTEGER,
-            color INTEGER,
-            note TEXT,
-            created_at INTEGER
-          )
-        ''');
-        await db.execute('''
-          CREATE TABLE IF NOT EXISTS reading_log (
-            day TEXT,
-            verse_id INTEGER,
-            PRIMARY KEY (day, verse_id)
-          )
-        ''');
-        await db.execute('''
-          CREATE TABLE IF NOT EXISTS tafsir_cache (
-            source INTEGER, sura INTEGER, aya INTEGER, text TEXT,
-            PRIMARY KEY (source, sura, aya)
-          )
-        ''');
-        await db.execute('''
-          CREATE TABLE IF NOT EXISTS audio_timing (
-            recitation INTEGER, sura INTEGER, json TEXT,
-            PRIMARY KEY (recitation, sura)
-          )
-        ''');
-        await db.execute('''
-          CREATE TABLE IF NOT EXISTS hifz_cards (
-            verse_id INTEGER PRIMARY KEY, sura INTEGER, ease REAL,
-            interval INTEGER, reps INTEGER, due INTEGER
-          )
-        ''');
-      },
+      onOpen: createUserTables,
     );
     return _db!;
+  }
+
+  /// User tables (bookmarks, reading_log, hifz_cards) and the caches
+  /// (tafsir_cache, audio_timing). Public so tests can build the same schema.
+  static Future<void> createUserTables(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS bookmarks (
+        verse_id INTEGER PRIMARY KEY,
+        sura INTEGER,
+        aya INTEGER,
+        color INTEGER,
+        note TEXT,
+        created_at INTEGER
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS reading_log (
+        day TEXT,
+        verse_id INTEGER,
+        PRIMARY KEY (day, verse_id)
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS tafsir_cache (
+        source INTEGER, sura INTEGER, aya INTEGER, text TEXT,
+        PRIMARY KEY (source, sura, aya)
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS audio_timing (
+        recitation INTEGER, sura INTEGER, json TEXT,
+        PRIMARY KEY (recitation, sura)
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS hifz_cards (
+        verse_id INTEGER PRIMARY KEY, sura INTEGER, ease REAL,
+        interval INTEGER, reps INTEGER, due INTEGER
+      )
+    ''');
   }
 
   static String dayKey(DateTime d) =>
