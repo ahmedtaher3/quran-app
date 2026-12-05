@@ -1,0 +1,5 @@
+CFBundleDisplayName = "طريق القرآن";
+CFBundleName = "طريق القرآن";
+NSLocationWhenInUseUsageDescription = "Namaz vakitlerini ve kıble yönünü konumunuza göre hesaplamak için";
+NSMicrophoneUsageDescription = "Ezber okuma modunda tilavetinizi dinlemek için";
+NSSpeechRecognitionUsageDescription = "Tilavetinizi tanımak ve ezberinizi düzeltmek için";

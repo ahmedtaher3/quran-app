@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_widget_label">Namaz vakitleri</string>
+    <string name="prayer_widget_description">Sıradaki namaz, geri sayım ve bugünün vakitleri</string>
+    <string name="prayer_widget_stale">Vakitleri güncellemek için uygulamayı açın</string>
+    <string name="prayer_widget_next">Sıradaki namaz</string>
+    <string name="prayer_widget_left">Kalan</string>
+    <string name="prayer_widget_tomorrow">yarın</string>
+    <string name="prayer_widget_am">ÖÖ</string>
+    <string name="prayer_widget_pm">ÖS</string>
+</resources>
