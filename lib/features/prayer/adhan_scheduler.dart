@@ -5,6 +5,7 @@ import 'package:untitled/features/prayer/adhan_prefs.dart';
 import 'package:untitled/features/prayer/adhan_sound/adhan_sound_prefs.dart';
 import 'package:untitled/features/prayer/prayer_service.dart';
 import 'package:untitled/features/prayer/widget_sync.dart';
+import 'package:untitled/features/ramadan/ramadan.dart';
 import 'package:untitled/l10n/l10n.dart';
 
 enum AlertKind { adhan, notify, reminder }
@@ -120,6 +121,7 @@ class AdhanScheduler {
         );
       }
     }
+    await RamadanAlerts.scheduleFor(s); // rolls with the same triggers
     final p = await SharedPreferences.getInstance();
     await p.setInt(_lastRunKey, DateTime.now().millisecondsSinceEpoch);
     await p.setBool(_exactKey, exact);

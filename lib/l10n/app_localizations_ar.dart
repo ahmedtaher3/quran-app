@@ -2103,4 +2103,112 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get readerModeTipOk => 'فهمت';
+
+  @override
+  String get ramadanMode => 'وضع رمضان';
+
+  @override
+  String get ramadanModeAuto => 'تلقائي';
+
+  @override
+  String get ramadanModeOn => 'تشغيل';
+
+  @override
+  String get ramadanModeOff => 'إيقاف';
+
+  @override
+  String get ramadanModeHint =>
+      'تلقائي: يظهر في شهر رمضان حسب التاريخ الهجري. تشغيل: لمعاينته في أي وقت.';
+
+  @override
+  String get ramadanKareem => 'رمضان كريم';
+
+  @override
+  String ramadanTodayDay(String day) {
+    return 'اليوم $day من رمضان';
+  }
+
+  @override
+  String ramadanStartsOn(String date) {
+    return 'أول رمضان $date';
+  }
+
+  @override
+  String get ramadanUntilIftar => 'باقي على الإفطار';
+
+  @override
+  String get ramadanUntilImsak => 'باقي على الإمساك';
+
+  @override
+  String get ramadanImsak => 'الإمساك';
+
+  @override
+  String get ramadanIftar => 'الإفطار';
+
+  @override
+  String get ramadanIftarDuaTitle => 'دعاء الإفطار';
+
+  @override
+  String get ramadanIftarDuaMeaning => 'رواه أبو داود';
+
+  @override
+  String get ramadanKhatmaTitle => 'اختم القرآن في رمضان';
+
+  @override
+  String ramadanKhatmaPitch(String days, String pages) {
+    return 'ختمة في $days يوم • $pages صفحة يوميًا';
+  }
+
+  @override
+  String get ramadanKhatmaStart => 'ابدأ';
+
+  @override
+  String get ramadanImsakiya => 'إمساكية رمضان';
+
+  @override
+  String ramadanImsakiyaTitle(String year) {
+    return 'إمساكية رمضان $year هـ';
+  }
+
+  @override
+  String get ramadanNoLocation =>
+      'حدّد موقعك في شاشة مواقيت الصلاة لتظهر مواعيد الإمساك والإفطار.';
+
+  @override
+  String get ramadanOpenPrayer => 'فتح مواقيت الصلاة';
+
+  @override
+  String get ramadanDayCol => 'اليوم';
+
+  @override
+  String get ramadanImsakBefore => 'الإمساك قبل الفجر';
+
+  @override
+  String get ramadanSuhoorAlert => 'تذكير السحور';
+
+  @override
+  String ramadanSuhoorAlertHint(String m) {
+    return 'قبل الإمساك بـ $m دقيقة، في أيام رمضان فقط';
+  }
+
+  @override
+  String get ramadanIftarAlert => 'تنبيه الإفطار';
+
+  @override
+  String get ramadanIftarAlertHint => 'عند المغرب، في أيام رمضان فقط';
+
+  @override
+  String get ramadanSuhoorNotifTitle => 'السحور';
+
+  @override
+  String ramadanSuhoorNotifBody(String m) {
+    return 'باقي $m دقيقة على الإمساك. تسحّروا فإن في السحور بركة';
+  }
+
+  @override
+  String get ramadanIftarNotifTitle => 'حان وقت الإفطار';
+
+  @override
+  String get ramadanIftarNotifBody =>
+      'ذهب الظمأ وابتلّت العروق وثبت الأجر إن شاء الله';
 }

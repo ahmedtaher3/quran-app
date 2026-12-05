@@ -3756,6 +3756,192 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'فهمت'**
   String get readerModeTipOk;
+
+  /// No description provided for @ramadanMode.
+  ///
+  /// In ar, this message translates to:
+  /// **'وضع رمضان'**
+  String get ramadanMode;
+
+  /// No description provided for @ramadanModeAuto.
+  ///
+  /// In ar, this message translates to:
+  /// **'تلقائي'**
+  String get ramadanModeAuto;
+
+  /// No description provided for @ramadanModeOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'تشغيل'**
+  String get ramadanModeOn;
+
+  /// No description provided for @ramadanModeOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف'**
+  String get ramadanModeOff;
+
+  /// No description provided for @ramadanModeHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'تلقائي: يظهر في شهر رمضان حسب التاريخ الهجري. تشغيل: لمعاينته في أي وقت.'**
+  String get ramadanModeHint;
+
+  /// No description provided for @ramadanKareem.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمضان كريم'**
+  String get ramadanKareem;
+
+  /// No description provided for @ramadanTodayDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم {day} من رمضان'**
+  String ramadanTodayDay(String day);
+
+  /// No description provided for @ramadanStartsOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'أول رمضان {date}'**
+  String ramadanStartsOn(String date);
+
+  /// No description provided for @ramadanUntilIftar.
+  ///
+  /// In ar, this message translates to:
+  /// **'باقي على الإفطار'**
+  String get ramadanUntilIftar;
+
+  /// No description provided for @ramadanUntilImsak.
+  ///
+  /// In ar, this message translates to:
+  /// **'باقي على الإمساك'**
+  String get ramadanUntilImsak;
+
+  /// No description provided for @ramadanImsak.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإمساك'**
+  String get ramadanImsak;
+
+  /// No description provided for @ramadanIftar.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإفطار'**
+  String get ramadanIftar;
+
+  /// No description provided for @ramadanIftarDuaTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'دعاء الإفطار'**
+  String get ramadanIftarDuaTitle;
+
+  /// No description provided for @ramadanIftarDuaMeaning.
+  ///
+  /// In ar, this message translates to:
+  /// **'رواه أبو داود'**
+  String get ramadanIftarDuaMeaning;
+
+  /// No description provided for @ramadanKhatmaTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختم القرآن في رمضان'**
+  String get ramadanKhatmaTitle;
+
+  /// No description provided for @ramadanKhatmaPitch.
+  ///
+  /// In ar, this message translates to:
+  /// **'ختمة في {days} يوم • {pages} صفحة يوميًا'**
+  String ramadanKhatmaPitch(String days, String pages);
+
+  /// No description provided for @ramadanKhatmaStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ'**
+  String get ramadanKhatmaStart;
+
+  /// No description provided for @ramadanImsakiya.
+  ///
+  /// In ar, this message translates to:
+  /// **'إمساكية رمضان'**
+  String get ramadanImsakiya;
+
+  /// No description provided for @ramadanImsakiyaTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إمساكية رمضان {year} هـ'**
+  String ramadanImsakiyaTitle(String year);
+
+  /// No description provided for @ramadanNoLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدّد موقعك في شاشة مواقيت الصلاة لتظهر مواعيد الإمساك والإفطار.'**
+  String get ramadanNoLocation;
+
+  /// No description provided for @ramadanOpenPrayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح مواقيت الصلاة'**
+  String get ramadanOpenPrayer;
+
+  /// No description provided for @ramadanDayCol.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم'**
+  String get ramadanDayCol;
+
+  /// No description provided for @ramadanImsakBefore.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإمساك قبل الفجر'**
+  String get ramadanImsakBefore;
+
+  /// No description provided for @ramadanSuhoorAlert.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير السحور'**
+  String get ramadanSuhoorAlert;
+
+  /// No description provided for @ramadanSuhoorAlertHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبل الإمساك بـ {m} دقيقة، في أيام رمضان فقط'**
+  String ramadanSuhoorAlertHint(String m);
+
+  /// No description provided for @ramadanIftarAlert.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنبيه الإفطار'**
+  String get ramadanIftarAlert;
+
+  /// No description provided for @ramadanIftarAlertHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'عند المغرب، في أيام رمضان فقط'**
+  String get ramadanIftarAlertHint;
+
+  /// No description provided for @ramadanSuhoorNotifTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'السحور'**
+  String get ramadanSuhoorNotifTitle;
+
+  /// No description provided for @ramadanSuhoorNotifBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'باقي {m} دقيقة على الإمساك. تسحّروا فإن في السحور بركة'**
+  String ramadanSuhoorNotifBody(String m);
+
+  /// No description provided for @ramadanIftarNotifTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حان وقت الإفطار'**
+  String get ramadanIftarNotifTitle;
+
+  /// No description provided for @ramadanIftarNotifBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'ذهب الظمأ وابتلّت العروق وثبت الأجر إن شاء الله'**
+  String get ramadanIftarNotifBody;
 }
 
 class _AppLocalizationsDelegate

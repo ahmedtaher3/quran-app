@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:untitled/core/app_theme.dart';
+import 'package:untitled/features/ramadan/imsakiya_view.dart';
 import 'package:untitled/l10n/l10n.dart';
 
 const _teal = Color(0xFF00695C);
@@ -111,6 +112,8 @@ class SettingsView extends StatelessWidget {
               label: "${s.quranSize.round()}",
               onChanged: (v) => s.update(quranSize: v),
             ),
+            const SizedBox(height: 16),
+            const RamadanSettingsSection(),
           ],
         ),
       ),

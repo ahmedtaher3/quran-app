@@ -12,6 +12,7 @@ import 'package:untitled/features/prayer/adhan_scheduler.dart';
 import 'package:untitled/features/prayer/prayer_background.dart';
 import 'package:untitled/features/prayer/prayer_launch.dart';
 import 'package:untitled/features/prayer/widget_sync.dart';
+import 'package:untitled/features/ramadan/ramadan.dart';
 import 'package:home_widget/home_widget.dart';
 import 'loading_screen.dart';
 import 'package:untitled/features/Koran/data/data_sources/local/db_helper.dart';
@@ -29,6 +30,7 @@ void main() async {
     androidNotificationOngoing: true,
   );
   await QuranPlayer.instance.loadPrefs();
+  await Ramadan.refresh(); // so the home opens in the right mode
   await AudioDownloads.instance.init();
   QuranPlayer.instance.startLogging();
   Notifications.onTap = PrayerLaunch.handlePayload;
@@ -99,9 +101,14 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
   @override
   void didChangeLocales(List<Locale>? locales) =>
       AppSettings.instance.localeChanged();
+
+  @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     // picks up an exact-alarm grant from system settings, or a stale window
-    if (state == AppLifecycleState.resumed) AdhanScheduler.ensureFresh();
+    if (state == AppLifecycleState.resumed) {
+      AdhanScheduler.ensureFresh(); // also rolls the Ramadan alerts
+      Ramadan.refresh(); // Ramadan may have started or ended overnight
+    }
   }
 
   @override

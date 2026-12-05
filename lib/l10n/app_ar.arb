@@ -1378,5 +1378,81 @@
   "prayerRemoveCity": "حذف المدينة",
   "readerModeTipTitle": "طريقتان للقراءة",
   "readerModeTipBody": "من هذا الزر تنتقل بين عرض الآيات كبطاقات، والعرض المتصل كصفحات المصحف.",
-  "readerModeTipOk": "فهمت"
+  "readerModeTipOk": "فهمت",
+  "ramadanMode": "وضع رمضان",
+  "ramadanModeAuto": "تلقائي",
+  "ramadanModeOn": "تشغيل",
+  "ramadanModeOff": "إيقاف",
+  "ramadanModeHint": "تلقائي: يظهر في شهر رمضان حسب التاريخ الهجري. تشغيل: لمعاينته في أي وقت.",
+  "ramadanKareem": "رمضان كريم",
+  "ramadanTodayDay": "اليوم {day} من رمضان",
+  "@ramadanTodayDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "ramadanStartsOn": "أول رمضان {date}",
+  "@ramadanStartsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ramadanUntilIftar": "باقي على الإفطار",
+  "ramadanUntilImsak": "باقي على الإمساك",
+  "ramadanImsak": "الإمساك",
+  "ramadanIftar": "الإفطار",
+  "ramadanIftarDuaTitle": "دعاء الإفطار",
+  "ramadanIftarDuaMeaning": "رواه أبو داود",
+  "ramadanKhatmaTitle": "اختم القرآن في رمضان",
+  "ramadanKhatmaPitch": "ختمة في {days} يوم • {pages} صفحة يوميًا",
+  "@ramadanKhatmaPitch": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "ramadanKhatmaStart": "ابدأ",
+  "ramadanImsakiya": "إمساكية رمضان",
+  "ramadanImsakiyaTitle": "إمساكية رمضان {year} هـ",
+  "@ramadanImsakiyaTitle": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "ramadanNoLocation": "حدّد موقعك في شاشة مواقيت الصلاة لتظهر مواعيد الإمساك والإفطار.",
+  "ramadanOpenPrayer": "فتح مواقيت الصلاة",
+  "ramadanDayCol": "اليوم",
+  "ramadanImsakBefore": "الإمساك قبل الفجر",
+  "ramadanSuhoorAlert": "تذكير السحور",
+  "ramadanSuhoorAlertHint": "قبل الإمساك بـ {m} دقيقة، في أيام رمضان فقط",
+  "@ramadanSuhoorAlertHint": {
+    "placeholders": {
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "ramadanIftarAlert": "تنبيه الإفطار",
+  "ramadanIftarAlertHint": "عند المغرب، في أيام رمضان فقط",
+  "ramadanSuhoorNotifTitle": "السحور",
+  "ramadanSuhoorNotifBody": "باقي {m} دقيقة على الإمساك. تسحّروا فإن في السحور بركة",
+  "@ramadanSuhoorNotifBody": {
+    "placeholders": {
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "ramadanIftarNotifTitle": "حان وقت الإفطار",
+  "ramadanIftarNotifBody": "ذهب الظمأ وابتلّت العروق وثبت الأجر إن شاء الله"
 }

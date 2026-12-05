@@ -2212,4 +2212,113 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get readerModeTipOk => 'Got it';
+
+  @override
+  String get ramadanMode => 'Ramadan mode';
+
+  @override
+  String get ramadanModeAuto => 'Auto';
+
+  @override
+  String get ramadanModeOn => 'On';
+
+  @override
+  String get ramadanModeOff => 'Off';
+
+  @override
+  String get ramadanModeHint =>
+      'Auto: shows during Ramadan by the Hijri date. On: preview it any time.';
+
+  @override
+  String get ramadanKareem => 'Ramadan Kareem';
+
+  @override
+  String ramadanTodayDay(String day) {
+    return 'Day $day of Ramadan';
+  }
+
+  @override
+  String ramadanStartsOn(String date) {
+    return 'Ramadan begins $date';
+  }
+
+  @override
+  String get ramadanUntilIftar => 'Until iftar';
+
+  @override
+  String get ramadanUntilImsak => 'Until imsak';
+
+  @override
+  String get ramadanImsak => 'Imsak';
+
+  @override
+  String get ramadanIftar => 'Iftar';
+
+  @override
+  String get ramadanIftarDuaTitle => 'Iftar dua';
+
+  @override
+  String get ramadanIftarDuaMeaning =>
+      '“The thirst is gone, the veins are moistened, and the reward is confirmed, if Allah wills.” (Abu Dawud)';
+
+  @override
+  String get ramadanKhatmaTitle => 'Complete the Quran in Ramadan';
+
+  @override
+  String ramadanKhatmaPitch(String days, String pages) {
+    return '$days days • $pages pages a day';
+  }
+
+  @override
+  String get ramadanKhatmaStart => 'Start';
+
+  @override
+  String get ramadanImsakiya => 'Ramadan timetable';
+
+  @override
+  String ramadanImsakiyaTitle(String year) {
+    return 'Ramadan $year AH timetable';
+  }
+
+  @override
+  String get ramadanNoLocation =>
+      'Set your location on the prayer times screen to see imsak and iftar times.';
+
+  @override
+  String get ramadanOpenPrayer => 'Open prayer times';
+
+  @override
+  String get ramadanDayCol => 'Day';
+
+  @override
+  String get ramadanImsakBefore => 'Imsak before fajr';
+
+  @override
+  String get ramadanSuhoorAlert => 'Suhoor reminder';
+
+  @override
+  String ramadanSuhoorAlertHint(String m) {
+    return '$m minutes before imsak, Ramadan days only';
+  }
+
+  @override
+  String get ramadanIftarAlert => 'Iftar alert';
+
+  @override
+  String get ramadanIftarAlertHint => 'At maghrib, Ramadan days only';
+
+  @override
+  String get ramadanSuhoorNotifTitle => 'Suhoor';
+
+  @override
+  String ramadanSuhoorNotifBody(String m) {
+    return '$m minutes left until imsak. Take suhoor, for in suhoor there is blessing.';
+  }
+
+  @override
+  String get ramadanIftarNotifTitle => 'Time to break your fast';
+
+  @override
+  String get ramadanIftarNotifBody =>
+      'The thirst is gone, the veins are moistened, and the reward is confirmed, if Allah wills.';
 }

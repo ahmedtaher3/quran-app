@@ -2130,4 +2130,113 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get readerModeTipOk => 'Mengerti';
+
+  @override
+  String get ramadanMode => 'Mode Ramadan';
+
+  @override
+  String get ramadanModeAuto => 'Otomatis';
+
+  @override
+  String get ramadanModeOn => 'Aktif';
+
+  @override
+  String get ramadanModeOff => 'Nonaktif';
+
+  @override
+  String get ramadanModeHint =>
+      'Otomatis: muncul saat Ramadan menurut tanggal Hijriah. Aktif: pratinjau kapan saja.';
+
+  @override
+  String get ramadanKareem => 'Ramadan Kareem';
+
+  @override
+  String ramadanTodayDay(String day) {
+    return 'Hari ke-$day Ramadan';
+  }
+
+  @override
+  String ramadanStartsOn(String date) {
+    return 'Ramadan dimulai $date';
+  }
+
+  @override
+  String get ramadanUntilIftar => 'Menuju berbuka';
+
+  @override
+  String get ramadanUntilImsak => 'Menuju imsak';
+
+  @override
+  String get ramadanImsak => 'Imsak';
+
+  @override
+  String get ramadanIftar => 'Berbuka';
+
+  @override
+  String get ramadanIftarDuaTitle => 'Doa berbuka puasa';
+
+  @override
+  String get ramadanIftarDuaMeaning =>
+      '“Telah hilang dahaga, urat-urat telah basah, dan pahala telah tetap, insya Allah.” (HR. Abu Dawud)';
+
+  @override
+  String get ramadanKhatmaTitle => 'Khatamkan Al-Qur\'an di bulan Ramadan';
+
+  @override
+  String ramadanKhatmaPitch(String days, String pages) {
+    return '$days hari • $pages halaman sehari';
+  }
+
+  @override
+  String get ramadanKhatmaStart => 'Mulai';
+
+  @override
+  String get ramadanImsakiya => 'Jadwal imsakiyah';
+
+  @override
+  String ramadanImsakiyaTitle(String year) {
+    return 'Jadwal imsakiyah Ramadan $year H';
+  }
+
+  @override
+  String get ramadanNoLocation =>
+      'Atur lokasi Anda di layar waktu salat untuk melihat waktu imsak dan berbuka.';
+
+  @override
+  String get ramadanOpenPrayer => 'Buka waktu salat';
+
+  @override
+  String get ramadanDayCol => 'Hari';
+
+  @override
+  String get ramadanImsakBefore => 'Imsak sebelum subuh';
+
+  @override
+  String get ramadanSuhoorAlert => 'Pengingat sahur';
+
+  @override
+  String ramadanSuhoorAlertHint(String m) {
+    return '$m menit sebelum imsak, hanya di hari Ramadan';
+  }
+
+  @override
+  String get ramadanIftarAlert => 'Notifikasi berbuka';
+
+  @override
+  String get ramadanIftarAlertHint => 'Saat magrib, hanya di hari Ramadan';
+
+  @override
+  String get ramadanSuhoorNotifTitle => 'Sahur';
+
+  @override
+  String ramadanSuhoorNotifBody(String m) {
+    return '$m menit lagi menuju imsak. Bersahurlah, karena dalam sahur ada berkah.';
+  }
+
+  @override
+  String get ramadanIftarNotifTitle => 'Waktunya berbuka puasa';
+
+  @override
+  String get ramadanIftarNotifBody =>
+      'Telah hilang dahaga, urat-urat telah basah, dan pahala telah tetap, insya Allah.';
 }
