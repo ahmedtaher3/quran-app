@@ -22,7 +22,7 @@ const mushafFullBytes = 210 * 1000 * 1000;
 String mushafPageUrl(int page) =>
     'https://api.qurancdn.com/api/qdc/verses/by_page/$page'
     '?words=true&per_page=all&mushaf=1'
-    '&word_fields=verse_key,page_number,line_number,code_v2';
+    '&word_fields=verse_key,page_number,line_number,code_v2,position';
 
 /// TTF, not the smaller woff2 the website loads: Flutter's FontLoader only
 /// reads TrueType/OpenType.
@@ -38,7 +38,10 @@ String mushafFontUrl(int page) =>
   );
 }
 
-typedef MushafWord = ({int sura, int aya, String code});
+/// [pos] is the word's place in its ayah, 1-based, as the recitation
+/// timing counts it: 0 for the ayah-end rosette, -1 when unknown (a page
+/// cached before positions were kept).
+typedef MushafWord = ({int sura, int aya, String code, int pos});
 
 enum LineKind { text, header, basmala }
 
@@ -53,15 +56,24 @@ class MushafLine {
 }
 
 /// This page's words from an API response, compact for the disk cache:
-/// `[line, sura, aya, glyph]`, in reading order. Ayah-end markers are words
-/// too (their glyph is the numbered rosette).
+/// `[line, sura, aya, glyph, position]`, in reading order. Ayah-end markers
+/// are words too (their glyph is the numbered rosette), at position 0.
+/// Positions come from the API: an ayah carried over from the page before
+/// goes on counting from there.
 List<List<Object>> wordsFromApi(Map<String, dynamic> json, int page) {
   final out = <List<Object>>[];
   for (final v in json['verses'] as List) {
     for (final w in v['words'] as List) {
       if (w['page_number'] != page) continue;
       final k = parseVerseKey(w['verse_key'] ?? v['verse_key']);
-      out.add([w['line_number'] as int, k.sura, k.aya, w['code_v2'] as String]);
+      final end = w['char_type_name'] == 'end';
+      out.add([
+        w['line_number'] as int,
+        k.sura,
+        k.aya,
+        w['code_v2'] as String,
+        end ? 0 : (w['position'] as int? ?? -1),
+      ]);
     }
   }
   return out;
@@ -80,8 +92,12 @@ List<List<Object>> wordsFromApi(Map<String, dynamic> json, int page) {
 List<MushafLine> layoutLines(List<List<Object>> words) {
   final byLine = <int, List<MushafWord>>{};
   for (final w in words) {
-    (byLine[w[0] as int] ??= [])
-        .add((sura: w[1] as int, aya: w[2] as int, code: w[3] as String));
+    (byLine[w[0] as int] ??= []).add((
+      sura: w[1] as int,
+      aya: w[2] as int,
+      code: w[3] as String,
+      pos: w.length > 4 ? w[4] as int : -1,
+    ));
   }
   final out = <MushafLine>[];
   var empty = 0;
@@ -139,9 +155,24 @@ class MushafStore {
       final loader = FontLoader(fontFamily(page))
         ..addFont(font.readAsBytes().then(ByteData.sublistView));
       await loader.load();
-      final words = (jsonDecode(await data.readAsString()) as List)
+      var words = (jsonDecode(await data.readAsString()) as List)
           .map((w) => (w as List).cast<Object>())
           .toList();
+      // cached by 2.4.0, before word positions: fetch the page's data again
+      // (the font stays), or keep it without word-by-word when offline
+      if (words.isNotEmpty && words.first.length < 5) {
+        try {
+          // short: offline fails at once, a slow network shouldn't hold
+          // up a page that is already on disk
+          final body = await _get(mushafPageUrl(page),
+              timeout: const Duration(seconds: 6));
+          final fresh = wordsFromApi(jsonDecode(utf8.decode(body)), page);
+          if (fresh.isNotEmpty) {
+            await _write(data, utf8.encode(jsonEncode(fresh)));
+            words = fresh;
+          }
+        } catch (_) {}
+      }
       return layoutLines(words);
     } catch (_) {
       _pages.remove(page);
@@ -164,9 +195,9 @@ class MushafStore {
     return (data, font);
   }
 
-  Future<Uint8List> _get(String url) async {
-    final res =
-        await http.get(Uri.parse(url)).timeout(const Duration(seconds: 30));
+  Future<Uint8List> _get(String url,
+      {Duration timeout = const Duration(seconds: 30)}) async {
+    final res = await http.get(Uri.parse(url)).timeout(timeout);
     if (res.statusCode != 200) throw HttpException('${res.statusCode} $url');
     return res.bodyBytes;
   }

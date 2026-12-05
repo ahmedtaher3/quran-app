@@ -6,7 +6,7 @@ import 'package:untitled/features/Koran/data/mushaf_pages.dart';
 List<List<Object>> page(Map<int, List<int>> lines) => [
       for (final e in lines.entries)
         for (var i = 0; i < e.value[2]; i++)
-          [e.key, e.value[0], e.value[1], 'g'],
+          [e.key, e.value[0], e.value[1], 'g', i + 1],
     ];
 
 String kinds(List<MushafLine> lines) => lines
@@ -44,6 +44,7 @@ void main() {
               'line_number': 14,
               'page_number': 120,
               'code_v2': 'ﱁ',
+              'position': 12,
               'char_type_name': 'word'
             },
             {
@@ -51,6 +52,7 @@ void main() {
               'line_number': 1,
               'page_number': 121,
               'code_v2': 'ﱂ',
+              'position': 13,
               'char_type_name': 'end'
             },
           ]
@@ -58,10 +60,10 @@ void main() {
       ]
     };
     expect(wordsFromApi(json, 120), [
-      [14, 5, 77, 'ﱁ']
+      [14, 5, 77, 'ﱁ', 12]
     ]);
     expect(wordsFromApi(json, 121), [
-      [1, 5, 77, 'ﱂ']
+      [1, 5, 77, 'ﱂ', 0]
     ]);
   });
 
@@ -78,7 +80,7 @@ void main() {
       15: [114, 6, 4],
     }));
     expect(kinds(lines), 'H112 B112 t t H113 B113 t t t H114 B114 t t t t');
-    expect(lines[2].words.first, (sura: 112, aya: 1, code: 'g'));
+    expect(lines[2].words.first, (sura: 112, aya: 1, code: 'g', pos: 1));
   });
 
   test('header at the foot of the page, basmala atop the next', () {
@@ -115,5 +117,13 @@ void main() {
       1: [114, 6, 4]
     }));
     expect(kinds(lines), 't');
+  });
+
+  test('a page cached before word positions still lays out', () {
+    final lines = layoutLines([
+      [1, 2, 5, 'a'],
+      [1, 2, 5, 'b'],
+    ]);
+    expect(lines.first.words.map((w) => w.pos), [-1, -1]);
   });
 }

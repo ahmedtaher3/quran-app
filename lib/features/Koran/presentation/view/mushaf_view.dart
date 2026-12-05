@@ -88,6 +88,8 @@ class _MushafViewState extends State<MushafView> {
   // not whatever else plays in the background
   late int _followSura = widget.sura;
   StreamSubscription<Verse?>? _recited;
+  int? _word; // position of the word being recited in [_playing]
+  StreamSubscription<int?>? _recitedWord;
 
   @override
   void initState() {
@@ -95,12 +97,17 @@ class _MushafViewState extends State<MushafView> {
     final qp = QuranPlayer.instance;
     _playing = qp.player.playing ? qp.current?.id : null;
     _recited = qp.currentVerse.listen(_onRecited);
+    // the same word timing the cards and continuous text follow
+    _recitedWord = qp.currentWord.listen((w) {
+      if (mounted && w != _word) setState(() => _word = w);
+    });
     _open();
   }
 
   @override
   void dispose() {
     _recited?.cancel();
+    _recitedWord?.cancel();
     _settle?.cancel();
     _controller?.dispose();
     super.dispose();
@@ -360,6 +367,7 @@ class _MushafViewState extends State<MushafView> {
                     suras: _suras,
                     flashAyah: _flashAyah,
                     playingAyah: _playing,
+                    playingWord: _word,
                     onAyah: _onAyah,
                   ),
                 ),
@@ -405,7 +413,7 @@ class _MushafPage extends StatelessWidget {
   final int page;
   final _Page data;
   final Map<int, Sura> suras;
-  final int? flashAyah, playingAyah;
+  final int? flashAyah, playingAyah, playingWord;
   final void Function(Verse) onAyah;
   const _MushafPage(
       {required this.page,
@@ -413,6 +421,7 @@ class _MushafPage extends StatelessWidget {
       required this.suras,
       required this.flashAyah,
       required this.playingAyah,
+      required this.playingWord,
       required this.onAyah});
 
   static const _gap = 0.25; // between words, in em
@@ -495,7 +504,11 @@ class _MushafPage extends StatelessWidget {
         : v.id == flashAyah
             ? _flashBg
             : v.id == playingAyah
-                ? _playingBg
+                // the word being recited stands out within its ayah, as in
+                // the other two reading modes
+                ? (w.pos > 0 && w.pos == playingWord
+                    ? recitedWordStyle().backgroundColor
+                    : _playingBg)
                 : null;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,

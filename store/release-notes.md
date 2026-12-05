@@ -1,3 +1,17 @@
+# What's new — 2.4.1 (build 12)
+
+## ar
+• في صفحات المصحف تتلوّن الآن الكلمة التي يقرؤها القارئ، كما في البطاقات والنص المتصل
+
+## en
+• Mushaf pages now highlight each word as it is recited, like the ayah cards and continuous text
+
+## id
+• Halaman mushaf kini menandai setiap kata saat dibacakan, seperti kartu ayat dan teks bersambung
+
+## ms
+• Halaman mushaf kini menyerlahkan setiap perkataan semasa dibacakan, seperti kad ayat dan teks bersambung
+
 # What's new — 2.4.0 (build 11)
 
 Play limit: 500 characters per language. App Store: 4000.
