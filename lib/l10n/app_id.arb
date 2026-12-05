@@ -600,5 +600,13 @@
   "readerShareAyah": "Bagikan ayat",
   "readerAyahOptions": "Opsi ayat",
   "readerSajdaMark": "Ayat sajdah",
-  "audioAyahLoadFailed": "Tidak dapat memuat ayat. Periksa koneksi internet atau unduh suratnya."
+  "audioAyahLoadFailed": "Tidak dapat memuat ayat. Periksa koneksi internet atau unduh suratnya.",
+  "prayerAutoLocation": "Lokasi otomatis",
+  "prayerAutoLocationOn": "mengikuti Anda",
+  "prayerAutoLocationOff": "Pilih salah satu kota Anda, atau tambahkan",
+  "prayerAddCity": "Tambah kota",
+  "prayerRemoveCity": "Hapus kota",
+  "readerModeTipTitle": "Dua cara membaca",
+  "readerModeTipBody": "Tombol ini beralih antara kartu ayat dan teks bersambung seperti mushaf.",
+  "readerModeTipOk": "Mengerti"
 }

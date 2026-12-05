@@ -314,7 +314,6 @@ class _PlayerSheetState extends State<PlayerSheet> {
             label: Text(label(v)),
             selected: v == selected,
             onSelected: (_) => onTap(v),
-            selectedColor: Colors.teal.shade100,
           ),
       ],
     );

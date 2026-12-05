@@ -56,7 +56,7 @@ class _PrayerHeroCardState extends State<PrayerHeroCard> {
     final progress = prayerProgress(s, now);
     final left = at.difference(now);
     final tomorrow = at.day != now.day;
-    final time = prayerTime(context, at);
+    final time = prayerTime(context, s.wall(at));
     final dark = AppSettings.instance.isDark;
     final noMotion = MediaQuery.disableAnimationsOf(context);
 
@@ -125,7 +125,7 @@ class _PrayerHeroCardState extends State<PrayerHeroCard> {
                       Expanded(
                         child: Text(
                           context.l10n.prayerSince(
-                              prayerNames[prev]!, prayerTime(context, from)),
+                              prayerNames[prev]!, prayerTime(context, s.wall(from))),
                           style: const TextStyle(color: Colors.white70, fontSize: 12),
                           overflow: TextOverflow.ellipsis,
                         ),

@@ -3708,6 +3708,54 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تعذّر تحميل الآية. تأكد من الاتصال بالإنترنت أو حمّل السورة.'**
   String get audioAyahLoadFailed;
+
+  /// No description provided for @prayerAutoLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد الموقع تلقائيًا'**
+  String get prayerAutoLocation;
+
+  /// No description provided for @prayerAutoLocationOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتبع مكانك'**
+  String get prayerAutoLocationOn;
+
+  /// No description provided for @prayerAutoLocationOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر من مدنك المحفوظة أو أضف مدينة'**
+  String get prayerAutoLocationOff;
+
+  /// No description provided for @prayerAddCity.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة مدينة'**
+  String get prayerAddCity;
+
+  /// No description provided for @prayerRemoveCity.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف المدينة'**
+  String get prayerRemoveCity;
+
+  /// No description provided for @readerModeTipTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'طريقتان للقراءة'**
+  String get readerModeTipTitle;
+
+  /// No description provided for @readerModeTipBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'من هذا الزر تنتقل بين عرض الآيات كبطاقات، والعرض المتصل كصفحات المصحف.'**
+  String get readerModeTipBody;
+
+  /// No description provided for @readerModeTipOk.
+  ///
+  /// In ar, this message translates to:
+  /// **'فهمت'**
+  String get readerModeTipOk;
 }
 
 class _AppLocalizationsDelegate

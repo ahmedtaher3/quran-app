@@ -600,5 +600,13 @@
   "readerShareAyah": "Share ayah",
   "readerAyahOptions": "Ayah options",
   "readerSajdaMark": "Sajdah",
-  "audioAyahLoadFailed": "Couldn't load the ayah. Check your internet connection or download the surah."
+  "audioAyahLoadFailed": "Couldn't load the ayah. Check your internet connection or download the surah.",
+  "prayerAutoLocation": "Automatic location",
+  "prayerAutoLocationOn": "follows you",
+  "prayerAutoLocationOff": "Pick one of your cities, or add one",
+  "prayerAddCity": "Add a city",
+  "prayerRemoveCity": "Remove city",
+  "readerModeTipTitle": "Two ways to read",
+  "readerModeTipBody": "This button switches between ayah cards and continuous text laid out like the mushaf.",
+  "readerModeTipOk": "Got it"
 }

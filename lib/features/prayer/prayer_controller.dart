@@ -1,5 +1,6 @@
 import 'package:adhan/adhan.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:untitled/core/notifications.dart';
 import 'package:untitled/features/prayer/adhan_prefs.dart';
@@ -11,9 +12,10 @@ import 'package:untitled/features/prayer/prayer_clock.dart';
 import 'package:untitled/features/prayer/prayer_service.dart';
 import 'package:untitled/features/prayer/qibla_sensor.dart';
 import 'package:untitled/features/prayer/widget_sync.dart';
+import 'package:untitled/l10n/l10n.dart';
 
-/// More than [km] from the saved place: worth offering a location update
-/// (travel), without ever changing it silently.
+/// More than [km] from the saved place: in automatic mode the place
+/// follows the phone (travel).
 bool isFarFrom(PrayerSettings s, double lat, double lng, {double km = 25}) =>
     distanceKm(s.lat, s.lng, lat, lng) > km;
 
@@ -25,7 +27,9 @@ class PrayerController extends ChangeNotifier with WidgetsBindingObserver {
   int hijriAdjust = 0;
   bool loaded = false;
   bool locating = false;
-  bool moved = false;
+
+  /// The user's own cities for manual mode.
+  List<City> saved = const [];
   bool exactOk = true;
   String? error;
   double declination = 0;
@@ -47,6 +51,7 @@ class PrayerController extends ChangeNotifier with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     final s = await PrayerStore.load();
     place = await PlaceStore.load();
+    saved = await PlaceStore.loadSaved();
     hijriAdjust = await HijriDate.loadAdjust();
     alerts = await AdhanPrefs.load();
     loaded = true;
@@ -106,9 +111,44 @@ class PrayerController extends ChangeNotifier with WidgetsBindingObserver {
         nearestCity(pos.latitude, pos.longitude)?.name);
   }
 
-  Future<void> useCity(City c) => _saveLocation(c.lat, c.lng, c.name);
+  /// Manual mode: [c] becomes the place (and joins the saved list).
+  Future<void> useCity(City c) async {
+    if (!saved.any(c.samePlace)) {
+      saved = [...saved, City(c.name, c.lat, c.lng, c.zone)];
+      await PlaceStore.saveSaved(saved);
+    }
+    await _saveLocation(c.lat, c.lng, c.name, zone: c.zone ?? await _deviceZone());
+  }
 
-  Future<void> _saveLocation(double lat, double lng, String? name) async {
+  Future<void> removeSaved(City c) async {
+    saved = saved.where((x) => !x.samePlace(c)).toList();
+    _notify();
+    await PlaceStore.saveSaved(saved);
+  }
+
+  bool isCurrent(City c) {
+    final s = settings;
+    return s != null && !s.auto && distanceKm(s.lat, s.lng, c.lat, c.lng) < 1;
+  }
+
+  /// On: follow the GPS. Off: keep the place as it is, as a saved city.
+  Future<void> setAuto(bool on) async {
+    final s = settings;
+    if (s == null || on == s.auto) return;
+    if (on) return locate();
+    await useCity(City(place ?? l10n.prayerCurrentLocation, s.lat, s.lng));
+  }
+
+  static Future<String?> _deviceZone() async {
+    try {
+      return (await FlutterTimezone.getLocalTimezone()).identifier;
+    } catch (_) {
+      return 'UTC'; // ponytail: manual mode needs some zone; UTC only if the plugin fails
+    }
+  }
+
+  Future<void> _saveLocation(double lat, double lng, String? name,
+      {String? zone}) async {
     final old = settings;
     final s = PrayerSettings(
       lat,
@@ -116,13 +156,13 @@ class PrayerController extends ChangeNotifier with WidgetsBindingObserver {
       old?.method ?? CalculationMethod.egyptian,
       old?.madhab ?? Madhab.shafi,
       old?.notify ?? false,
+      zone: zone,
     );
-    await PrayerStore.save(s);
-    await PlaceStore.save(name);
     place = name;
-    moved = false;
     error = null;
-    _apply(s);
+    _apply(s); // show the new times now; scheduling can take a while
+    await PlaceStore.save(name);
+    await PrayerStore.save(s);
     WidgetSync.update(); // place name changed after the replan
     if (old == null) PrayerBackground.ensurePeriodic();
   }
@@ -131,8 +171,8 @@ class PrayerController extends ChangeNotifier with WidgetsBindingObserver {
     if (s.notify && !(settings?.notify ?? false)) {
       await Notifications.requestPermission();
     }
-    await PrayerStore.save(s);
     _apply(s);
+    await PrayerStore.save(s);
     refreshExact();
   }
 
@@ -143,13 +183,10 @@ class PrayerController extends ChangeNotifier with WidgetsBindingObserver {
     await WidgetSync.update();
   }
 
-  void dismissMoved() {
-    moved = false;
-    _notify();
-  }
-
-  /// Uses the last fix the system already has; never asks for permission.
+  /// Automatic mode only: follows the phone to a new town, using the last
+  /// fix the system already has; never asks for permission.
   Future<void> _checkMoved(PrayerSettings s) async {
+    if (!s.auto) return;
     try {
       final p = await Geolocator.checkPermission();
       if (p != LocationPermission.whileInUse && p != LocationPermission.always) {
@@ -157,8 +194,8 @@ class PrayerController extends ChangeNotifier with WidgetsBindingObserver {
       }
       final last = await Geolocator.getLastKnownPosition();
       if (last != null && isFarFrom(s, last.latitude, last.longitude)) {
-        moved = true;
-        _notify();
+        await _saveLocation(last.latitude, last.longitude,
+            nearestCity(last.latitude, last.longitude)?.name);
       }
     } catch (_) {
       // no last fix or service off: nothing to suggest

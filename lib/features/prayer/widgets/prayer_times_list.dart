@@ -56,7 +56,7 @@ class PrayerTimesList extends StatelessWidget {
           ])
             _Row(
               prayer: p,
-              time: p == next && tomorrow ? at : t.timeForPrayer(p)!,
+              time: settings.wall(p == next && tomorrow ? at : t.timeForPrayer(p)!),
               isNext: p == next,
               tomorrow: tomorrow,
               past: p != next && !t.timeForPrayer(p)!.isAfter(now),

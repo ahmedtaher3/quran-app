@@ -63,14 +63,14 @@ class WidgetSync {
   /// Writes the payload and redraws the widget. Never throws: a widget
   /// problem must not break adhan scheduling.
   static Future<void> update() async {
-    if (Platform.isIOS) {
-      // iOS widget extension has its own feed
-      final s = await PrayerStore.load();
-      if (s != null) await PrayerWidget.push(s);
-      return;
-    }
-    if (!Platform.isAndroid) return;
     try {
+      if (Platform.isIOS) {
+        // iOS widget extension has its own feed
+        final s = await PrayerStore.load();
+        if (s != null) await PrayerWidget.push(s);
+        return;
+      }
+      if (!Platform.isAndroid) return;
       final s = await PrayerStore.load();
       if (s == null) return;
       final payload = buildPayload(

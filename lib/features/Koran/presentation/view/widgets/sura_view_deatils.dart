@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:untitled/features/audio/quran_player.dart';
 import 'package:untitled/features/Koran/data/data_sources/local/db_helper.dart';
+import 'package:untitled/features/Koran/data/model/ayah.dart';
 import 'package:untitled/features/Koran/data/model/sura.dart';
 import 'package:untitled/features/Koran/data/repo/quran_repository.dart';
 import 'package:untitled/features/Koran/presentation/manager/cubit/verse_cubit.dart';
@@ -13,7 +14,6 @@ import 'package:untitled/features/Koran/presentation/manager/cubit/verse_state.d
 import 'package:untitled/features/Koran/presentation/view/widgets/verse_card.dart';
 import 'package:untitled/features/Koran/presentation/view/widgets/reader_controls.dart';
 import 'package:untitled/features/Koran/presentation/view/flow_sura_view.dart';
-import 'package:untitled/core/app_theme.dart';
 import 'package:untitled/l10n/l10n.dart';
 
 class VerseListView extends StatefulWidget {
@@ -174,6 +174,15 @@ class _VerseListViewState extends State<VerseListView> {
     });
   }
 
+  /// hizbQuarter of the ayah being read, for the juz in the header.
+  final _quarter = ValueNotifier<int>(0);
+
+  void _trackQuarter(List<Verse> verses) {
+    final id = _getMiddleAyahId(verses);
+    final v = verses.where((v) => v.id == id).firstOrNull;
+    if (v != null && v.hizbQuarter > 0) _quarter.value = v.hizbQuarter;
+  }
+
   StreamSubscription<PlayerFailure>? _failures;
   Set<int> _quarterStarts = {}; // ayahs that open a hizb quarter (۞)
 
@@ -223,6 +232,7 @@ class _VerseListViewState extends State<VerseListView> {
     if (--_alive == 0) WakelockPlus.disable();
     _cubit.close(); // playback itself carries on in the background
     _scrollController.dispose();
+    _quarter.dispose();
     super.dispose();
   }
 
@@ -265,6 +275,7 @@ class _VerseListViewState extends State<VerseListView> {
               // only read when the flow view is created, i.e. on a switch
               ayaNumber: (switched ? _spotAya() : null) ?? widget.ayaNumber,
               footer: _footer(),
+              quarter: _quarter,
             )
           : _cards(),
     );
@@ -299,11 +310,15 @@ class _VerseListViewState extends State<VerseListView> {
             child: Scaffold(
               backgroundColor: AppColors.bg,
               appBar: readerAppBar(
-                  sura: widget.suraNumber, suraName: widget.SuraName),
+                  sura: widget.suraNumber,
+                  suraName: widget.SuraName,
+                  quarter: _quarter),
               body: Builder(
                 builder: (innerContext) {
-                  return NotificationListener<ScrollEndNotification>(
-                    onNotification: (_) {
+                  return NotificationListener<ScrollNotification>(
+                    onNotification: (n) {
+                      if (state is VerseLoaded) _trackQuarter(state.verses);
+                      if (n is! ScrollEndNotification) return false;
                       if (state is VerseLoaded) {
                         DBHelper.logVerses(_visibleAyahIds(state.verses));
                         final midAyah = _getMiddleAyahId(state.verses);
@@ -323,6 +338,9 @@ class _VerseListViewState extends State<VerseListView> {
                           child: BlocListener<VerseCubit, VerseState>(
                             listener: (context, state) {
                               if (state is VerseLoaded) {
+                                if (_quarter.value == 0 && state.verses.isNotEmpty) {
+                                  _quarter.value = state.verses.first.hizbQuarter;
+                                }
                                 // short suras may never scroll: log what's
                                 // on screen after the reader had time to read
                                 if (!_loggedInitial) {

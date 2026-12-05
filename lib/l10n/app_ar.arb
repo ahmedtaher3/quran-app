@@ -1370,5 +1370,13 @@
   "readerShareAyah": "مشاركة الآية",
   "readerAyahOptions": "خيارات الآية",
   "readerSajdaMark": "موضع سجدة",
-  "audioAyahLoadFailed": "تعذّر تحميل الآية. تأكد من الاتصال بالإنترنت أو حمّل السورة."
+  "audioAyahLoadFailed": "تعذّر تحميل الآية. تأكد من الاتصال بالإنترنت أو حمّل السورة.",
+  "prayerAutoLocation": "تحديد الموقع تلقائيًا",
+  "prayerAutoLocationOn": "يتبع مكانك",
+  "prayerAutoLocationOff": "اختر من مدنك المحفوظة أو أضف مدينة",
+  "prayerAddCity": "إضافة مدينة",
+  "prayerRemoveCity": "حذف المدينة",
+  "readerModeTipTitle": "طريقتان للقراءة",
+  "readerModeTipBody": "من هذا الزر تنتقل بين عرض الآيات كبطاقات، والعرض المتصل كصفحات المصحف.",
+  "readerModeTipOk": "فهمت"
 }

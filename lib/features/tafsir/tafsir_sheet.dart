@@ -6,8 +6,6 @@ import 'package:untitled/features/tafsir/tafsir_source.dart';
 import 'package:untitled/features/tafsir/ayah_translation.dart';
 import 'package:untitled/l10n/l10n.dart';
 
-const _teal = Color(0xFF00695C);
-
 void showTafsirSheet(BuildContext context, Verse verse) {
   showModalBottomSheet(
     context: context,
@@ -81,7 +79,7 @@ class _TafsirSheetState extends State<_TafsirSheet> {
             v.text,
             textAlign: TextAlign.center,
             textDirection: TextDirection.rtl,
-            style: const TextStyle(fontSize: 24, height: 2.0),
+            style: TextStyle(fontSize: 24, height: 2.0, color: AppColors.text),
           ),
           AyahTranslation(sura: v.sura, aya: v.ayaNumber ?? 0, detailed: true),
           Text(
@@ -105,7 +103,6 @@ class _TafsirSheetState extends State<_TafsirSheet> {
                       label: Text(s.name),
                       selected: _source == s.id,
                       onSelected: (_) => _select(s.id),
-                      selectedColor: Colors.teal.shade100,
                     ),
                   ),
               ],
@@ -115,8 +112,8 @@ class _TafsirSheetState extends State<_TafsirSheet> {
           Row(
             children: [
               Text(context.l10n.tafsirOf(_nameOf(_source)),
-                  style: const TextStyle(
-                      fontSize: 20, fontWeight: FontWeight.bold, color: _teal)),
+                  style: TextStyle(
+                      fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.heading)),
               const Spacer(),
               IconButton(
                 tooltip: context.l10n.tafsirSmaller,
@@ -170,7 +167,7 @@ class _TafsirSheetState extends State<_TafsirSheet> {
                     textAlign: TextAlign.justify,
                     textDirection:
                         _src(_source).arabic ? TextDirection.rtl : TextDirection.ltr,
-                    style: TextStyle(fontSize: _fontSize, height: 1.9),
+                    style: TextStyle(fontSize: _fontSize, height: 1.9, color: AppColors.text),
                   ),
                   const SizedBox(height: 12),
                   Align(

@@ -2109,4 +2109,30 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get audioAyahLoadFailed =>
       'Tidak dapat memuatkan ayat. Semak sambungan internet atau muat turun surah.';
+
+  @override
+  String get prayerAutoLocation => 'Lokasi automatik';
+
+  @override
+  String get prayerAutoLocationOn => 'mengikut anda';
+
+  @override
+  String get prayerAutoLocationOff =>
+      'Pilih salah satu bandar anda, atau tambah';
+
+  @override
+  String get prayerAddCity => 'Tambah bandar';
+
+  @override
+  String get prayerRemoveCity => 'Buang bandar';
+
+  @override
+  String get readerModeTipTitle => 'Dua cara membaca';
+
+  @override
+  String get readerModeTipBody =>
+      'Butang ini bertukar antara kad ayat dan teks bersambung seperti mushaf.';
+
+  @override
+  String get readerModeTipOk => 'Faham';
 }

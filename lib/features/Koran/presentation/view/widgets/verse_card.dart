@@ -104,7 +104,7 @@ class VerseCard extends StatelessWidget {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 400),
       curve: Curves.easeInOut,
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
         color: highlight
             ? (AppSettings.instance.isDark
@@ -133,58 +133,26 @@ class VerseCard extends StatelessWidget {
       child: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
+            padding: const EdgeInsets.fromLTRB(18, 18, 18, 12),
             child: Column(
               children: [
                 if (bookmark != null)
                   _BookmarkBadge(bookmark: bookmark!),
-                // Arabic Text: RTL in every UI language
+                // Arabic text, RTL in every UI language, ending with its
+                // number in the mushaf's ornate brackets ﴿١٢﴾
                 Directionality(
                   textDirection: TextDirection.rtl,
-                  child: isPlaying
-                      ? _RecitedText(text: verse.text, style: _verseStyle)
-                      : Text(
-                          verse.text,
-                          textAlign: TextAlign.center,
-                          style: _verseStyle,
-                        ),
+                  child: _AyahText(
+                      text: verse.text,
+                      number: verse.ayaNumber ?? 0,
+                      style: _verseStyle,
+                      recited: isPlaying),
                 ),
                 AyahTranslation(sura: verse.sura, aya: verse.ayaNumber ?? 0),
-                const SizedBox(height: 24),
-                // Aya Number Ornament
-                Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    Icon(
-                      Icons.star_outline_rounded,
-                      size: 40,
-                      color: AppSettings.instance.isDark ? Colors.teal.shade700 : Colors.teal.shade100,
-                    ),
-                    Text(
-                      verse.ayaNumber?.toString() ?? "",
-                      style: TextStyle(
-                        
-                        fontSize: 14,
-                        color: AppColors.heading,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
-                ),
-                if ((quarterStart && verse.hizbQuarter > 0) ||
-                    verse.sajda != 0) ...[
+                // the juz / hizb is in the header; only a sajda is noted here
+                if (verse.sajda != 0) ...[
                   const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 8,
-                    alignment: WrapAlignment.center,
-                    children: [
-                      if (quarterStart && verse.hizbQuarter > 0)
-                        // the ayah text already starts with ۞ / carries ۩;
-                        // the chip adds what the mushaf margin says
-                        _Mark(quarterLabel(verse.hizbQuarter)),
-                      if (verse.sajda != 0) _Mark(context.l10n.readerSajdaMark),
-                    ],
-                  ),
+                  _Mark(context.l10n.readerSajdaMark),
                 ],
               ],
             ),
@@ -332,41 +300,47 @@ class _BookmarkBadge extends StatelessWidget {
   }
 }
 
-/// Verse text with the word currently being recited highlighted.
-class _RecitedText extends StatelessWidget {
+/// Ayah text with its number at the end; while [recited], the word being
+/// recited is highlighted.
+class _AyahText extends StatelessWidget {
   final String text;
+  final int number;
   final TextStyle style;
-  const _RecitedText({required this.text, required this.style});
+  final bool recited;
+  const _AyahText(
+      {required this.text,
+      required this.number,
+      required this.style,
+      required this.recited});
+
+  Widget _build(int? pos) {
+    final words = text.split(RegExp(r'\s+'));
+    final marker = TextStyle(
+        color: AppSettings.instance.isDark ? Colors.teal.shade200 : Colors.teal.shade700);
+    return Text.rich(
+      TextSpan(children: [
+        if (pos == null || pos > words.length)
+          TextSpan(text: text)
+        else
+          for (var i = 0; i < words.length; i++) ...[
+            TextSpan(text: words[i], style: i + 1 == pos ? recitedWordStyle() : null),
+            if (i < words.length - 1) const TextSpan(text: ' '),
+          ],
+        // no-break space: the number never starts a line on its own
+        const TextSpan(text: '\u00A0'),
+        ayahNumberSpan(number, marker),
+      ]),
+      textAlign: TextAlign.center,
+      style: style,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    final words = text.split(RegExp(r'\s+'));
+    if (!recited) return _build(null);
     return StreamBuilder<int?>(
       stream: QuranPlayer.instance.currentWord,
-      builder: (context, snap) {
-        final pos = snap.data; // 1-based
-        if (pos == null || pos > words.length) {
-          return Text(text, textAlign: TextAlign.center, style: style);
-        }
-        return Text.rich(
-          TextSpan(children: [
-            for (var i = 0; i < words.length; i++) ...[
-              TextSpan(
-                text: words[i],
-                style: i + 1 == pos
-                    ? TextStyle(
-                        color: Colors.teal.shade800,
-                        backgroundColor: const Color(0x33FFB300),
-                      )
-                    : null,
-              ),
-              if (i < words.length - 1) const TextSpan(text: ' '),
-            ],
-          ]),
-          textAlign: TextAlign.center,
-          style: style,
-        );
-      },
+      builder: (context, snap) => _build(snap.data), // 1-based
     );
   }
 }

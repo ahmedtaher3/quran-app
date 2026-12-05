@@ -600,5 +600,13 @@
   "readerShareAyah": "Kongsi ayat",
   "readerAyahOptions": "Pilihan ayat",
   "readerSajdaMark": "Ayat sajdah",
-  "audioAyahLoadFailed": "Tidak dapat memuatkan ayat. Semak sambungan internet atau muat turun surah."
+  "audioAyahLoadFailed": "Tidak dapat memuatkan ayat. Semak sambungan internet atau muat turun surah.",
+  "prayerAutoLocation": "Lokasi automatik",
+  "prayerAutoLocationOn": "mengikut anda",
+  "prayerAutoLocationOff": "Pilih salah satu bandar anda, atau tambah",
+  "prayerAddCity": "Tambah bandar",
+  "prayerRemoveCity": "Buang bandar",
+  "readerModeTipTitle": "Dua cara membaca",
+  "readerModeTipBody": "Butang ini bertukar antara kad ayat dan teks bersambung seperti mushaf.",
+  "readerModeTipOk": "Faham"
 }

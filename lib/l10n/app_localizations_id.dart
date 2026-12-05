@@ -2104,4 +2104,30 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get audioAyahLoadFailed =>
       'Tidak dapat memuat ayat. Periksa koneksi internet atau unduh suratnya.';
+
+  @override
+  String get prayerAutoLocation => 'Lokasi otomatis';
+
+  @override
+  String get prayerAutoLocationOn => 'mengikuti Anda';
+
+  @override
+  String get prayerAutoLocationOff =>
+      'Pilih salah satu kota Anda, atau tambahkan';
+
+  @override
+  String get prayerAddCity => 'Tambah kota';
+
+  @override
+  String get prayerRemoveCity => 'Hapus kota';
+
+  @override
+  String get readerModeTipTitle => 'Dua cara membaca';
+
+  @override
+  String get readerModeTipBody =>
+      'Tombol ini beralih antara kartu ayat dan teks bersambung seperti mushaf.';
+
+  @override
+  String get readerModeTipOk => 'Mengerti';
 }

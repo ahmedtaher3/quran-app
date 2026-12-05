@@ -6,6 +6,7 @@ import 'package:untitled/features/prayer/hijri_date.dart';
 import 'package:untitled/features/prayer/prayer_controller.dart';
 import 'package:untitled/features/prayer/prayer_service.dart';
 import 'package:untitled/features/prayer/widgets/location_intro.dart';
+import 'package:untitled/features/prayer/widgets/places_section.dart';
 import 'package:untitled/features/prayer/widgets/prayer_alert_sheet.dart';
 import 'package:untitled/features/prayer/widgets/prayer_hero_card.dart';
 import 'package:untitled/features/prayer/widgets/prayer_settings_view.dart';
@@ -82,21 +83,28 @@ class _PrayerViewState extends State<PrayerView> {
                   Text(context.l10n.prayerTitle,
                       style: const TextStyle(fontSize: 19, fontWeight: FontWeight.bold)),
                   if (s != null)
-                    Row(
-                      children: [
-                        Icon(Icons.location_on_outlined, size: 14, color: AppColors.subtle),
-                        const SizedBox(width: 2),
-                        Flexible(
-                          child: Text(_c.place ?? context.l10n.prayerCurrentLocation,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(fontSize: 12.5, color: AppColors.subtle)),
-                        ),
-                      ],
+                    InkWell(
+                      borderRadius: BorderRadius.circular(8),
+                      onTap: () => showPlacesSheet(context, _c),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(s.auto ? Icons.my_location_rounded : Icons.location_on_outlined,
+                              size: 14, color: AppColors.subtle),
+                          const SizedBox(width: 3),
+                          Flexible(
+                            child: Text(_c.place ?? context.l10n.prayerCurrentLocation,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(fontSize: 12.5, color: AppColors.subtle)),
+                          ),
+                          Icon(Icons.expand_more_rounded, size: 16, color: AppColors.subtle),
+                        ],
+                      ),
                     ),
                 ],
               ),
               actions: [
-                if (s != null)
+                if (s != null && s.auto)
                   IconButton(
                     tooltip: context.l10n.prayerUpdateLocation,
                     onPressed: _c.locating ? null : _c.locate,
@@ -147,15 +155,6 @@ class _PrayerViewState extends State<PrayerView> {
                   ListView(
                     padding: EdgeInsets.fromLTRB(16, 4, 16, 24 + bottom),
                     children: [
-                      if (_c.moved)
-                        _Banner(
-                          icon: Icons.travel_explore_rounded,
-                          title: context.l10n.prayerMovedTitle,
-                          body: context.l10n.prayerMovedBody,
-                          action: context.l10n.prayerMovedAction,
-                          onAction: _c.locate,
-                          onClose: _c.dismissMoved,
-                        ),
                       if (s.notify && !_c.exactOk)
                         _Banner(
                           icon: Icons.alarm_rounded,
@@ -261,14 +260,12 @@ class _Banner extends StatelessWidget {
   final IconData icon;
   final String title, body, action;
   final VoidCallback onAction;
-  final VoidCallback? onClose;
   const _Banner({
     required this.icon,
     required this.title,
     required this.body,
     required this.action,
     required this.onAction,
-    this.onClose,
   });
 
   @override
@@ -293,13 +290,6 @@ class _Banner extends StatelessWidget {
             ),
           ),
           TextButton(onPressed: onAction, child: Text(action)),
-          if (onClose != null)
-            IconButton(
-              tooltip: context.l10n.prayerHide,
-              visualDensity: VisualDensity.compact,
-              onPressed: onClose,
-              icon: Icon(Icons.close_rounded, size: 18, color: AppColors.subtle),
-            ),
         ],
       ),
     );

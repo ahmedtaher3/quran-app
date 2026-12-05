@@ -2078,4 +2078,29 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get audioAyahLoadFailed =>
       'تعذّر تحميل الآية. تأكد من الاتصال بالإنترنت أو حمّل السورة.';
+
+  @override
+  String get prayerAutoLocation => 'تحديد الموقع تلقائيًا';
+
+  @override
+  String get prayerAutoLocationOn => 'يتبع مكانك';
+
+  @override
+  String get prayerAutoLocationOff => 'اختر من مدنك المحفوظة أو أضف مدينة';
+
+  @override
+  String get prayerAddCity => 'إضافة مدينة';
+
+  @override
+  String get prayerRemoveCity => 'حذف المدينة';
+
+  @override
+  String get readerModeTipTitle => 'طريقتان للقراءة';
+
+  @override
+  String get readerModeTipBody =>
+      'من هذا الزر تنتقل بين عرض الآيات كبطاقات، والعرض المتصل كصفحات المصحف.';
+
+  @override
+  String get readerModeTipOk => 'فهمت';
 }

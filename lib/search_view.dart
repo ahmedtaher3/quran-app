@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:untitled/core/app_theme.dart';
 import 'package:untitled/features/Koran/data/data_sources/local/db_helper.dart';
 import 'package:untitled/features/Koran/data/model/sura.dart';
+import 'package:untitled/features/Koran/presentation/view/widgets/reader_controls.dart' show recitedWordStyle;
 import 'package:untitled/features/Koran/presentation/view/widgets/sura_view_deatils.dart';
 import 'package:untitled/features/recite/matcher.dart' show normalizeArabic;
 import 'package:untitled/features/search/search_index.dart';
@@ -314,10 +315,8 @@ class _SearchScreenState extends State<SearchScreen> {
                       TextSpan(
                         text: a.words[i],
                         style: h.highlight.contains(i)
-                            ? const TextStyle(
-                                color: _teal,
-                                backgroundColor: Color(0x33FFB300),
-                                fontWeight: FontWeight.bold)
+                            ? recitedWordStyle()
+                                .copyWith(fontWeight: FontWeight.bold)
                             : null,
                       ),
                       const TextSpan(text: ' '),

@@ -2,7 +2,7 @@ import 'package:adhan/adhan.dart';
 import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:untitled/core/notifications.dart';
+import 'package:timezone/timezone.dart' as tz;
 import 'package:untitled/features/prayer/prayer_widget.dart';
 import 'package:untitled/l10n/l10n.dart';
 import 'package:untitled/features/prayer/adhan_scheduler.dart';
@@ -34,8 +34,31 @@ class PrayerSettings {
   final CalculationMethod method;
   final Madhab madhab;
   final bool notify;
+
+  /// IANA zone of a city the user picked by hand; null = automatic mode
+  /// (GPS place, device clock). Manual places always carry a zone.
+  final String? zone;
   const PrayerSettings(
-      this.lat, this.lng, this.method, this.madhab, this.notify);
+      this.lat, this.lng, this.method, this.madhab, this.notify, {this.zone});
+
+  bool get auto => zone == null;
+
+  PrayerSettings copyWith({CalculationMethod? method, Madhab? madhab, bool? notify}) =>
+      PrayerSettings(lat, lng, method ?? this.method, madhab ?? this.madhab,
+          notify ?? this.notify, zone: zone);
+
+  /// [t] on the place's own wall clock, for display: Riyadh's isha reads
+  /// 18:xx even on a phone set to Cairo time.
+  // ponytail: "today" is still the device's date, so far zones can show
+  // the neighbouring day's times for a few hours around midnight.
+  DateTime wall(DateTime t) {
+    if (zone == null) return t.toLocal();
+    try {
+      return tz.TZDateTime.from(t, tz.getLocation(zone!));
+    } catch (_) {
+      return t.toLocal(); // zone db not loaded (tests) or unknown name
+    }
+  }
 
   Coordinates get coords => Coordinates(lat, lng);
 
@@ -104,6 +127,7 @@ class PrayerStore {
       CalculationMethod.values.byName(p.getString('${_k}method') ?? 'egyptian'),
       Madhab.values.byName(p.getString('${_k}madhab') ?? 'shafi'),
       p.getBool('${_k}notify') ?? false,
+      zone: p.getString('${_k}zone'),
     );
   }
 
@@ -114,9 +138,19 @@ class PrayerStore {
     await p.setString('${_k}method', s.method.name);
     await p.setString('${_k}madhab', s.madhab.name);
     await p.setBool('${_k}notify', s.notify);
-    await scheduleAdhan(s);
+    if (s.zone == null) {
+      await p.remove('${_k}zone');
+    } else {
+      await p.setString('${_k}zone', s.zone!);
+    }
     current.value = s;
-    await PrayerWidget.push(s);
+    // a notification or widget failure must not undo a saved setting
+    try {
+      await scheduleAdhan(s);
+      await PrayerWidget.push(s);
+    } catch (e) {
+      debugPrint('prayer replan failed: $e');
+    }
   }
 
   /// Re-reads the device location and saves it, keeping method/madhab/notify.

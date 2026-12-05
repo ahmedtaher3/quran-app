@@ -1,4 +1,7 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:untitled/core/app_theme.dart';
 import 'package:untitled/features/audio/audio_downloads.dart';
@@ -275,6 +278,27 @@ class MiniPlayer extends StatelessWidget {
   }
 }
 
+/// Highlight for the word being recited (also the tapped word in the
+/// continuous view): amber that stays readable on both themes.
+TextStyle recitedWordStyle() => AppSettings.instance.isDark
+    ? const TextStyle(color: Color(0xFFFFE082), backgroundColor: Color(0x40FFB300))
+    : TextStyle(color: Colors.teal.shade900, backgroundColor: const Color(0x40FFB300));
+
+/// ﴿١٢﴾ for ayah [n]. The Quran font draws the digits tiny inside its
+/// ornate brackets, so the digits use the UI font, larger and bold.
+/// Same text length as the plain string (2 + digits), for offset math.
+TextSpan ayahNumberSpan(int n, TextStyle style, {GestureRecognizer? recognizer}) {
+  final digits = TextStyle(
+      fontFamily: 'Nabi',
+      fontSize: AppSettings.instance.quranSize * 0.62,
+      fontWeight: FontWeight.bold);
+  return TextSpan(style: style, children: [
+    TextSpan(text: '﴿', recognizer: recognizer),
+    TextSpan(text: arNum(n), style: digits, recognizer: recognizer),
+    TextSpan(text: '﴾', recognizer: recognizer),
+  ]);
+}
+
 const _arDigits = '٠١٢٣٤٥٦٧٨٩';
 
 /// [n] in Arabic-Indic digits, as the mushaf prints them.
@@ -355,10 +379,12 @@ class _SuraNavButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const teal = Color(0xFF00695C);
-    final fg = forward ? Colors.white : teal;
+    // the outlined "previous" button needs a lighter teal on dark
+    final outline = AppSettings.instance.isDark ? const Color(0xFF4DB6AC) : teal;
+    final fg = forward ? Colors.white : outline;
+    // text at the start (right in Arabic), the arrow alone at the far end
     final label = Column(
-      crossAxisAlignment:
-          forward ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(forward ? context.l10n.readerNextSura : context.l10n.readerPrevSura,
             style: TextStyle(color: fg.withValues(alpha: 0.8), fontSize: 12)),
@@ -376,7 +402,7 @@ class _SuraNavButton extends StatelessWidget {
       color: forward ? teal : Colors.transparent,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: const BorderSide(color: teal),
+        side: BorderSide(color: forward ? teal : outline),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
@@ -396,9 +422,19 @@ class _SuraNavButton extends StatelessWidget {
 
 const _teal = Color(0xFF00695C);
 
-/// The reader's header, the same in both modes: back, the sura's name, and
-/// a ⋮ menu holding everything else.
-PreferredSizeWidget readerAppBar({required int sura, required String suraName}) {
+/// "الجزء ٣ · الحزب ٥" for the ayah at [hizbQuarter] (1..240).
+String juzHizbLabel(int hizbQuarter) {
+  final q = hizbQuarter - 1;
+  return '${l10n.readerJuzLabel(uiNum(q ~/ 8 + 1))} · ${l10n.readerHizbLabel(uiNum(q ~/ 4 + 1))}';
+}
+
+/// The reader's header, the same in both modes: back, the sura's name with
+/// the juz being read under it (follows the scroll), the reading-mode
+/// switch, and a ⋮ menu holding everything else.
+PreferredSizeWidget readerAppBar(
+    {required int sura,
+    required String suraName,
+    required ValueListenable<int> quarter}) {
   return AppBar(
     backgroundColor: _teal,
     iconTheme: const IconThemeData(color: Colors.white),
@@ -406,13 +442,168 @@ PreferredSizeWidget readerAppBar({required int sura, required String suraName}) 
     // shrink long names rather than cut them
     title: FittedBox(
       fit: BoxFit.scaleDown,
-      child: Text(suraName, style: const TextStyle(color: Colors.white)),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(suraName, style: const TextStyle(color: Colors.white)),
+          ValueListenableBuilder<int>(
+            valueListenable: quarter,
+            builder: (_, q, __) => q <= 0
+                ? const SizedBox.shrink()
+                : Text(juzHizbLabel(q),
+                    style: const TextStyle(color: Colors.white70, fontSize: 12.5)),
+          ),
+        ],
+      ),
     ),
-    actions: [ReaderMenu(sura: sura)],
+    actions: [const ReadingModeButton(), ReaderMenu(sura: sura)],
   );
 }
 
-enum _MenuItem { fontSize, mode, download, recitation }
+/// Cards <-> continuous mushaf, always visible in the header. The first
+/// time a reader opens, a tip points at it.
+class ReadingModeButton extends StatefulWidget {
+  const ReadingModeButton({super.key});
+
+  @override
+  State<ReadingModeButton> createState() => _ReadingModeButtonState();
+}
+
+class _ReadingModeButtonState extends State<ReadingModeButton> {
+  static const _seenKey = 'reader_mode_tip_seen';
+  static bool _shownThisRun = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _maybeShowTip();
+  }
+
+  Future<void> _maybeShowTip() async {
+    if (_shownThisRun) return;
+    final p = await SharedPreferences.getInstance();
+    if (p.getBool(_seenKey) ?? false) return;
+    _shownThisRun = true;
+    await Future.delayed(const Duration(milliseconds: 700)); // let the page settle
+    if (!mounted) return;
+    await p.setBool(_seenKey, true);
+    if (!mounted) return;
+    showFeatureTip(context,
+        title: l10n.readerModeTipTitle, body: l10n.readerModeTipBody);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppSettings.instance;
+    final flow = s.flowReading;
+    return IconButton(
+      tooltip: flow ? context.l10n.readerShowCards : context.l10n.readerShowFlow,
+      icon: Icon(flow ? Icons.view_agenda_outlined : Icons.menu_book_rounded,
+          color: Colors.white),
+      onPressed: () => s.update(flowReading: !flow),
+    );
+  }
+}
+
+/// Dims the screen except a ring around the widget of [context], with a
+/// short explanation; any tap closes it.
+void showFeatureTip(BuildContext context,
+    {required String title, required String body}) {
+  final box = context.findRenderObject() as RenderBox?;
+  if (box == null || !box.attached) return;
+  final target = box.localToGlobal(Offset.zero) & box.size;
+  late final OverlayEntry entry;
+  entry = OverlayEntry(
+    builder: (ctx) {
+      final screen = MediaQuery.sizeOf(ctx);
+      final hole = Rect.fromCircle(
+          center: target.center, radius: target.longestSide * 0.75);
+      return Material(
+        type: MaterialType.transparency,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: entry.remove,
+          child: Stack(
+            children: [
+              Positioned.fill(child: CustomPaint(painter: _TipScrim(hole))),
+              Positioned(
+                top: hole.bottom + 14,
+                left: 20,
+                right: 20,
+                child: Align(
+                  // bubble on the button's side of the screen
+                  alignment: hole.center.dx > screen.width / 2
+                      ? Alignment.centerRight
+                      : Alignment.centerLeft,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 320),
+                    child: Container(
+                      padding: const EdgeInsets.fromLTRB(18, 16, 18, 10),
+                      decoration: BoxDecoration(
+                        color: AppColors.surface,
+                        borderRadius: BorderRadius.circular(18),
+                        boxShadow: const [
+                          BoxShadow(color: Color(0x44000000), blurRadius: 16)
+                        ],
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(title,
+                              style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.heading)),
+                          const SizedBox(height: 6),
+                          Text(body,
+                              style: TextStyle(
+                                  fontSize: 14, height: 1.5, color: AppColors.text)),
+                          Align(
+                            alignment: AlignmentDirectional.centerEnd,
+                            child: TextButton(
+                              onPressed: entry.remove,
+                              child: Text(l10n.readerModeTipOk),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
+  Overlay.of(context, rootOverlay: true).insert(entry);
+}
+
+class _TipScrim extends CustomPainter {
+  final Rect hole;
+  const _TipScrim(this.hole);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = Path()
+      ..fillType = PathFillType.evenOdd
+      ..addRect(Offset.zero & size)
+      ..addOval(hole);
+    canvas.drawPath(path, Paint()..color = const Color(0xB3000000));
+    canvas.drawCircle(hole.center, hole.width / 2,
+        Paint()
+          ..color = const Color(0xFFFFCA28)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.5);
+  }
+
+  @override
+  bool shouldRepaint(_TipScrim old) => old.hole != hole;
+}
+
+enum _MenuItem { fontSize, download, recitation }
 
 /// ⋮ menu: font size, reading mode, offline download, recitation settings.
 /// A running download also shows as a ring beside it, tap to cancel.
@@ -457,9 +648,6 @@ class _ReaderMenuState extends State<ReaderMenu> {
     switch (item) {
       case _MenuItem.fontSize:
         showFontSizeSheet(context);
-      case _MenuItem.mode:
-        final s = AppSettings.instance;
-        s.update(flowReading: !s.flowReading);
       case _MenuItem.download:
         if (_dl.progress.value.containsKey(widget.sura)) {
           _dl.cancel(widget.sura);
@@ -511,14 +699,9 @@ class _ReaderMenuState extends State<ReaderMenu> {
               icon: const Icon(Icons.more_vert_rounded, color: Colors.white),
               onSelected: _onSelected,
               itemBuilder: (_) {
-                final flow = AppSettings.instance.flowReading;
                 return [
                   _item(_MenuItem.fontSize, Icons.format_size_rounded,
                       context.l10n.readerFontSize),
-                  _item(
-                      _MenuItem.mode,
-                      flow ? Icons.view_agenda_rounded : Icons.subject_rounded,
-                      flow ? context.l10n.readerShowCards : context.l10n.readerShowFlow),
                   if (p != null)
                     _item(_MenuItem.download, Icons.close_rounded,
                         context.l10n.readerCancelDownloadPct(uiNum((p * 100).round())))

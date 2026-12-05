@@ -2187,4 +2187,29 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get audioAyahLoadFailed =>
       'Couldn\'t load the ayah. Check your internet connection or download the surah.';
+
+  @override
+  String get prayerAutoLocation => 'Automatic location';
+
+  @override
+  String get prayerAutoLocationOn => 'follows you';
+
+  @override
+  String get prayerAutoLocationOff => 'Pick one of your cities, or add one';
+
+  @override
+  String get prayerAddCity => 'Add a city';
+
+  @override
+  String get prayerRemoveCity => 'Remove city';
+
+  @override
+  String get readerModeTipTitle => 'Two ways to read';
+
+  @override
+  String get readerModeTipBody =>
+      'This button switches between ayah cards and continuous text laid out like the mushaf.';
+
+  @override
+  String get readerModeTipOk => 'Got it';
 }

@@ -164,6 +164,16 @@ class AppSettings extends ChangeNotifier {
       canvasColor: _p.surface,
       bottomSheetTheme: BottomSheetThemeData(backgroundColor: _p.surface),
       dialogTheme: DialogThemeData(backgroundColor: _p.surface),
+      // every ChoiceChip: readable selected state on all themes
+      chipTheme: ChipThemeData(
+        selectedColor: AppColors.selected,
+        checkmarkColor: AppColors.onSelected,
+        side: BorderSide(color: AppColors.border),
+        labelStyle: WidgetStateTextStyle.resolveWith((states) => TextStyle(
+            color: states.contains(WidgetState.selected)
+                ? AppColors.onSelected
+                : _p.text)),
+      ),
     );
   }
 }
@@ -184,4 +194,27 @@ class AppColors {
       _dark ? const Color(0xFF1F3A36) : const Color(0xFFE0F2F1);
   static Color get amberSoft =>
       _dark ? const Color(0xFF3A3220) : const Color(0xFFFFF8E1);
+
+  // Design tokens: pick from these instead of Colors.x.shade50 / white,
+  // which only work on the light theme.
+  /// Hairlines and idle outlines.
+  static Color get border =>
+      _dark ? const Color(0xFF2E403D) : const Color(0xFFE0E0E0);
+  /// Selected chip / option fill, and the text on it.
+  static Color get selected =>
+      _dark ? const Color(0xFF00564C) : const Color(0xFFB2DFDB);
+  static Color get onSelected =>
+      _dark ? Colors.white : const Color(0xFF004D40);
+  /// Right / wrong answer: strong color for borders and icons, soft fill.
+  static Color get success =>
+      _dark ? const Color(0xFF81C784) : const Color(0xFF2E7D32);
+  static Color get successSoft =>
+      _dark ? const Color(0xFF1B3A24) : const Color(0xFFE8F5E9);
+  static Color get danger =>
+      _dark ? const Color(0xFFE57373) : const Color(0xFFC62828);
+  static Color get dangerSoft =>
+      _dark ? const Color(0xFF3D1F1F) : const Color(0xFFFFEBEE);
+  /// Notes and highlights in amber (special word, tips).
+  static Color get amberText =>
+      _dark ? const Color(0xFFFFCA6B) : const Color(0xFFE65100);
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:untitled/core/app_theme.dart';
 import 'package:untitled/features/prayer/cities.dart';
@@ -102,14 +104,46 @@ class _CitySheet extends StatefulWidget {
   State<_CitySheet> createState() => _CitySheetState();
 }
 
+/// Built-in cities filter as you type; anything else is looked up online
+/// after a short pause.
 class _CitySheetState extends State<_CitySheet> {
   String _q = '';
+  List<City> _online = const [];
+  bool _searching = false;
+  Timer? _debounce;
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    super.dispose();
+  }
+
+  void _changed(String v) {
+    setState(() => _q = v.trim());
+    _debounce?.cancel();
+    if (_q.length < 2) {
+      setState(() => _online = const []);
+      return;
+    }
+    _debounce = Timer(const Duration(milliseconds: 450), () async {
+      final q = _q;
+      setState(() => _searching = true);
+      final r = await searchCitiesOnline(q, AppSettings.instance.locale.languageCode);
+      if (!mounted || q != _q) return;
+      setState(() {
+        _online = r;
+        _searching = false;
+      });
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    final list = _q.isEmpty
+    final local = _q.isEmpty
         ? cities
-        : cities.where((c) => c.name.contains(_q.trim())).toList();
+        : cities.where((c) => c.name.contains(_q)).toList();
+    final online = _online.where((o) => !local.any(o.samePlace)).toList();
+    final list = [...local, ...online];
     return SizedBox(
       height: MediaQuery.sizeOf(context).height * 0.75,
       child: Column(
@@ -117,30 +151,41 @@ class _CitySheetState extends State<_CitySheet> {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
             child: TextField(
-              autofocus: false,
               decoration: InputDecoration(
                 hintText: context.l10n.prayerSearchCity,
                 prefixIcon: const Icon(Icons.search_rounded),
+                suffixIcon: _searching
+                    ? const Padding(
+                        padding: EdgeInsets.all(14),
+                        child: SizedBox(
+                            width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)))
+                    : null,
                 filled: true,
                 fillColor: AppColors.bg,
                 border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
                     borderSide: BorderSide.none),
               ),
-              onChanged: (v) => setState(() => _q = v),
+              onChanged: _changed,
             ),
           ),
           Expanded(
             child: list.isEmpty
                 ? Center(
-                    child: Text(context.l10n.prayerNoCity,
-                        style: TextStyle(color: AppColors.subtle)))
+                    child: _searching
+                        ? const SizedBox.shrink()
+                        : Text(context.l10n.prayerNoCity,
+                            style: TextStyle(color: AppColors.subtle)))
                 : ListView.builder(
                     padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
                     itemCount: list.length,
                     itemBuilder: (_, i) => ListTile(
                       leading: Icon(Icons.location_on_outlined, color: AppColors.subtle),
                       title: Text(list[i].name, style: TextStyle(color: AppColors.text)),
+                      subtitle: list[i].detail == null || list[i].detail!.isEmpty
+                          ? null
+                          : Text(list[i].detail!,
+                              style: TextStyle(color: AppColors.subtle, fontSize: 12.5)),
                       onTap: () => Navigator.pop(context, list[i]),
                     ),
                   ),

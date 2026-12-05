@@ -21,7 +21,6 @@ import 'package:untitled/words_dialog.dart';
 import 'package:untitled/l10n/l10n.dart';
 
 const _teal = Color(0xFF00695C);
-const _selectedBg = Color(0x55FFB300); // tapped word / word being recited
 const _flashBg = Color(0x40FFCA28); // ayah just jumped to, or its menu open
 const _playingBg = Color(0x2600897B); // ayah being recited
 String _ar(int n) => arNum(n);
@@ -68,10 +67,12 @@ class FlowSuraView extends StatefulWidget {
   final String suraName;
   final int? ayaNumber; // open at this ayah (search, bookmarks, continue)
   final Widget? footer; // previous / next sura
+  final ValueNotifier<int> quarter; // hizbQuarter being read, for the header
   const FlowSuraView(
       {super.key,
       required this.sura,
       required this.suraName,
+      required this.quarter,
       this.ayaNumber,
       this.footer});
 
@@ -86,6 +87,7 @@ class _FlowSuraViewState extends State<FlowSuraView> {
   final _ayahPage = <int, int>{}; // ayahId -> page index
   final _ayahIdByNumber = <int, int>{};
   final _ayahWords = <int, List<int>>{}; // ayahId -> word ids, in order
+  final _ayahQuarter = <int, int>{}; // ayahId -> hizbQuarter
   Set<int> _quarterStarts = {}; // ayahs that open a hizb quarter (۞)
   List<List<FlowWord>>? _pages;
   int? _selected;
@@ -132,6 +134,10 @@ class _FlowSuraViewState extends State<FlowSuraView> {
       _ayahPage.putIfAbsent(w.ayahId, () => pages.length - 1);
       _ayahIdByNumber[w.aya] = w.ayahId;
       (_ayahWords[w.ayahId] ??= []).add(w.id);
+      _ayahQuarter[w.ayahId] = w.quarter;
+    }
+    if (pages.isNotEmpty && widget.quarter.value == 0) {
+      widget.quarter.value = pages.first.first.quarter;
     }
     final quarterStarts = await DBHelper.quarterStarts(widget.sura);
     if (!mounted) return;
@@ -301,6 +307,7 @@ class _FlowSuraViewState extends State<FlowSuraView> {
   // ---- reading position & stats -------------------------------------------
 
   bool _onScrollNotification(ScrollNotification n) {
+    _trackQuarter();
     if ((n is ScrollStartNotification && n.dragDetails != null) ||
         (n is ScrollUpdateNotification && n.dragDetails != null)) {
       _lastUserScroll = DateTime.now();
@@ -312,6 +319,17 @@ class _FlowSuraViewState extends State<FlowSuraView> {
       _userScrolling = false;
     }
     return false;
+  }
+
+  /// Header juz follows the ayah at the top quarter of the screen.
+  void _trackQuarter() {
+    final view = _viewRect();
+    if (view == null) return;
+    final line = view.top + view.height * 0.25;
+    final ayahs = _onScreenAyahs(view);
+    final at = ayahs.where((a) => a.bottom >= line).firstOrNull;
+    final q = at == null ? null : _ayahQuarter[at.id];
+    if (q != null && q > 0) widget.quarter.value = q;
   }
 
   /// Logs what was on screen for stats, and after the reader's own scroll
@@ -431,8 +449,10 @@ class _FlowSuraViewState extends State<FlowSuraView> {
             if (ok && context.mounted) Navigator.of(context).pop();
           },
           child: Scaffold(
-            appBar:
-                readerAppBar(sura: widget.sura, suraName: widget.suraName),
+            appBar: readerAppBar(
+                sura: widget.sura,
+                suraName: widget.suraName,
+                quarter: widget.quarter),
             body: pages == null
                 ? const Center(child: CircularProgressIndicator())
                 : NotificationListener<ScrollNotification>(
@@ -654,18 +674,10 @@ class _PageParagraphState extends State<_PageParagraph> {
       if (i == 0 || words[i - 1].ayahId != w.ayahId) {
         start = offset;
         if (widget.quarterStarts.contains(w.ayahId) && w.quarter > 0) {
-          // no-break spaces keep ۞, its label and the ayah's first word on
-          // one line
+          // no-break space keeps ۞ with the ayah's first word
           const nbsp = '\u00A0';
+          // the juz / hizb itself is in the header now
           add(TextSpan(text: '۞$nbsp', style: marker), 2);
-          final label =
-              '${quarterLabel(w.quarter).replaceAll(' ', nbsp)}$nbsp';
-          add(
-              TextSpan(
-                  text: label,
-                  style: marker.copyWith(
-                      fontSize: AppSettings.instance.quranSize * 0.55)),
-              label.length);
         }
       }
       _wordRanges[w.id] = (offset, offset + w.text.length);
@@ -681,7 +693,7 @@ class _PageParagraphState extends State<_PageParagraph> {
             text: w.text,
             recognizer: _taps[i],
             style: highlighted
-                ? const TextStyle(color: _teal, backgroundColor: _selectedBg)
+                ? recitedWordStyle()
                 : TextStyle(
                     color: w.hasMeaning ? meaning : null, backgroundColor: tint),
           ),
@@ -701,17 +713,14 @@ class _PageParagraphState extends State<_PageParagraph> {
             ),
             1);
       }
-      final number = '﴿${_ar(w.aya)}﴾';
-      add(
-          TextSpan(
-            text: number,
-            recognizer: _ayahTaps[w.ayahId],
-            style: bookmark == null
-                ? marker
-                : marker.copyWith(
-                    color: Color(bookmark.color), fontWeight: FontWeight.bold),
-          ),
-          number.length);
+      final number = ayahNumberSpan(
+          w.aya,
+          bookmark == null
+              ? marker
+              : marker.copyWith(
+                  color: Color(bookmark.color), fontWeight: FontWeight.bold),
+          recognizer: _ayahTaps[w.ayahId]);
+      add(number, number.toPlainText().length);
       if (w.sajda) add(TextSpan(text: ' ۩', style: marker), 2);
       _ranges[w.ayahId] = (start, offset);
       add(const TextSpan(text: ' '), 1);

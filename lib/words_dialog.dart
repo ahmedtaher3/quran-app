@@ -148,10 +148,10 @@ class WordsDialog extends StatelessWidget {
                                     width: double.infinity,
                                     padding: EdgeInsets.all(16),
                                     decoration: BoxDecoration(
-                                      color: Colors.orange.shade50,
+                                      color: AppColors.amberSoft,
                                       borderRadius: BorderRadius.circular(16),
                                       border: Border.all(
-                                          color: Colors.orange.shade200),
+                                          color: AppColors.amberText.withValues(alpha: 0.4)),
                                     ),
                                     child: Column(
                                       children: [
@@ -165,7 +165,7 @@ class WordsDialog extends StatelessWidget {
                                               context.l10n.wordsSpecial,
                                               style: TextStyle(
                                                 fontSize: 14,
-                                                color: Colors.orange.shade900,
+                                                color: AppColors.amberText,
                                                 fontWeight: FontWeight.bold,
                                               ),
                                             ),
@@ -178,7 +178,7 @@ class WordsDialog extends StatelessWidget {
                                           style: TextStyle(
                                             fontSize: 16,
                                             height: 1.5,
-                                            color: Colors.orange.shade900,
+                                            color: AppColors.amberText,
                                             fontWeight: FontWeight.w500,
                                           ),
                                         ),

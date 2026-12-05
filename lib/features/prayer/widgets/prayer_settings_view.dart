@@ -10,7 +10,7 @@ import 'package:untitled/features/prayer/hijri_date.dart';
 import 'package:untitled/features/prayer/prayer_controller.dart';
 import 'package:untitled/features/prayer/prayer_service.dart';
 import 'package:untitled/features/prayer/widget_sync.dart';
-import 'package:untitled/features/prayer/widgets/location_intro.dart';
+import 'package:untitled/features/prayer/widgets/places_section.dart';
 import 'package:untitled/features/prayer/widgets/prayer_alert_sheet.dart';
 import 'package:untitled/features/prayer/widgets/adhan_sound_view.dart';
 import 'package:untitled/features/prayer/widgets/settings_group.dart';
@@ -47,8 +47,7 @@ class PrayerSettingsView extends StatelessWidget {
               SettingsGroup(children: [
                 SwitchListTile(
                   value: s.notify,
-                  onChanged: (v) => c.update(
-                      PrayerSettings(s.lat, s.lng, s.method, s.madhab, v)),
+                  onChanged: (v) => c.update(s.copyWith(notify: v)),
                   title: Text(t.prayerAlertOnTime),
                   subtitle: Text(t.prayerAlertOnTimeHint),
                   secondary: Icon(Icons.notifications_active_rounded, color: primary),
@@ -115,7 +114,7 @@ class PrayerSettingsView extends StatelessWidget {
                   onTap: () async {
                     final m = await _pickMethod(context, s.method);
                     if (m != null && m != s.method) {
-                      c.update(PrayerSettings(s.lat, s.lng, m, s.madhab, s.notify));
+                      c.update(s.copyWith(method: m));
                     }
                   },
                 ),
@@ -137,8 +136,7 @@ class PrayerSettingsView extends StatelessWidget {
                         ButtonSegment(value: Madhab.hanafi, label: Text(t.prayerAsrHanafi)),
                       ],
                       selected: {s.madhab},
-                      onSelectionChanged: (v) => c.update(
-                          PrayerSettings(s.lat, s.lng, s.method, v.first, s.notify)),
+                      onSelectionChanged: (v) => c.update(s.copyWith(madhab: v.first)),
                     ),
                   ),
                 ),
@@ -190,37 +188,7 @@ class PrayerSettingsView extends StatelessWidget {
                       ]),
               ),
               SettingsTitle(t.prayerLocationSection),
-              SettingsGroup(children: [
-                ListTile(
-                  leading: Icon(Icons.location_on_rounded, color: primary),
-                  title: Text(c.place ?? t.prayerCurrentLocation),
-                  subtitle: Text(
-                      '${s.lat.toStringAsFixed(3)}${AppSettings.instance.isArabic ? '،' : ','} ${s.lng.toStringAsFixed(3)}'),
-                ),
-                ListTile(
-                  leading: Icon(Icons.my_location_rounded, color: primary),
-                  title: Text(t.prayerUpdateFromCurrent),
-                  trailing: c.locating
-                      ? const SizedBox(
-                          width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                      : null,
-                  onTap: c.locating ? null : c.locate,
-                ),
-                ListTile(
-                  leading: Icon(Icons.location_city_rounded, color: primary),
-                  title: Text(t.prayerPickCity),
-                  trailing: const Icon(Icons.chevron_left_rounded),
-                  onTap: () async {
-                    final city = await pickCity(context);
-                    if (city != null) c.useCity(city);
-                  },
-                ),
-                if (c.error != null)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                    child: Text(c.error!, style: const TextStyle(color: Color(0xFFB26A00))),
-                  ),
-              ]),
+              PlacesSection(controller: c),
             ],
           ),
         );

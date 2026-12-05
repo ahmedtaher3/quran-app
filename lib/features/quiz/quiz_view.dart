@@ -246,19 +246,19 @@ class _QuizRoundState extends State<_QuizRound> {
                 style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
-                    color: Colors.teal.shade800)),
+                    color: AppColors.heading)),
             const SizedBox(height: 12),
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 color: AppColors.surface,
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: Colors.teal.shade100, width: 2),
+                border: Border.all(color: AppColors.tealSoft, width: 2),
               ),
               child: Text(q.prompt,
                   textAlign: TextAlign.center,
                   textDirection: TextDirection.rtl, // Quran text
-                  style: const TextStyle(fontSize: 22, height: 1.9)),
+                  style: TextStyle(fontSize: 22, height: 1.9, color: AppColors.text)),
             ),
             const SizedBox(height: 20),
             for (var i = 0; i < q.options.length; i++) _optionTile(q, i, isText),
@@ -270,7 +270,7 @@ class _QuizRoundState extends State<_QuizRound> {
                         widget.names[q.verse.sura] ?? q.verse.suraName ?? '',
                         '${q.verse.ayaNumber}'),
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.grey.shade600)),
+                    style: TextStyle(color: AppColors.subtle)),
               const SizedBox(height: 12),
               ElevatedButton(
                 onPressed: _next,
@@ -294,17 +294,17 @@ class _QuizRoundState extends State<_QuizRound> {
   }
 
   Widget _optionTile(Question q, int i, bool isText) {
-    Color border = Colors.grey.shade300;
+    Color border = AppColors.border;
     Color? fill;
     IconData? icon;
     if (_picked != null) {
       if (i == q.answer) {
-        border = Colors.green;
-        fill = Colors.green.shade50;
+        border = AppColors.success;
+        fill = AppColors.successSoft;
         icon = Icons.check_circle_rounded;
       } else if (i == _picked) {
-        border = Colors.red;
-        fill = Colors.red.shade50;
+        border = AppColors.danger;
+        fill = AppColors.dangerSoft;
         icon = Icons.cancel_rounded;
       }
     }
@@ -316,7 +316,7 @@ class _QuizRoundState extends State<_QuizRound> {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: BoxDecoration(
-            color: fill ?? Colors.white,
+            color: fill ?? AppColors.surface,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: border, width: 1.5),
           ),
@@ -329,7 +329,8 @@ class _QuizRoundState extends State<_QuizRound> {
                   textDirection: isText ? TextDirection.rtl : null,
                   maxLines: isText ? 3 : 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: isText ? 18 : 17, height: 1.8),
+                  style: TextStyle(
+                      fontSize: isText ? 18 : 17, height: 1.8, color: AppColors.text),
                 ),
               ),
               if (icon != null) Icon(icon, color: border),

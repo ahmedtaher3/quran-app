@@ -71,7 +71,7 @@ class _PrayerRowState extends State<PrayerRow> {
               onTap: () => Navigator.push(context,
                   MaterialPageRoute(builder: (_) => const PrayerView())),
               child: Container(
-                padding: const EdgeInsets.fromLTRB(14, 8, 14, 14),
+                padding: const EdgeInsets.fromLTRB(14, 10, 14, 14),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: AppColors.tealSoft),
@@ -80,55 +80,74 @@ class _PrayerRowState extends State<PrayerRow> {
                   children: [
                     Row(
                       children: [
-                        Icon(Icons.mosque_rounded,
-                            size: 18, color: Colors.teal.shade600),
-                        const SizedBox(width: 8),
-                        Flexible(
-                          child: Text(
-                            next == null
-                                ? context.l10n.prayerRowNoLocation
-                                : prayerNames[next]!,
-                            style: TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.heading),
+                        // Expanded, not Flexible + Spacer: a loose Flexible
+                        // leaves its unused half after the button, which
+                        // floated it to the middle of the card.
+                        Expanded(
+                          child: Row(
+                            children: [
+                              Icon(Icons.mosque_rounded,
+                                  size: 18, color: Colors.teal.shade600),
+                              const SizedBox(width: 8),
+                              Flexible(
+                                child: Text(
+                                  next == null
+                                      ? context.l10n.prayerRowNoLocation
+                                      : prayerNames[next]!,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.bold,
+                                      color: AppColors.heading),
+                                ),
+                              ),
+                              if (next != null) ...[
+                                const SizedBox(width: 10),
+                                Directionality(
+                                  textDirection: TextDirection.ltr,
+                                  child: Text(_left(at.difference(now)),
+                                      style: TextStyle(
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.teal.shade600,
+                                          fontFeatures: const [
+                                            FontFeature.tabularFigures()
+                                          ])),
+                                ),
+                              ],
+                            ],
                           ),
                         ),
-                        if (next != null) ...[
-                          const SizedBox(width: 10),
-                          Directionality(
-                            textDirection: TextDirection.ltr,
-                            child: Text(_left(at.difference(now)),
-                                style: TextStyle(
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.teal.shade600,
-                                    fontFeatures: const [
-                                      FontFeature.tabularFigures()
-                                    ])),
-                          ),
-                        ],
-                        const Spacer(),
-                        IconButton(
-                          tooltip: context.l10n.prayerRowRefresh,
-                          visualDensity: VisualDensity.compact,
-                          onPressed: _busy ? null : _refresh,
-                          icon: _busy
-                              ? const SizedBox(
-                                  width: 18,
-                                  height: 18,
-                                  child:
-                                      CircularProgressIndicator(strokeWidth: 2))
-                              : Icon(Icons.refresh_rounded,
-                                  color: Colors.teal.shade600),
-                        ),
+                        // re-reading the GPS only makes sense in automatic mode
+                        if (s == null || s.auto)
+                          SizedBox.square(
+                            dimension: 40,
+                            child: IconButton(
+                              tooltip: context.l10n.prayerRowRefresh,
+                              padding: EdgeInsets.zero,
+                              style: IconButton.styleFrom(
+                                  backgroundColor: AppColors.tealSoft),
+                              onPressed: _busy ? null : _refresh,
+                              icon: _busy
+                                  ? const SizedBox(
+                                      width: 18,
+                                      height: 18,
+                                      child: CircularProgressIndicator(
+                                          strokeWidth: 2))
+                                  : Icon(Icons.refresh_rounded,
+                                      size: 20, color: Colors.teal.shade600),
+                            ),
+                          )
+                        else
+                          const SizedBox(height: 40),
                       ],
                     ),
+                    if (times != null) const SizedBox(height: 8),
                     if (times != null)
                       Row(
                         children: [
                           for (final p in _five)
-                            Expanded(child: _cell(context, p, times, p == next)),
+                            Expanded(child: _cell(context, s!, p, times, p == next)),
                         ],
                       ),
                   ],
@@ -141,7 +160,7 @@ class _PrayerRowState extends State<PrayerRow> {
     );
   }
 
-  Widget _cell(BuildContext context, Prayer p, PrayerTimes t, bool on) {
+  Widget _cell(BuildContext context, PrayerSettings s, Prayer p, PrayerTimes t, bool on) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 2),
       padding: const EdgeInsets.symmetric(vertical: 8),
@@ -158,7 +177,7 @@ class _PrayerRowState extends State<PrayerRow> {
           const SizedBox(height: 2),
           FittedBox(
             child: Text(
-                TimeOfDay.fromDateTime(t.timeForPrayer(p)!).format(context),
+                TimeOfDay.fromDateTime(s.wall(t.timeForPrayer(p)!)).format(context),
                 style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,

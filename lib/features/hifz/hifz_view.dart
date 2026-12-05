@@ -445,7 +445,7 @@ class _ReviewSessionState extends State<ReviewSession> {
                       '${verse.ayaNumber}'),
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                      color: Colors.teal.shade800,
+                      color: AppColors.heading,
                       fontWeight: FontWeight.bold)),
               const SizedBox(height: 16),
               if (_prev != null)
