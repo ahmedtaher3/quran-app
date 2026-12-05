@@ -70,8 +70,12 @@ class AppSettings extends ChangeNotifier {
       });
   bool get isArabic => locale.languageCode == 'ar';
 
-  /// Sura names in Arabic script, without an English meaning line.
+  /// Sura names in Arabic script for Arabic and Urdu readers.
   bool get arabicSuraNames => isArabic || locale.languageCode == 'ur';
+
+  /// The sura's English meaning ("The Opening") only where English is read;
+  /// Turkish, French and Bengali readers know the names themselves.
+  bool get englishSuraMeaning => const {'en', 'id', 'ms'}.contains(locale.languageCode);
   AppLocalizations get l10n => lookupAppLocalizations(locale);
 
   /// Device language changed while following the device.

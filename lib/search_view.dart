@@ -264,7 +264,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     style: const TextStyle(color: _teal, fontSize: 13)),
               ),
               title: Text(suraTitle(s)),
-              subtitle: Text(AppSettings.instance.arabicSuraNames
+              subtitle: Text(!AppSettings.instance.englishSuraMeaning
                   ? context.l10n.readerAyahCount(s.ayahs)
                   : "${s.englishNameTranslation} • ${context.l10n.readerAyahCount(s.ayahs)}"),
               onTap: () => _open(s.number, null),

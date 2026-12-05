@@ -885,7 +885,7 @@ class SuraItemCard extends StatelessWidget {
                           color: AppColors.text,
                         ),
                       ),
-                      if (!AppSettings.instance.arabicSuraNames)
+                      if (AppSettings.instance.englishSuraMeaning)
                         Text(
                           sura.englishNameTranslation,
                           maxLines: 1,
