@@ -1376,6 +1376,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get homeQuickDownloads => 'Téléchargements';
 
   @override
+  String get homeQuickLibrary => 'Bibliothèque';
+
+  @override
   String get homeQuickAccess => 'Accès rapide';
 
   @override
@@ -2493,6 +2496,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get salawatTo => 'Jusqu’à';
 
   @override
+  String get salawatSilent => 'Sonner même en mode silencieux';
+
+  @override
+  String get salawatSilentHint =>
+      'Utilise le volume de l\'alarme : vous l\'entendez même en mode silencieux';
+
+  @override
+  String get salawatSilentChannel => 'Salawat (même en silencieux)';
+
+  @override
   String get notifAzkarChannel => 'Rappels des adhkar';
 
   @override
@@ -2565,4 +2578,92 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get a11yWrong => 'Mauvaise réponse';
+
+  @override
+  String reciteSetupTitle(String sura) {
+    return 'Réciter $sura';
+  }
+
+  @override
+  String get reciteHowTitle => 'Comment réciter ?';
+
+  @override
+  String get reciteModeMemoryTitle => 'De mémoire';
+
+  @override
+  String get reciteModeMemorySub => 'Vous récitez, on suit mot à mot';
+
+  @override
+  String get reciteModeTalqeenTitle => 'Après le cheikh';
+
+  @override
+  String get reciteModeTalqeenSub => 'Le cheikh récite, vous répétez';
+
+  @override
+  String get reciteAyatTitle => 'Versets';
+
+  @override
+  String get reciteFromAyah => 'Du verset';
+
+  @override
+  String get reciteToAyah => 'Au verset';
+
+  @override
+  String get reciteWholeSura => 'Sourate entière';
+
+  @override
+  String reciteAyatRange(String from, String to) {
+    return 'Versets $from–$to';
+  }
+
+  @override
+  String get reciteRoundsTitle => 'Combien de fois ?';
+
+  @override
+  String reciteRounds(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n fois',
+      two: 'Deux fois',
+      one: 'Une fois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reciteMoreSettings => 'Autres réglages';
+
+  @override
+  String get reciteGo => 'Commencer';
+
+  @override
+  String reciteLess(String label) {
+    return 'Diminuer : $label';
+  }
+
+  @override
+  String reciteMore(String label) {
+    return 'Augmenter : $label';
+  }
+
+  @override
+  String get reciteTypeNumber => 'Touchez pour saisir le nombre';
+
+  @override
+  String reciteAyahN(String n) {
+    return 'Verset $n';
+  }
+
+  @override
+  String reciteRoundOf(String n, String total) {
+    return 'Tour $n sur $total';
+  }
+
+  @override
+  String get hifzHeroTitle => 'Récitez à voix haute';
+
+  @override
+  String get hifzHeroSub =>
+      'Choisissez la sourate et les versets, puis commencez';
 }

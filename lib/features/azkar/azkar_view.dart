@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
@@ -85,6 +86,7 @@ class AzkarView extends StatefulWidget {
 
 class _AzkarViewState extends State<AzkarView> {
   _Counts? _counts;
+  AzkarPrefs? _prefs;
 
   @override
   void initState() {
@@ -94,7 +96,67 @@ class _AzkarViewState extends State<AzkarView> {
 
   Future<void> _load() async {
     final c = await _Counts.load();
-    if (mounted) setState(() => _counts = c);
+    final p = await AzkarPrefs.load();
+    if (mounted) {
+      setState(() {
+        _counts = c;
+        _prefs = p;
+      });
+    }
+  }
+
+  Future<void> _openReminders() async {
+    await Navigator.push(context,
+        MaterialPageRoute(builder: (_) => const AzkarSettingsView()));
+    final p = await AzkarPrefs.load();
+    if (mounted) setState(() => _prefs = p);
+  }
+
+  /// The salawat reminder right on the azkar screen: the switch, and its
+  /// options open right under it once it's on.
+  Widget _salawatCard(AzkarPrefs p) {
+    final l = context.l10n;
+    void changed() {
+      setState(() {});
+      applyAzkarPrefs(p, salawat: true);
+    }
+
+    return Card(
+      elevation: 0,
+      color: AppColors.tealSoft,
+      margin: const EdgeInsets.only(bottom: 10),
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      child: AnimatedSize(
+        duration: const Duration(milliseconds: 200),
+        alignment: Alignment.topCenter,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SwitchListTile(
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+              secondary:
+                  Icon(Icons.favorite_rounded, color: AppColors.heading),
+              title: Text(l.salawatReminder,
+                  style: TextStyle(
+                      fontWeight: FontWeight.bold, color: AppColors.text)),
+              subtitle: p.salawatOn ? null : Text(l.salawatHint),
+              value: p.salawatOn,
+              onChanged: (v) {
+                p.salawatOn = v;
+                changed();
+              },
+            ),
+            if (p.salawatOn) ...[
+              Divider(height: 1, color: AppColors.border),
+              SalawatOptions(p, onChanged: changed),
+              const SizedBox(height: 8),
+            ],
+          ],
+        ),
+      ),
+    );
   }
 
   @override
@@ -106,9 +168,8 @@ class _AzkarViewState extends State<AzkarView> {
       appBar: _appBar(l.azkarTitle, actions: [
         IconButton(
           tooltip: l.azkarRemindersTitle,
-          icon: const Icon(Icons.notifications_active_outlined),
-          onPressed: () => Navigator.push(context,
-              MaterialPageRoute(builder: (_) => const AzkarSettingsView())),
+          icon: const Icon(Icons.settings_rounded),
+          onPressed: _openReminders,
         ),
       ]),
       body: counts == null
@@ -116,6 +177,7 @@ class _AzkarViewState extends State<AzkarView> {
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
+                if (_prefs != null) _salawatCard(_prefs!),
                 for (final c in AzkarCategory.values)
                   _categoryCard(context, c, counts),
               ],
@@ -410,6 +472,114 @@ class _DhikrCard extends StatelessWidget {
   }
 }
 
+/// Saves [p] and reschedules what changed; shared by the settings screen
+/// and the salawat switch on the azkar screen.
+Future<void> applyAzkarPrefs(AzkarPrefs p,
+    {bool daily = false, bool salawat = false}) async {
+  await p.save();
+  if (p.morningOn || p.eveningOn || p.salawatOn) {
+    await Notifications.requestPermission();
+  }
+  if (daily) await AzkarReminders.syncDaily(p);
+  if (salawat) {
+    await AzkarReminders.refillSalawat();
+    await PrayerBackground.ensurePeriodic(); // keeps salawat topped up
+  }
+}
+
+String salawatInterval(BuildContext context, int m) => switch (m) {
+      60 => context.l10n.salawatHour,
+      120 => context.l10n.salawatTwoHours,
+      _ => context.l10n.salawatMinutes(uiNum(m)),
+    };
+
+/// Interval, hours and (Android) the silent-mode switch of the salawat
+/// reminder; shown under its switch on the azkar screen and in settings.
+class SalawatOptions extends StatelessWidget {
+  final AzkarPrefs p;
+  final VoidCallback onChanged; // after p changed: save and reschedule
+  const SalawatOptions(this.p, {super.key, required this.onChanged});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    String time(int h) => MaterialLocalizations.of(context)
+        .formatTimeOfDay(TimeOfDay(hour: h, minute: 0));
+    Widget hourPicker(String label, int value, Iterable<int> hours,
+            ValueChanged<int> pick) =>
+        ListTile(
+          dense: true,
+          title: Text(label),
+          trailing: DropdownButton<int>(
+            value: value,
+            underline: const SizedBox(),
+            items: [
+              for (final h in hours)
+                DropdownMenuItem(value: h, child: Text(time(h))),
+            ],
+            onChanged: (h) {
+              if (h == null) return;
+              pick(h);
+              onChanged();
+            },
+          ),
+        );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 16, 4),
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(l.salawatEvery),
+              for (final m in AzkarReminders.salawatIntervals)
+                ChoiceChip(
+                  label: Text(salawatInterval(context, m)),
+                  selected: p.salawatEvery == m,
+                  selectedColor: AppColors.selected,
+                  backgroundColor: AppColors.surface,
+                  side: BorderSide(color: AppColors.border),
+                  labelStyle: TextStyle(
+                      color: p.salawatEvery == m
+                          ? AppColors.onSelected
+                          : AppColors.text),
+                  onSelected: (_) {
+                    p.salawatEvery = m;
+                    onChanged();
+                  },
+                ),
+            ],
+          ),
+        ),
+        hourPicker(l.salawatFrom, p.salawatFrom,
+            [for (var h = 0; h < 23; h++) h], (h) {
+          p.salawatFrom = h;
+          if (p.salawatTo <= h) p.salawatTo = h + 1;
+        }),
+        hourPicker(l.salawatTo, p.salawatTo,
+            [for (var h = p.salawatFrom + 1; h < 24; h++) h],
+            (h) => p.salawatTo = h),
+        // iOS can't sound through the silent switch
+        if (Platform.isAndroid)
+          SwitchListTile(
+            dense: true,
+            secondary: Icon(Icons.volume_up_rounded, color: AppColors.heading),
+            title: Text(l.salawatSilent),
+            subtitle: Text(l.salawatSilentHint),
+            value: p.salawatSilent,
+            onChanged: (v) {
+              p.salawatSilent = v;
+              onChanged();
+            },
+          ),
+      ],
+    );
+  }
+}
+
 /// Morning/evening reminders and the salawat reminder.
 class AzkarSettingsView extends StatefulWidget {
   const AzkarSettingsView({super.key});
@@ -429,18 +599,9 @@ class _AzkarSettingsViewState extends State<AzkarSettingsView> {
     });
   }
 
-  Future<void> _apply({bool daily = false, bool salawat = false}) async {
-    final p = _p!;
+  Future<void> _apply({bool daily = false, bool salawat = false}) {
     setState(() {});
-    await p.save();
-    if (p.morningOn || p.eveningOn || p.salawatOn) {
-      await Notifications.requestPermission();
-    }
-    if (daily) await AzkarReminders.syncDaily(p);
-    if (salawat) {
-      await AzkarReminders.refillSalawat();
-      await PrayerBackground.ensurePeriodic(); // keeps salawat topped up
-    }
+    return applyAzkarPrefs(_p!, daily: daily, salawat: salawat);
   }
 
   String _time(int minute) => MaterialLocalizations.of(context)
@@ -467,29 +628,6 @@ class _AzkarSettingsViewState extends State<AzkarSettingsView> {
     }
     await _apply(daily: true);
   }
-
-  String _interval(int m) => switch (m) {
-        60 => context.l10n.salawatHour,
-        120 => context.l10n.salawatTwoHours,
-        _ => context.l10n.salawatMinutes(uiNum(m)),
-      };
-
-  Widget _hourPicker(String label, int value, Iterable<int> hours,
-          ValueChanged<int> onChanged) =>
-      ListTile(
-        title: Text(label),
-        trailing: DropdownButton<int>(
-          value: value,
-          underline: const SizedBox(),
-          items: [
-            for (final h in hours)
-              DropdownMenuItem(value: h, child: Text(_time(h * 60))),
-          ],
-          onChanged: (h) {
-            if (h != null) onChanged(h);
-          },
-        ),
-      );
 
   @override
   Widget build(BuildContext context) {
@@ -543,46 +681,8 @@ class _AzkarSettingsViewState extends State<AzkarSettingsView> {
                     _apply(salawat: true);
                   },
                 ),
-                if (p.salawatOn) ...[
-                  Padding(
-                    padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 16, 4),
-                    child: Wrap(
-                      spacing: 8,
-                      runSpacing: 4,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        Text(l.salawatEvery),
-                        for (final m in AzkarReminders.salawatIntervals)
-                          ChoiceChip(
-                            label: Text(_interval(m)),
-                            selected: p.salawatEvery == m,
-                            selectedColor: AppColors.selected,
-                            backgroundColor: AppColors.surface,
-                            side: BorderSide(color: AppColors.border),
-                            labelStyle: TextStyle(
-                                color: p.salawatEvery == m
-                                    ? AppColors.onSelected
-                                    : AppColors.text),
-                            onSelected: (_) {
-                              p.salawatEvery = m;
-                              _apply(salawat: true);
-                            },
-                          ),
-                      ],
-                    ),
-                  ),
-                  _hourPicker(l.salawatFrom, p.salawatFrom,
-                      [for (var h = 0; h < 23; h++) h], (h) {
-                    p.salawatFrom = h;
-                    if (p.salawatTo <= h) p.salawatTo = h + 1;
-                    _apply(salawat: true);
-                  }),
-                  _hourPicker(l.salawatTo, p.salawatTo,
-                      [for (var h = p.salawatFrom + 1; h < 24; h++) h], (h) {
-                    p.salawatTo = h;
-                    _apply(salawat: true);
-                  }),
-                ],
+                if (p.salawatOn)
+                  SalawatOptions(p, onChanged: () => _apply(salawat: true)),
               ],
             ),
     );

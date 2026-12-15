@@ -13,6 +13,7 @@ class AzkarPrefs {
   int salawatEvery = 60;
   int salawatFrom = 8;
   int salawatTo = 22;
+  bool salawatSilent = false; // Android: sound even when the phone is silent
 
   static Future<AzkarPrefs> load() async {
     final p = await SharedPreferences.getInstance();
@@ -24,7 +25,8 @@ class AzkarPrefs {
       ..salawatOn = p.getBool('salawat_on') ?? false
       ..salawatEvery = p.getInt('salawat_every') ?? 60
       ..salawatFrom = p.getInt('salawat_from') ?? 8
-      ..salawatTo = p.getInt('salawat_to') ?? 22;
+      ..salawatTo = p.getInt('salawat_to') ?? 22
+      ..salawatSilent = p.getBool('salawat_silent') ?? false;
   }
 
   Future<void> save() async {
@@ -37,6 +39,7 @@ class AzkarPrefs {
     await p.setInt('salawat_every', salawatEvery);
     await p.setInt('salawat_from', salawatFrom);
     await p.setInt('salawat_to', salawatTo);
+    await p.setBool('salawat_silent', salawatSilent);
   }
 }
 
@@ -116,6 +119,7 @@ class AzkarReminders {
 
   static Future<void> _refillSalawat() async {
     await Notifications.cancelPendingInRange(salawatBaseId, salawatLastId);
+    await Notifications.dropOldSalawatChannel(); // ponytail: no-op once gone
     final p = await AzkarPrefs.load();
     if (!p.salawatOn) return;
     final times = planSalawat(DateTime.now(),
@@ -128,7 +132,7 @@ class AzkarReminders {
         at: times[i],
         title: salawatTitle,
         body: salawatBody,
-        details: Notifications.salawatDetails,
+        details: Notifications.salawatDetails(evenSilent: p.salawatSilent),
       );
     }
   }

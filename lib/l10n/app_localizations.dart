@@ -1523,7 +1523,7 @@ abstract class AppLocalizations {
   /// No description provided for @reciteHelp.
   ///
   /// In ar, this message translates to:
-  /// **'المساعدة'**
+  /// **'ذكّرني بالكلمة إذا توقفت'**
   String get reciteHelp;
 
   /// No description provided for @reciteHelpDesc.
@@ -1559,7 +1559,7 @@ abstract class AppLocalizations {
   /// No description provided for @reciteLenient.
   ///
   /// In ar, this message translates to:
-  /// **'تساهل في النطق'**
+  /// **'اقبل النطق غير الواضح (للأطفال)'**
   String get reciteLenient;
 
   /// No description provided for @reciteLenientDesc.
@@ -2317,6 +2317,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'التنزيلات'**
   String get homeQuickDownloads;
+
+  /// No description provided for @homeQuickLibrary.
+  ///
+  /// In ar, this message translates to:
+  /// **'المكتبة'**
+  String get homeQuickLibrary;
 
   /// No description provided for @homeQuickAccess.
   ///
@@ -4198,6 +4204,24 @@ abstract class AppLocalizations {
   /// **'إلى الساعة'**
   String get salawatTo;
 
+  /// No description provided for @salawatSilent.
+  ///
+  /// In ar, this message translates to:
+  /// **'شغّل الصوت حتى والموبايل صامت'**
+  String get salawatSilent;
+
+  /// No description provided for @salawatSilentHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُسمع التذكير على صوت المنبّه حتى لو الموبايل على الوضع الصامت'**
+  String get salawatSilentHint;
+
+  /// No description provided for @salawatSilentChannel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلاة على النبي ﷺ (حتى في الوضع الصامت)'**
+  String get salawatSilentChannel;
+
   /// No description provided for @notifAzkarChannel.
   ///
   /// In ar, this message translates to:
@@ -4317,6 +4341,138 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إجابة خاطئة'**
   String get a11yWrong;
+
+  /// No description provided for @reciteSetupTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسميع {sura}'**
+  String reciteSetupTitle(String sura);
+
+  /// No description provided for @reciteHowTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف تسمّع؟'**
+  String get reciteHowTitle;
+
+  /// No description provided for @reciteModeMemoryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'من حفظي'**
+  String get reciteModeMemoryTitle;
+
+  /// No description provided for @reciteModeMemorySub.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقرأ، ونتابعك كلمة كلمة'**
+  String get reciteModeMemorySub;
+
+  /// No description provided for @reciteModeTalqeenTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلف الشيخ'**
+  String get reciteModeTalqeenTitle;
+
+  /// No description provided for @reciteModeTalqeenSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشيخ يقرأ وأنت تردّد'**
+  String get reciteModeTalqeenSub;
+
+  /// No description provided for @reciteAyatTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآيات'**
+  String get reciteAyatTitle;
+
+  /// No description provided for @reciteFromAyah.
+  ///
+  /// In ar, this message translates to:
+  /// **'من آية'**
+  String get reciteFromAyah;
+
+  /// No description provided for @reciteToAyah.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلى آية'**
+  String get reciteToAyah;
+
+  /// No description provided for @reciteWholeSura.
+  ///
+  /// In ar, this message translates to:
+  /// **'السورة كلها'**
+  String get reciteWholeSura;
+
+  /// No description provided for @reciteAyatRange.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآيات {from}–{to}'**
+  String reciteAyatRange(String from, String to);
+
+  /// No description provided for @reciteRoundsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كم مرة؟'**
+  String get reciteRoundsTitle;
+
+  /// No description provided for @reciteRounds.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =1{مرة} =2{مرتين} few{{n} مرات} other{{n} مرة}}'**
+  String reciteRounds(int n);
+
+  /// No description provided for @reciteMoreSettings.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات أخرى'**
+  String get reciteMoreSettings;
+
+  /// No description provided for @reciteGo.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ'**
+  String get reciteGo;
+
+  /// No description provided for @reciteLess.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنقاص {label}'**
+  String reciteLess(String label);
+
+  /// No description provided for @reciteMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'زيادة {label}'**
+  String reciteMore(String label);
+
+  /// No description provided for @reciteTypeNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط لكتابة الرقم'**
+  String get reciteTypeNumber;
+
+  /// No description provided for @reciteAyahN.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآية {n}'**
+  String reciteAyahN(String n);
+
+  /// No description provided for @reciteRoundOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'المرة {n} من {total}'**
+  String reciteRoundOf(String n, String total);
+
+  /// No description provided for @hifzHeroTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سمّع بصوتك'**
+  String get hifzHeroTitle;
+
+  /// No description provided for @hifzHeroSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر السورة والآيات وابدأ'**
+  String get hifzHeroSub;
 }
 
 class _AppLocalizationsDelegate

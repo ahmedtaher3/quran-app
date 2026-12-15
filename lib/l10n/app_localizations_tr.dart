@@ -1363,6 +1363,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get homeQuickDownloads => 'İndirilenler';
 
   @override
+  String get homeQuickLibrary => 'Kütüphane';
+
+  @override
   String get homeQuickAccess => 'Hızlı erişim';
 
   @override
@@ -2467,6 +2470,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get salawatTo => 'Bitiş';
 
   @override
+  String get salawatSilent => 'Telefon sessizdeyken de çal';
+
+  @override
+  String get salawatSilentHint =>
+      'Alarm sesini kullanır, sessiz modda bile duyarsınız';
+
+  @override
+  String get salawatSilentChannel => 'Salavat (sessizdeyken de)';
+
+  @override
   String get notifAzkarChannel => 'Zikir hatırlatmaları';
 
   @override
@@ -2538,4 +2551,90 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get a11yWrong => 'Yanlış cevap';
+
+  @override
+  String reciteSetupTitle(String sura) {
+    return '$sura ezber kontrolü';
+  }
+
+  @override
+  String get reciteHowTitle => 'Nasıl okumak istersin?';
+
+  @override
+  String get reciteModeMemoryTitle => 'Ezberden';
+
+  @override
+  String get reciteModeMemorySub => 'Sen okursun, kelime kelime takip ederiz';
+
+  @override
+  String get reciteModeTalqeenTitle => 'Hocanın ardından';
+
+  @override
+  String get reciteModeTalqeenSub => 'Hoca okur, sen tekrar edersin';
+
+  @override
+  String get reciteAyatTitle => 'Ayetler';
+
+  @override
+  String get reciteFromAyah => 'Başlangıç ayeti';
+
+  @override
+  String get reciteToAyah => 'Bitiş ayeti';
+
+  @override
+  String get reciteWholeSura => 'Surenin tamamı';
+
+  @override
+  String reciteAyatRange(String from, String to) {
+    return 'Ayetler $from–$to';
+  }
+
+  @override
+  String get reciteRoundsTitle => 'Kaç kez?';
+
+  @override
+  String reciteRounds(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n kez',
+      one: 'Bir kez',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reciteMoreSettings => 'Diğer ayarlar';
+
+  @override
+  String get reciteGo => 'Başla';
+
+  @override
+  String reciteLess(String label) {
+    return '$label azalt';
+  }
+
+  @override
+  String reciteMore(String label) {
+    return '$label artır';
+  }
+
+  @override
+  String get reciteTypeNumber => 'Sayıyı yazmak için dokun';
+
+  @override
+  String reciteAyahN(String n) {
+    return 'Ayet $n';
+  }
+
+  @override
+  String reciteRoundOf(String n, String total) {
+    return '$total turdan $n.';
+  }
+
+  @override
+  String get hifzHeroTitle => 'Sesli oku';
+
+  @override
+  String get hifzHeroSub => 'Sureyi ve ayetleri seç, sonra başla';
 }

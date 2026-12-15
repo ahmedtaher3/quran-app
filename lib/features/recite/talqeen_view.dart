@@ -90,8 +90,8 @@ class _TalqeenViewState extends State<TalqeenView> {
     if (!mounted) return;
     _speechOk = ok;
     setState(() {
-      _ayat = ayat;
-      _i = (widget.options.startAya - 1).clamp(0, ayat.length - 1);
+      _ayat = widget.options.run(ayat);
+      _i = 0;
       _ready = ok || _cloud;
       if (!_ready) _error = context.l10n.reciteSpeechUnavailable;
       _resetStates();
@@ -503,7 +503,7 @@ class _TalqeenViewState extends State<TalqeenView> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(context.l10n.reciteAyahOf('${_a.verse.ayaNumber}', _ayat.length),
+                    Text(reciteHeader(context, widget.options, _a.verse.ayaNumber ?? 1, _i, _ayat.length),
                         textAlign: TextAlign.center,
                         style: TextStyle(
                             color: AppColors.heading,

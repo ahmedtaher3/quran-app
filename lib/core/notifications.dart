@@ -313,15 +313,35 @@ class Notifications {
 
   /// Salawat gets its own quieter channel: it fires many times a day, so
   /// people can mute or silence it without losing the azkar reminders.
-  static NotificationDetails get salawatDetails => NotificationDetails(
+  /// It says "صلي على محمد" (res/raw/salawat.mp3, ios/Runner/salawat.caf)
+  /// instead of the system tone; a channel's sound is fixed once created,
+  /// hence v2.
+  ///
+  /// [evenSilent] (Android, the user's opt-in): plays on the alarm stream,
+  /// which a silent or vibrate ringer doesn't mute. It's a channel setting,
+  /// so it gets a channel of its own. iOS has no way short of Apple's
+  /// critical-alert entitlement.
+  static NotificationDetails salawatDetails({bool evenSilent = false}) =>
+      NotificationDetails(
         android: AndroidNotificationDetails(
-          'salawat_v1',
-          l10n.notifSalawatChannel,
+          evenSilent ? 'salawat_alarm_v1' : 'salawat_v2',
+          evenSilent ? l10n.salawatSilentChannel : l10n.notifSalawatChannel,
           importance: Importance.defaultImportance,
           category: AndroidNotificationCategory.reminder,
+          sound: const RawResourceAndroidNotificationSound('salawat'),
+          audioAttributesUsage: evenSilent
+              ? AudioAttributesUsage.alarm
+              : AudioAttributesUsage.notification,
         ),
-        iOS: const DarwinNotificationDetails(),
+        iOS: const DarwinNotificationDetails(sound: 'salawat.caf'),
       );
+
+  /// The v1 salawat channel played the system tone; drop it so settings
+  /// don't list two salawat channels.
+  static Future<void> dropOldSalawatChannel() async {
+    await init();
+    await _android?.deleteNotificationChannel(channelId: 'salawat_v1');
+  }
 
   static Future<void> cancel(int id) async {
     await init();

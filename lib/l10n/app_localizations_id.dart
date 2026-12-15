@@ -1282,6 +1282,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get homeQuickDownloads => 'Unduhan';
 
   @override
+  String get homeQuickLibrary => 'Pustaka';
+
+  @override
   String get homeQuickAccess => 'Akses cepat';
 
   @override
@@ -2385,6 +2388,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get salawatTo => 'Sampai';
 
   @override
+  String get salawatSilent => 'Bunyikan meski ponsel senyap';
+
+  @override
+  String get salawatSilentHint =>
+      'Memakai volume alarm, jadi tetap terdengar walau mode senyap';
+
+  @override
+  String get salawatSilentChannel => 'Shalawat (meski senyap)';
+
+  @override
   String get notifAzkarChannel => 'Pengingat dzikir';
 
   @override
@@ -2456,4 +2469,89 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get a11yWrong => 'Jawaban salah';
+
+  @override
+  String reciteSetupTitle(String sura) {
+    return 'Setoran $sura';
+  }
+
+  @override
+  String get reciteHowTitle => 'Bagaimana cara setoran?';
+
+  @override
+  String get reciteModeMemoryTitle => 'Dari hafalan';
+
+  @override
+  String get reciteModeMemorySub => 'Anda membaca, kami ikuti kata demi kata';
+
+  @override
+  String get reciteModeTalqeenTitle => 'Mengikuti syekh';
+
+  @override
+  String get reciteModeTalqeenSub => 'Syekh membaca, Anda mengulang';
+
+  @override
+  String get reciteAyatTitle => 'Ayat';
+
+  @override
+  String get reciteFromAyah => 'Dari ayat';
+
+  @override
+  String get reciteToAyah => 'Sampai ayat';
+
+  @override
+  String get reciteWholeSura => 'Seluruh surah';
+
+  @override
+  String reciteAyatRange(String from, String to) {
+    return 'Ayat $from–$to';
+  }
+
+  @override
+  String get reciteRoundsTitle => 'Berapa kali?';
+
+  @override
+  String reciteRounds(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n kali',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reciteMoreSettings => 'Pengaturan lain';
+
+  @override
+  String get reciteGo => 'Mulai';
+
+  @override
+  String reciteLess(String label) {
+    return 'Kurangi $label';
+  }
+
+  @override
+  String reciteMore(String label) {
+    return 'Tambah $label';
+  }
+
+  @override
+  String get reciteTypeNumber => 'Ketuk untuk mengetik angka';
+
+  @override
+  String reciteAyahN(String n) {
+    return 'Ayat $n';
+  }
+
+  @override
+  String reciteRoundOf(String n, String total) {
+    return 'Putaran $n dari $total';
+  }
+
+  @override
+  String get hifzHeroTitle => 'Setoran dengan suara';
+
+  @override
+  String get hifzHeroSub => 'Pilih surah dan ayat, lalu mulai';
 }

@@ -81,35 +81,23 @@ class _HifzViewState extends State<HifzView> {
     return Scaffold(
       backgroundColor: AppColors.bg,
       appBar: AppBar(
-        title: Text(context.l10n.hifzTitle,
+        title: Text(context.l10n.homeQuickHifzRecite,
             style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         centerTitle: true,
         backgroundColor: _teal,
         iconTheme: const IconThemeData(color: Colors.white),
-        // memorizing and reciting share one home tile: reciting starts here
-        actions: [
-          TextButton.icon(
-            onPressed: () => Navigator.push(context,
-                MaterialPageRoute(builder: (_) => const ReciteStartView())),
-            style: TextButton.styleFrom(foregroundColor: Colors.white),
-            icon: const Icon(Icons.mic_rounded),
-            label: Text(context.l10n.homeQuickRecite),
-          ),
-          const SizedBox(width: 4),
-        ],
-      ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: _loading ? null : _addSura,
-        backgroundColor: _teal,
-        foregroundColor: Colors.white,
-        icon: const Icon(Icons.add_rounded),
-        label: Text(context.l10n.hifzAdd),
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : ListView(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 100),
+              padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
               children: [
+                // memorizing and reciting share one home tile: reciting
+                // is the big thing here, review sits under it
+                _reciteHero(),
+                const SizedBox(height: 12),
+                _addCard(),
+                const SizedBox(height: 12),
                 _dueCard(),
                 const SizedBox(height: 24),
                 if (memorized.isEmpty)
@@ -128,53 +116,143 @@ class _HifzViewState extends State<HifzView> {
     );
   }
 
-  Widget _dueCard() {
-    final has = _due > 0;
-    return Container(
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF004D40), Color(0xFF00897B)],
-          begin: Alignment.topRight,
-          end: Alignment.bottomLeft,
-        ),
+  Widget _reciteHero() => Material(
         borderRadius: BorderRadius.circular(28),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          const Icon(Icons.psychology_rounded, color: Colors.white, size: 44),
-          const SizedBox(height: 8),
-          Text(
-            has ? context.l10n.hifzDueToday(_due) : context.l10n.hifzNoneDue,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-                color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold),
+        clipBehavior: Clip.antiAlias,
+        child: Ink(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              colors: [Color(0xFF004D40), Color(0xFF00897B)],
+              begin: Alignment.topRight,
+              end: Alignment.bottomLeft,
+            ),
           ),
-          const SizedBox(height: 4),
-          Text(
-            has
-                ? context.l10n.hifzSrsTip
-                : context.l10n.hifzAddTip,
-            textAlign: TextAlign.center,
-            style: const TextStyle(color: Colors.white70),
-          ),
-          if (has) ...[
-            const SizedBox(height: 16),
-            ElevatedButton(
-              onPressed: _startReview,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white,
-                foregroundColor: _teal,
-                minimumSize: const Size(0, 50),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16)),
+          child: InkWell(
+            onTap: () => Navigator.push(context,
+                MaterialPageRoute(builder: (_) => const ReciteStartView())),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: const BoxDecoration(
+                        color: Colors.white, shape: BoxShape.circle),
+                    child: const Icon(Icons.mic_rounded, color: _teal, size: 36),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(context.l10n.hifzHeroTitle,
+                            style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 22,
+                                fontWeight: FontWeight.bold)),
+                        const SizedBox(height: 4),
+                        Text(context.l10n.hifzHeroSub,
+                            style: const TextStyle(
+                                color: Colors.white70, fontSize: 15)),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.chevron_right_rounded,
+                      color: Colors.white, size: 30),
+                ],
               ),
-              child: Text(context.l10n.hifzStartReview,
-                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+            ),
+          ),
+        ),
+      );
+
+  /// Adding to memorize: as big as reciting, not a floating button.
+  Widget _addCard() => Material(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(24),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(24),
+          onTap: _addSura,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(color: _teal, width: 1.5),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                      color: AppColors.tealSoft, shape: BoxShape.circle),
+                  child: const Icon(Icons.add_rounded, color: _teal, size: 32),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(context.l10n.hifzAdd,
+                          style: TextStyle(
+                              color: AppColors.text,
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 4),
+                      Text(context.l10n.hifzAddTip,
+                          style: TextStyle(
+                              color: AppColors.subtle, fontSize: 15)),
+                    ],
+                  ),
+                ),
+                const Icon(Icons.chevron_right_rounded, color: _teal, size: 30),
+              ],
+            ),
+          ),
+        ),
+      );
+
+  /// Review: a card with a button when something is due, else one quiet line.
+  Widget _dueCard() {
+    if (_due == 0) {
+      return Row(
+        children: [
+          Icon(Icons.check_circle_outline_rounded, color: AppColors.subtle),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(context.l10n.hifzNoneDue,
+                style: TextStyle(color: AppColors.subtle)),
+          ),
+        ],
+      );
+    }
+    return Card(
+      elevation: 0,
+      color: AppColors.surface,
+      margin: EdgeInsets.zero,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: BorderSide(color: AppColors.border),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            const Icon(Icons.psychology_rounded, color: _teal, size: 32),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(context.l10n.hifzDueToday(_due),
+                  style: const TextStyle(
+                      fontSize: 17, fontWeight: FontWeight.bold)),
+            ),
+            const SizedBox(width: 8),
+            FilledButton(
+              onPressed: _startReview,
+              style: FilledButton.styleFrom(
+                  backgroundColor: _teal, minimumSize: const Size(0, 48)),
+              child: Text(context.l10n.hifzStartReview),
             ),
           ],
-        ],
+        ),
       ),
     );
   }
@@ -217,14 +295,25 @@ class _HifzViewState extends State<HifzView> {
             ),
           ],
         ),
-        trailing: PopupMenuButton<String>(
-          onSelected: (_) async {
-            await HifzStore.removeSura(number);
-            _load();
-          },
-          itemBuilder: (_) => [
-            PopupMenuItem(
-                value: 'remove', child: Text(context.l10n.hifzRemove)),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // straight to reciting this sura, no sura list in between
+            IconButton(
+              tooltip: context.l10n.reciteSetupTitle(suraTitle(sura)),
+              icon: const Icon(Icons.mic_rounded, color: _teal),
+              onPressed: () => openReciteSetup(context, sura),
+            ),
+            PopupMenuButton<String>(
+              onSelected: (_) async {
+                await HifzStore.removeSura(number);
+                _load();
+              },
+              itemBuilder: (_) => [
+                PopupMenuItem(
+                    value: 'remove', child: Text(context.l10n.hifzRemove)),
+              ],
+            ),
           ],
         ),
       ),

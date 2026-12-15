@@ -12,6 +12,8 @@ import 'package:untitled/features/Koran/data/model/ayah.dart';
 import 'package:untitled/features/Koran/data/model/sura.dart';
 import 'package:untitled/features/audio/quran_player.dart';
 import 'package:untitled/features/recite/matcher.dart';
+import 'package:untitled/features/Koran/presentation/view/widgets/reader_controls.dart'
+    show uiNum;
 import 'package:untitled/features/recite/talqeen_view.dart';
 import 'package:untitled/l10n/l10n.dart';
 
@@ -20,6 +22,8 @@ const _teal = Color(0xFF00695C);
 /// Session settings chosen before reciting; the last choice is remembered.
 class ReciteOptions {
   final int startAya;
+  final int endAya; // last ayah of the range; 0 = to the end of the sura
+  final int rounds; // how many times the range is recited in a row
   final bool help; // play the next word when the reciter gets stuck
   final int helpDelay; // seconds of no progress before helping
   final bool lenient; // tolerate unclear (e.g. children's) pronunciation
@@ -28,6 +32,8 @@ class ReciteOptions {
   final bool talqeen;
   const ReciteOptions(
       {this.startAya = 1,
+      this.endAya = 0,
+      this.rounds = 1,
       this.help = true,
       this.helpDelay = 5,
       this.lenient = false,
@@ -50,207 +56,395 @@ class ReciteOptions {
     await p.setBool('recite_lenient', lenient);
     await p.setBool('recite_talqeen', talqeen);
   }
+
+  /// The ayat a session goes through: the chosen range, [rounds] times.
+  /// Repeating the list keeps the sessions' advance/skip/finish unchanged.
+  List<T> run<T>(List<T> sura) {
+    if (sura.isEmpty) return sura;
+    final from = (startAya - 1).clamp(0, sura.length - 1);
+    final to = (endAya <= 0 ? sura.length : endAya).clamp(from + 1, sura.length);
+    final once = sura.sublist(from, to);
+    return [for (var r = 0; r < rounds.clamp(1, 20); r++) ...once];
+  }
 }
 
-Future<ReciteOptions?> _pickOptions(BuildContext context, Sura s) async {
+/// "الآية ٥", plus "المرة ١ من ٢" when the range is repeated.
+String reciteHeader(BuildContext context, ReciteOptions o, int aya, int i,
+    int runLength) {
+  final l = context.l10n;
+  final ayah = l.reciteAyahN(uiNum(aya));
+  final rounds = o.rounds.clamp(1, 20);
+  if (rounds == 1) return ayah;
+  final round = i ~/ (runLength ~/ rounds) + 1;
+  return '$ayah  •  ${l.reciteRoundOf(uiNum(round), uiNum(rounds))}';
+}
+
+/// Opens the setup page for [s]; it starts the session itself and stays
+/// underneath, so "start" again after a session recites once more.
+Future<void> openReciteSetup(BuildContext context, Sura s) async {
   final saved = await ReciteOptions.load();
-  if (!context.mounted) return null;
-  return showModalBottomSheet<ReciteOptions>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    builder: (_) => _OptionsSheet(sura: s, initial: saved),
-  );
+  if (!context.mounted) return;
+  await Navigator.push(
+      context,
+      MaterialPageRoute(
+          builder: (_) => ReciteSetupView(sura: s, initial: saved)));
 }
 
-class _OptionsSheet extends StatefulWidget {
+/// One page, three plain questions: how, which ayat, how many times.
+/// Expert settings sit folded under "more settings".
+class ReciteSetupView extends StatefulWidget {
   final Sura sura;
   final ReciteOptions initial;
-  const _OptionsSheet({required this.sura, required this.initial});
+  const ReciteSetupView({super.key, required this.sura, required this.initial});
 
   @override
-  State<_OptionsSheet> createState() => _OptionsSheetState();
+  State<ReciteSetupView> createState() => _ReciteSetupViewState();
 }
 
-class _OptionsSheetState extends State<_OptionsSheet> {
-  late int _aya = 1;
-  late bool _help = widget.initial.help;
-  late int _delay = widget.initial.helpDelay;
-  late bool _lenient = widget.initial.lenient;
+class _ReciteSetupViewState extends State<ReciteSetupView> {
+  late final int _max = widget.sura.ayahs;
+  late int _from = 1;
+  // short suras: all of it; long ones: the first 10 ayat
+  late int _to = _max <= 15 ? _max : 10;
+  int _rounds = 1; // not remembered: a saved "5 times" would surprise
   late bool _talqeen = widget.initial.talqeen;
+  late bool _help = widget.initial.help;
+  late bool _lenient = widget.initial.lenient;
   String _reciter = QuranPlayer.instance.reciterId;
+
+  bool get _whole => _from == 1 && _to == _max;
+
+  void _setFrom(int v) => setState(() {
+        _from = v.clamp(1, _max);
+        if (_to < _from) _to = _from; // "to" follows "from"
+      });
+
+  void _setTo(int v) => setState(() {
+        _to = v.clamp(1, _max);
+        if (_from > _to) _from = _to;
+      });
+
+  Future<void> _start() async {
+    final o = ReciteOptions(
+        startAya: _from,
+        endAya: _to,
+        rounds: _rounds,
+        help: _help,
+        helpDelay: widget.initial.helpDelay,
+        lenient: _lenient,
+        talqeen: _talqeen);
+    o.save();
+    if (_talqeen) QuranPlayer.instance.setReciter(_reciter);
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+          builder: (_) => _talqeen
+              ? TalqeenView(sura: widget.sura, options: o)
+              : ReciteView(sura: widget.sura, options: o)),
+    );
+  }
+
+  String get _startLabel {
+    final l = context.l10n;
+    final range = _whole
+        ? l.reciteWholeSura
+        : l.reciteAyatRange(uiNum(_from), uiNum(_to));
+    final times = _rounds > 1 ? ' · ${l.reciteRounds(_rounds)}' : '';
+    return '${l.reciteGo} · $range$times';
+  }
 
   @override
   Widget build(BuildContext context) {
-    final max = widget.sura.ayahs;
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+    final l = context.l10n;
+    return Scaffold(
+      backgroundColor: AppColors.bg,
+      appBar: AppBar(
+        title: Text(l.reciteSetupTitle(suraTitle(widget.sura)),
+            style: const TextStyle(
+                color: Colors.white, fontWeight: FontWeight.bold)),
+        centerTitle: true,
+        backgroundColor: _teal,
+        iconTheme: const IconThemeData(color: Colors.white),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
         children: [
-          Text(suraTitle(widget.sura),
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.heading)),
-          const SizedBox(height: 16),
-          SegmentedButton<bool>(
-            segments: [
-              ButtonSegment(
-                  value: false,
-                  icon: const Icon(Icons.record_voice_over_rounded),
-                  label: Text(context.l10n.reciteModeMemory)),
-              ButtonSegment(
-                  value: true,
-                  icon: const Icon(Icons.hearing_rounded),
-                  label: Text(context.l10n.reciteModeTalqeen)),
-            ],
-            selected: {_talqeen},
-            onSelectionChanged: (v) => setState(() => _talqeen = v.first),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            _talqeen
-                ? context.l10n.reciteTalqeenDesc
-                : context.l10n.reciteMemoryDesc,
-            textAlign: TextAlign.center,
-            style: TextStyle(color: AppColors.subtle, fontSize: 13),
-          ),
-          const SizedBox(height: 16),
-          Text(context.l10n.reciteStartFromAyah(_aya),
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 18)),
-          if (max > 1)
-            Row(
-              children: [
-                IconButton(
-                  tooltip: context.l10n.readerPrevAyah,
-                  icon: const Icon(Icons.remove_circle_outline),
-                  onPressed: _aya > 1 ? () => setState(() => _aya--) : null,
-                ),
-                Expanded(
-                  child: Slider(
-                    value: _aya.toDouble(),
-                    min: 1,
-                    max: max.toDouble(),
-                    divisions: max - 1,
-                    label: "$_aya",
-                    onChanged: (v) => setState(() => _aya = v.round()),
-                  ),
-                ),
-                IconButton(
-                  tooltip: context.l10n.readerNextAyah,
-                  icon: const Icon(Icons.add_circle_outline),
-                  onPressed: _aya < max ? () => setState(() => _aya++) : null,
-                ),
-              ],
-            ),
-          const Divider(height: 28),
-          if (!_talqeen)
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              value: _help,
-              onChanged: (v) => setState(() => _help = v),
-              secondary: const Icon(Icons.support_agent_rounded, color: _teal),
-              title: Text(context.l10n.reciteHelp),
-              subtitle: Text(context.l10n.reciteHelpDesc),
-            ),
+          _heading(l.reciteHowTitle),
+          _modeCard(false, Icons.record_voice_over_rounded,
+              l.reciteModeMemoryTitle, l.reciteModeMemorySub),
+          const SizedBox(height: 10),
+          _modeCard(true, Icons.headphones_rounded, l.reciteModeTalqeenTitle,
+              l.reciteModeTalqeenSub),
           if (_talqeen) ...[
-            Text(context.l10n.reciteReciter),
-            const SizedBox(height: 6),
-            DropdownButtonFormField<String>(
-              value: _reciter,
-              isExpanded: true,
-              decoration: InputDecoration(
-                filled: true,
-                fillColor: AppColors.tealSoft,
-                contentPadding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14),
-                  borderSide: BorderSide.none,
+            const SizedBox(height: 10),
+            _reciterPicker(),
+          ],
+          const SizedBox(height: 24),
+          _heading(l.reciteAyatTitle),
+          _stepper(l.reciteFromAyah, _from, _setFrom),
+          const SizedBox(height: 8),
+          _stepper(l.reciteToAyah, _to, _setTo),
+          const SizedBox(height: 8),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: FilterChip(
+              label: Text(l.reciteWholeSura),
+              selected: _whole,
+              onSelected: (_) => setState(() {
+                _from = 1;
+                _to = _max;
+              }),
+            ),
+          ),
+          const SizedBox(height: 24),
+          _heading(l.reciteRoundsTitle),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final n in const [1, 2, 3, 5])
+                ChoiceChip(
+                  label: Text(l.reciteRounds(n)),
+                  selected: _rounds == n,
+                  onSelected: (_) => setState(() => _rounds = n),
                 ),
-              ),
-              items: [
-                // teaching recitations first: clearest for children
-                for (final r in [
-                  ...reciters.where((r) => r.forKids),
-                  ...reciters.where((r) => !r.forKids),
-                ])
-                  DropdownMenuItem(
-                    value: r.id,
-                    child: Row(
-                      children: [
-                        if (r.forKids)
-                          Padding(
-                            padding: const EdgeInsetsDirectional.only(end: 6),
-                            child: Icon(Icons.child_care_rounded,
-                                size: 18, color: Colors.orange.shade600),
-                          ),
-                        Flexible(
-                            child:
-                                Text(r.name, overflow: TextOverflow.ellipsis)),
-                      ],
-                    ),
-                  ),
-              ],
-              onChanged: (v) => setState(() => _reciter = v ?? _reciter),
-            ),
-            const SizedBox(height: 16),
-          ],
-          if (_help || _talqeen) ...[
-            Text(_talqeen
-                ? context.l10n.reciteTalqeenDelayPrompt
-                : context.l10n.reciteHelpDelayPrompt),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              children: [
-                for (final d in _talqeen ? [5, 10, 15] : [3, 5, 8, 12])
-                  ChoiceChip(
-                    label: Text(context.l10n.reciteSeconds(d)),
-                    selected: _delay == d,
-                    onSelected: (_) => setState(() => _delay = d),
-                  ),
-              ],
-            ),
-          ],
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            value: _lenient,
-            onChanged: (v) => setState(() => _lenient = v),
-            secondary: const Icon(Icons.child_care_rounded, color: _teal),
-            title: Text(context.l10n.reciteLenient),
-            subtitle: Text(context.l10n.reciteLenientDesc),
+            ],
           ),
           const SizedBox(height: 16),
-          ElevatedButton.icon(
-            onPressed: () {
-              final o = ReciteOptions(
-                  startAya: _aya,
-                  help: _help,
-                  // talqeen offers 5/10/15: keep a valid choice when switching
-                  helpDelay:
-                      _talqeen && ![5, 10, 15].contains(_delay) ? 5 : _delay,
-                  lenient: _lenient,
-                  talqeen: _talqeen);
-              o.save();
-              if (_talqeen) QuranPlayer.instance.setReciter(_reciter);
-              Navigator.pop(context, o);
-            },
+          Theme(
+            // no divider lines around the folded section
+            data: Theme.of(context)
+                .copyWith(dividerColor: Colors.transparent),
+            child: ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              childrenPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.tune_rounded, color: _teal),
+              title: Text(l.reciteMoreSettings),
+              children: [
+                if (!_talqeen)
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    value: _help,
+                    onChanged: (v) => setState(() => _help = v),
+                    title: Text(l.reciteHelp),
+                    subtitle: Text(l.reciteHelpDesc),
+                  ),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  value: _lenient,
+                  onChanged: (v) => setState(() => _lenient = v),
+                  title: Text(l.reciteLenient),
+                  subtitle: Text(l.reciteLenientDesc),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+          child: ElevatedButton.icon(
+            onPressed: _start,
             icon: const Icon(Icons.mic_rounded),
-            label: Text(context.l10n.reciteStart),
+            label: Text(_startLabel, textAlign: TextAlign.center),
             style: ElevatedButton.styleFrom(
               backgroundColor: _teal,
               foregroundColor: Colors.white,
-              minimumSize: const Size(0, 52),
+              minimumSize: const Size(0, 58),
+              textStyle:
+                  const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16)),
             ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _heading(String t) => Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: Text(t,
+            style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: AppColors.heading)),
+      );
+
+  Widget _modeCard(bool talqeen, IconData icon, String title, String sub) {
+    final on = _talqeen == talqeen;
+    return Semantics(
+      selected: on,
+      button: true,
+      child: Material(
+        color: on ? _teal : AppColors.surface,
+        borderRadius: BorderRadius.circular(16),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: () => setState(() => _talqeen = talqeen),
+          child: Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: on ? _teal : AppColors.border),
+            ),
+            child: Row(
+              children: [
+                Icon(icon, size: 32, color: on ? Colors.white : _teal),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(title,
+                          style: TextStyle(
+                              fontSize: 17,
+                              fontWeight: FontWeight.bold,
+                              color: on ? Colors.white : AppColors.text)),
+                      const SizedBox(height: 2),
+                      Text(sub,
+                          style: TextStyle(
+                              color: on ? Colors.white70 : AppColors.subtle)),
+                    ],
+                  ),
+                ),
+                if (on) const Icon(Icons.check_circle, color: Colors.white),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// "from ayah [- 5 +]": the number opens a keypad; long suras stay usable.
+  Widget _stepper(String label, int value, ValueChanged<int> set) {
+    final l = context.l10n;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Row(
+        children: [
+          Expanded(child: Text(label, style: const TextStyle(fontSize: 17))),
+          IconButton(
+            tooltip: l.reciteLess(label),
+            icon: const Icon(Icons.remove_circle_outline, color: _teal),
+            onPressed: value > 1 ? () => set(value - 1) : null,
+          ),
+          Semantics(
+            label: label,
+            value: uiNum(value),
+            button: true,
+            hint: l.reciteTypeNumber,
+            excludeSemantics: true,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(10),
+              onTap: () => _typeNumber(label, value, set),
+              child: Container(
+                constraints: const BoxConstraints(minWidth: 56),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                decoration: BoxDecoration(
+                  color: AppColors.tealSoft,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text(uiNum(value),
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                        fontSize: 20, fontWeight: FontWeight.bold)),
+              ),
+            ),
+          ),
+          IconButton(
+            tooltip: l.reciteMore(label),
+            icon: const Icon(Icons.add_circle_outline, color: _teal),
+            onPressed: value < _max ? () => set(value + 1) : null,
           ),
         ],
       ),
     );
   }
+
+  Future<void> _typeNumber(
+      String label, int value, ValueChanged<int> set) async {
+    final c = TextEditingController(text: '$value');
+    final n = await showDialog<int>(
+      context: context,
+      builder: (d) => AlertDialog(
+        title: Text(label),
+        content: TextField(
+          controller: c,
+          autofocus: true,
+          keyboardType: TextInputType.number,
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 24),
+          decoration: InputDecoration(
+              helperText: context.l10n.reciteAyahCount(_max)),
+          onSubmitted: (t) => Navigator.pop(d, int.tryParse(_digits(t))),
+        ),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(d),
+              child: Text(MaterialLocalizations.of(d).cancelButtonLabel)),
+          FilledButton(
+              onPressed: () => Navigator.pop(d, int.tryParse(_digits(c.text))),
+              child: Text(MaterialLocalizations.of(d).okButtonLabel)),
+        ],
+      ),
+    );
+    c.dispose();
+    if (n != null) set(n);
+  }
+
+  /// Arabic-Indic keypads type ٠-٩.
+  static String _digits(String t) {
+    const ar = '٠١٢٣٤٥٦٧٨٩';
+    for (var i = 0; i < 10; i++) {
+      t = t.replaceAll(ar[i], '$i');
+    }
+    return t.trim();
+  }
+
+  Widget _reciterPicker() => DropdownButtonFormField<String>(
+        value: _reciter,
+        isExpanded: true,
+        decoration: InputDecoration(
+          labelText: context.l10n.reciteReciter,
+          filled: true,
+          fillColor: AppColors.tealSoft,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: BorderSide.none,
+          ),
+        ),
+        items: [
+          // teaching recitations first: clearest for children
+          for (final r in [
+            ...reciters.where((r) => r.forKids),
+            ...reciters.where((r) => !r.forKids),
+          ])
+            DropdownMenuItem(
+              value: r.id,
+              child: Row(
+                children: [
+                  if (r.forKids)
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(end: 6),
+                      child: Icon(Icons.child_care_rounded,
+                          size: 18, color: Colors.orange.shade600),
+                    ),
+                  Flexible(child: Text(r.name, overflow: TextOverflow.ellipsis)),
+                ],
+              ),
+            ),
+        ],
+        onChanged: (v) => setState(() => _reciter = v ?? _reciter),
+      );
 }
 
 /// Pick a sura, then recite it from memory with live word checking.
@@ -285,17 +479,7 @@ class _ReciteStartViewState extends State<ReciteStartView> {
       (_q.trim().isNotEmpty &&
           s.englishName.toLowerCase().contains(_q.trim().toLowerCase()));
 
-  Future<void> _open(Sura s) async {
-    final o = await _pickOptions(context, s);
-    if (o == null || !mounted) return;
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-          builder: (_) => o.talqeen
-              ? TalqeenView(sura: s, options: o)
-              : ReciteView(sura: s, options: o)),
-    );
-  }
+  Future<void> _open(Sura s) => openReciteSetup(context, s);
 
   @override
   Widget build(BuildContext context) {
@@ -465,9 +649,9 @@ class _ReciteViewState extends State<ReciteView> {
     }
     if (!mounted) return;
     setState(() {
-      _ayat = ayat;
-      _i = (widget.options.startAya - 1).clamp(0, ayat.length - 1);
-      _states = List.filled(ayat[_i].expected.length, WordState.pending);
+      _ayat = widget.options.run(ayat);
+      _i = 0;
+      _states = List.filled(_ayat[_i].expected.length, WordState.pending);
       _ready = ok;
       if (!ok) _error = context.l10n.reciteSpeechUnavailable;
     });
@@ -481,7 +665,10 @@ class _ReciteViewState extends State<ReciteView> {
         if (listening) _error = null; // recovered
       });
     }
-    if (listening) _armHelp();
+    // only start a countdown that isn't running: on silence the engine
+    // stops after a few seconds and we reopen it, and re-arming on every
+    // reopen kept pushing help back forever when the reciter never started
+    if (listening && !(_helpTimer?.isActive ?? false)) _armHelp();
     // engines stop after a pause; keep going while the user wants to recite
     if ((status == 'done' || status == 'notListening') &&
         _active &&
@@ -610,6 +797,7 @@ class _ReciteViewState extends State<ReciteView> {
       _stop();
     } else {
       _active = true;
+      _armHelp(); // counts from the tap, even if "listening" never arrives
       await _listen();
     }
   }
@@ -713,8 +901,8 @@ class _ReciteViewState extends State<ReciteView> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                        context.l10n.reciteAyahOf(
-                            '${_ayat[_i].verse.ayaNumber}', _ayat.length),
+                        reciteHeader(context, widget.options,
+                            _ayat[_i].verse.ayaNumber ?? 1, _i, _ayat.length),
                         textAlign: TextAlign.center,
                         style: TextStyle(
                             color: Colors.teal.shade800,

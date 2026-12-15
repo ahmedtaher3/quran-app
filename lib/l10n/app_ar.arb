@@ -528,7 +528,7 @@
       }
     }
   },
-  "reciteHelp": "المساعدة",
+  "reciteHelp": "ذكّرني بالكلمة إذا توقفت",
   "reciteHelpDesc": "لو توقّف القارئ، يُنطق له الكلمة التالية ليكمل وحده",
   "reciteReciter": "القارئ",
   "reciteTalqeenDelayPrompt": "تُعاد الآية إن لم يبدأ الطفل خلال:",
@@ -541,7 +541,7 @@
       }
     }
   },
-  "reciteLenient": "تساهل في النطق",
+  "reciteLenient": "اقبل النطق غير الواضح (للأطفال)",
   "reciteLenientDesc": "للأطفال أو النطق غير الواضح",
   "reciteStart": "ابدأ التسميع",
   "reciteSearchHint": "ابحث باسم السورة أو رقمها",
@@ -873,6 +873,7 @@
   "homeQuickRecite": "تسميع",
   "homeQuickStats": "إحصائياتي",
   "homeQuickDownloads": "التنزيلات",
+  "homeQuickLibrary": "المكتبة",
   "homeQuickAccess": "الوصول السريع",
   "homeStartReading": "ابدأ القراءة",
   "homeStart": "ابدأ",
@@ -1540,6 +1541,9 @@
   "salawatTwoHours": "ساعتان",
   "salawatFrom": "من الساعة",
   "salawatTo": "إلى الساعة",
+  "salawatSilent": "شغّل الصوت حتى والموبايل صامت",
+  "salawatSilentHint": "يُسمع التذكير على صوت المنبّه حتى لو الموبايل على الوضع الصامت",
+  "salawatSilentChannel": "الصلاة على النبي ﷺ (حتى في الوضع الصامت)",
   "notifAzkarChannel": "تذكير الأذكار",
   "notifSalawatChannel": "الصلاة على النبي ﷺ",
   "notifNewsChannel": "المناسبات والأخبار",
@@ -1607,5 +1611,82 @@
   },
   "a11yCount": "عُدّ",
   "a11yCorrect": "إجابة صحيحة",
-  "a11yWrong": "إجابة خاطئة"
+  "a11yWrong": "إجابة خاطئة",
+  "reciteSetupTitle": "تسميع {sura}",
+  "@reciteSetupTitle": {
+    "placeholders": {
+      "sura": {
+        "type": "String"
+      }
+    }
+  },
+  "reciteHowTitle": "كيف تسمّع؟",
+  "reciteModeMemoryTitle": "من حفظي",
+  "reciteModeMemorySub": "اقرأ، ونتابعك كلمة كلمة",
+  "reciteModeTalqeenTitle": "خلف الشيخ",
+  "reciteModeTalqeenSub": "الشيخ يقرأ وأنت تردّد",
+  "reciteAyatTitle": "الآيات",
+  "reciteFromAyah": "من آية",
+  "reciteToAyah": "إلى آية",
+  "reciteWholeSura": "السورة كلها",
+  "reciteAyatRange": "الآيات {from}–{to}",
+  "@reciteAyatRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "reciteRoundsTitle": "كم مرة؟",
+  "reciteRounds": "{n, plural, =1{مرة} =2{مرتين} few{{n} مرات} other{{n} مرة}}",
+  "@reciteRounds": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "reciteMoreSettings": "إعدادات أخرى",
+  "reciteGo": "ابدأ",
+  "reciteLess": "إنقاص {label}",
+  "@reciteLess": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "reciteMore": "زيادة {label}",
+  "@reciteMore": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "reciteTypeNumber": "اضغط لكتابة الرقم",
+  "reciteAyahN": "الآية {n}",
+  "@reciteAyahN": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "reciteRoundOf": "المرة {n} من {total}",
+  "@reciteRoundOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzHeroTitle": "سمّع بصوتك",
+  "hifzHeroSub": "اختر السورة والآيات وابدأ"
 }

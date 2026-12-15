@@ -17,6 +17,7 @@ import 'package:untitled/features/prayer/widgets/prayer_hero_card.dart';
 import 'package:untitled/features/prayer/widgets/prayer_times_list.dart';
 import 'package:untitled/features/ramadan/imsakiya_view.dart';
 import 'package:untitled/features/ramadan/ramadan_home.dart';
+import 'package:untitled/features/recite/recite_view.dart';
 import 'package:untitled/l10n/l10n.dart';
 
 // Cairo
@@ -115,6 +116,35 @@ void main() {
     final data = t.getSemantics(finder).getSemanticsData();
     expect(data.customSemanticsActionIds, hasLength(2));
     h.dispose();
+  });
+
+  testWidgets('recite setup fits at 2x text; steppers move the range',
+      (t) async {
+    await phone(t);
+    SharedPreferences.setMockInitialValues({});
+    await t.pumpWidget(_host(
+        ReciteSetupView(
+            sura: Sura(
+                number: 2,
+                name: 'البقرة',
+                englishName: 'Al-Baqara',
+                englishNameTranslation: 'The Cow',
+                ayahs: 286,
+                revelationType: 'Medinan'),
+            initial: const ReciteOptions()),
+        textScale: 2,
+        scroll: false));
+    await t.pumpAndSettle();
+    _fits(t);
+    // at 2x the steppers are below the fold of the lazy list
+    await t.scrollUntilVisible(find.text(l10n.reciteFromAyah), 100);
+    await t.pumpAndSettle();
+    // a long sura starts on ayat 1-10
+    expect(find.text(uiNum(10)), findsOneWidget);
+    await t.tap(find.byTooltip(l10n.reciteMore(l10n.reciteFromAyah)));
+    await t.pumpAndSettle();
+    expect(find.text(uiNum(2)), findsOneWidget);
+    _fits(t);
   });
 
   testWidgets('home sura item reads its number, fits at 2x text', (t) async {
@@ -262,6 +292,9 @@ void main() {
     await t.pumpWidget(_host(const AzkarView(), textScale: 2, scroll: false));
     await t.pumpAndSettle();
     _fits(t);
+    // the salawat card sits above it: at 2x text it may be below the fold
+    await t.ensureVisible(find.text(l10n.azkarMorning));
+    await t.pumpAndSettle();
     await t.tap(find.text(l10n.azkarMorning));
     await t.pumpAndSettle();
     _fits(t);

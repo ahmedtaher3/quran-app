@@ -16,15 +16,17 @@ void main() {
         home: const AzkarView(),
       ));
       await t.pumpAndSettle();
-      expect(find.byType(Card), findsNWidgets(4));
-      await t.tap(find.byType(Card).first);
+      // salawat card on top, then the 4 categories
+      expect(find.byType(Card), findsNWidgets(5));
+      expect(find.byIcon(Icons.favorite_rounded), findsOneWidget);
+      await t.tap(find.byType(Card).at(1));
       await t.pumpAndSettle();
       await t.tap(find.byType(Card).first);
       await t.pumpAndSettle();
       expect(find.byIcon(Icons.check_rounded), findsOneWidget);
       await t.tap(find.byType(BackButton));
       await t.pumpAndSettle();
-      await t.tap(find.byIcon(Icons.notifications_active_outlined));
+      await t.tap(find.byIcon(Icons.settings_rounded));
       await t.pumpAndSettle();
       expect(find.byType(ChoiceChip), findsNWidgets(4));
     });

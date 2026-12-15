@@ -1364,6 +1364,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get homeQuickDownloads => 'ডাউনলোড';
 
   @override
+  String get homeQuickLibrary => 'লাইব্রেরি';
+
+  @override
   String get homeQuickAccess => 'দ্রুত প্রবেশ';
 
   @override
@@ -2467,6 +2470,16 @@ class AppLocalizationsBn extends AppLocalizations {
   String get salawatTo => 'পর্যন্ত';
 
   @override
+  String get salawatSilent => 'ফোন সাইলেন্ট থাকলেও বাজবে';
+
+  @override
+  String get salawatSilentHint =>
+      'অ্যালার্মের ভলিউমে বাজে, তাই সাইলেন্ট মোডেও শোনা যাবে';
+
+  @override
+  String get salawatSilentChannel => 'দরুদ (সাইলেন্টেও)';
+
+  @override
   String get notifAzkarChannel => 'আজকারের রিমাইন্ডার';
 
   @override
@@ -2538,4 +2551,90 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get a11yWrong => 'ভুল উত্তর';
+
+  @override
+  String reciteSetupTitle(String sura) {
+    return '$sura শোনান';
+  }
+
+  @override
+  String get reciteHowTitle => 'কীভাবে শোনাবেন?';
+
+  @override
+  String get reciteModeMemoryTitle => 'মুখস্থ থেকে';
+
+  @override
+  String get reciteModeMemorySub => 'আপনি পড়বেন, আমরা শব্দে শব্দে অনুসরণ করব';
+
+  @override
+  String get reciteModeTalqeenTitle => 'শায়খের পরে';
+
+  @override
+  String get reciteModeTalqeenSub => 'শায়খ পড়বেন, আপনি পুনরাবৃত্তি করবেন';
+
+  @override
+  String get reciteAyatTitle => 'আয়াত';
+
+  @override
+  String get reciteFromAyah => 'আয়াত থেকে';
+
+  @override
+  String get reciteToAyah => 'আয়াত পর্যন্ত';
+
+  @override
+  String get reciteWholeSura => 'পুরো সূরা';
+
+  @override
+  String reciteAyatRange(String from, String to) {
+    return 'আয়াত $from–$to';
+  }
+
+  @override
+  String get reciteRoundsTitle => 'কতবার?';
+
+  @override
+  String reciteRounds(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n বার',
+      one: 'একবার',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reciteMoreSettings => 'আরও সেটিংস';
+
+  @override
+  String get reciteGo => 'শুরু করুন';
+
+  @override
+  String reciteLess(String label) {
+    return '$label কমান';
+  }
+
+  @override
+  String reciteMore(String label) {
+    return '$label বাড়ান';
+  }
+
+  @override
+  String get reciteTypeNumber => 'সংখ্যা লিখতে ট্যাপ করুন';
+
+  @override
+  String reciteAyahN(String n) {
+    return 'আয়াত $n';
+  }
+
+  @override
+  String reciteRoundOf(String n, String total) {
+    return '$total এর মধ্যে $n নম্বর বার';
+  }
+
+  @override
+  String get hifzHeroTitle => 'কণ্ঠে শোনান';
+
+  @override
+  String get hifzHeroSub => 'সূরা ও আয়াত বাছুন, তারপর শুরু করুন';
 }

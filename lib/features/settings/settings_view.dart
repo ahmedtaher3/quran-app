@@ -14,6 +14,7 @@ import 'package:untitled/features/Koran/data/data_sources/local/db_helper.dart';
 import 'package:untitled/features/Koran/presentation/view/sura_view.dart';
 import 'package:untitled/features/audio/quran_player.dart';
 import 'package:untitled/features/azkar/azkar_reminders.dart';
+import 'package:untitled/features/azkar/azkar_view.dart';
 import 'package:untitled/features/daily/daily_ayah.dart';
 import 'package:untitled/features/prayer/adhan_sound/adhan_sound_prefs.dart';
 import 'package:untitled/features/prayer/adhan_sound/adhan_sound_store.dart';
@@ -133,6 +134,18 @@ class SettingsView extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             const RamadanSettingsSection(),
+            const SizedBox(height: 16),
+            // azkar and salawat reminders, one tap from settings too
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(Icons.notifications_active_outlined,
+                  color: AppColors.heading),
+              title: Text(context.l10n.azkarRemindersTitle),
+              subtitle: Text(context.l10n.salawatReminder),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => Navigator.push(context,
+                  MaterialPageRoute(builder: (_) => const AzkarSettingsView())),
+            ),
             const SizedBox(height: 24),
             _label(context.l10n.backupTitle),
             Text(context.l10n.backupHint,

@@ -18,7 +18,7 @@ import 'package:untitled/features/prayer/prayer_row.dart';
 import 'package:untitled/features/hijri/hijri_calendar_view.dart';
 import 'package:hijri/hijri_calendar.dart';
 import 'package:untitled/features/quiz/quiz_view.dart';
-import 'package:untitled/features/audio/downloads_view.dart';
+import 'package:untitled/features/seerah/seerah_views.dart';
 import 'package:untitled/features/khatma/khatma_view.dart';
 import 'package:untitled/features/azkar/azkar_view.dart';
 import 'package:untitled/features/Koran/presentation/view/bookmarks_view.dart';
@@ -647,10 +647,10 @@ class _QuickActions extends StatelessWidget {
         const StatsView()
       ),
       (
-        Icons.download_for_offline_rounded,
-        l.homeQuickDownloads,
-        Colors.blueGrey,
-        const DownloadsView()
+        Icons.local_library_rounded,
+        l.homeQuickLibrary,
+        const Color(0xFF8D6E3F),
+        const SeerahLibraryView()
       ),
     ];
     // grid that grows down instead of scrolling sideways: 3x2 on phones,
