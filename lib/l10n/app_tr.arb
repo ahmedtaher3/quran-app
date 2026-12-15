@@ -223,6 +223,7 @@
   "settingsThemeDark": "Koyu",
   "settingsThemeSepia": "Sepya",
   "settingsQuranFont": "Mushaf yazı tipi",
+  "settingsWordSpacing": "Kelime arası boşluk",
   "settingsFontSize": "Yazı boyutu: {size}",
   "settingsFontHafs": "Hafs",
   "settingsFontMajeed": "El-Mecid",

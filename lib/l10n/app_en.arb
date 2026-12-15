@@ -223,6 +223,7 @@
   "settingsThemeDark": "Dark",
   "settingsThemeSepia": "Sepia",
   "settingsQuranFont": "Mushaf font",
+  "settingsWordSpacing": "Space between words",
   "settingsFontSize": "Font size: {size}",
   "settingsFontHafs": "Hafs",
   "settingsFontMajeed": "Al-Majeed",

@@ -37,6 +37,8 @@ class AppSettings extends ChangeNotifier {
   ThemeChoice theme = ThemeChoice.system;
   String quranFont = 'Hafs';
   double quranSize = 26;
+  /// Extra space between words in the Arabic UI font (Nabi's own is narrow).
+  double wordSpacing = 5;
   ReadingMode readingMode = ReadingMode.cards;
   /// Saved choice: null = never picked (Arabic), [followDevice] = device language.
   String? language;
@@ -106,6 +108,7 @@ class AppSettings extends ChangeNotifier {
     theme = ThemeChoice.values.byName(p.getString('theme') ?? 'system');
     quranFont = p.getString('quran_font') ?? 'Hafs';
     quranSize = p.getDouble('quran_size') ?? 26;
+    wordSpacing = p.getDouble('word_spacing') ?? 5;
     readingMode =
         readingModeFrom(p.getString('reading_mode'), p.getBool('flow_reading'));
     language = p.getString('language');
@@ -122,17 +125,20 @@ class AppSettings extends ChangeNotifier {
       {ThemeChoice? theme,
       String? quranFont,
       double? quranSize,
+      double? wordSpacing,
       ReadingMode? readingMode}) async {
     this.readingMode = readingMode ?? this.readingMode;
     this.theme = theme ?? this.theme;
     this.quranFont = quranFont ?? this.quranFont;
     this.quranSize = quranSize ?? this.quranSize;
+    this.wordSpacing = wordSpacing ?? this.wordSpacing;
     notifyListeners();
     _rebuildAll();
     final p = await SharedPreferences.getInstance();
     await p.setString('theme', this.theme.name);
     await p.setString('quran_font', this.quranFont);
     await p.setDouble('quran_size', this.quranSize);
+    await p.setDouble('word_spacing', this.wordSpacing);
     await p.setString('reading_mode', this.readingMode.name);
   }
 
@@ -171,7 +177,19 @@ class AppSettings extends ChangeNotifier {
         fontSize: quranSize * scale,
         height: 2.0,
         color: color ?? AppColors.text,
+        wordSpacing: 0, // Quran keeps its own spacing
       );
+
+  TextTheme get _wordSpaced {
+    final ws = TextStyle(wordSpacing: wordSpacing);
+    return TextTheme(
+      displayLarge: ws, displayMedium: ws, displaySmall: ws,
+      headlineLarge: ws, headlineMedium: ws, headlineSmall: ws,
+      titleLarge: ws, titleMedium: ws, titleSmall: ws,
+      bodyLarge: ws, bodyMedium: ws, bodySmall: ws,
+      labelLarge: ws, labelMedium: ws, labelSmall: ws,
+    );
+  }
 
   ThemeData get themeData {
     final base = ColorScheme.fromSeed(
@@ -188,6 +206,9 @@ class AppSettings extends ChangeNotifier {
       // Nabi has no proper Latin glyphs (spaces collapse), so other languages
       // use the system font; Quran text sets its own font via quranStyle.
       fontFamily: isArabic ? 'Nabi' : null,
+      // Nabi's space glyph is very narrow, so words run together; widen it
+      // app-wide (ThemeData merges this over the default text theme).
+      textTheme: isArabic ? _wordSpaced : null,
       scaffoldBackgroundColor: _p.bg,
       cardColor: _p.surface,
       canvasColor: _p.surface,

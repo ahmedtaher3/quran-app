@@ -1448,6 +1448,12 @@ abstract class AppLocalizations {
   /// **'خط المصحف'**
   String get settingsQuranFont;
 
+  /// No description provided for @settingsWordSpacing.
+  ///
+  /// In ar, this message translates to:
+  /// **'المسافة بين الكلمات'**
+  String get settingsWordSpacing;
+
   /// No description provided for @settingsFontSize.
   ///
   /// In ar, this message translates to:

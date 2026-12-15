@@ -72,8 +72,8 @@ class SuraView extends StatelessWidget {
                         ),
                       ),
                       IconButton(
-                        tooltip: context.l10n.homeAppearance,
-                        icon: const Icon(Icons.text_format_rounded,
+                        tooltip: context.l10n.settingsTitle,
+                        icon: const Icon(Icons.settings_rounded,
                             color: Colors.white),
                         onPressed: () => Navigator.push(
                           context,

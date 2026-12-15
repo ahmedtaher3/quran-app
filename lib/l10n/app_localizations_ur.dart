@@ -812,6 +812,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get settingsQuranFont => 'مصحف کا فونٹ';
 
   @override
+  String get settingsWordSpacing => 'الفاظ کے درمیان فاصلہ';
+
+  @override
   String settingsFontSize(String size) {
     return 'فونٹ کا سائز: $size';
   }

@@ -1,3 +1,53 @@
+# What's new — 2.5.0 (build 13)
+
+## ar
+• مكتبة السيرة النبوية: مراحل السيرة خطوة بخطوة من «البداية والنهاية» لابن كثير، بخريطة للأماكن وبطاقات للقصص مع المصادر
+• تذكير الصلاة على النبي صلى الله عليه وسلم بصوت قصير، ويمكن أن يعمل في الوضع الصامت
+• التسميع: اختر من آية إلى آية وعدد المرات، وبطاقة أوضح لإضافة السور للحفظ
+• إعداد جديد للمسافة بين الكلمات، وأيقونة واضحة للإعدادات في الرئيسية
+
+## en
+• Seerah library (in Arabic): the Prophet's life stage by stage from Ibn Kathir, with a map of places and story cards with sources
+• Salawat reminder with a short voice clip, optionally even in silent mode
+• Recite: choose the ayah range and number of rounds, and a clearer card to add suras to memorize
+• A clear settings icon on the home screen
+
+## id
+• Perpustakaan Sirah (bahasa Arab): perjalanan hidup Nabi tahap demi tahap dari Ibnu Katsir, dengan peta tempat dan kartu kisah beserta sumbernya
+• Pengingat selawat dengan suara singkat, bisa juga dalam mode senyap
+• Setoran hafalan: pilih rentang ayat dan jumlah putaran, serta kartu yang lebih jelas untuk menambah hafalan
+• Ikon pengaturan yang jelas di beranda
+
+## ms
+• Perpustakaan Sirah (bahasa Arab): perjalanan hidup Nabi peringkat demi peringkat daripada Ibnu Kathir, dengan peta tempat dan kad kisah berserta sumber
+• Peringatan selawat dengan suara ringkas, boleh juga dalam mod senyap
+• Tasmik: pilih julat ayat dan bilangan pusingan, serta kad yang lebih jelas untuk menambah hafazan
+• Ikon tetapan yang jelas di laman utama
+
+## ur
+• سیرت لائبریری (عربی میں): ابن کثیر سے نبی کی سیرت مرحلہ وار، مقامات کے نقشے اور حوالوں کے ساتھ کہانی کارڈز
+• درود شریف کی یاد دہانی مختصر آواز کے ساتھ، چاہیں تو سائلنٹ موڈ میں بھی
+• تلاوت سنانا: آیات کی حد اور دہرانے کی تعداد چنیں، اور حفظ میں سورتیں شامل کرنے کا واضح کارڈ
+• ہوم اسکرین پر ترتیبات کا واضح آئیکن
+
+## tr
+• Siyer kütüphanesi (Arapça): İbn Kesîr'den aşama aşama Peygamber'in hayatı, yerler haritası ve kaynaklı hikâye kartları
+• Kısa bir sesle salavat hatırlatıcısı, istenirse sessiz modda da
+• Ezber dinletme: ayet aralığını ve tekrar sayısını seçin, ezbere sure eklemek için daha net bir kart
+• Ana ekranda belirgin bir ayarlar simgesi
+
+## fr
+• Bibliothèque de la Sîra (en arabe) : la vie du Prophète étape par étape d'après Ibn Kathîr, avec une carte des lieux et des récits sourcés
+• Rappel de salawat avec un court extrait vocal, même en mode silencieux si vous le souhaitez
+• Récitation : choisissez la plage de versets et le nombre de tours, et une carte plus claire pour ajouter des sourates à mémoriser
+• Une icône des réglages bien visible sur l'accueil
+
+## bn
+• সীরাত লাইব্রেরি (আরবিতে): ইবনে কাসীর থেকে ধাপে ধাপে নবীর জীবনী, স্থানের মানচিত্র ও সূত্রসহ গল্পের কার্ড
+• ছোট একটি কণ্ঠস্বরে দরুদ পাঠের রিমাইন্ডার, চাইলে সাইলেন্ট মোডেও
+• তিলাওয়াত শোনানো: আয়াতের পরিসর ও কতবার তা বেছে নিন, আর হিফজে সূরা যোগ করার স্পষ্ট কার্ড
+• হোম স্ক্রিনে সেটিংসের স্পষ্ট আইকন
+
 # What's new — 2.4.1 (build 12)
 
 ## ar

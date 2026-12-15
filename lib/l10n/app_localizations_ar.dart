@@ -764,6 +764,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsQuranFont => 'خط المصحف';
 
   @override
+  String get settingsWordSpacing => 'المسافة بين الكلمات';
+
+  @override
   String settingsFontSize(String size) {
     return 'حجم الخط: $size';
   }

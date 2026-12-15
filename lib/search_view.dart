@@ -324,7 +324,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     ],
                   ]),
                   style: TextStyle(
-                      fontFamily: AppSettings.instance.quranFont, fontSize: 19, height: 1.9),
+                      fontFamily: AppSettings.instance.quranFont, fontSize: 19, height: 1.9, wordSpacing: 0),
                 ),
               ),
               const SizedBox(height: 4),

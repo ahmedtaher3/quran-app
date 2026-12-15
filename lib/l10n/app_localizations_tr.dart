@@ -813,6 +813,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsQuranFont => 'Mushaf yazı tipi';
 
   @override
+  String get settingsWordSpacing => 'Kelime arası boşluk';
+
+  @override
   String settingsFontSize(String size) {
     return 'Yazı boyutu: $size';
   }

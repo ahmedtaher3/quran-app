@@ -768,6 +768,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsQuranFont => 'Huruf mushaf';
 
   @override
+  String get settingsWordSpacing => 'Jarak antarkata';
+
+  @override
   String settingsFontSize(String size) {
     return 'Ukuran huruf: $size';
   }

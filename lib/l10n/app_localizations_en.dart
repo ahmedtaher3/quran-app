@@ -813,6 +813,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsQuranFont => 'Mushaf font';
 
   @override
+  String get settingsWordSpacing => 'Space between words';
+
+  @override
   String settingsFontSize(String size) {
     return 'Font size: $size';
   }

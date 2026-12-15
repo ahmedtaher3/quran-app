@@ -132,6 +132,20 @@ class SettingsView extends StatelessWidget {
               label: "${s.quranSize.round()}",
               onChanged: (v) => s.update(quranSize: v),
             ),
+            // only the Arabic UI uses Nabi, whose spaces are narrow
+            if (s.isArabic) ...[
+              const SizedBox(height: 16),
+              _label(context.l10n.settingsWordSpacing),
+              Slider(
+                value: s.wordSpacing,
+                max: 12,
+                divisions: 12,
+                label: '${s.wordSpacing.round()}',
+                onChanged: (v) => s.update(wordSpacing: v),
+              ),
+              const Text('بسم الله نبدأ رحلتنا مع كتاب الله',
+                  textAlign: TextAlign.center, style: TextStyle(fontSize: 17)),
+            ],
             const SizedBox(height: 16),
             const RamadanSettingsSection(),
             const SizedBox(height: 16),

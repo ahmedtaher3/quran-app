@@ -811,6 +811,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get settingsQuranFont => 'মুসহাফের ফন্ট';
 
   @override
+  String get settingsWordSpacing => 'শব্দের মাঝে ফাঁকা';
+
+  @override
   String settingsFontSize(String size) {
     return 'ফন্টের আকার: $size';
   }
