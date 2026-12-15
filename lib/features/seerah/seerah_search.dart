@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import 'package:untitled/core/ai_proxy.dart';
 import 'package:untitled/features/recite/matcher.dart' show normalizeArabic;
 import 'package:untitled/features/seerah/seerah_data.dart';
 
@@ -87,8 +88,9 @@ class SeerahSearch {
     return [for (final x in scored) x.$1];
   }
 
-  static const _key = String.fromEnvironment('ANTHROPIC_API_KEY');
-  static bool get aiEnabled => _key.isNotEmpty;
+  /// The AI proxy (proxy/worker.js) holds the Claude key; the app never does.
+  static const _proxy = String.fromEnvironment('AI_PROXY_URL', defaultValue: aiProxyUrl);
+  static bool get aiEnabled => _proxy.isNotEmpty;
 
   late final _catalog = [
     for (final e in s.ordered) '${e.id}: ${e.title} — ${e.summary} ${e.people.take(6).join('، ')}'
@@ -96,56 +98,14 @@ class SeerahSearch {
 
   /// Events that answer [q], best first. Throws on any failure so callers
   /// fall back to [local].
-  // ponytail: key in the binary; a small proxy (Cloudflare Worker) before scale
   Future<List<SeerahEvent>> ai(String q) async {
     final res = await http
-        .post(Uri.parse('https://api.anthropic.com/v1/messages'),
-            headers: {
-              'x-api-key': _key,
-              'anthropic-version': '2026-10-21',
-              'anthropic-beta': 'server-side-fallback-2026-07-01',
-              'content-type': 'application/json',
-            },
-            body: jsonEncode({
-              'model': 'claude-opus-5-5',
-              'max_tokens': 2000,
-              'fallbacks': 'default',
-              'output_config': {
-                'effort': 'low',
-                'format': {
-                  'type': 'json_schema',
-                  'schema': {
-                    'type': 'object',
-                    'properties': {
-                      'ids': {'type': 'array', 'items': {'type': 'string'}}
-                    },
-                    'required': ['ids'],
-                    'additionalProperties': false,
-                  },
-                },
-              },
-              // the catalog never changes: cached, so each search pays for
-              // the question only
-              'system': [
-                {
-                  'type': 'text',
-                  'text': 'أنت محرك بحث في أحداث السيرة النبوية داخل تطبيق. أمامك قائمة الأحداث '
-                      '(المعرّف: العنوان — الملخص — الأعلام). المستخدم يكتب كلمة أو سؤالًا بالفصحى أو العامية. '
-                      'اختر الأحداث التي تجيب سؤاله أو تتعلق به بالمعنى، الأقرب أولًا، بحد أقصى ٨. '
-                      'استعمل المعرّفات كما هي في القائمة فقط، وأعد قائمة فارغة إن لم يتعلق شيء.\n\n$_catalog',
-                  'cache_control': {'type': 'ephemeral', 'ttl': '1h'},
-                }
-              ],
-              'messages': [
-                {'role': 'user', 'content': q}
-              ],
-            }))
+        .post(Uri.parse('$_proxy/seerah/search'),
+            headers: {'content-type': 'application/json'},
+            body: jsonEncode({'q': q, 'catalog': _catalog}))
         .timeout(const Duration(seconds: 20));
     if (res.statusCode != 200) throw Exception('search ${res.statusCode}');
-    final j = jsonDecode(utf8.decode(res.bodyBytes));
-    if (j['stop_reason'] != 'end_turn') throw Exception('search ${j['stop_reason']}');
-    final text = (j['content'] as List).firstWhere((b) => b['type'] == 'text')['text'] as String;
-    final ids = (jsonDecode(text)['ids'] as List).cast<String>();
+    final ids = (jsonDecode(utf8.decode(res.bodyBytes))['ids'] as List).cast<String>();
     return [for (final id in ids) if (s.events[id] != null) s.events[id]!];
   }
 }
