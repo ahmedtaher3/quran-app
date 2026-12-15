@@ -15,8 +15,13 @@ class Seerah {
   final Map<String, SeerahEvent> events;
   final Map<String, SourceChapter> chapters;
 
+  /// Short bios keyed by canonical name; [aliases] maps the other spellings
+  /// events use ("عائشة") to it ("عائشة أم المؤمنين").
+  final Map<String, Person> people;
+  final Map<String, String> aliases;
+
   Seerah._(this.bookTitle, this.bookAuthor, this.bookUrl, this.stages,
-      this.events, this.chapters);
+      this.events, this.chapters, this.people, this.aliases);
 
   static Seerah? _cache;
   static Future<Seerah> load() async => _cache ??=
@@ -43,8 +48,21 @@ class Seerah {
           c.key: SourceChapter(c.value['title'], c.value['url'],
               {for (final p in (c.value['paras'] as Map).entries) int.parse(p.key): p.value})
       },
+      {
+        for (final p in (j['people'] as Map? ?? const {}).entries)
+          p.key: Person(p.key, p.value['role'], p.value['text'],
+              Grade.values.byName(p.value['grade']), Ref.list(p.value['refs']))
+      },
+      {for (final a in (j['aliases'] as Map? ?? const {}).entries) a.key: a.value as String},
     );
   }
+
+  /// The bio for a name as an event lists it, if there is one.
+  Person? person(String name) => people[aliases[name] ?? name];
+
+  /// Events that list [p], in reading order.
+  List<SeerahEvent> eventsWith(Person p) =>
+      [for (final e in ordered) if (e.people.any((n) => (aliases[n] ?? n) == p.name)) e];
 
   /// Events in reading order across all stages.
   late final List<SeerahEvent> ordered = [for (final s in stages) ...s.events];
@@ -76,6 +94,13 @@ class Ref {
         for (final r in (j as List? ?? const []))
           Ref(r['ch'], [for (final p in r['p'] as List) p as int])
       ];
+}
+
+class Person {
+  final String name, role, text;
+  final Grade grade;
+  final List<Ref> refs;
+  Person(this.name, this.role, this.text, this.grade, this.refs);
 }
 
 class StoryCard {

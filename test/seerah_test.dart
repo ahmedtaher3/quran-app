@@ -30,6 +30,22 @@ void main() {
       }
     }
   });
+  test('every person an event lists has a bio, and its source ships', () {
+    final s = Seerah.fromJson(
+        jsonDecode(File('assets/seerah/seerah.json').readAsStringSync()));
+    for (final e in s.ordered) {
+      for (final n in e.people) {
+        final p = s.person(n);
+        expect(p, isNotNull, reason: '${e.id}: $n');
+        expect(s.eventsWith(p!), contains(e), reason: n);
+        for (final r in p.refs) {
+          for (final i in r.paras) {
+            expect(s.chapters[r.chapter]?.paras[i], isNotNull, reason: '$n → ${r.chapter}#$i');
+          }
+        }
+      }
+    }
+  });
   test('search finds events by meaning, not only the exact words', () {
     final s = Seerah.fromJson(
         jsonDecode(File('assets/seerah/seerah.json').readAsStringSync()));

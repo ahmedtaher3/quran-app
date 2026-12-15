@@ -840,10 +840,11 @@ class _SeerahEventViewState extends State<SeerahEventView> {
           title: Text(e.title, maxLines: 1, overflow: TextOverflow.ellipsis),
           actions: [
             if (hasDetails)
-              IconButton(
-                  tooltip: 'التفاصيل',
+              // a bare (i) read as a warning sign; say what it opens
+              TextButton.icon(
                   onPressed: () => _sheet(_details),
-                  icon: const Icon(Icons.info_outline_rounded)),
+                  icon: const Icon(Icons.groups_rounded),
+                  label: const Text('التفاصيل')),
             IconButton(
                 tooltip: 'الآيات والمصادر',
                 onPressed: () => _sheet(_refs),
@@ -1057,14 +1058,20 @@ class _SeerahEventViewState extends State<SeerahEventView> {
           ),
         ),
       if (e.people.isNotEmpty) ...[
-        sectionTitle('أعلام في الحدث'),
+        sectionTitle('الشخصيات في الحدث'),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Text('اضغط على أي اسم لتعرف من هو',
+              style: TextStyle(fontSize: 13, color: AppColors.subtle)),
+        ),
         Wrap(spacing: 8, runSpacing: 8, children: [
           for (final p in e.people)
-            Chip(
+            ActionChip(
               avatar: Icon(Icons.person_outline_rounded, size: 18, color: SC.tealDeep),
               label: Text(p),
               backgroundColor: SC.tealSoft,
               side: BorderSide.none,
+              onPressed: () => showPerson(context, widget.s, p, from: e),
             ),
         ]),
       ],
@@ -1186,3 +1193,65 @@ class _VerseCard extends StatelessWidget {
       );
 }
 
+
+
+/// Who [name] is: the short bio from the book, its source, and the other
+/// events they appear in.
+Future<void> showPerson(BuildContext context, Seerah s, String name, {SeerahEvent? from}) {
+  final p = s.person(name);
+  final also = p == null ? const <SeerahEvent>[] : [for (final e in s.eventsWith(p)) if (e != from) e];
+  return showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (sheet) => SeerahRtl(
+      child: DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.55,
+        maxChildSize: 0.9,
+        builder: (_, sc) => ListView(
+          controller: sc,
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
+          children: [
+            Text(p?.name ?? name, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.bold)),
+            if (p != null) ...[
+              const SizedBox(height: 4),
+              Text(p.role, style: TextStyle(fontSize: 15, color: SC.tealDeep, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 12),
+              Text(p.text, style: const TextStyle(fontSize: 16.5, height: 1.9)),
+              const SizedBox(height: 10),
+              Row(children: [
+                GradeBadge(p.grade, ''),
+                const Spacer(),
+                TextButton.icon(
+                  onPressed: () => showOriginal(context, s, p.refs),
+                  icon: const Icon(Icons.menu_book_rounded, size: 18),
+                  label: const Text('النص الأصلي'),
+                ),
+              ]),
+            ] else
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Text('لا توجد نبذة عنه بعد.', style: TextStyle(color: AppColors.subtle)),
+              ),
+            if (also.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              sectionTitle('يظهر أيضًا في'),
+              for (final e in also)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(Icons.history_edu_rounded, color: SC.teal),
+                  title: Text(e.title),
+                  trailing: const Icon(Icons.chevron_left_rounded),
+                  onTap: () {
+                    Navigator.pop(sheet);
+                    openEvent(context, s, e);
+                  },
+                ),
+            ],
+          ],
+        ),
+      ),
+    ),
+  );
+}
