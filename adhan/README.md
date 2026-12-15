@@ -54,7 +54,6 @@ ffmpeg -ss <start> -to <end> -i source -ac 1 \
 
 | File | Recording | Author | License | Changes |
 |---|---|---|---|---|
-| `audio/cairo_khan_el_khalili.mp3` | [Call to prayer (Khan El Khalili rooftop)](https://freesound.org/people/3bagbrew/sounds/511003/), Cairo | 3bagbrew | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 1:30–5:16 kept, mono, loudness-normalized, fades |
 | `audio/azeez.mp3` | [The Adhan - Muslim Call to Prayer - Aaqib Azeez](https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3) | Atcovi | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | mono, loudness-normalized, fades; this file is shared under CC BY-SA 4.0 too |
 
 Looked at and left out (2026-11-22): the Prophet's Mosque recording on
