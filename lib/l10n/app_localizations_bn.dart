@@ -1903,6 +1903,12 @@ class AppLocalizationsBn extends AppLocalizations {
   String get adhanSoundSame => 'আজানের মতোই';
 
   @override
+  String get adhanSoundBuiltin => 'মক্কার আজান · আবদুল মালিক আল-মুল্লা';
+
+  @override
+  String get adhanSoundBuiltinHint => 'অ্যাপেই আছে, ইন্টারনেট ছাড়াই চলে';
+
+  @override
   String get adhanSoundDefaultTone => 'ডিফল্ট নোটিফিকেশন টোন';
 
   @override

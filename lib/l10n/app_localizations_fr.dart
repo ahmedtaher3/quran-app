@@ -1921,6 +1921,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get adhanSoundSame => 'Identique à l’adhan';
 
   @override
+  String get adhanSoundBuiltin => 'Adhan de La Mecque · Abdulmalik al-Mulla';
+
+  @override
+  String get adhanSoundBuiltinHint =>
+      'Intégré à l\'application, fonctionne hors ligne';
+
+  @override
   String get adhanSoundDefaultTone => 'Sonnerie de notification par défaut';
 
   @override

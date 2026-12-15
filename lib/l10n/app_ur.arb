@@ -526,6 +526,8 @@
   "adhanSoundAllHint": "ہر نماز کا وقت شروع ہونے پر اذان کی آواز۔",
   "adhanSoundOnPhone": "آپ کے فون پر",
   "adhanSoundSame": "اذان والی ہی آواز",
+  "adhanSoundBuiltin": "مسجد الحرام کی اذان · عبدالملک الملا",
+  "adhanSoundBuiltinHint": "ایپ میں شامل، انٹرنیٹ کے بغیر چلتی ہے",
   "adhanSoundDefaultTone": "ڈیفالٹ نوٹیفکیشن ٹون",
   "adhanSoundDefaultToneHint": "آپ کے فون کی معمول کی ٹون",
   "adhanSoundFile": "آپ کے فون سے کوئی فائل",

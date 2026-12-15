@@ -526,6 +526,8 @@
   "adhanSoundAllHint": "প্রতি ওয়াক্ত শুরু হলে আজানের শব্দ।",
   "adhanSoundOnPhone": "আপনার ফোনে",
   "adhanSoundSame": "আজানের মতোই",
+  "adhanSoundBuiltin": "মক্কার আজান · আবদুল মালিক আল-মুল্লা",
+  "adhanSoundBuiltinHint": "অ্যাপেই আছে, ইন্টারনেট ছাড়াই চলে",
   "adhanSoundDefaultTone": "ডিফল্ট নোটিফিকেশন টোন",
   "adhanSoundDefaultToneHint": "আপনার ফোনের সাধারণ টোন",
   "adhanSoundFile": "আপনার ফোনের একটি ফাইল",

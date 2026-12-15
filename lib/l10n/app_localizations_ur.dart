@@ -1899,6 +1899,12 @@ class AppLocalizationsUr extends AppLocalizations {
   String get adhanSoundSame => 'اذان والی ہی آواز';
 
   @override
+  String get adhanSoundBuiltin => 'مسجد الحرام کی اذان · عبدالملک الملا';
+
+  @override
+  String get adhanSoundBuiltinHint => 'ایپ میں شامل، انٹرنیٹ کے بغیر چلتی ہے';
+
+  @override
   String get adhanSoundDefaultTone => 'ڈیفالٹ نوٹیفکیشن ٹون';
 
   @override

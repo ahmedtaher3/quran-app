@@ -1899,6 +1899,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get adhanSoundSame => 'Ezanla aynı';
 
   @override
+  String get adhanSoundBuiltin => 'Mekke ezanı · Abdulmelik el-Molla';
+
+  @override
+  String get adhanSoundBuiltinHint => 'Uygulamaya dahil, internetsiz çalışır';
+
+  @override
   String get adhanSoundDefaultTone => 'Varsayılan bildirim sesi';
 
   @override

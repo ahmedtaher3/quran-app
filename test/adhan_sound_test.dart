@@ -13,12 +13,20 @@ const _file = AdhanSoundChoice(SoundKind.file,
 
 void main() {
   group('AdhanSounds', () {
-    test('defaults: system tone, Fajr follows the rest', () {
+    test('defaults: the built-in adhan, Fajr follows the rest', () {
       const s = AdhanSounds();
-      expect(s.uriFor(fajr: false), isNull);
-      expect(s.uriFor(fajr: true), isNull);
-      expect(s.labelFor(fajr: false), l10n.adhanSoundDefaultTone);
+      expect(s.uriFor(fajr: false), AdhanSoundChoice.builtinUri);
+      expect(s.uriFor(fajr: true), AdhanSoundChoice.builtinUri);
+      expect(s.labelFor(fajr: false), l10n.adhanSoundBuiltin);
       expect(s.labelFor(fajr: true), l10n.adhanSoundSame);
+    });
+
+    test('the phone tone stays a choice, and the built-in survives a save', () {
+      expect(const AdhanSounds(all: AdhanSoundChoice.system).uriFor(fajr: false), isNull);
+      expect(
+          AdhanSoundChoice.fromJson(
+              jsonDecode(jsonEncode(AdhanSoundChoice.builtin.toJson())), AdhanSoundChoice.system),
+          AdhanSoundChoice.builtin);
     });
 
     test('Fajr "same" plays the other prayers\' sound', () {

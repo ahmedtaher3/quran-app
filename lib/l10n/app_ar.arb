@@ -1192,6 +1192,8 @@
   "adhanSoundAllHint": "الصوت الذي يُرفع به الأذان عند دخول وقت كل صلاة.",
   "adhanSoundOnPhone": "على هاتفك",
   "adhanSoundSame": "نفس صوت الأذان",
+  "adhanSoundBuiltin": "أذان الحرم المكي · عبدالملك الملا",
+  "adhanSoundBuiltinHint": "مدمج في التطبيق، يعمل بدون إنترنت",
   "adhanSoundDefaultTone": "نغمة الإشعار الافتراضية",
   "adhanSoundDefaultToneHint": "نغمة الهاتف المعتادة",
   "adhanSoundFile": "ملف من هاتفك",

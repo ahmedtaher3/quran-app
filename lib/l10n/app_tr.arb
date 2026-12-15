@@ -526,6 +526,8 @@
   "adhanSoundAllHint": "Her namaz vakti girdiğinde okunan ezanın sesi.",
   "adhanSoundOnPhone": "Telefonunuzda",
   "adhanSoundSame": "Ezanla aynı",
+  "adhanSoundBuiltin": "Mekke ezanı · Abdulmelik el-Molla",
+  "adhanSoundBuiltinHint": "Uygulamaya dahil, internetsiz çalışır",
   "adhanSoundDefaultTone": "Varsayılan bildirim sesi",
   "adhanSoundDefaultToneHint": "Telefonunuzun her zamanki sesi",
   "adhanSoundFile": "Telefonunuzdan bir dosya",

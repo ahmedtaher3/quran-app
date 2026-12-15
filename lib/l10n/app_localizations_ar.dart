@@ -1794,6 +1794,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adhanSoundSame => 'نفس صوت الأذان';
 
   @override
+  String get adhanSoundBuiltin => 'أذان الحرم المكي · عبدالملك الملا';
+
+  @override
+  String get adhanSoundBuiltinHint => 'مدمج في التطبيق، يعمل بدون إنترنت';
+
+  @override
   String get adhanSoundDefaultTone => 'نغمة الإشعار الافتراضية';
 
   @override

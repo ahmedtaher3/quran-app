@@ -22,6 +22,7 @@
 		CBE6E295C05973DFA1553A1E /* PrayerWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = EB64C9F8DD413FEE8001C901 /* PrayerWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		CC2C709B256BF56000C1AFA0 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95B5821E02B30D9F94741683 /* Foundation.framework */; };
 		5A1A0A0A0A0A0A0A0A0A0B01 /* salawat.caf in Resources */ = {isa = PBXBuildFile; fileRef = 5A1A0A0A0A0A0A0A0A0A0B02 /* salawat.caf */; };
+		5A1A0A0A0A0A0A0A0A0A0B03 /* adhan_mulla.caf in Resources */ = {isa = PBXBuildFile; fileRef = 5A1A0A0A0A0A0A0A0A0A0B04 /* adhan_mulla.caf */; };
 		E53F51F6FCB8376E9F8F62D0 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9178F83CEAAA5AB7CB154DC4 /* GoogleService-Info.plist */; };
 		FC050152D50CE0530125B5E4 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 55919627FD20BE5384A4EFF0 /* InfoPlist.strings */; };
 /* End PBXBuildFile section */
@@ -89,6 +90,7 @@
 		8A71BDE2FA392B67E39FC6E3 /* en */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		8E5E67D6C84F8B14B76E96B5 /* Pods_Runner.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Runner.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		5A1A0A0A0A0A0A0A0A0A0B02 /* salawat.caf */ = {isa = PBXFileReference; lastKnownFileType = file; name = salawat.caf; path = Runner/salawat.caf; sourceTree = "<group>"; };
+		5A1A0A0A0A0A0A0A0A0A0B04 /* adhan_mulla.caf */ = {isa = PBXFileReference; lastKnownFileType = file; name = adhan_mulla.caf; path = Runner/adhan_mulla.caf; sourceTree = "<group>"; };
 		9178F83CEAAA5AB7CB154DC4 /* GoogleService-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "Runner/GoogleService-Info.plist"; sourceTree = "<group>"; };
 		95B5821E02B30D9F94741683 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		9740EEB21CF90195004384FC /* Debug.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = Debug.xcconfig; path = Flutter/Debug.xcconfig; sourceTree = "<group>"; };
@@ -183,6 +185,7 @@
 				DAF3241967ACF8124CB1D742 /* PrayerWidget */,
 				9178F83CEAAA5AB7CB154DC4 /* GoogleService-Info.plist */,
 				5A1A0A0A0A0A0A0A0A0A0B02 /* salawat.caf */,
+				5A1A0A0A0A0A0A0A0A0A0B04 /* adhan_mulla.caf */,
 			);
 			sourceTree = "<group>";
 		};
@@ -385,6 +388,7 @@
 				FC050152D50CE0530125B5E4 /* InfoPlist.strings in Resources */,
 				E53F51F6FCB8376E9F8F62D0 /* GoogleService-Info.plist in Resources */,
 				5A1A0A0A0A0A0A0A0A0A0B01 /* salawat.caf in Resources */,
+				5A1A0A0A0A0A0A0A0A0A0B03 /* adhan_mulla.caf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

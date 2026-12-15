@@ -1817,6 +1817,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get adhanSoundSame => 'Sama dengan suara azan';
 
   @override
+  String get adhanSoundBuiltin => 'Azan Masjidil Haram · Abdulmalik al-Mulla';
+
+  @override
+  String get adhanSoundBuiltinHint =>
+      'Bawaan aplikasi, berfungsi tanpa internet';
+
+  @override
   String get adhanSoundDefaultTone => 'Nada notifikasi bawaan';
 
   @override

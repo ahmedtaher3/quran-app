@@ -128,7 +128,9 @@ class Notifications {
       switch (c) {
         PrayerChannel.adhan => NotificationDetails(
             android: _adhanAndroid(soundUri, adhanName ?? l10n.adhanName),
-            iOS: const DarwinNotificationDetails(),
+            // iOS has no sound picker and caps notification sounds at 30 s:
+            // the bundled adhan's first 30 s
+            iOS: const DarwinNotificationDetails(sound: 'adhan_mulla.caf'),
           ),
         PrayerChannel.notify => NotificationDetails(
             android: AndroidNotificationDetails(

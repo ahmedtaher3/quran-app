@@ -1900,6 +1900,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adhanSoundSame => 'Same as the adhan';
 
   @override
+  String get adhanSoundBuiltin => 'Makkah adhan · Abdulmalik al-Mulla';
+
+  @override
+  String get adhanSoundBuiltinHint => 'Built into the app, works offline';
+
+  @override
   String get adhanSoundDefaultTone => 'Default notification tone';
 
   @override

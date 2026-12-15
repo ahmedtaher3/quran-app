@@ -526,6 +526,8 @@
   "adhanSoundAllHint": "The sound of the adhan when each prayer time begins.",
   "adhanSoundOnPhone": "On your phone",
   "adhanSoundSame": "Same as the adhan",
+  "adhanSoundBuiltin": "Makkah adhan · Abdulmalik al-Mulla",
+  "adhanSoundBuiltinHint": "Built into the app, works offline",
   "adhanSoundDefaultTone": "Default notification tone",
   "adhanSoundDefaultToneHint": "Your phone's usual tone",
   "adhanSoundFile": "A file from your phone",

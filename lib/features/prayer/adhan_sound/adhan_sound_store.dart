@@ -58,17 +58,20 @@ class AdhanSoundStore extends ChangeNotifier {
   Future<void> _load() async {
     _dir = '${(await getApplicationDocumentsDirectory()).path}/adhan';
     sounds = await AdhanSounds.load();
-    catalog = await AdhanCatalog.cached();
+    catalog = _withoutBuiltin(await AdhanCatalog.cached());
     notifyListeners();
     unawaited(refreshCatalog());
   }
+
+  static List<AdhanCatalogItem> _withoutBuiltin(List<AdhanCatalogItem> l) =>
+      [for (final it in l) if (it.id != AdhanSoundChoice.builtinCatalogId) it];
 
   Future<void> refreshCatalog() async {
     catalogLoading = true;
     catalogFailed = false;
     notifyListeners();
     try {
-      catalog = await AdhanCatalog.fetch();
+      catalog = _withoutBuiltin(await AdhanCatalog.fetch());
     } catch (_) {
       catalogFailed = true; // the cached list (if any) stays on screen
     } finally {
@@ -99,6 +102,9 @@ class AdhanSoundStore extends ChangeNotifier {
     final kind = fajr ? 'fajr' : 'all';
     return downloaded ? l10n.adhanSoundDownloadedSet(kind) : l10n.adhanSoundSet(kind);
   }
+
+  Future<String?> selectBuiltin({required bool fajr}) =>
+      _apply(fajr, AdhanSoundChoice.builtin);
 
   Future<String?> selectSystem({required bool fajr}) =>
       _apply(fajr, AdhanSoundChoice.system);
@@ -242,7 +248,7 @@ class AdhanSoundStore extends ChangeNotifier {
     notifyListeners();
     await AdhanSounds.save(next);
     // the replaced sound's shared copy (and a picked file's private one)
-    if (prev.uri != null && !next.usedUris.contains(prev.uri)) {
+    if (prev.uri != null && prev.kind != SoundKind.builtin && !next.usedUris.contains(prev.uri)) {
       AdhanSoundNative.unpublish(prev.uri!).catchError((_) {});
       if (prev.kind == SoundKind.file && prev.path != null) {
         try {

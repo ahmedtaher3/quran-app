@@ -526,6 +526,8 @@
   "adhanSoundAllHint": "Le son de l’adhan à l’entrée de l’heure de chaque prière.",
   "adhanSoundOnPhone": "Sur votre téléphone",
   "adhanSoundSame": "Identique à l’adhan",
+  "adhanSoundBuiltin": "Adhan de La Mecque · Abdulmalik al-Mulla",
+  "adhanSoundBuiltinHint": "Intégré à l'application, fonctionne hors ligne",
   "adhanSoundDefaultTone": "Sonnerie de notification par défaut",
   "adhanSoundDefaultToneHint": "La sonnerie habituelle de votre téléphone",
   "adhanSoundFile": "Un fichier de votre téléphone",

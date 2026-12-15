@@ -16,6 +16,10 @@ enum SoundKind {
 
   /// A voice downloaded from the catalog.
   catalog,
+
+  /// The adhan bundled in the app (res/raw/adhan_mulla, ios/Runner/
+  /// adhan_mulla.caf): the default, so it plays with no download.
+  builtin,
 }
 
 /// One saved choice. [uri] is the MediaStore copy the notification channel
@@ -31,10 +35,17 @@ class AdhanSoundChoice {
 
   static const system = AdhanSoundChoice(SoundKind.system);
   static const same = AdhanSoundChoice(SoundKind.same);
+  static const builtin = AdhanSoundChoice(SoundKind.builtin, uri: builtinUri);
+
+  /// The catalog lists the same recording for older app versions; this
+  /// one hides it there.
+  static const builtinCatalogId = 'makkah_abdulmalik_mulla';
+  static const builtinUri = 'android.resource://com.tarik.al.quran/raw/adhan_mulla';
 
   /// A sound of its own (not the default tone, not "same as the others").
   bool get hasSound =>
-      (kind == SoundKind.file || kind == SoundKind.catalog) && uri != null;
+      (kind == SoundKind.file || kind == SoundKind.catalog || kind == SoundKind.builtin) &&
+      uri != null;
 
   Map<String, dynamic> toJson() => {
         'kind': kind.name,
@@ -48,6 +59,7 @@ class AdhanSoundChoice {
     if (json is! Map) return fallback;
     final kind = SoundKind.values.where((k) => k.name == json['kind']).firstOrNull;
     if (kind == null) return fallback;
+    if (kind == SoundKind.builtin) return builtin;
     return AdhanSoundChoice(
       kind,
       id: json['id'] as String?,
@@ -75,7 +87,7 @@ class AdhanSoundChoice {
 class AdhanSounds {
   final AdhanSoundChoice all;
   final AdhanSoundChoice fajr;
-  const AdhanSounds({this.all = AdhanSoundChoice.system, this.fajr = AdhanSoundChoice.same});
+  const AdhanSounds({this.all = AdhanSoundChoice.builtin, this.fajr = AdhanSoundChoice.same});
 
   static const _allKey = 'adhan_sound_all';
   static const _fajrKey = 'adhan_sound_fajr';
@@ -83,7 +95,7 @@ class AdhanSounds {
   static Future<AdhanSounds> load() async {
     final p = await SharedPreferences.getInstance();
     return AdhanSounds(
-      all: _read(p.getString(_allKey), AdhanSoundChoice.system),
+      all: _read(p.getString(_allKey), AdhanSoundChoice.builtin),
       fajr: _read(p.getString(_fajrKey), AdhanSoundChoice.same),
     );
   }
@@ -122,6 +134,7 @@ class AdhanSounds {
   String labelFor({required bool fajr}) {
     final c = choiceFor(fajr: fajr);
     return switch (c.kind) {
+      SoundKind.builtin => l10n.adhanSoundBuiltin,
       SoundKind.system => l10n.adhanSoundDefaultTone,
       SoundKind.same => l10n.adhanSoundSame,
       SoundKind.file => '${l10n.adhanSoundFile} · ${c.label ?? ''}',

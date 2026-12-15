@@ -103,6 +103,16 @@ class _AdhanSoundViewState extends State<AdhanSoundView> {
                         onTap: () => _run(store.selectSame()),
                       ),
                     _ChoiceTile(
+                      icon: Icons.mosque_rounded,
+                      title: context.l10n.adhanSoundBuiltin,
+                      subtitle: context.l10n.adhanSoundBuiltinHint,
+                      selected: choice.kind == SoundKind.builtin,
+                      onTap: () => _run(store.selectBuiltin(fajr: fajr)),
+                      previewing: store.previewing == 'builtin',
+                      onPreview: () => store.togglePreview(
+                          'builtin', context.l10n.adhanSoundBuiltin, AdhanSoundChoice.builtinUri),
+                    ),
+                    _ChoiceTile(
                       icon: Icons.notifications_none_rounded,
                       title: context.l10n.adhanSoundDefaultTone,
                       subtitle: context.l10n.adhanSoundDefaultToneHint,

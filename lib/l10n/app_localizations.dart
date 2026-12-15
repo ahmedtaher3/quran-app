@@ -3267,6 +3267,18 @@ abstract class AppLocalizations {
   /// **'نفس صوت الأذان'**
   String get adhanSoundSame;
 
+  /// No description provided for @adhanSoundBuiltin.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذان الحرم المكي · عبدالملك الملا'**
+  String get adhanSoundBuiltin;
+
+  /// No description provided for @adhanSoundBuiltinHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدمج في التطبيق، يعمل بدون إنترنت'**
+  String get adhanSoundBuiltinHint;
+
   /// No description provided for @adhanSoundDefaultTone.
   ///
   /// In ar, this message translates to:

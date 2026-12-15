@@ -526,6 +526,8 @@
   "adhanSoundAllHint": "Suara azan yang berkumandang saat masuk waktu setiap salat.",
   "adhanSoundOnPhone": "Di ponsel Anda",
   "adhanSoundSame": "Sama dengan suara azan",
+  "adhanSoundBuiltin": "Azan Masjidil Haram · Abdulmalik al-Mulla",
+  "adhanSoundBuiltinHint": "Bawaan aplikasi, berfungsi tanpa internet",
   "adhanSoundDefaultTone": "Nada notifikasi bawaan",
   "adhanSoundDefaultToneHint": "Nada ponsel seperti biasa",
   "adhanSoundFile": "File dari ponsel Anda",
