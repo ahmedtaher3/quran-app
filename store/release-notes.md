@@ -1,3 +1,48 @@
+# What's new — 2.5.1 (build 14)
+
+App Store: 2.5.0 never reached iPhone users (pulled from review for this one), so the
+iOS notes are 2.5.1's lines followed by 2.5.0's. Play shipped 2.5.0, so it gets 2.5.1's only.
+
+## ar
+• أذان الحرم المكي بصوت عبدالملك الملا أصبح صوت الأذان الافتراضي، ويعمل بدون إنترنت
+• السيرة: اضغط على اسم أي شخصية في الحدث لتعرف من هو، مع المصدر
+• بحث أذكى في السيرة: اكتب سؤالك بكلماتك
+
+## en
+• The Makkah adhan by Abdulmalik al-Mulla is now the default adhan, and works offline
+• Seerah: tap any person in an event to learn who they were, with the source
+• Smarter Seerah search: ask in your own words
+
+## id
+• Azan Masjidil Haram oleh Abdulmalik al-Mulla kini menjadi azan bawaan, dan berfungsi tanpa internet
+• Sirah: ketuk nama tokoh dalam peristiwa untuk mengenal siapa dia, beserta sumbernya
+• Pencarian Sirah yang lebih cerdas: tanyakan dengan kata-kata Anda sendiri
+
+## ms
+• Azan Masjidil Haram oleh Abdulmalik al-Mulla kini menjadi azan lalai, dan berfungsi tanpa internet
+• Sirah: ketik nama tokoh dalam peristiwa untuk mengenali siapa dia, berserta sumbernya
+• Carian Sirah yang lebih pintar: tanya dengan perkataan anda sendiri
+
+## ur
+• مسجد الحرام کی اذان، عبدالملک الملا کی آواز میں، اب طے شدہ اذان ہے اور انٹرنیٹ کے بغیر چلتی ہے
+• سیرت: واقعے میں کسی بھی شخصیت کے نام پر ٹیپ کریں اور حوالے کے ساتھ جانیں وہ کون تھے
+• سیرت میں بہتر تلاش: اپنے الفاظ میں سوال کریں
+
+## tr
+• Abdulmelik el-Molla'nın sesinden Mekke ezanı artık varsayılan ezan ve internetsiz çalışıyor
+• Siyer: Olaydaki herhangi bir kişinin adına dokunun, kim olduğunu kaynağıyla öğrenin
+• Siyerde daha akıllı arama: kendi kelimelerinizle sorun
+
+## fr
+• L'adhan de La Mecque par Abdulmalik al-Mulla est désormais l'adhan par défaut, et fonctionne hors ligne
+• Sîra : touchez le nom d'une personne dans un événement pour savoir qui elle était, avec la source
+• Recherche plus intelligente dans la Sîra : posez votre question avec vos mots
+
+## bn
+• আবদুল মালিক আল-মুল্লার কণ্ঠে মক্কার আজান এখন ডিফল্ট আজান, ইন্টারনেট ছাড়াই চলে
+• সীরাত: ঘটনার যেকোনো ব্যক্তির নামে ট্যাপ করে সূত্রসহ জানুন তিনি কে ছিলেন
+• সীরাতে আরও স্মার্ট খোঁজ: নিজের ভাষায় প্রশ্ন করুন
+
 # What's new — 2.5.0 (build 13)
 
 ## ar
