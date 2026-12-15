@@ -2,6 +2,24 @@
   "version": 1,
   "items": [
     {
+      "id": "makkah_abdulmalik_mulla",
+      "name": "أذان الحرم المكي بصوت عبدالملك الملا",
+      "place": "مكة المكرمة",
+      "url": "https://raw.githubusercontent.com/ahmedtaher3/quran-app/main/adhan/audio/makkah_abdulmalik_mulla.mp3",
+      "size": 2416413,
+      "seconds": 201,
+      "credit": "archive.org · Public Domain Mark"
+    },
+    {
+      "id": "ahmed_al_imadi",
+      "name": "أذان بصوت أحمد العمادي",
+      "place": "",
+      "url": "https://raw.githubusercontent.com/ahmedtaher3/quran-app/main/adhan/audio/ahmed_al_imadi.mp3",
+      "size": 2378305,
+      "seconds": 177,
+      "credit": "archive.org · Public Domain Mark"
+    },
+    {
       "id": "azeez",
       "name": "أذان بصوت عاقب عزيز",
       "place": "",

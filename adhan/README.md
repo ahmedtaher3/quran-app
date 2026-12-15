@@ -54,6 +54,8 @@ ffmpeg -ss <start> -to <end> -i source -ac 1 \
 
 | File | Recording | Author | License | Changes |
 |---|---|---|---|---|
+| `audio/makkah_abdulmalik_mulla.mp3` | [عبدالملك الملا_مكة](https://archive.org/details/azaan-of-world-mosques_202608) in "Azaan of World Mosques" | uploaded by www.alqurantranslation.com | [Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/), as marked by the uploader, not by the muezzin or broadcaster | silence trimmed, mono, loudness-normalized, fades |
+| `audio/ahmed_al_imadi.mp3` | [Ahmed_al_Imadi_Adhan.mp3](https://archive.org/details/adhan.notifications) in "Adhan Notifications" | anonymous uploader | [Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/), as marked by the uploader, not by the muezzin | silence trimmed, mono, loudness-normalized, fades |
 | `audio/azeez.mp3` | [The Adhan - Muslim Call to Prayer - Aaqib Azeez](https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3) | Atcovi | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | mono, loudness-normalized, fades; this file is shared under CC BY-SA 4.0 too |
 
 Looked at and left out (2026-11-22): the Prophet's Mosque recording on
