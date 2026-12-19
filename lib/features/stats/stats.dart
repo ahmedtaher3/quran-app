@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:just_audio/just_audio.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:untitled/l10n/l10n.dart';
 
 String _key(DateTime d) =>
@@ -74,3 +76,40 @@ List<Achievement> achievements({
       Achievement(l10n.statsAchKhatma, l10n.statsAchKhatmaHint, Icons.emoji_events_rounded,
           khatmas > 0),
     ];
+
+/// Seconds of recitation actually heard (playing and not buffering).
+// ponytail: a session cut short by the app being killed isn't counted.
+class ListenTime {
+  static const key = 'listen_seconds';
+  static DateTime? _since;
+
+  static void onState(PlayerState st) {
+    if (st.playing && st.processingState == ProcessingState.ready) {
+      _since ??= DateTime.now();
+      return;
+    }
+    final since = _since;
+    if (since == null) return;
+    _since = null;
+    final secs = DateTime.now().difference(since).inSeconds;
+    SharedPreferences.getInstance()
+        .then((p) => p.setInt(key, (p.getInt(key) ?? 0) + secs));
+  }
+
+  static Future<int> seconds() async {
+    final saved = (await SharedPreferences.getInstance()).getInt(key) ?? 0;
+    final since = _since;
+    return saved +
+        (since == null ? 0 : DateTime.now().difference(since).inSeconds);
+  }
+}
+
+/// Verses a week the reader aims for; 0 = no goal.
+class WeekGoal {
+  static const key = 'stats_week_goal';
+  static const options = [50, 100, 200, 500, 1000];
+  static Future<int> load() async =>
+      (await SharedPreferences.getInstance()).getInt(key) ?? 0;
+  static Future<void> save(int v) async =>
+      (await SharedPreferences.getInstance()).setInt(key, v);
+}

@@ -104,7 +104,7 @@ class _PrayerHeroCardState extends State<PrayerHeroCard> {
                                     fontSize: 30,
                                     height: 1.3,
                                     fontWeight: FontWeight.bold)),
-                            Text(tomorrow ? '$time · ${context.l10n.prayerTomorrow}' : time,
+                            Text(tomorrow ? '$time • ${context.l10n.prayerTomorrow}' : time,
                                 style: const TextStyle(color: Colors.white, fontSize: 15)),
                                 ],
                               ),
@@ -208,14 +208,16 @@ class _Ring extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // smaller on short phones (SE: 667pt) so more of the day's list shows
+    final d = MediaQuery.sizeOf(context).height < 700 ? 96.0 : 116.0;
     return SizedBox(
-      width: 116,
-      height: 116,
+      width: d,
+      height: d,
       child: CustomPaint(
         painter: _RingPainter(progress),
         // large text shrinks the countdown to the ring instead of overflowing
         child: Padding(
-          padding: const EdgeInsets.all(14),
+          padding: EdgeInsets.all(d * 0.12),
           child: FittedBox(
           fit: BoxFit.scaleDown,
           child: Column(

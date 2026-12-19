@@ -44,6 +44,14 @@ class MainActivity : AudioServiceActivity() {
                             result.success(field.declination.toDouble())
                         }
                     }
+                    // this app's notification settings page
+                    "notificationSettings" -> {
+                        startActivity(
+                            android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, packageName)
+                        )
+                        result.success(null)
+                    }
                     else -> result.notImplemented()
                 }
             }

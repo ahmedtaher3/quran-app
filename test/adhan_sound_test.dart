@@ -57,7 +57,7 @@ void main() {
     test('labels', () {
       const s = AdhanSounds(all: _makkah, fajr: _file);
       expect(s.labelFor(fajr: false), 'أذان الحرم المكي');
-      expect(s.labelFor(fajr: true), '${l10n.adhanSoundFile} · fajr.mp3');
+      expect(s.labelFor(fajr: true), '${l10n.adhanSoundFile} • fajr.mp3');
     });
 
     test('choice JSON round-trips; junk falls back', () {

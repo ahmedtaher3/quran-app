@@ -157,6 +157,18 @@ class DBHelper {
     return maps.isEmpty ? null : Verse.fromJson(maps.first);
   }
 
+  /// First verse of hizb quarter [quarter] (1..240), with its sura name.
+  static Future<Verse?> getQuarterStart(int quarter) async {
+    final db = await database;
+    final maps = await db.rawQuery('''
+      SELECT verses.*, suras.name AS suraName
+      FROM verses JOIN suras ON verses.sura = suras.number
+      WHERE verses.hizbQuarter = ?
+      ORDER BY verses.id ASC LIMIT 1
+    ''', [quarter]);
+    return maps.isEmpty ? null : Verse.fromJson(maps.first);
+  }
+
   /// Verses from sura:aya [from] to [to] in reading order (ids follow it),
   /// with sura names: what a mushaf page holds.
   static Future<List<Verse>> getVerseRange(

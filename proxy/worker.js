@@ -53,6 +53,23 @@ async function search(req, env) {
   return json({ ids: (JSON.parse(text).ids ?? []).slice(0, 8) });
 }
 
+// Daily cap on cloud speech-to-text, so an ad spike can't run up the OpenAI
+// bill: past it the app falls back to on-device recognition until midnight
+// UTC. Change it in the dashboard (Settings > Variables: STT_DAILY_LIMIT).
+// ponytail: sampled counter (+10 on 1 call in 10) to stay under the free
+// plan's 1,000 KV writes a day; exact to within a few percent.
+const STT_DAILY_LIMIT = 2000;
+const day = () => new Date().toISOString().slice(0, 10);
+const sttUsed = async (env) => Number(await env.STT_COUNT?.get(day())) || 0;
+const sttLimit = (env) => Number(env.STT_DAILY_LIMIT) || STT_DAILY_LIMIT;
+async function sttOn(env) {
+  return !!env.OPENAI_API_KEY && env.STT !== 'off' && (await sttUsed(env)) < sttLimit(env);
+}
+async function sttCount(env) {
+  if (!env.STT_COUNT || Math.random() >= 0.1) return;
+  await env.STT_COUNT.put(day(), String((await sttUsed(env)) + 10), { expirationTtl: 3 * 86400 });
+}
+
 async function stt(req, env) {
   const form = await req.formData().catch(() => null);
   const file = form?.get('file');
@@ -69,17 +86,20 @@ async function stt(req, env) {
     body: out,
   });
   if (!res.ok) return json({ error: `upstream ${res.status}` }, 502);
+  await sttCount(env);
   return json({ text: (await res.json()).text ?? '' });
 }
 
 export default {
   async fetch(req, env) {
-    if (req.method !== 'POST') return json({ ok: true });
+    // GET: which features are on. Turn cloud recitation off from the dashboard
+    // (Settings > Variables: STT = off) without an app release.
+    if (req.method !== 'POST') return json({ ok: true, stt: await sttOn(env) });
     const { success } = await env.LIMIT.limit({ key: req.headers.get('cf-connecting-ip') ?? 'x' });
     if (!success) return json({ error: 'slow down' }, 429);
     const path = new URL(req.url).pathname;
     if (path === '/seerah/search' && env.ANTHROPIC_API_KEY) return search(req, env);
-    if (path === '/stt' && env.OPENAI_API_KEY) return stt(req, env);
+    if (path === '/stt') return (await sttOn(env)) ? stt(req, env) : json({ error: 'stt off' }, 503);
     return json({ error: 'not found' }, 404);
   },
 };

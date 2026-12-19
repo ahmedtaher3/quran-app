@@ -36,14 +36,23 @@ class SeerahRtl extends StatelessWidget {
   final Widget child;
   const SeerahRtl({super.key, required this.child});
   @override
-  Widget build(BuildContext context) => Directionality(
-      textDirection: TextDirection.rtl,
-      child: DefaultTextStyle.merge(
-          style: const TextStyle(fontFamily: 'Nabi'), child: child));
+  Widget build(BuildContext context) => Theme(
+      // the app's teal bar, as on every other screen (these were white)
+      data: Theme.of(context).copyWith(
+          appBarTheme: const AppBarTheme(
+              backgroundColor: Color(0xFF00695C),
+              foregroundColor: Colors.white,
+              centerTitle: true)),
+      child: Directionality(
+          textDirection: TextDirection.rtl,
+          child: DefaultTextStyle.merge(
+              style: const TextStyle(fontFamily: 'Nabi'), child: child)));
 }
 
-String arDigits(Object n) => '$n'.replaceAllMapped(
-    RegExp(r'\d'), (m) => '٠١٢٣٤٥٦٧٨٩'[int.parse(m[0]!)]);
+/// A number in the UI's Western digits, in an isolate (FSI..PDI): bare, a
+/// number beside a space and "·" pulls the space to its far side
+/// ("المرحلة1 ·المولد").
+String arDigits(Object n) => '\u2068$n\u2069';
 
 /// «ثابت» in teal, «رواية السيرة» in sand: what Ibn Kathir says of it.
 class GradeBadge extends StatelessWidget {
@@ -66,7 +75,7 @@ class GradeBadge extends StatelessWidget {
         const SizedBox(width: 6),
         Flexible(
           child: Text(
-              by.isEmpty ? (thabit ? 'ثابت' : 'من روايات السيرة') : '${thabit ? 'ثابت' : 'سيرة'} · $by',
+              by.isEmpty ? (thabit ? 'ثابت' : 'من روايات السيرة') : '${thabit ? 'ثابت' : 'سيرة'} • $by',
               style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w600,
@@ -146,7 +155,7 @@ Future<void> showOriginal(BuildContext context, Seerah s, List<Ref> refs,
           children: [
             Text(title ?? 'النص الأصلي',
                 style: const TextStyle(fontSize: 19, fontWeight: FontWeight.bold)),
-            Text('${s.bookTitle} · ${s.bookAuthor}',
+            Text('${s.bookTitle} • ${s.bookAuthor}',
                 style: TextStyle(fontSize: 13, color: AppColors.subtle)),
             const SizedBox(height: 12),
             for (final r in refs) ...[

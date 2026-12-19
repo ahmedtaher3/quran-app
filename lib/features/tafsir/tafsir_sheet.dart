@@ -3,6 +3,7 @@ import 'package:untitled/core/app_theme.dart';
 import 'package:flutter/services.dart';
 import 'package:untitled/features/Koran/data/model/ayah.dart';
 import 'package:untitled/features/tafsir/tafsir_source.dart';
+import 'package:untitled/features/Koran/presentation/view/widgets/reader_controls.dart' show uiNum;
 import 'package:untitled/features/tafsir/ayah_translation.dart';
 import 'package:untitled/l10n/l10n.dart';
 
@@ -70,7 +71,7 @@ class _TafsirSheetState extends State<_TafsirSheet> {
               height: 4,
               margin: const EdgeInsets.only(bottom: 16),
               decoration: BoxDecoration(
-                color: Colors.grey.shade300,
+                color: AppColors.border,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -88,7 +89,7 @@ class _TafsirSheetState extends State<_TafsirSheet> {
               context.l10n.tafsirAyah(v.ayaNumber ?? 0)
             ].join(" • "),
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.grey.shade500),
+            style: TextStyle(color: AppColors.subtle),
           ),
           const SizedBox(height: 16),
           SizedBox(
@@ -129,6 +130,7 @@ class _TafsirSheetState extends State<_TafsirSheet> {
               ),
             ],
           ),
+          if (_source != null && _source != 0) _OfflineRow(source: _source!),
           FutureBuilder<String>(
             future: _text,
             builder: (context, snap) {
@@ -144,7 +146,7 @@ class _TafsirSheetState extends State<_TafsirSheet> {
                   child: Column(
                     children: [
                       Icon(Icons.wifi_off_rounded,
-                          size: 48, color: Colors.grey.shade400),
+                          size: 48, color: AppColors.subtle),
                       const SizedBox(height: 8),
                       Text(
                         context.l10n.tafsirLoadFailed,
@@ -197,4 +199,86 @@ class _TafsirSheetState extends State<_TafsirSheet> {
   TafsirSource _src(int? id) => tafsirSources
       .firstWhere((s) => s.id == id, orElse: () => tafsirSources.first);
   String _nameOf(int? id) => _src(id).name;
+}
+
+/// "Download the whole tafsir" for the chosen source, its progress (tap to
+/// cancel), or "available offline" once every ayah is on the device.
+class _OfflineRow extends StatefulWidget {
+  final int source;
+  const _OfflineRow({required this.source});
+
+  @override
+  State<_OfflineRow> createState() => _OfflineRowState();
+}
+
+class _OfflineRowState extends State<_OfflineRow> {
+  bool? _complete;
+
+  @override
+  void initState() {
+    super.initState();
+    _check();
+  }
+
+  @override
+  void didUpdateWidget(_OfflineRow old) {
+    super.didUpdateWidget(old);
+    if (old.source != widget.source) _check();
+  }
+
+  Future<void> _check() async {
+    final done = await TafsirRepo.isComplete(widget.source);
+    if (mounted) setState(() => _complete = done);
+  }
+
+  Future<void> _download() async {
+    try {
+      await TafsirRepo.downloadAll(widget.source);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(context.l10n.downloadsFailed)));
+      }
+    }
+    _check();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder(
+      valueListenable: TafsirRepo.download,
+      builder: (context, d, _) {
+        if (d != null && d.source == widget.source) {
+          return TextButton.icon(
+            onPressed: TafsirRepo.cancelDownload,
+            icon: SizedBox(
+                width: 18,
+                height: 18,
+                child: CircularProgressIndicator(
+                    value: d.value, strokeWidth: 2.5)),
+            label: Text(context.l10n
+                .tafsirDownloading(uiNum((d.value * 100).round()))),
+          );
+        }
+        if (_complete == null) return const SizedBox.shrink();
+        if (_complete!) {
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Row(children: [
+              Icon(Icons.offline_pin_rounded, color: AppColors.heading, size: 18),
+              const SizedBox(width: 6),
+              Text(context.l10n.tafsirDownloaded,
+                  style: TextStyle(color: AppColors.subtle)),
+            ]),
+          );
+        }
+        return TextButton.icon(
+          // one download at a time
+          onPressed: d == null ? _download : null,
+          icon: const Icon(Icons.download_for_offline_rounded),
+          label: Text(context.l10n.tafsirDownload),
+        );
+      },
+    );
+  }
 }

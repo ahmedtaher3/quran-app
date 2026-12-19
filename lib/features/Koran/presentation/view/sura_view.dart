@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:untitled/features/prayer/widgets/time_format.dart';
 import 'package:untitled/core/app_theme.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:untitled/features/Koran/data/model/sura.dart';
@@ -397,67 +398,88 @@ class _LastReadWidget extends StatelessWidget {
                               ],
                             ),
                           ),
-                          // both buttons as wide as the wider one
-                          IntrinsicWidth(
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                Material(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(12),
-                                  child: InkWell(
-                                    onTap: () {
-                                      Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (_) => VerseListView(
-                                            suraNumber: lastSuraNum,
-                                            SuraName: suraName,
-                                            ayaNumber: lastAya,
-                                          ),
-                                        ),
-                                      ).then((_) {
-                                        // تحديث البيانات فور العودة من القراءة
-                                        context
-                                            .read<SuraCubit>()
-                                            .refreshLastRead();
-                                      });
-                                    },
+                          const SizedBox(width: 12),
+                          // both buttons as wide as the wider one, but never
+                          // more than ~40% of the card: with large text they
+                          // grew and squeezed "الآية 13 • صفحة 3" onto two lines
+                          ConstrainedBox(
+                            constraints: BoxConstraints(
+                                maxWidth:
+                                    MediaQuery.sizeOf(context).width * 0.36),
+                            child: IntrinsicWidth(
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  Material(
+                                    color: Colors.white,
                                     borderRadius: BorderRadius.circular(12),
-                                    child: Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 16, vertical: 10),
-                                      child: Text(
-                                        textAlign: TextAlign.center,
-                                        fresh
-                                            ? context.l10n.homeStart
-                                            : context.l10n.homeContinue,
-                                        style: TextStyle(
-                                          color: Colors.teal.shade800,
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 14,
+                                    child: InkWell(
+                                      onTap: () {
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (_) => VerseListView(
+                                              suraNumber: lastSuraNum,
+                                              SuraName: suraName,
+                                              ayaNumber: lastAya,
+                                            ),
+                                          ),
+                                        ).then((_) {
+                                          // تحديث البيانات فور العودة من القراءة
+                                          context
+                                              .read<SuraCubit>()
+                                              .refreshLastRead();
+                                        });
+                                      },
+                                      borderRadius: BorderRadius.circular(12),
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 16, vertical: 10),
+                                        child: FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          child: Text(
+                                            textAlign: TextAlign.center,
+                                            maxLines: 1,
+                                            fresh
+                                                ? context.l10n.homeStart
+                                                : context.l10n.homeContinue,
+                                            // Nabi's tall ascent sat the word
+                                            // high in the button: center it
+                                            style: TextStyle(
+                                              color: Colors.teal.shade800,
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 14,
+                                              height: 1.4,
+                                              leadingDistribution:
+                                                  TextLeadingDistribution.even,
+                                            ),
+                                          ),
                                         ),
                                       ),
                                     ),
                                   ),
-                                ),
-                                const SizedBox(height: 8),
-                                OutlinedButton(
-                                  onPressed: onIndex,
-                                  style: OutlinedButton.styleFrom(
-                                    foregroundColor: Colors.white,
-                                    side:
-                                        const BorderSide(color: Colors.white54),
-                                    shape: RoundedRectangleBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(12)),
-                                    visualDensity: VisualDensity.compact,
+                                  const SizedBox(height: 8),
+                                  OutlinedButton(
+                                    onPressed: onIndex,
+                                    style: OutlinedButton.styleFrom(
+                                      foregroundColor: Colors.white,
+                                      side: const BorderSide(
+                                          color: Colors.white54),
+                                      shape: RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(12)),
+                                      visualDensity: VisualDensity.compact,
+                                    ),
+                                    child: FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      child: Text(context.l10n.homeSuraIndex,
+                                          maxLines: 1,
+                                          style: const TextStyle(fontSize: 13)),
+                                    ),
                                   ),
-                                  child: Text(context.l10n.homeSuraIndex,
-                                      style: const TextStyle(fontSize: 13)),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
                         ],
@@ -524,7 +546,8 @@ class _DailyAyahCardState extends State<_DailyAyahCard> {
       _hour = t.hour;
     });
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(context.l10n.homeDailyAyahScheduled(t.format(context)))));
+        content:
+            Text(context.l10n.homeDailyAyahScheduled(clockTime(context, t)))));
   }
 
   @override
@@ -683,46 +706,55 @@ class _QuickActions extends StatelessWidget {
                 // otherwise it inherits the safe-area insets as padding
                 padding: EdgeInsets.zero,
                 physics: const NeverScrollableScrollPhysics(),
+                // not the primary scroller: it took the home page's
+                // controller, so a tap on the status bar no longer scrolled
+                // the page to the top
+                primary: false,
                 children: [
                   for (final (icon, label, color, page) in items)
-                    Material(
-                      color: AppColors.surface,
-                      borderRadius: BorderRadius.circular(18),
-                      child: InkWell(
+                    // read as a button by VoiceOver / TalkBack, not as text
+                    Semantics(
+                      button: true,
+                      child: Material(
+                        color: AppColors.surface,
                         borderRadius: BorderRadius.circular(18),
-                        onTap: () => go(page),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(18),
-                            border: Border.all(color: color.withOpacity(0.18)),
-                          ),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.all(9),
-                                decoration: BoxDecoration(
-                                  color: color.withOpacity(0.12),
-                                  shape: BoxShape.circle,
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(18),
+                          onTap: () => go(page),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(18),
+                              border:
+                                  Border.all(color: color.withOpacity(0.18)),
+                            ),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.all(9),
+                                  decoration: BoxDecoration(
+                                    color: color.withOpacity(0.12),
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Icon(icon, color: color, size: 24),
                                 ),
-                                child: Icon(icon, color: color, size: 24),
-                              ),
-                              const SizedBox(height: 6),
-                              // shrinks a long name (Bengali, Urdu) rather
-                              // than cut it
-                              Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 4),
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Text(label,
-                                      maxLines: 1,
-                                      style: const TextStyle(
-                                          fontSize: 13,
-                                          fontWeight: FontWeight.w600)),
+                                const SizedBox(height: 6),
+                                // shrinks a long name (Bengali, Urdu) rather
+                                // than cut it
+                                Padding(
+                                  padding:
+                                      const EdgeInsets.symmetric(horizontal: 4),
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(label,
+                                        maxLines: 1,
+                                        style: const TextStyle(
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w600)),
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                       ),

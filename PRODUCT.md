@@ -10,15 +10,23 @@ home-screen widget, Qibla, Hijri calendar. Approved meaning translations under e
 English, Indonesian and Malay users.
 
 ## Promise
-No account, no ads, no tracking. Data stays on the device. This is a brand commitment: no
-analytics, pixels or SDKs on any surface.
+No account, no ads, no profiling. Reading, hifz and settings stay on the device. What does
+leave it, and why (keep this list true; updated 2026-12-18):
+- Meta SDK (since 2.2.1): counts installs/opens from our app ads. No advertising ID, no
+  event metadata.
+- Firebase: crash reports (Crashlytics) and console push messages (Messaging).
+- AI features, through our own Cloudflare Worker (no keys in the app): recitation audio for
+  cloud speech-to-text (OpenAI) and questions to the AI helpers (Anthropic). Only when the
+  user uses those features; cloud STT can be switched off from the Worker.
+Anything new on this list is a product decision, not a code detail.
 
 ## Audience
 Muslims of all ages who read and memorize Quran daily. First campaigns: Egypt and the Gulf
 (Arabic), then Indonesia and Malaysia. They arrive from Facebook/Instagram ads on a phone.
 
 ## Languages
-ar (default, RTL), en, id, ms. Quran text is always Arabic.
+ar (default, RTL), en, fr, id, ms, tr, ur (RTL), bn. Quran text is always Arabic; the seerah
+library is Arabic-only for now (non-Arabic users see a note).
 
 ## Surfaces
 - App (Flutter): reading, recitation, prayer.

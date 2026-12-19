@@ -28,7 +28,7 @@ const _prefKeys = {
   // azkar, salawat and Ramadan reminders
   'azkar_morning_on', 'azkar_morning_at', 'azkar_evening_on',
   'azkar_evening_at', 'salawat_on', 'salawat_every', 'salawat_from',
-  'salawat_to', 'salawat_silent', 'ramadan_mode', 'ramadan_imsak', 'ramadan_suhoor',
+  'salawat_to', 'salawat_silent', 'azkar_after_prayer_on', 'ramadan_mode', 'ramadan_imsak', 'ramadan_suhoor',
   'ramadan_suhoor_min', 'ramadan_iftar',
   'adhan_sound_all', 'adhan_sound_fajr',
 };

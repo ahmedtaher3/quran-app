@@ -93,6 +93,17 @@ class Notifications {
     return await _android?.canScheduleExactNotifications() ?? true;
   }
 
+  /// Whether the app may show notifications now (the user can turn them
+  /// off in system settings after granting).
+  static Future<bool> enabled() async {
+    await init();
+    final a = _android;
+    if (a != null) return await a.areNotificationsEnabled() ?? true;
+    final ios = _plugin.resolvePlatformSpecificImplementation<
+        IOSFlutterLocalNotificationsPlugin>();
+    return (await ios?.checkPermissions())?.isEnabled ?? true;
+  }
+
   /// Opens the system "Alarms & reminders" page for this app.
   static Future<void> requestExactAlarms() async {
     await init();

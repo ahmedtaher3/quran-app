@@ -8,4 +8,6 @@
     <string name="prayer_widget_tomorrow">yarın</string>
     <string name="prayer_widget_am">ÖÖ</string>
     <string name="prayer_widget_pm">ÖS</string>
+    <string name="daily_widget_label">Günün ayeti</string>
+    <string name="daily_widget_description">Günün ayeti ve hatim virdiniz</string>
 </resources>

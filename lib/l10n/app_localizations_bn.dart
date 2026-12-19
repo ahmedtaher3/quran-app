@@ -473,6 +473,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get prayerMethodMwl => 'মুসলিম ওয়ার্ল্ড লীগ';
 
   @override
+  String get prayerMethodSingapore => 'সিঙ্গাপুর, মালয়েশিয়া, ইন্দোনেশিয়া';
+
+  @override
   String get prayerMethodKarachi => 'ইউনিভার্সিটি অব ইসলামিক সায়েন্সেস, করাচি';
 
   @override
@@ -790,7 +793,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'ইন্টারনেট ছাড়া শুনতে সূরাটি ডাউনলোড করুন';
 
   @override
-  String get settingsTitle => 'থিম ও ফন্ট';
+  String get settingsTitle => 'সেটিংস';
 
   @override
   String get settingsMode => 'থিম';
@@ -1296,7 +1299,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get homeHijriCalendar => 'হিজরি ক্যালেন্ডার';
 
   @override
-  String get homeAppearance => 'থিম ও ফন্ট';
+  String get homeAppearance => 'সেটিংস';
 
   @override
   String get homeSearchHint => 'সূরা ও আয়াত খুঁজুন...';
@@ -2646,4 +2649,141 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get hifzHeroSub => 'সূরা ও আয়াত বাছুন, তারপর শুরু করুন';
+
+  @override
+  String get firstRunLocationTitle => 'আপনার এলাকার নামাজের সময়';
+
+  @override
+  String get firstRunLocationBody =>
+      'আপনার শহরের নামাজের সময় ও কিবলার দিক হিসাব করতে আমাদের আপনার লোকেশন দরকার। আপনার লোকেশন কারও সাথে শেয়ার করা হয় না।';
+
+  @override
+  String get firstRunExactTitle => 'ঠিক সময়ে আজান';
+
+  @override
+  String get firstRunExactBody =>
+      'আজান যেন ঠিক মিনিটে বাজে, সেজন্য পরের পাতায় অ্যাপটিকে “অ্যালার্ম ও রিমাইন্ডার” অনুমতি দিন।';
+
+  @override
+  String get firstRunAllow => 'অনুমতি দিন';
+
+  @override
+  String get firstRunSkip => 'এড়িয়ে যান';
+
+  @override
+  String get notifPromptTitle => 'নোটিফিকেশন বন্ধ';
+
+  @override
+  String get notifPromptBody =>
+      'নোটিফিকেশন বন্ধ থাকলে আজান, দরুদ ও জিকিরের রিমাইন্ডার আপনার কাছে পৌঁছাবে না। সময়মতো পেতে সেটিংস থেকে চালু করুন।';
+
+  @override
+  String get notifPromptOpen => 'সেটিংস খুলুন';
+
+  @override
+  String get notifPromptLater => 'পরে মনে করিয়ে দিন';
+
+  @override
+  String get notifPromptNever => 'আর মনে করাবেন না';
+
+  @override
+  String get readerGoTo => 'পারা বা পৃষ্ঠায় যান';
+
+  @override
+  String get goToJuzTab => 'পারা';
+
+  @override
+  String get goToHizbTab => 'হিজব';
+
+  @override
+  String get goToPageTab => 'পৃষ্ঠা';
+
+  @override
+  String get goToPageHint => 'পৃষ্ঠা নম্বর, ১ থেকে ৬০৪';
+
+  @override
+  String get goToOpen => 'খুলুন';
+
+  @override
+  String get tafsirDownload => 'অফলাইনে পড়ার জন্য পুরো তাফসির ডাউনলোড করুন';
+
+  @override
+  String get tafsirDownloaded => 'অফলাইনে উপলব্ধ';
+
+  @override
+  String tafsirDownloading(String pct) {
+    return 'ডাউনলোড হচ্ছে $pct% — বাতিল করতে চাপুন';
+  }
+
+  @override
+  String get hifzRecite => 'মুখস্থ পড়ুন';
+
+  @override
+  String get hifzListeningTap => 'শুনছি… শেষ হলে চাপুন';
+
+  @override
+  String hifzHeardScore(String ok, String total) {
+    return '$totalটির মধ্যে $okটি শব্দ সঠিক — প্রস্তাবিত গ্রেড চিহ্নিত';
+  }
+
+  @override
+  String get azkarWaking => 'ঘুম থেকে জাগার জিকির';
+
+  @override
+  String get azkarHome => 'ঘর থেকে বের হওয়া ও প্রবেশ';
+
+  @override
+  String get azkarFood => 'খাবারের জিকির';
+
+  @override
+  String get azkarTravel => 'সফরের জিকির';
+
+  @override
+  String get azkarIstikhara => 'ইস্তিখারার দোয়া';
+
+  @override
+  String get azkarRuqyah => 'রুকইয়াহ';
+
+  @override
+  String get azkarAfterPrayerReminder => 'নামাজের পরের জিকিরের রিমাইন্ডার';
+
+  @override
+  String get azkarAfterPrayerReminderHint => 'প্রতিটি আজানের দশ মিনিট পর';
+
+  @override
+  String get azkarAfterPrayerBody => 'নামাজের পরের জিকির ভুলবেন না';
+
+  @override
+  String get seerahArabicOnly => 'লাইব্রেরিটি আপাতত আরবিতে; অনুবাদ আসছে।';
+
+  @override
+  String widgetWird(String from, String to) {
+    return 'আজকের অংশ: পৃষ্ঠা $from - $to';
+  }
+
+  @override
+  String get statsWeekGoal => 'সাপ্তাহিক লক্ষ্য';
+
+  @override
+  String get statsWeekGoalSet =>
+      'প্রতি সপ্তাহে কত আয়াত পড়বেন ঠিক করতে ট্যাপ করুন';
+
+  @override
+  String statsWeekGoalProgress(String done, String goal) {
+    return 'গত ৭ দিনে $goalটির মধ্যে $doneটি আয়াত';
+  }
+
+  @override
+  String get statsGoalOff => 'কোনো লক্ষ্য নেই';
+
+  @override
+  String get statsHifzSettled => 'মুখস্থে পাকা আয়াত';
+
+  @override
+  String get statsListening => 'শোনার সময়';
+
+  @override
+  String statsHoursMinutes(String h, String m) {
+    return '$h ঘ $m মি';
+  }
 }

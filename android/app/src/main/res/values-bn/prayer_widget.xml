@@ -8,4 +8,6 @@
     <string name="prayer_widget_tomorrow">আগামীকাল</string>
     <string name="prayer_widget_am">AM</string>
     <string name="prayer_widget_pm">PM</string>
+    <string name="daily_widget_label">আজকের আয়াত</string>
+    <string name="daily_widget_description">আজকের আয়াত ও আপনার খতমের অংশ</string>
 </resources>

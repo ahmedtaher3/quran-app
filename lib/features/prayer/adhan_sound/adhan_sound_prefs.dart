@@ -137,7 +137,7 @@ class AdhanSounds {
       SoundKind.builtin => l10n.adhanSoundBuiltin,
       SoundKind.system => l10n.adhanSoundDefaultTone,
       SoundKind.same => l10n.adhanSoundSame,
-      SoundKind.file => '${l10n.adhanSoundFile} · ${c.label ?? ''}',
+      SoundKind.file => '${l10n.adhanSoundFile} • ${c.label ?? ''}',
       SoundKind.catalog => c.label ?? l10n.adhanSoundDownloaded,
     };
   }

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:untitled/l10n/l10n.dart';
 import 'package:untitled/core/app_theme.dart';
 import 'package:untitled/features/Koran/data/data_sources/local/db_helper.dart';
 import 'package:untitled/features/Koran/data/model/ayah.dart';
@@ -108,6 +109,24 @@ class _SeerahLibraryViewState extends State<SeerahLibraryView> {
         body: s == null
             ? const Center(child: CircularProgressIndicator())
             : ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 32), children: [
+                // other UI languages: say so in theirs, in their direction
+                if (!AppSettings.instance.isArabic)
+                  Directionality(
+                    textDirection: AppSettings.instance.locale.languageCode == 'ur'
+                        ? TextDirection.rtl
+                        : TextDirection.ltr,
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: Row(children: [
+                        Icon(Icons.translate_rounded, color: AppColors.subtle),
+                        const SizedBox(width: 8),
+                        Expanded(
+                            child: Text(context.l10n.seerahArabicOnly,
+                                style: TextStyle(
+                                    fontFamily: null, color: AppColors.subtle))),
+                      ]),
+                    ),
+                  ),
                 TextField(
                   onChanged: _query,
                   textInputAction: TextInputAction.search,
@@ -134,17 +153,17 @@ class _SeerahLibraryViewState extends State<SeerahLibraryView> {
                   _section(
                       icon: Icons.mosque_rounded,
                       title: 'السيرة النبوية',
-                      sub: '${arDigits(s.stages.length)} مرحلة · ${arDigits(s.ordered.length)} حدثًا',
+                      sub: '${arDigits(s.stages.length)} مرحلة • ${arDigits(s.ordered.length)} حدثًا',
                       progress: SeerahProgress.read.length / s.ordered.length,
                       onTap: () => go(SeerahPathView(s))),
                   _section(
                       icon: Icons.auto_stories_rounded,
                       title: 'قصص الأنبياء',
-                      sub: 'قريبًا · من البداية والنهاية'),
+                      sub: 'قريبًا • من البداية والنهاية'),
                   _section(
                       icon: Icons.groups_rounded,
                       title: 'سير الصحابة',
-                      sub: 'قريبًا · من سير أعلام النبلاء'),
+                      sub: 'قريبًا • من سير أعلام النبلاء'),
                   const SizedBox(height: 18),
                   SCard(
                     color: SC.sand,
@@ -234,7 +253,7 @@ class _SeerahLibraryViewState extends State<SeerahLibraryView> {
                 Text(e.title,
                     style: const TextStyle(
                         color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
-                Text('المرحلة ${arDigits(st.index + 1)} · ${st.title}',
+                Text('المرحلة ${arDigits(st.index + 1)} • ${st.title}',
                     style: const TextStyle(color: Colors.white70, fontSize: 13)),
                 const SizedBox(height: 10),
                 ClipRRect(
@@ -300,7 +319,7 @@ class _SeerahLibraryViewState extends State<SeerahLibraryView> {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    Text('${arDigits((progress * 100).round())}٪',
+                    Text('\u2066${(progress * 100).round()}%\u2069',
                         style: TextStyle(
                             fontSize: 12, fontWeight: FontWeight.bold, color: SC.tealDeep)),
                   ]),
@@ -341,6 +360,8 @@ class _SeerahPathViewState extends State<SeerahPathView> {
       child: Scaffold(
         backgroundColor: AppColors.bg,
         appBar: AppBar(
+          // start-aligned: centered, the two lines ran into «الأماكن»
+          centerTitle: false,
           title: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('السيرة النبوية', style: TextStyle(fontWeight: FontWeight.bold)),
             Text('من المولد إلى الوفاة', style: TextStyle(fontSize: 13)),
@@ -349,7 +370,7 @@ class _SeerahPathViewState extends State<SeerahPathView> {
             // the path is "when"; the map is "where": its own page, so
             // Back comes back here
             TextButton.icon(
-              style: TextButton.styleFrom(foregroundColor: SC.teal),
+              style: TextButton.styleFrom(foregroundColor: Colors.white),
               onPressed: () => go(SeerahMapView(s, initial: nextToRead(s))),
               icon: const Icon(Icons.place_rounded),
               label: const Text('الأماكن'),
@@ -359,7 +380,7 @@ class _SeerahPathViewState extends State<SeerahPathView> {
         ),
         body: Column(children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+            padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
             child: Row(children: [
               _Ring(pct),
               const SizedBox(width: 14),
@@ -425,7 +446,7 @@ class _Ring extends StatelessWidget {
               value: v, strokeWidth: 6, color: SC.teal, backgroundColor: SC.tealSoft,
               strokeCap: StrokeCap.round),
           Center(
-            child: Text('${arDigits((v * 100).round())}٪',
+            child: Text('\u2066${(v * 100).round()}%\u2069',
                 style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: SC.teal)),
           ),
         ]),
@@ -458,8 +479,8 @@ class _PathRoad extends StatelessWidget {
           child: Stack(children: [
             Positioned.fill(
                 child: CustomPaint(painter: _RoadPainter(pts, cur.index))),
-            _era('في مكة · قبل الهجرة', 14, w),
-            _era('في المدينة · بعد الهجرة', y(madaniFrom) - 70, w),
+            _era('في مكة • قبل الهجرة', 14, w),
+            _era('في المدينة • بعد الهجرة', y(madaniFrom) - 70, w),
             for (final st in s.stages) ..._station(context, st, pts[st.index], w),
           ]),
         ),
@@ -638,7 +659,7 @@ class _SeerahStageViewState extends State<SeerahStageView> {
         appBar: AppBar(title: Text('المرحلة ${arDigits(st.index + 1)} من ${arDigits(widget.s.stages.length)}')),
         body: ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 32), children: [
           Text(st.title, style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.heading)),
-          Text('${st.years} · ${arDigits(st.events.length)} أحداث',
+          Text('${st.years} • ${arDigits(st.events.length)} أحداث',
               style: TextStyle(fontSize: 14, color: AppColors.subtle)),
           const SizedBox(height: 10),
           ClipRRect(
@@ -782,7 +803,7 @@ class _EventTile extends StatelessWidget {
                   if (e.when != null) e.when!,
                   '${arDigits(e.cards.length)} بطاقات',
                   _status(e),
-                ].join(' · '),
+                ].join(' • '),
                 style: TextStyle(fontSize: 13, color: sub)),
           ]),
         ),
@@ -842,6 +863,7 @@ class _SeerahEventViewState extends State<SeerahEventView> {
             if (hasDetails)
               // a bare (i) read as a warning sign; say what it opens
               TextButton.icon(
+                  style: TextButton.styleFrom(foregroundColor: Colors.white),
                   onPressed: () => _sheet(_details),
                   icon: const Icon(Icons.groups_rounded),
                   label: const Text('التفاصيل')),
@@ -971,17 +993,20 @@ class _SeerahEventViewState extends State<SeerahEventView> {
       ClipRRect(
         borderRadius: BorderRadius.circular(22),
         child: SizedBox(
-          height: 170,
+          // a quarter of an SE's screen at 170: shorter on short phones
+          height: MediaQuery.sizeOf(context).height < 700 ? 130 : 170,
           child: CustomPaint(painter: ScenePainter(scene, i / math.max(1, e.cards.length - 1))),
         ),
       ),
       const SizedBox(height: 16),
       if (i == 0) ...[
-        Row(children: [
+        // top-aligned with a gap: a two-line date ran into the chip
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Expanded(
-            child: Text([if (e.when != null) e.when!, if (e.place != null) e.place!].join(' · '),
+            child: Text([if (e.when != null) e.when!, if (e.place != null) e.place!].join(' • '),
                 style: TextStyle(fontSize: 14, color: AppColors.subtle)),
           ),
+          const SizedBox(width: 8),
           KindChip(e.kind),
         ]),
         const SizedBox(height: 6),
@@ -1116,7 +1141,7 @@ class _SeerahEventViewState extends State<SeerahEventView> {
       sectionTitle('المصادر'),
       SCard(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('${s.bookTitle} · ${s.bookAuthor}',
+          Text('${s.bookTitle} • ${s.bookAuthor}',
               style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
           const SizedBox(height: 6),
           for (final (i, k) in e.chapterKeys.indexed)
@@ -1170,7 +1195,7 @@ class _VerseCard extends StatelessWidget {
                 Row(children: [
                   Expanded(
                     child: Text(
-                        'سورة $name · ${v.from == v.to ? 'الآية ${arDigits(v.from)}' : 'الآيات ${arDigits(v.from)}–${arDigits(v.to)}'}',
+                        'سورة $name • ${v.from == v.to ? 'الآية ${arDigits(v.from)}' : 'الآيات ${arDigits(v.from)}–${arDigits(v.to)}'}',
                         style: TextStyle(fontSize: 13, color: SC.sandText)),
                   ),
                   TextButton.icon(

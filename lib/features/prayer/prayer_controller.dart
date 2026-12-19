@@ -152,14 +152,10 @@ class PrayerController extends ChangeNotifier with WidgetsBindingObserver {
   Future<void> _saveLocation(double lat, double lng, String? name,
       {String? zone}) async {
     final old = settings;
-    final s = PrayerSettings(
-      lat,
-      lng,
-      old?.method ?? CalculationMethod.egyptian,
-      old?.madhab ?? Madhab.shafi,
-      old?.notify ?? false,
-      zone: zone,
-    );
+    final (method, madhab) =
+        old == null ? await methodAt(lat, lng) : (old.method, old.madhab);
+    final s = PrayerSettings(lat, lng, method, madhab, old?.notify ?? true,
+        zone: zone);
     place = name;
     error = null;
     _apply(s); // show the new times now; scheduling can take a while

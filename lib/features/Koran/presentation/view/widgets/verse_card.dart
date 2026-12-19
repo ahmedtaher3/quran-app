@@ -166,9 +166,10 @@ class VerseCard extends StatelessWidget {
               ],
             ),
           ),
-          // Action Bar
+          // Action Bar: the 48pt targets need no extra vertical padding; at 8
+          // the bar took a quarter of each card, two ayahs a screen on an SE
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
             decoration: BoxDecoration(
               color: AppColors.tealSoft.withOpacity(0.5),
               borderRadius: const BorderRadius.vertical(
@@ -210,7 +211,7 @@ class VerseCard extends StatelessWidget {
                       : Icons.bookmark_border_rounded,
                   color: bookmark != null
                       ? Color(bookmark!.color)
-                      : Colors.grey.shade500,
+                      : AppColors.subtle,
                   onTap: () => editAyahBookmark(context, verse, bookmark),
                 ),
                 IconButton.filled(

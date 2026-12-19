@@ -8,4 +8,6 @@
     <string name="prayer_widget_tomorrow">کل</string>
     <string name="prayer_widget_am">صبح</string>
     <string name="prayer_widget_pm">شام</string>
+    <string name="daily_widget_label">آج کی آیت</string>
+    <string name="daily_widget_description">آج کی آیت اور آپ کے ختم کا ورد</string>
 </resources>

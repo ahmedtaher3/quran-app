@@ -1,5 +1,6 @@
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:untitled/core/notifications.dart';
+import 'package:untitled/features/prayer/prayer_service.dart';
 import 'package:untitled/l10n/l10n.dart';
 
 /// Reminder choices: morning/evening azkar at a time of day, and the
@@ -9,11 +10,12 @@ class AzkarPrefs {
   int morningMinute = 7 * 60; // minutes after midnight
   bool eveningOn = false;
   int eveningMinute = 17 * 60;
-  bool salawatOn = false;
+  bool salawatOn = true;
   int salawatEvery = 60;
   int salawatFrom = 8;
   int salawatTo = 22;
   bool salawatSilent = false; // Android: sound even when the phone is silent
+  bool afterPrayerOn = false; // a nudge some minutes after each adhan
 
   static Future<AzkarPrefs> load() async {
     final p = await SharedPreferences.getInstance();
@@ -22,11 +24,12 @@ class AzkarPrefs {
       ..morningMinute = p.getInt('azkar_morning_at') ?? 7 * 60
       ..eveningOn = p.getBool('azkar_evening_on') ?? false
       ..eveningMinute = p.getInt('azkar_evening_at') ?? 17 * 60
-      ..salawatOn = p.getBool('salawat_on') ?? false
+      ..salawatOn = p.getBool('salawat_on') ?? true
       ..salawatEvery = p.getInt('salawat_every') ?? 60
       ..salawatFrom = p.getInt('salawat_from') ?? 8
       ..salawatTo = p.getInt('salawat_to') ?? 22
-      ..salawatSilent = p.getBool('salawat_silent') ?? false;
+      ..salawatSilent = p.getBool('salawat_silent') ?? false
+      ..afterPrayerOn = p.getBool('azkar_after_prayer_on') ?? false;
   }
 
   Future<void> save() async {
@@ -40,6 +43,7 @@ class AzkarPrefs {
     await p.setInt('salawat_from', salawatFrom);
     await p.setInt('salawat_to', salawatTo);
     await p.setBool('salawat_silent', salawatSilent);
+    await p.setBool('azkar_after_prayer_on', afterPrayerOn);
   }
 }
 
@@ -133,6 +137,38 @@ class AzkarReminders {
         title: salawatTitle,
         body: salawatBody,
         details: Notifications.salawatDetails(evenSilent: p.salawatSilent),
+      );
+    }
+  }
+}
+
+/// "After-prayer azkar" nudge [delay] after each of the five prayers, over
+/// the next [days] days. Rolls with the adhan window ([AdhanScheduler] calls
+/// it), and stays small because iOS keeps only 64 pending notifications.
+class AfterPrayerReminder {
+  static const baseId = 280;
+  static const lastId = 289;
+  static const days = 2;
+  static const delay = Duration(minutes: 10);
+
+  static List<DateTime> plan(PrayerSettings s, DateTime now) => [
+        for (var d = 0; d < days; d++)
+          for (final p in fivePrayers)
+            s.dayTimes(now, d).timeForPrayer(p)!
+                .add(delay),
+      ].where((t) => t.isAfter(now)).toList();
+
+  static Future<void> scheduleFor(PrayerSettings s) async {
+    await Notifications.cancelPendingInRange(baseId, lastId);
+    if (!(await AzkarPrefs.load()).afterPrayerOn) return;
+    final times = plan(s, DateTime.now());
+    for (var i = 0; i < times.length && baseId + i <= lastId; i++) {
+      await Notifications.scheduleAt(
+        id: baseId + i,
+        at: times[i],
+        title: l10n.azkarAfterPrayer,
+        body: l10n.azkarAfterPrayerBody,
+        details: Notifications.azkarDetails,
       );
     }
   }

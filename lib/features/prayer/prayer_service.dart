@@ -1,5 +1,6 @@
 import 'package:adhan/adhan.dart';
 import 'package:flutter/foundation.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/timezone.dart' as tz;
@@ -21,6 +22,7 @@ Map<CalculationMethod, String> get methodNames => {
       CalculationMethod.egyptian: l10n.prayerMethodEgyptian,
       CalculationMethod.umm_al_qura: l10n.prayerMethodUmmAlQura,
       CalculationMethod.muslim_world_league: l10n.prayerMethodMwl,
+      CalculationMethod.singapore: l10n.prayerMethodSingapore,
       CalculationMethod.karachi: l10n.prayerMethodKarachi,
       CalculationMethod.dubai: l10n.prayerMethodDubai,
       CalculationMethod.kuwait: l10n.prayerMethodKuwait,
@@ -49,8 +51,6 @@ class PrayerSettings {
 
   /// [t] on the place's own wall clock, for display: Riyadh's isha reads
   /// 18:xx even on a phone set to Cairo time.
-  // ponytail: "today" is still the device's date, so far zones can show
-  // the neighbouring day's times for a few hours around midnight.
   DateTime wall(DateTime t) {
     if (zone == null) return t.toLocal();
     try {
@@ -66,6 +66,13 @@ class PrayerSettings {
 
   PrayerTimes timesFor(DateTime day) =>
       PrayerTimes(coords, DateComponents.from(day), params);
+
+  /// Times for the place's own date, [plus] days from [now]'s: a city far
+  /// from the phone's zone shows its today, not the phone's.
+  PrayerTimes dayTimes(DateTime now, [int plus = 0]) {
+    final w = wall(now);
+    return timesFor(DateTime(w.year, w.month, w.day + plus));
+  }
 }
 
 /// The five obligatory prayers, in order. Sunrise is shown for reference
@@ -81,23 +88,23 @@ const fivePrayers = [
 /// Next prayer from [now]; after isha it rolls to tomorrow's fajr.
 /// Between fajr and sunrise this is dhuhr, not sunrise.
 (Prayer, DateTime) nextPrayer(PrayerSettings s, DateTime now) {
-  final today = s.timesFor(now);
+  final today = s.dayTimes(now);
   for (final p in fivePrayers) {
     final at = today.timeForPrayer(p)!;
     if (at.isAfter(now)) return (p, at);
   }
-  final tomorrow = s.timesFor(DateTime(now.year, now.month, now.day + 1));
+  final tomorrow = s.dayTimes(now, 1);
   return (Prayer.fajr, tomorrow.fajr);
 }
 
 /// Latest prayer whose time has come; before fajr it is yesterday's isha.
 (Prayer, DateTime) previousPrayer(PrayerSettings s, DateTime now) {
-  final today = s.timesFor(now);
+  final today = s.dayTimes(now);
   for (final p in fivePrayers.reversed) {
     final at = today.timeForPrayer(p)!;
     if (!at.isAfter(now)) return (p, at);
   }
-  final yesterday = s.timesFor(DateTime(now.year, now.month, now.day - 1));
+  final yesterday = s.dayTimes(now, -1);
   return (Prayer.isha, yesterday.isha);
 }
 
@@ -126,7 +133,7 @@ class PrayerStore {
       lng,
       CalculationMethod.values.byName(p.getString('${_k}method') ?? 'egyptian'),
       Madhab.values.byName(p.getString('${_k}madhab') ?? 'shafi'),
-      p.getBool('${_k}notify') ?? false,
+      p.getBool('${_k}notify') ?? true, // adhan on unless turned off
       zone: p.getString('${_k}zone'),
     );
   }
@@ -158,19 +165,19 @@ class PrayerStore {
     final (pos, err) = await locate();
     if (pos == null) return (null, err);
     final old = await load();
+    final (method, madhab) = old == null
+        ? await methodAt(pos.latitude, pos.longitude)
+        : (old.method, old.madhab);
     final s = PrayerSettings(
-      pos.latitude,
-      pos.longitude,
-      old?.method ?? CalculationMethod.egyptian,
-      old?.madhab ?? Madhab.shafi,
-      old?.notify ?? false,
-    );
+        pos.latitude, pos.longitude, method, madhab, old?.notify ?? true);
     await save(s);
     return (s, null);
   }
 
   /// Returns null with a user-facing reason if location isn't available.
-  static Future<(Position?, String?)> locate() async {
+  /// [quick]: take the phone's last fix when it has one (instant) instead
+  /// of waiting up to 15 s for a fresh one; for the first-run setup.
+  static Future<(Position?, String?)> locate({bool quick = false}) async {
     if (!await Geolocator.isLocationServiceEnabled()) {
       return (null, l10n.prayerLocationOff);
     }
@@ -184,7 +191,8 @@ class PrayerStore {
     }
     // without a timeout this waits forever when no fix comes (e.g. Google
     // Location Accuracy off): fall back to the last known position
-    Position? pos;
+    Position? pos = quick ? await Geolocator.getLastKnownPosition() : null;
+    if (pos != null) return (pos, null);
     try {
       pos = await Geolocator.getCurrentPosition(
         locationSettings: const LocationSettings(
@@ -201,4 +209,41 @@ class PrayerStore {
   /// Plans the adhan window for [s]; see [AdhanScheduler].
   static Future<void> scheduleAdhan(PrayerSettings s) =>
       AdhanScheduler.scheduleFor(s);
+}
+
+/// The calculation method and asr madhab used in the country at
+/// [lat],[lng]: each country's official authority where adhan has it,
+/// Muslim World League elsewhere. Offline, the phone's region decides.
+Future<(CalculationMethod, Madhab)> methodAt(double lat, double lng) async {
+  String? cc;
+  try {
+    cc = (await Geocoding()
+            .placemarkFromCoordinates(lat, lng)
+            .timeout(const Duration(seconds: 8)))
+        .firstOrNull
+        ?.isoCountryCode;
+  } catch (_) {}
+  return cc == null ? methodForRegion() : methodForCountry(cc.toUpperCase());
+}
+
+/// Instant guess from the phone's region setting, before geocoding answers.
+(CalculationMethod, Madhab) methodForRegion() =>
+    methodForCountry(PlatformDispatcher.instance.locale.countryCode?.toUpperCase());
+
+(CalculationMethod, Madhab) methodForCountry(String? cc) {
+  const hanafi = {'PK', 'IN', 'BD', 'AF', 'TR'};
+  final m = switch (cc) {
+    'EG' || 'SD' || 'SS' || 'LY' || 'SY' || 'LB' || 'IQ' || 'JO' || 'PS' =>
+      CalculationMethod.egyptian,
+    'SA' || 'YE' || 'OM' || 'BH' => CalculationMethod.umm_al_qura,
+    'AE' => CalculationMethod.dubai,
+    'KW' => CalculationMethod.kuwait,
+    'QA' => CalculationMethod.qatar,
+    'TR' => CalculationMethod.turkey,
+    'US' || 'CA' => CalculationMethod.north_america,
+    'PK' || 'IN' || 'BD' || 'AF' => CalculationMethod.karachi,
+    'MY' || 'SG' || 'ID' || 'BN' => CalculationMethod.singapore,
+    _ => CalculationMethod.muslim_world_league,
+  };
+  return (m, hanafi.contains(cc) ? Madhab.hanafi : Madhab.shafi);
 }

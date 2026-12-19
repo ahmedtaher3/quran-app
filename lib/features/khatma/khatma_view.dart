@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:untitled/core/chip_row.dart';
+import 'package:untitled/features/prayer/widgets/time_format.dart';
 import 'package:untitled/core/app_theme.dart';
 import 'package:untitled/core/notifications.dart';
 import 'package:untitled/features/Koran/data/data_sources/local/db_helper.dart';
@@ -86,8 +88,8 @@ class _KhatmaViewState extends State<KhatmaView> {
       context: context,
       builder: (_) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        title: Text(context.l10n.khatmaFinishedTitle,
-            textAlign: TextAlign.center),
+        title:
+            Text(context.l10n.khatmaFinishedTitle, textAlign: TextAlign.center),
         content: Text(
           context.l10n.khatmaFinishedDua,
           textAlign: TextAlign.center,
@@ -131,8 +133,8 @@ class _KhatmaViewState extends State<KhatmaView> {
     final k = _k!;
     final t = await showTimePicker(
       context: context,
-      initialTime: TimeOfDay(
-          hour: k.reminderHour ?? 20, minute: k.reminderMinute ?? 0),
+      initialTime:
+          TimeOfDay(hour: k.reminderHour ?? 20, minute: k.reminderMinute ?? 0),
       helpText: context.l10n.khatmaReminderTime,
     );
     if (t == null) return;
@@ -249,7 +251,7 @@ class _KhatmaViewState extends State<KhatmaView> {
                     ),
                     Center(
                       child: Text(
-                        "${(k.progress * 100).toStringAsFixed(0)}%",
+                        "\u2066${(k.progress * 100).toStringAsFixed(0)}%\u2069",
                         style: const TextStyle(
                             color: Colors.white,
                             fontSize: 26,
@@ -282,8 +284,8 @@ class _KhatmaViewState extends State<KhatmaView> {
         const SizedBox(height: 12),
         Center(
           child: Text(status,
-              style: TextStyle(
-                  color: statusColor, fontWeight: FontWeight.bold)),
+              style:
+                  TextStyle(color: statusColor, fontWeight: FontWeight.bold)),
         ),
         const SizedBox(height: 20),
 
@@ -315,7 +317,7 @@ class _KhatmaViewState extends State<KhatmaView> {
                   const Spacer(),
                   Text(
                     l.khatmaPageRange(k.wirdStart, k.wirdEnd),
-                    style: TextStyle(color: Colors.grey.shade600),
+                    style: TextStyle(color: AppColors.subtle),
                   ),
                 ],
               ),
@@ -361,13 +363,13 @@ class _KhatmaViewState extends State<KhatmaView> {
         ),
         const SizedBox(height: 16),
         ListTile(
-          leading: const Icon(Icons.notifications_active_rounded,
-              color: _teal),
+          leading: const Icon(Icons.notifications_active_rounded, color: _teal),
           title: Text(k.reminderHour == null
               ? l.khatmaNoReminder
-              : l.khatmaReminderAt(TimeOfDay(
-                      hour: k.reminderHour!, minute: k.reminderMinute ?? 0)
-                  .format(context))),
+              : l.khatmaReminderAt(clockTime(
+                  context,
+                  TimeOfDay(
+                      hour: k.reminderHour!, minute: k.reminderMinute ?? 0)))),
           trailing: const Icon(Icons.edit_rounded, size: 18),
           onTap: _editReminder,
         ),
@@ -400,7 +402,7 @@ class _KhatmaViewState extends State<KhatmaView> {
         Container(
           constraints: const BoxConstraints(minWidth: 36),
           padding: const EdgeInsetsDirectional.only(end: 6),
-          child: Text(label, style: TextStyle(color: Colors.grey.shade500)),
+          child: Text(label, style: TextStyle(color: AppColors.subtle)),
         ),
         Expanded(
           child: Text(
@@ -434,97 +436,107 @@ class _SetupState extends State<_Setup> {
   Widget build(BuildContext context) {
     final pages = (totalPages / _days).ceil();
     final l = context.l10n;
-    return ListView(
-      padding: const EdgeInsets.all(20),
-      children: [
-        Icon(Icons.auto_stories_rounded, size: 72, color: Colors.teal.shade200),
-        const SizedBox(height: 12),
-        Text(
-          l.khatmaStartNew,
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-              fontSize: 24, fontWeight: FontWeight.bold, color: _teal),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          l.khatmaSetupHint,
-          textAlign: TextAlign.center,
-          style: TextStyle(color: Colors.grey.shade600),
-        ),
-        if (widget.completed > 0) ...[
-          const SizedBox(height: 8),
-          Text(l.khatmaCompletedBefore(widget.completed),
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: Color(0xFFFFA000))),
-        ],
-        const SizedBox(height: 28),
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 10,
-          runSpacing: 10,
-          children: [
-            for (final d in _presets)
-              ChoiceChip(
-                label: Text(l.khatmaDays(d)),
-                selected: _days == d,
-                onSelected: (_) => setState(() => _days = d),
-              ),
+    // the start button stays pinned under the list: at its end it sat half
+    // off-screen on an SE and looked cut
+    return Column(children: [
+      Expanded(
+          child: ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          Icon(Icons.auto_stories_rounded,
+              size: 72, color: Colors.teal.shade200),
+          const SizedBox(height: 12),
+          Text(
+            l.khatmaStartNew,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+                fontSize: 24, fontWeight: FontWeight.bold, color: _teal),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            l.khatmaSetupHint,
+            textAlign: TextAlign.center,
+            style: TextStyle(color: AppColors.subtle),
+          ),
+          if (widget.completed > 0) ...[
+            const SizedBox(height: 8),
+            Text(l.khatmaCompletedBefore(widget.completed),
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Color(0xFFFFA000))),
           ],
-        ),
-        const SizedBox(height: 16),
-        Slider(
-          value: _days.toDouble(),
-          min: 3,
-          max: 365,
-          divisions: 362,
-          label: l.khatmaDays(_days),
-          onChanged: (v) => setState(() => _days = v.round()),
-        ),
-        Center(
-          child: Text(
-            l.khatmaPagesPerDay(pages),
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          const SizedBox(height: 28),
+          ChipRow(
+            alignment: MainAxisAlignment.center,
+            children: [
+              for (final d in _presets)
+                ChoiceChip(
+                  label: Text(l.khatmaDays(d)),
+                  selected: _days == d,
+                  onSelected: (_) => setState(() => _days = d),
+                ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Slider(
+            value: _days.toDouble(),
+            min: 3,
+            max: 365,
+            divisions: 362,
+            label: l.khatmaDays(_days),
+            onChanged: (v) => setState(() => _days = v.round()),
+          ),
+          Center(
+            child: Text(
+              l.khatmaPagesPerDay(pages),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+          ),
+          const SizedBox(height: 20),
+          SwitchListTile(
+            value: _reminder != null,
+            onChanged: (on) => setState(() =>
+                _reminder = on ? const TimeOfDay(hour: 20, minute: 0) : null),
+            title: Text(l.khatmaDailyReminder),
+            subtitle:
+                _reminder == null ? null : Text(clockTime(context, _reminder!)),
+            secondary: const Icon(Icons.alarm_rounded, color: _teal),
+          ),
+          if (_reminder != null)
+            TextButton(
+              onPressed: () async {
+                final t = await showTimePicker(
+                    context: context, initialTime: _reminder!);
+                if (t != null) setState(() => _reminder = t);
+              },
+              child: Text(l.khatmaChangeTime),
+            ),
+        ],
+      )),
+      SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+          child: ElevatedButton(
+            onPressed: _busy
+                ? null
+                : () async {
+                    setState(() => _busy = true);
+                    await widget.onStart(_days, _reminder);
+                  },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: _teal,
+              foregroundColor: Colors.white,
+              minimumSize: const Size(0, 54),
+              elevation: 0,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16)),
+            ),
+            child: Text(l.khatmaStart,
+                style:
+                    const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
           ),
         ),
-        const SizedBox(height: 20),
-        SwitchListTile(
-          value: _reminder != null,
-          onChanged: (on) => setState(() =>
-              _reminder = on ? const TimeOfDay(hour: 20, minute: 0) : null),
-          title: Text(l.khatmaDailyReminder),
-          subtitle: _reminder == null ? null : Text(_reminder!.format(context)),
-          secondary: const Icon(Icons.alarm_rounded, color: _teal),
-        ),
-        if (_reminder != null)
-          TextButton(
-            onPressed: () async {
-              final t = await showTimePicker(
-                  context: context, initialTime: _reminder!);
-              if (t != null) setState(() => _reminder = t);
-            },
-            child: Text(l.khatmaChangeTime),
-          ),
-        const SizedBox(height: 20),
-        ElevatedButton(
-          onPressed: _busy
-              ? null
-              : () async {
-                  setState(() => _busy = true);
-                  await widget.onStart(_days, _reminder);
-                },
-          style: ElevatedButton.styleFrom(
-            backgroundColor: _teal,
-            foregroundColor: Colors.white,
-            minimumSize: const Size(0, 54),
-            elevation: 0,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          ),
-          child: Text(l.khatmaStart,
-              style:
-                  const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-        ),
-      ],
-    );
+      ),
+    ]);
   }
 }

@@ -8,4 +8,6 @@
     <string name="prayer_widget_tomorrow">غدًا</string>
     <string name="prayer_widget_am">ص</string>
     <string name="prayer_widget_pm">م</string>
+    <string name="daily_widget_label">آية اليوم</string>
+    <string name="daily_widget_description">آية اليوم وورد ختمتك</string>
 </resources>

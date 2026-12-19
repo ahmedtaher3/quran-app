@@ -1,6 +1,6 @@
 {
   "@@locale": "ar",
-  "tafsirGrouped": "تفسير هذه الآية مذكور ضمن تفسير الآيات: {keys}",
+  "tafsirGrouped": "تفسير هذه الآية مذكور ضمن تفسير الآيات: \u2068{keys}\u2069",
   "@tafsirGrouped": {
     "placeholders": {
       "keys": {
@@ -9,7 +9,7 @@
     }
   },
   "tafsirNone": "لا يوجد تفسير متاح حالياً",
-  "tafsirAyah": "آية {n}",
+  "tafsirAyah": "آية \u2068{n}\u2069",
   "@tafsirAyah": {
     "placeholders": {
       "n": {
@@ -17,7 +17,7 @@
       }
     }
   },
-  "tafsirOf": "تفسير {name}",
+  "tafsirOf": "تفسير \u2068{name}\u2069",
   "@tafsirOf": {
     "placeholders": {
       "name": {
@@ -49,7 +49,7 @@
   "audioChannelName": "تلاوة القرآن",
   "khatmaTitle": "الختمة والورد اليومي",
   "khatmaReminderTitle": "وردك اليومي",
-  "khatmaReminderBody": "حان وقت ورد القرآن، {n} صفحات تنتظرك",
+  "khatmaReminderBody": "حان وقت ورد القرآن، \u2068{n}\u2069 صفحات تنتظرك",
   "@khatmaReminderBody": {
     "placeholders": {
       "n": {
@@ -66,7 +66,7 @@
   "khatmaReminderTime": "وقت التذكير",
   "khatmaChangeReminderTime": "تغيير وقت التذكير",
   "khatmaReminderOff": "إيقاف التذكير",
-  "khatmaBehind": "متأخر {n} صفحة عن الخطة",
+  "khatmaBehind": "متأخر \u2068{n}\u2069 صفحة عن الخطة",
   "@khatmaBehind": {
     "placeholders": {
       "n": {
@@ -74,7 +74,7 @@
       }
     }
   },
-  "khatmaAhead": "متقدم {n} صفحة عن الخطة",
+  "khatmaAhead": "متقدم \u2068{n}\u2069 صفحة عن الخطة",
   "@khatmaAhead": {
     "placeholders": {
       "n": {
@@ -83,7 +83,7 @@
     }
   },
   "khatmaOnTrack": "على الخطة تمامًا",
-  "khatmaInDays": "ختمة في {n} يوم",
+  "khatmaInDays": "ختمة في \u2068{n}\u2069 يوم",
   "@khatmaInDays": {
     "placeholders": {
       "n": {
@@ -91,7 +91,7 @@
       }
     }
   },
-  "khatmaDayOf": "اليوم {day} من {total}",
+  "khatmaDayOf": "اليوم \u2068{day}\u2069 من \u2068{total}\u2069",
   "@khatmaDayOf": {
     "placeholders": {
       "day": {
@@ -102,7 +102,7 @@
       }
     }
   },
-  "khatmaPagesOf": "{done} من {total} صفحة",
+  "khatmaPagesOf": "\u2068{done}\u2069 من \u2068{total}\u2069 صفحة",
   "@khatmaPagesOf": {
     "placeholders": {
       "done": {
@@ -113,7 +113,7 @@
       }
     }
   },
-  "khatmaDaysLeft": "متبقي {n} يوم",
+  "khatmaDaysLeft": "متبقي \u2068{n}\u2069 يوم",
   "@khatmaDaysLeft": {
     "placeholders": {
       "n": {
@@ -123,7 +123,7 @@
   },
   "khatmaNextWird": "الورد التالي",
   "khatmaTodayWird": "ورد اليوم",
-  "khatmaPageRange": "صفحة {from} - {to}",
+  "khatmaPageRange": "صفحة \u2068{from}\u2069 - \u2068{to}\u2069",
   "@khatmaPageRange": {
     "placeholders": {
       "from": {
@@ -137,7 +137,7 @@
   "khatmaDoneToday": "أنهيت ورد اليوم، بارك الله فيك",
   "khatmaFrom": "من",
   "khatmaTo": "إلى",
-  "khatmaEdgeAyah": "{sura} • آية {n}",
+  "khatmaEdgeAyah": "\u2068{sura}\u2069 • آية \u2068{n}\u2069",
   "@khatmaEdgeAyah": {
     "placeholders": {
       "sura": {
@@ -151,7 +151,7 @@
   "khatmaStartReading": "ابدأ القراءة",
   "khatmaCompleteWird": "أتممت ورد اليوم",
   "khatmaNoReminder": "بدون تذكير يومي",
-  "khatmaReminderAt": "تذكير يومي الساعة {time}",
+  "khatmaReminderAt": "تذكير يومي الساعة \u2068{time}\u2069",
   "@khatmaReminderAt": {
     "placeholders": {
       "time": {
@@ -159,7 +159,7 @@
       }
     }
   },
-  "khatmaCompletedCount": "ختمات مكتملة: {n}",
+  "khatmaCompletedCount": "ختمات مكتملة: \u2068{n}\u2069",
   "@khatmaCompletedCount": {
     "placeholders": {
       "n": {
@@ -169,7 +169,7 @@
   },
   "khatmaStartNew": "ابدأ ختمة جديدة",
   "khatmaSetupHint": "اختر المدة، وسنقسم لك المصحف وردًا يوميًا",
-  "khatmaCompletedBefore": "أتممت {n} ختمة من قبل",
+  "khatmaCompletedBefore": "أتممت \u2068{n}\u2069 ختمة من قبل",
   "@khatmaCompletedBefore": {
     "placeholders": {
       "n": {
@@ -177,7 +177,7 @@
       }
     }
   },
-  "khatmaDays": "{n} يوم",
+  "khatmaDays": "\u2068{n}\u2069 يوم",
   "@khatmaDays": {
     "placeholders": {
       "n": {
@@ -185,7 +185,7 @@
       }
     }
   },
-  "khatmaPagesPerDay": "{n} صفحة يوميًا تقريبًا",
+  "khatmaPagesPerDay": "\u2068{n}\u2069 صفحة يوميًا تقريبًا",
   "@khatmaPagesPerDay": {
     "placeholders": {
       "n": {
@@ -198,7 +198,7 @@
   "khatmaStart": "ابدأ الختمة",
   "hijriTitle": "التقويم الهجري",
   "hijriToday": "اليوم",
-  "hijriDate": "{day} {month} {year} هـ",
+  "hijriDate": "\u2068{day}\u2069 \u2068{month}\u2069 \u2068{year}\u2069 هـ",
   "@hijriDate": {
     "placeholders": {
       "day": {
@@ -212,7 +212,7 @@
       }
     }
   },
-  "hijriGregorianDate": "{date} م",
+  "hijriGregorianDate": "\u2068{date}\u2069 م",
   "@hijriGregorianDate": {
     "placeholders": {
       "date": {
@@ -277,6 +277,7 @@
   "prayerMethodEgyptian": "الهيئة المصرية العامة للمساحة",
   "prayerMethodUmmAlQura": "أم القرى (مكة)",
   "prayerMethodMwl": "رابطة العالم الإسلامي",
+  "prayerMethodSingapore": "سنغافورة وماليزيا وإندونيسيا",
   "prayerMethodKarachi": "جامعة العلوم الإسلامية بكراتشي",
   "prayerMethodDubai": "دبي",
   "prayerMethodKuwait": "الكويت",
@@ -286,7 +287,7 @@
   "prayerLocationOff": "خدمة الموقع مغلقة، فعّلها من إعدادات الجهاز",
   "prayerLocationPermission": "نحتاج إذن الموقع لحساب مواقيت الصلاة واتجاه القبلة",
   "prayerLocationFailed": "تعذّر تحديد موقعك الآن، حاول مرة أخرى",
-  "prayerSoonTitle": "باقي ٥ دقائق على صلاة {prayer}",
+  "prayerSoonTitle": "باقي \u20685\u2069 دقائق على صلاة \u2068{prayer}\u2069",
   "@prayerSoonTitle": {
     "placeholders": {
       "prayer": {
@@ -295,7 +296,7 @@
     }
   },
   "prayerSoonBody": "استعد للصلاة وتوضأ",
-  "prayerNowTitle": "حان الآن موعد صلاة {prayer}",
+  "prayerNowTitle": "حان الآن موعد صلاة \u2068{prayer}\u2069",
   "@prayerNowTitle": {
     "placeholders": {
       "prayer": {
@@ -316,7 +317,7 @@
   "prayerHanafiAsr": "العصر على المذهب الحنفي",
   "prayerQiblaAligned": "أنت في اتجاه القبلة ✓",
   "prayerQiblaTurn": "أدر الهاتف حتى يشير السهم إلى الكعبة",
-  "prayerNoCompass": "البوصلة غير متاحة على هذا الجهاز، اتجاه القبلة {deg}° من الشمال",
+  "prayerNoCompass": "البوصلة غير متاحة على هذا الجهاز، اتجاه القبلة \u2066{deg}°\u2069 من الشمال",
   "@prayerNoCompass": {
     "placeholders": {
       "deg": {
@@ -324,7 +325,7 @@
       }
     }
   },
-  "prayerQiblaBearing": "اتجاه القبلة: {deg}° من الشمال الجغرافي",
+  "prayerQiblaBearing": "اتجاه القبلة: \u2066{deg}°\u2069 من الشمال الجغرافي",
   "@prayerQiblaBearing": {
     "placeholders": {
       "deg": {
@@ -332,7 +333,7 @@
       }
     }
   },
-  "prayerHeading": "اتجاه الهاتف: {deg}°",
+  "prayerHeading": "اتجاه الهاتف: \u2066{deg}°\u2069",
   "@prayerHeading": {
     "placeholders": {
       "deg": {
@@ -340,12 +341,12 @@
       }
     }
   },
-  "prayerCalibrate": "للدقة: ابعد الهاتف عن المعادن والمغناطيس، وحرّكه على شكل رقم 8 لمعايرة البوصلة",
+  "prayerCalibrate": "للدقة: ابعد الهاتف عن المعادن والمغناطيس، وحرّكه على شكل رقم \u20688\u2069 لمعايرة البوصلة",
   "prayerDialNorth": "ش",
   "prayerDialEast": "ق",
   "prayerDialSouth": "ج",
   "prayerDialWest": "غ",
-  "prayerNext": "الصلاة القادمة: {prayer}",
+  "prayerNext": "الصلاة القادمة: \u2068{prayer}\u2069",
   "@prayerNext": {
     "placeholders": {
       "prayer": {
@@ -359,7 +360,7 @@
   "notifChannelDaily": "تذكيرات يومية",
   "notifChannelPrayer": "مواقيت الصلاة",
   "notifChannelDailyAyah": "آية اليوم",
-  "dailyAyahTitle": "آية اليوم • {sura} {n}",
+  "dailyAyahTitle": "آية اليوم • \u2068{sura}\u2069 \u2068{n}\u2069",
   "@dailyAyahTitle": {
     "placeholders": {
       "sura": {
@@ -370,7 +371,7 @@
       }
     }
   },
-  "audioVerseTitle": "{sura} - آية {ayah}",
+  "audioVerseTitle": "\u2068{sura}\u2069 - آية \u2068{ayah}\u2069",
   "@audioVerseTitle": {
     "placeholders": {
       "sura": {
@@ -381,7 +382,7 @@
       }
     }
   },
-  "audioSuraNumber": "سورة {n}",
+  "audioSuraNumber": "سورة \u2068{n}\u2069",
   "@audioSuraNumber": {
     "placeholders": {
       "n": {
@@ -427,7 +428,7 @@
   "playerPrevious": "الآية السابقة",
   "playerNext": "الآية التالية",
   "downloadsTitle": "التنزيلات",
-  "downloadsFailedSura": "تعذّر تحميل {sura}، تحقق من الإنترنت",
+  "downloadsFailedSura": "تعذّر تحميل \u2068{sura}\u2069، تحقق من الإنترنت",
   "@downloadsFailedSura": {
     "placeholders": {
       "sura": {
@@ -437,7 +438,7 @@
   },
   "downloadsFailed": "تعذّر التحميل، تحقق من الإنترنت",
   "downloadsDeleteAllTitle": "حذف كل التنزيلات",
-  "downloadsDeleteAllBody": "سيتم حذف {size} من الملفات الصوتية.",
+  "downloadsDeleteAllBody": "سيتم حذف \u2068{size}\u2069 من الملفات الصوتية.",
   "@downloadsDeleteAllBody": {
     "placeholders": {
       "size": {
@@ -448,7 +449,7 @@
   "downloadsKeep": "تراجع",
   "downloadsDelete": "حذف",
   "downloadsDeleteAll": "حذف الكل",
-  "downloadsReciter": "القارئ: {name}",
+  "downloadsReciter": "القارئ: \u2068{name}\u2069",
   "@downloadsReciter": {
     "placeholders": {
       "name": {
@@ -456,7 +457,7 @@
       }
     }
   },
-  "downloadsUsedSpace": "المساحة المستخدمة: {size}",
+  "downloadsUsedSpace": "المساحة المستخدمة: \u2068{size}\u2069",
   "@downloadsUsedSpace": {
     "placeholders": {
       "size": {
@@ -467,7 +468,7 @@
   "downloadsCancel": "إلغاء",
   "downloadsDownload": "تحميل",
   "downloadsComplete": "محمّلة بالكامل",
-  "downloadsPartial": "{done} من {total} آية",
+  "downloadsPartial": "\u2068{done}\u2069 من \u2068{total}\u2069 آية",
   "@downloadsPartial": {
     "placeholders": {
       "done": {
@@ -478,7 +479,7 @@
       }
     }
   },
-  "downloadsAyahs": "{n} آية",
+  "downloadsAyahs": "\u2068{n}\u2069 آية",
   "@downloadsAyahs": {
     "placeholders": {
       "n": {
@@ -488,7 +489,7 @@
   },
   "downloadsCancelSura": "إلغاء التحميل",
   "downloadsSuraOffline": "تحميل السورة للاستماع بدون إنترنت",
-  "settingsTitle": "المظهر والخط",
+  "settingsTitle": "الإعدادات",
   "settingsMode": "الوضع",
   "settingsThemeSystem": "تلقائي",
   "settingsThemeLight": "فاتح",
@@ -496,7 +497,7 @@
   "settingsThemeSepia": "ورقي",
   "settingsQuranFont": "خط المصحف",
   "settingsWordSpacing": "المسافة بين الكلمات",
-  "settingsFontSize": "حجم الخط: {size}",
+  "settingsFontSize": "حجم الخط: \u2068{size}\u2069",
   "@settingsFontSize": {
     "placeholders": {
       "size": {
@@ -507,7 +508,7 @@
   "settingsFontHafs": "حفص",
   "settingsFontMajeed": "المجيد",
   "settingsFontNabi": "نبي",
-  "loadingPreparing": "جاري تهيئة المصحف الشريف... {percent}%",
+  "loadingPreparing": "جاري تهيئة المصحف الشريف... \u2066{percent}%\u2069",
   "@loadingPreparing": {
     "placeholders": {
       "percent": {
@@ -521,7 +522,7 @@
   "reciteModeTalqeen": "تلقين",
   "reciteTalqeenDesc": "يقرأ القارئ الآية، ثم يكررها الطفل. إن أخطأ أو تأخر تُعاد الآية",
   "reciteMemoryDesc": "يقرأ الطفل من حفظه، وتظهر الكلمات كلما قرأها صحيحة",
-  "reciteStartFromAyah": "ابدأ من الآية {n}",
+  "reciteStartFromAyah": "ابدأ من الآية \u2068{n}\u2069",
   "@reciteStartFromAyah": {
     "placeholders": {
       "n": {
@@ -534,7 +535,7 @@
   "reciteReciter": "القارئ",
   "reciteTalqeenDelayPrompt": "تُعاد الآية إن لم يبدأ الطفل خلال:",
   "reciteHelpDelayPrompt": "بعد كم ثانية من التوقف؟",
-  "reciteSeconds": "{n} ثوان",
+  "reciteSeconds": "\u2068{n}\u2069 ثوان",
   "@reciteSeconds": {
     "placeholders": {
       "n": {
@@ -547,7 +548,7 @@
   "reciteStart": "ابدأ التسميع",
   "reciteSearchHint": "ابحث باسم السورة أو رقمها",
   "reciteNoSura": "لا توجد سورة بهذا الاسم",
-  "reciteAyahCount": "{n} آية",
+  "reciteAyahCount": "\u2068{n}\u2069 آية",
   "@reciteAyahCount": {
     "placeholders": {
       "n": {
@@ -558,7 +559,7 @@
   "reciteListenError": "تعذّر الاستماع، اضغط الميكروفون وحاول مرة أخرى",
   "reciteSpeechUnavailable": "التعرّف على الصوت غير متاح على هذا الجهاز",
   "reciteFinished": "أتممت التسميع",
-  "reciteAccuracy": "دقة التلاوة: {pct}%",
+  "reciteAccuracy": "دقة التلاوة: \u2066{pct}%\u2069",
   "@reciteAccuracy": {
     "placeholders": {
       "pct": {
@@ -566,7 +567,7 @@
       }
     }
   },
-  "reciteHelpedWords": "ساعدتك في {n} كلمة",
+  "reciteHelpedWords": "ساعدتك في \u2068{n}\u2069 كلمة",
   "@reciteHelpedWords": {
     "placeholders": {
       "n": {
@@ -577,7 +578,7 @@
   "reciteOk": "تم",
   "reciteShowText": "إظهار النص",
   "reciteHideText": "إخفاء النص",
-  "reciteAyahOf": "الآية {n} من {total}",
+  "reciteAyahOf": "الآية \u2068{n}\u2069 من \u2068{total}\u2069",
   "@reciteAyahOf": {
     "placeholders": {
       "n": {
@@ -589,7 +590,7 @@
     }
   },
   "reciteSkipAyah": "تخطي الآية",
-  "talqeenTitle": "تلقين • {sura}",
+  "talqeenTitle": "تلقين • \u2068{sura}\u2069",
   "@talqeenTitle": {
     "placeholders": {
       "sura": {
@@ -603,7 +604,7 @@
   "talqeenCloudFallback": "تعذّرت الخدمة السحابية، أستخدم تعرّف الجهاز",
   "talqeenFinished": "أحسنت! أتممت التلقين",
   "talqeenFirstTry": "قرأت كل الآيات من أول مرة",
-  "talqeenRepeats": "أُعيدت الآيات {n} مرة حتى أتقنتها",
+  "talqeenRepeats": "أُعيدت الآيات \u2068{n}\u2069 مرة حتى أتقنتها",
   "@talqeenRepeats": {
     "placeholders": {
       "n": {
@@ -611,7 +612,7 @@
       }
     }
   },
-  "talqeenHeard": "سمعت: {text}",
+  "talqeenHeard": "سمعت: \u2068{text}\u2069",
   "@talqeenHeard": {
     "placeholders": {
       "text": {
@@ -619,7 +620,7 @@
       }
     }
   },
-  "talqeenMic": "الميكروفون: {note}",
+  "talqeenMic": "الميكروفون: \u2068{note}\u2069",
   "@talqeenMic": {
     "placeholders": {
       "note": {
@@ -635,7 +636,7 @@
   "talqeenReplay": "أعِد",
   "talqeenNext": "التالية",
   "hifzTitle": "الحفظ والمراجعة",
-  "hifzAdded": "أُضيفت {n} آية من {sura} للمراجعة",
+  "hifzAdded": "أُضيفت \u2068{n}\u2069 آية من \u2068{sura}\u2069 للمراجعة",
   "@hifzAdded": {
     "placeholders": {
       "n": {
@@ -648,7 +649,7 @@
   },
   "hifzAdd": "إضافة للحفظ",
   "hifzMine": "محفوظاتي",
-  "hifzDueToday": "{n} آية للمراجعة اليوم",
+  "hifzDueToday": "\u2068{n}\u2069 آية للمراجعة اليوم",
   "@hifzDueToday": {
     "placeholders": {
       "n": {
@@ -661,7 +662,7 @@
   "hifzAddTip": "أضف سورة أو مقطعًا لتبدأ الحفظ",
   "hifzStartReview": "ابدأ المراجعة",
   "hifzEmpty": "لم تضف أي محفوظات بعد",
-  "hifzProgress": "{count} من {total} آية",
+  "hifzProgress": "\u2068{count}\u2069 من \u2068{total}\u2069 آية",
   "@hifzProgress": {
     "placeholders": {
       "count": {
@@ -674,7 +675,7 @@
   },
   "hifzRemove": "إزالة من المحفوظات",
   "hifzSearchSura": "ابحث عن سورة",
-  "hifzRange": "من الآية {from} إلى الآية {to}",
+  "hifzRange": "من الآية \u2068{from}\u2069 إلى الآية \u2068{to}\u2069",
   "@hifzRange": {
     "placeholders": {
       "from": {
@@ -685,7 +686,7 @@
       }
     }
   },
-  "hifzAddCount": "إضافة {n} آية",
+  "hifzAddCount": "إضافة \u2068{n}\u2069 آية",
   "@hifzAddCount": {
     "placeholders": {
       "n": {
@@ -705,7 +706,7 @@
       }
     }
   },
-  "hifzCounter": "{n} من {total}",
+  "hifzCounter": "\u2068{n}\u2069 من \u2068{total}\u2069",
   "@hifzCounter": {
     "placeholders": {
       "n": {
@@ -716,7 +717,7 @@
       }
     }
   },
-  "hifzVerseRef": "{sura} • آية {n}",
+  "hifzVerseRef": "\u2068{sura}\u2069 • آية \u2068{n}\u2069",
   "@hifzVerseRef": {
     "placeholders": {
       "sura": {
@@ -738,8 +739,8 @@
   "hifzGradeEasy": "سهل",
   "quizTitle": "اختبر حفظك",
   "quizNotEnough": "لا توجد آيات كافية لاختبار، اختر نطاقًا أكبر",
-  "quizIntro": "10 أسئلة: أكمل الآية، الآية التالية، ومن أي سورة",
-  "quizBest": "أفضل نتيجة: {n} من 10",
+  "quizIntro": "\u206810\u2069 أسئلة: أكمل الآية، الآية التالية، ومن أي سورة",
+  "quizBest": "أفضل نتيجة: \u2068{n}\u2069 من \u206810\u2069",
   "@quizBest": {
     "placeholders": {
       "n": {
@@ -759,7 +760,7 @@
   "quizWhichSura": "من أي سورة هذه الآية؟",
   "quizPerfect": "ممتاز! 🌟",
   "quizOver": "انتهى الاختبار",
-  "quizScore": "نتيجتك: {score} من {total}",
+  "quizScore": "نتيجتك: \u2068{score}\u2069 من \u2068{total}\u2069",
   "@quizScore": {
     "placeholders": {
       "score": {
@@ -770,7 +771,7 @@
       }
     }
   },
-  "quizRoundTitle": "{title} • {n} من {total}",
+  "quizRoundTitle": "\u2068{title}\u2069 • \u2068{n}\u2069 من \u2068{total}\u2069",
   "@quizRoundTitle": {
     "placeholders": {
       "title": {
@@ -786,7 +787,7 @@
   },
   "quizNextQuestion": "السؤال التالي",
   "quizResult": "النتيجة",
-  "quizSuraFallback": "سورة {n}",
+  "quizSuraFallback": "سورة \u2068{n}\u2069",
   "@quizSuraFallback": {
     "placeholders": {
       "n": {
@@ -797,7 +798,7 @@
   "statsTitle": "إحصائياتي",
   "statsTodayVerses": "آيات اليوم",
   "statsLongest": "أطول سلسلة",
-  "statsDays": "{n} يوم",
+  "statsDays": "\u2068{n}\u2069 يوم",
   "@statsDays": {
     "placeholders": {
       "n": {
@@ -807,7 +808,7 @@
   },
   "statsVersesRead": "آيات مقروءة",
   "statsOfMushaf": "من المصحف",
-  "statsLast7Days": "آخر 7 أيام",
+  "statsLast7Days": "آخر \u20687\u2069 أيام",
   "statsAchievements": "الإنجازات",
   "statsStreakStart": "ابدأ سلسلتك اليوم بقراءة آية",
   "statsStreakActive": "سلسلة متواصلة، أحسنت!",
@@ -815,20 +816,20 @@
   "statsAchFirst": "البداية",
   "statsAchFirstHint": "اقرأ أول آية",
   "statsAchWeek": "أسبوع متواصل",
-  "statsAchWeekHint": "7 أيام متتالية",
+  "statsAchWeekHint": "\u20687\u2069 أيام متتالية",
   "statsAchMonth": "شهر متواصل",
-  "statsAchMonthHint": "30 يومًا متتالية",
+  "statsAchMonthHint": "\u206830\u2069 يومًا متتالية",
   "statsAchThousand": "ألف آية",
-  "statsAchThousandHint": "اقرأ 1000 آية",
+  "statsAchThousandHint": "اقرأ \u20681000\u2069 آية",
   "statsAchAllSuras": "جميع السور",
   "statsAchAllSurasHint": "اقرأ من كل السور الـ114",
   "statsAchKhatma": "الختمة الأولى",
   "statsAchKhatmaHint": "أتمّ ختمة كاملة",
   "homeHijriCalendar": "التقويم الهجري",
-  "homeAppearance": "المظهر والخط",
+  "homeAppearance": "الإعدادات",
   "homeSearchHint": "ابحث في السور والآيات...",
   "homeSuraIndex": "فهرس السور",
-  "homeGregorianDate": "{date} م",
+  "homeGregorianDate": "\u2068{date}\u2069 م",
   "@homeGregorianDate": {
     "placeholders": {
       "date": {
@@ -836,7 +837,7 @@
       }
     }
   },
-  "homeSuraNumber": "سورة رقم {n}",
+  "homeSuraNumber": "سورة رقم \u2068{n}\u2069",
   "@homeSuraNumber": {
     "placeholders": {
       "n": {
@@ -845,7 +846,7 @@
     }
   },
   "homeContinueReading": "متابعة القراءة",
-  "homeLastReadAyah": "الآية {n}",
+  "homeLastReadAyah": "الآية \u2068{n}\u2069",
   "@homeLastReadAyah": {
     "placeholders": {
       "n": {
@@ -855,7 +856,7 @@
   },
   "homeContinue": "استمر",
   "homeDailyAyahTime": "وقت إشعار آية اليوم",
-  "homeDailyAyahScheduled": "ستصلك آية كل يوم الساعة {time}",
+  "homeDailyAyahScheduled": "ستصلك آية كل يوم الساعة \u2068{time}\u2069",
   "@homeDailyAyahScheduled": {
     "placeholders": {
       "time": {
@@ -883,7 +884,7 @@
   "homeKhatmaDoneToday": "أنهيت ورد اليوم ✓",
   "homeKhatmaToday": "ورد اليوم",
   "homeKhatmaPitch": "قسّم المصحف على أيام مع تذكير يومي",
-  "homeKhatmaProgress": "صفحة {start} - {end} • {percent}% من الختمة",
+  "homeKhatmaProgress": "صفحة \u2068{start}\u2069 - \u2068{end}\u2069 • \u2066{percent}%\u2069 من الختمة",
   "@homeKhatmaProgress": {
     "placeholders": {
       "start": {
@@ -899,7 +900,7 @@
   },
   "homeMeccan": "مكية",
   "homeMedinan": "مدنية",
-  "readerAyahCount": "{count} آية",
+  "readerAyahCount": "\u2068{count}\u2069 آية",
   "@readerAyahCount": {
     "placeholders": {
       "count": {
@@ -907,7 +908,7 @@
       }
     }
   },
-  "readerSuraAyah": "{sura} • آية {aya}",
+  "readerSuraAyah": "\u2068{sura}\u2069 • آية \u2068{aya}\u2069",
   "@readerSuraAyah": {
     "placeholders": {
       "sura": {
@@ -918,7 +919,7 @@
       }
     }
   },
-  "readerSuraNumber": "سورة {n}",
+  "readerSuraNumber": "سورة \u2068{n}\u2069",
   "@readerSuraNumber": {
     "placeholders": {
       "n": {
@@ -939,7 +940,7 @@
   "readerStartOver": "البدء من جديد",
   "readerStopPlayback": "إيقاف التشغيل",
   "readerPlayAll": "تشغيل الكل",
-  "readerMiniTitle": "{sura} - آية {aya}",
+  "readerMiniTitle": "\u2068{sura}\u2069 - آية \u2068{aya}\u2069",
   "@readerMiniTitle": {
     "placeholders": {
       "sura": {
@@ -958,7 +959,7 @@
   "readerSourceMukhtasar": "المختصر في تفسير القرآن",
   "readerSourceSaadi": "تفسير السعدي",
   "readerMeaning": "المعنى",
-  "readerSource": "المصدر: {source}",
+  "readerSource": "المصدر: \u2068{source}\u2069",
   "@readerSource": {
     "placeholders": {
       "source": {
@@ -990,7 +991,7 @@
   "searchScopeTafsir": "بالموضوع (التفسير)",
   "searchAllSuras": "كل السور",
   "searchAllJuz": "كل الأجزاء",
-  "searchJuz": "الجزء {n}",
+  "searchJuz": "الجزء \u2068{n}\u2069",
   "@searchJuz": {
     "placeholders": {
       "n": {
@@ -1001,8 +1002,8 @@
   "searchTips": "ابحث بدون تشكيل، بأي ترتيب للكلمات، أو اختر «بالموضوع» للبحث في معاني الآيات",
   "searchNoResults": "لا توجد نتائج",
   "searchSuras": "السور",
-  "searchCapped": "تظهر أول 300 نتيجة، حدّد البحث أكثر",
-  "searchHitRef": "{sura} • آية {aya} • الجزء {juz}",
+  "searchCapped": "تظهر أول \u2068300\u2069 نتيجة، حدّد البحث أكثر",
+  "searchHitRef": "\u2068{sura}\u2069 • آية \u2068{aya}\u2069 • الجزء \u2068{juz}\u2069",
   "@searchHitRef": {
     "placeholders": {
       "sura": {
@@ -1024,7 +1025,7 @@
   "updateLater": "لاحقًا",
   "audioPlayFailed": "تعذّر تشغيل التلاوة. تأكد من الاتصال بالإنترنت أو حمّل السورة.",
   "audioClipFailed": "تعذّر تشغيل صوت الكلمة. تأكد من الاتصال بالإنترنت.",
-  "homeLastReadAyahPage": "الآية {n} • صفحة {page}",
+  "homeLastReadAyahPage": "الآية \u2068{n}\u2069 • صفحة \u2068{page}\u2069",
   "@homeLastReadAyahPage": {
     "placeholders": {
       "n": {
@@ -1073,7 +1074,7 @@
   "prayerLateBody": "اسمح بـ«المنبهات والتذكيرات» ليُرفع الأذان في وقته بالضبط.",
   "prayerLateAction": "تفعيل",
   "prayerHide": "إخفاء",
-  "prayerHeroSemantics": "الصلاة القادمة {prayer} الساعة {time}، بعد {hours} ساعة و{minutes} دقيقة",
+  "prayerHeroSemantics": "الصلاة القادمة \u2068{prayer}\u2069 الساعة \u2068{time}\u2069، بعد \u2068{hours}\u2069 ساعة و{minutes} دقيقة",
   "@prayerHeroSemantics": {
     "placeholders": {
       "prayer": {
@@ -1091,7 +1092,7 @@
     }
   },
   "prayerTomorrow": "غدًا",
-  "prayerSince": "بعد {prayer} {time}",
+  "prayerSince": "بعد \u2068{prayer}\u2069 \u2068{time}\u2069",
   "@prayerSince": {
     "placeholders": {
       "prayer": {
@@ -1102,7 +1103,7 @@
       }
     }
   },
-  "prayerElapsed": "مضى {pct}% من الوقت",
+  "prayerElapsed": "مضى \u2066{pct}%\u2069 من الوقت",
   "@prayerElapsed": {
     "placeholders": {
       "pct": {
@@ -1115,7 +1116,7 @@
   "prayerRemaining": "متبقٍ",
   "prayerSunriseNote": "للعلم، ليس وقت صلاة",
   "prayerUpcoming": "القادمة",
-  "prayerAlertTooltip": "تنبيه {prayer}: {mode}",
+  "prayerAlertTooltip": "تنبيه \u2068{prayer}\u2069: \u2068{mode}\u2069",
   "@prayerAlertTooltip": {
     "placeholders": {
       "prayer": {
@@ -1126,7 +1127,7 @@
       }
     }
   },
-  "prayerAlertTitle": "تنبيه صلاة {prayer}",
+  "prayerAlertTitle": "تنبيه صلاة \u2068{prayer}\u2069",
   "@prayerAlertTitle": {
     "placeholders": {
       "prayer": {
@@ -1141,7 +1142,7 @@
   "prayerAlertOff": "إيقاف",
   "prayerReminderBefore": "تذكير قبل الصلاة",
   "prayerReminderNone": "بدون",
-  "prayerMinutesShort": "{n} د",
+  "prayerMinutesShort": "\u2068{n}\u2069 د",
   "@prayerMinutesShort": {
     "placeholders": {
       "n": {
@@ -1150,7 +1151,7 @@
     }
   },
   "prayerReminderOnly": "سيصلك التذكير فقط، دون تنبيه عند دخول الوقت.",
-  "prayerAlertSummaryReminder": "{mode} · تذكير قبلها بـ {n} د",
+  "prayerAlertSummaryReminder": "\u2068{mode}\u2069 • تذكير قبلها بـ \u2068{n}\u2069 د",
   "@prayerAlertSummaryReminder": {
     "placeholders": {
       "mode": {
@@ -1161,7 +1162,7 @@
       }
     }
   },
-  "prayerReminderTitle": "بعد {n} دقيقة: صلاة {prayer}",
+  "prayerReminderTitle": "بعد \u2068{n}\u2069 دقيقة: صلاة \u2068{prayer}\u2069",
   "@prayerReminderTitle": {
     "placeholders": {
       "n": {
@@ -1192,7 +1193,7 @@
   "adhanSoundAllHint": "الصوت الذي يُرفع به الأذان عند دخول وقت كل صلاة.",
   "adhanSoundOnPhone": "على هاتفك",
   "adhanSoundSame": "نفس صوت الأذان",
-  "adhanSoundBuiltin": "أذان الحرم المكي · عبدالملك الملا",
+  "adhanSoundBuiltin": "أذان الحرم المكي • عبدالملك الملا",
   "adhanSoundBuiltinHint": "مدمج في التطبيق، يعمل بدون إنترنت",
   "adhanSoundDefaultTone": "نغمة الإشعار الافتراضية",
   "adhanSoundDefaultToneHint": "نغمة الهاتف المعتادة",
@@ -1208,7 +1209,7 @@
   "adhanSoundComingSoonHint": "تُضاف هنا دون تحديث التطبيق",
   "adhanSoundStopSample": "إيقاف العيّنة",
   "adhanSoundPlaySample": "تشغيل عيّنة",
-  "adhanSoundPlaySampleOf": "تشغيل عيّنة من {name}",
+  "adhanSoundPlaySampleOf": "تشغيل عيّنة من \u2068{name}\u2069",
   "@adhanSoundPlaySampleOf": {
     "placeholders": {
       "name": {
@@ -1223,7 +1224,7 @@
   "adhanSoundFailed": "حدثت مشكلة، حاول مجددًا",
   "adhanSoundDenied": "نحتاج إذن التخزين ليتمكن الهاتف من تشغيل الصوت",
   "adhanSoundDownloadStopped": "توقف التحميل. تأكد من الاتصال وحاول مجددًا",
-  "adhanSoundTooBig": "الملف أكبر من 20 م.ب، اختر ملفًا أصغر",
+  "adhanSoundTooBig": "الملف أكبر من \u206820\u2069 م.ب، اختر ملفًا أصغر",
   "adhanSoundPreviewFailed": "تعذّر تشغيل العيّنة. تأكد من الاتصال وحاول مجددًا",
   "adhanSoundSet": "{kind, select, fajr{أصبح صوت أذان الفجر} other{أصبح صوت الأذان}}",
   "@adhanSoundSet": {
@@ -1249,7 +1250,7 @@
       }
     }
   },
-  "qiblaAccuracy": "دقة البوصلة: {level}",
+  "qiblaAccuracy": "دقة البوصلة: \u2068{level}\u2069",
   "@qiblaAccuracy": {
     "placeholders": {
       "level": {
@@ -1264,11 +1265,11 @@
   "qiblaCalibrate": "معايرة",
   "qiblaLowAccuracy": "دقة البوصلة منخفضة، والاتجاه قد يكون غير صحيح.",
   "qiblaCalibrateTitle": "معايرة البوصلة",
-  "qiblaCalibrateTip1": "حرّك الهاتف في الهواء على شكل الرقم 8، من 3 إلى 4 مرات.",
+  "qiblaCalibrateTip1": "حرّك الهاتف في الهواء على شكل الرقم \u20688\u2069، من \u20683\u2069 إلى \u20684\u2069 مرات.",
   "qiblaCalibrateTip2": "ابتعد عن الأجهزة المعدنية والمغناطيس وجرابات المغناطيس.",
   "qiblaCalibrateTip3": "أمسك الهاتف أفقيًا موازيًا للأرض وأنت تقرأ الاتجاه.",
   "qiblaNoSensor": "هذا الجهاز لا يحتوي على حساس بوصلة، فهنا طرق بديلة لمعرفة الاتجاه.",
-  "qiblaToward": "نحو {dir}، من الشمال الجغرافي",
+  "qiblaToward": "نحو \u2068{dir}\u2069، من الشمال الجغرافي",
   "@qiblaToward": {
     "placeholders": {
       "dir": {
@@ -1279,7 +1280,7 @@
   "qiblaBySun": "بالشمس",
   "qiblaRight": "يمينًا",
   "qiblaLeft": "يسارًا",
-  "qiblaSunTurn": "قف مواجهًا الشمس، ثم استدر {dir} بمقدار {deg}° تقريبًا لتواجه القبلة.",
+  "qiblaSunTurn": "قف مواجهًا الشمس، ثم استدر \u2068{dir}\u2069 بمقدار \u2066{deg}°\u2069 تقريبًا لتواجه القبلة.",
   "@qiblaSunTurn": {
     "placeholders": {
       "dir": {
@@ -1294,7 +1295,7 @@
   "qiblaAroundYou": "من حولك",
   "qiblaMihrab": "محراب أي مسجد قريب يشير إلى القبلة.",
   "qiblaReading": "جارٍ قراءة البوصلة…",
-  "qiblaTurn": "استدر {dir} {deg}°",
+  "qiblaTurn": "استدر \u2068{dir}\u2069 \u2066{deg}°\u2069",
   "@qiblaTurn": {
     "placeholders": {
       "dir": {
@@ -1316,7 +1317,7 @@
   "qiblaDirSW": "الجنوب الغربي",
   "qiblaDirW": "الغرب",
   "qiblaDirNW": "الشمال الغربي",
-  "readerJuzLabel": "الجزء {n}",
+  "readerJuzLabel": "الجزء \u2068{n}\u2069",
   "@readerJuzLabel": {
     "placeholders": {
       "n": {
@@ -1324,7 +1325,7 @@
       }
     }
   },
-  "readerHizbLabel": "الحزب {n}",
+  "readerHizbLabel": "الحزب \u2068{n}\u2069",
   "@readerHizbLabel": {
     "placeholders": {
       "n": {
@@ -1332,7 +1333,7 @@
       }
     }
   },
-  "readerHizbQuarter": "ربع الحزب {n}",
+  "readerHizbQuarter": "ربع الحزب \u2068{n}\u2069",
   "@readerHizbQuarter": {
     "placeholders": {
       "n": {
@@ -1340,7 +1341,7 @@
       }
     }
   },
-  "readerHizbHalf": "نصف الحزب {n}",
+  "readerHizbHalf": "نصف الحزب \u2068{n}\u2069",
   "@readerHizbHalf": {
     "placeholders": {
       "n": {
@@ -1348,7 +1349,7 @@
       }
     }
   },
-  "readerHizbThreeQuarters": "ثلاثة أرباع الحزب {n}",
+  "readerHizbThreeQuarters": "ثلاثة أرباع الحزب \u2068{n}\u2069",
   "@readerHizbThreeQuarters": {
     "placeholders": {
       "n": {
@@ -1360,7 +1361,7 @@
   "readerNextSura": "السورة التالية",
   "readerMore": "المزيد",
   "readerFontSize": "حجم الخط",
-  "readerCancelDownloadPct": "إلغاء التحميل ({pct}٪)",
+  "readerCancelDownloadPct": "إلغاء التحميل (\u2066{pct}٪\u2069)",
   "@readerCancelDownloadPct": {
     "placeholders": {
       "pct": {
@@ -1393,7 +1394,7 @@
   "ramadanModeOff": "إيقاف",
   "ramadanModeHint": "تلقائي: يظهر في شهر رمضان حسب التاريخ الهجري. تشغيل: لمعاينته في أي وقت.",
   "ramadanKareem": "رمضان كريم",
-  "ramadanTodayDay": "اليوم {day} من رمضان",
+  "ramadanTodayDay": "اليوم \u2068{day}\u2069 من رمضان",
   "@ramadanTodayDay": {
     "placeholders": {
       "day": {
@@ -1401,7 +1402,7 @@
       }
     }
   },
-  "ramadanStartsOn": "أول رمضان {date}",
+  "ramadanStartsOn": "أول رمضان \u2068{date}\u2069",
   "@ramadanStartsOn": {
     "placeholders": {
       "date": {
@@ -1416,7 +1417,7 @@
   "ramadanIftarDuaTitle": "دعاء الإفطار",
   "ramadanIftarDuaMeaning": "رواه أبو داود",
   "ramadanKhatmaTitle": "اختم القرآن في رمضان",
-  "ramadanKhatmaPitch": "ختمة في {days} يوم • {pages} صفحة يوميًا",
+  "ramadanKhatmaPitch": "ختمة في \u2068{days}\u2069 يوم • \u2068{pages}\u2069 صفحة يوميًا",
   "@ramadanKhatmaPitch": {
     "placeholders": {
       "days": {
@@ -1429,7 +1430,7 @@
   },
   "ramadanKhatmaStart": "ابدأ",
   "ramadanImsakiya": "إمساكية رمضان",
-  "ramadanImsakiyaTitle": "إمساكية رمضان {year} هـ",
+  "ramadanImsakiyaTitle": "إمساكية رمضان \u2068{year}\u2069 هـ",
   "@ramadanImsakiyaTitle": {
     "placeholders": {
       "year": {
@@ -1442,7 +1443,7 @@
   "ramadanDayCol": "اليوم",
   "ramadanImsakBefore": "الإمساك قبل الفجر",
   "ramadanSuhoorAlert": "تذكير السحور",
-  "ramadanSuhoorAlertHint": "قبل الإمساك بـ {m} دقيقة، في أيام رمضان فقط",
+  "ramadanSuhoorAlertHint": "قبل الإمساك بـ \u2068{m}\u2069 دقيقة، في أيام رمضان فقط",
   "@ramadanSuhoorAlertHint": {
     "placeholders": {
       "m": {
@@ -1453,7 +1454,7 @@
   "ramadanIftarAlert": "تنبيه الإفطار",
   "ramadanIftarAlertHint": "عند المغرب، في أيام رمضان فقط",
   "ramadanSuhoorNotifTitle": "السحور",
-  "ramadanSuhoorNotifBody": "باقي {m} دقيقة على الإمساك. تسحّروا فإن في السحور بركة",
+  "ramadanSuhoorNotifBody": "باقي \u2068{m}\u2069 دقيقة على الإمساك. تسحّروا فإن في السحور بركة",
   "@ramadanSuhoorNotifBody": {
     "placeholders": {
       "m": {
@@ -1503,7 +1504,7 @@
   "azkarEvening": "أذكار المساء",
   "azkarAfterPrayer": "أذكار بعد الصلاة",
   "azkarSleep": "أذكار النوم",
-  "azkarProgress": "{done} من {total}",
+  "azkarProgress": "\u2068{done}\u2069 من \u2068{total}\u2069",
   "@azkarProgress": {
     "placeholders": {
       "done": {
@@ -1514,7 +1515,7 @@
       }
     }
   },
-  "azkarRepeat": "التكرار: {count}",
+  "azkarRepeat": "التكرار: \u2068{count}\u2069",
   "@azkarRepeat": {
     "placeholders": {
       "count": {
@@ -1532,7 +1533,7 @@
   "salawatReminder": "التذكير بالصلاة على النبي ﷺ",
   "salawatHint": "تنبيه لطيف خلال اليوم لتصلّي على النبي ﷺ",
   "salawatEvery": "كل",
-  "salawatMinutes": "{n} دقيقة",
+  "salawatMinutes": "\u2068{n}\u2069 دقيقة",
   "@salawatMinutes": {
     "placeholders": {
       "n": {
@@ -1555,7 +1556,7 @@
   "readerModeFlow": "نص متصل",
   "readerModeMushaf": "صفحات المصحف",
   "mushafOffline": "تعذّر تحميل هذه الصفحة. تُحمَّل صفحات المصحف من الإنترنت أول مرة ثم تبقى محفوظة، تحقق من الاتصال وأعد المحاولة.",
-  "mushafDownloadAll": "تحميل المصحف كاملًا ({size})",
+  "mushafDownloadAll": "تحميل المصحف كاملًا (\u2068{size}\u2069)",
   "@mushafDownloadAll": {
     "placeholders": {
       "size": {
@@ -1563,7 +1564,7 @@
       }
     }
   },
-  "mushafDelete": "حذف المصحف المحفوظ ({size})",
+  "mushafDelete": "حذف المصحف المحفوظ (\u2068{size}\u2069)",
   "@mushafDelete": {
     "placeholders": {
       "size": {
@@ -1572,7 +1573,7 @@
     }
   },
   "mushafDeleteTitle": "حذف صفحات المصحف المحفوظة؟",
-  "mushafDeleteBody": "ستُحذف {size}، وتُحمَّل الصفحات من جديد عند قراءتها.",
+  "mushafDeleteBody": "ستُحذف \u2068{size}\u2069، وتُحمَّل الصفحات من جديد عند قراءتها.",
   "@mushafDeleteBody": {
     "placeholders": {
       "size": {
@@ -1580,7 +1581,7 @@
       }
     }
   },
-  "a11yAyah": "{sura}، الآية {n}",
+  "a11yAyah": "\u2068{sura}\u2069، الآية \u2068{n}\u2069",
   "@a11yAyah": {
     "placeholders": {
       "sura": {
@@ -1591,7 +1592,7 @@
       }
     }
   },
-  "a11yAyahOptionsFor": "خيارات {sura}، الآية {n}",
+  "a11yAyahOptionsFor": "خيارات \u2068{sura}\u2069، الآية \u2068{n}\u2069",
   "@a11yAyahOptionsFor": {
     "placeholders": {
       "sura": {
@@ -1604,7 +1605,7 @@
   },
   "a11yPlay": "تشغيل",
   "a11yPause": "إيقاف مؤقت",
-  "a11yRemaining": "المتبقي {n}",
+  "a11yRemaining": "المتبقي \u2068{n}\u2069",
   "@a11yRemaining": {
     "placeholders": {
       "n": {
@@ -1615,7 +1616,7 @@
   "a11yCount": "عُدّ",
   "a11yCorrect": "إجابة صحيحة",
   "a11yWrong": "إجابة خاطئة",
-  "reciteSetupTitle": "تسميع {sura}",
+  "reciteSetupTitle": "تسميع \u2068{sura}\u2069",
   "@reciteSetupTitle": {
     "placeholders": {
       "sura": {
@@ -1654,7 +1655,7 @@
   },
   "reciteMoreSettings": "إعدادات أخرى",
   "reciteGo": "ابدأ",
-  "reciteLess": "إنقاص {label}",
+  "reciteLess": "إنقاص \u2068{label}\u2069",
   "@reciteLess": {
     "placeholders": {
       "label": {
@@ -1662,7 +1663,7 @@
       }
     }
   },
-  "reciteMore": "زيادة {label}",
+  "reciteMore": "زيادة \u2068{label}\u2069",
   "@reciteMore": {
     "placeholders": {
       "label": {
@@ -1671,7 +1672,7 @@
     }
   },
   "reciteTypeNumber": "اضغط لكتابة الرقم",
-  "reciteAyahN": "الآية {n}",
+  "reciteAyahN": "الآية \u2068{n}\u2069",
   "@reciteAyahN": {
     "placeholders": {
       "n": {
@@ -1679,7 +1680,7 @@
       }
     }
   },
-  "reciteRoundOf": "المرة {n} من {total}",
+  "reciteRoundOf": "المرة \u2068{n}\u2069 من \u2068{total}\u2069",
   "@reciteRoundOf": {
     "placeholders": {
       "n": {
@@ -1691,5 +1692,51 @@
     }
   },
   "hifzHeroTitle": "سمّع بصوتك",
-  "hifzHeroSub": "اختر السورة والآيات وابدأ"
+  "hifzHeroSub": "اختر السورة والآيات وابدأ",
+  "firstRunLocationTitle": "مواقيت الصلاة في مكانك",
+  "firstRunLocationBody": "نحتاج إلى موقعك لنحسب مواقيت الصلاة واتجاه القبلة في مدينتك بدقة. لا نشارك موقعك مع أحد.",
+  "firstRunExactTitle": "الأذان في وقته بالضبط",
+  "firstRunExactBody": "ليُرفع الأذان في دقيقته تمامًا، فعّل «المنبهات والتذكيرات» للتطبيق في الصفحة التالية.",
+  "firstRunAllow": "موافق",
+  "firstRunSkip": "تخطي",
+  "notifPromptTitle": "الإشعارات متوقفة",
+  "notifPromptBody": "الأذان وتذكير الصلاة على النبي والأذكار لن تصلك والإشعارات متوقفة. فعّلها من الإعدادات لتصلك في وقتها.",
+  "notifPromptOpen": "فتح الإعدادات",
+  "notifPromptLater": "ذكّرني لاحقًا",
+  "notifPromptNever": "لا تذكّرني مرة أخرى",
+  "readerGoTo": "انتقل إلى جزء أو صفحة",
+  "goToJuzTab": "الأجزاء",
+  "goToHizbTab": "الأحزاب",
+  "goToPageTab": "صفحة",
+  "goToPageHint": "رقم الصفحة من \u20681\u2069 إلى \u2068604\u2069",
+  "goToOpen": "افتح",
+  "tafsirDownload": "تنزيل التفسير كاملًا للقراءة بدون إنترنت",
+  "tafsirDownloaded": "متاح بدون إنترنت",
+  "tafsirDownloading": "جارٍ التنزيل \u2066{pct}٪\u2069 — اضغط للإلغاء",
+  "@tafsirDownloading": {"placeholders": {"pct": {"type": "String"}}},
+  "hifzRecite": "سمّع الآية",
+  "hifzListeningTap": "أسمعك… اضغط عند الانتهاء",
+  "hifzHeardScore": "سمعتُ \u2068{ok}\u2069 من \u2068{total}\u2069 كلمة صحيحة — التقييم المقترح مُعلَّم",
+  "@hifzHeardScore": {"placeholders": {"ok": {"type": "String"}, "total": {"type": "String"}}},
+  "azkarWaking": "أذكار الاستيقاظ",
+  "azkarHome": "الخروج من المنزل ودخوله",
+  "azkarFood": "أذكار الطعام",
+  "azkarTravel": "أذكار السفر",
+  "azkarIstikhara": "دعاء الاستخارة",
+  "azkarRuqyah": "الرقية الشرعية",
+  "azkarAfterPrayerReminder": "تذكير أذكار بعد الصلاة",
+  "azkarAfterPrayerReminderHint": "بعد كل أذان بعشر دقائق",
+  "azkarAfterPrayerBody": "لا تنسَ أذكار ما بعد الصلاة",
+  "seerahArabicOnly": "المكتبة متاحة بالعربية حاليًا.",
+  "widgetWird": "ورد اليوم: صفحة \u2068{from}\u2069 - \u2068{to}\u2069",
+  "@widgetWird": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
+  "statsWeekGoal": "هدف الأسبوع",
+  "statsWeekGoalSet": "اضغط لتحديد عدد الآيات التي تريد قراءتها كل أسبوع",
+  "statsWeekGoalProgress": "\u2068{done}\u2069 من \u2068{goal}\u2069 آية في آخر \u20687\u2069 أيام",
+  "@statsWeekGoalProgress": {"placeholders": {"done": {"type": "String"}, "goal": {"type": "String"}}},
+  "statsGoalOff": "بدون هدف",
+  "statsHifzSettled": "آيات ثبتت في الحفظ",
+  "statsListening": "وقت الاستماع",
+  "statsHoursMinutes": "\u2068{h}\u2069 س \u2068{m}\u2069 د",
+  "@statsHoursMinutes": {"placeholders": {"h": {"type": "String"}, "m": {"type": "String"}}}
 }

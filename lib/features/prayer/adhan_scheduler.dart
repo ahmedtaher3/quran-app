@@ -1,6 +1,7 @@
 import 'package:adhan/adhan.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:untitled/core/notifications.dart';
+import 'package:untitled/features/azkar/azkar_reminders.dart';
 import 'package:untitled/features/prayer/adhan_prefs.dart';
 import 'package:untitled/features/prayer/adhan_sound/adhan_sound_prefs.dart';
 import 'package:untitled/features/prayer/prayer_service.dart';
@@ -50,7 +51,7 @@ class AdhanScheduler {
       {int days = days, Map<Prayer, PrayerAlert> alerts = const {}}) {
     final out = <PlannedAdhan>[];
     for (var d = 0; d < days; d++) {
-      final t = s.timesFor(DateTime(now.year, now.month, now.day + d));
+      final t = s.dayTimes(now, d);
       for (var i = 0; i < fivePrayers.length; i++) {
         final p = fivePrayers[i];
         final at = t.timeForPrayer(p)!;
@@ -122,6 +123,7 @@ class AdhanScheduler {
       }
     }
     await RamadanAlerts.scheduleFor(s); // rolls with the same triggers
+    await AfterPrayerReminder.scheduleFor(s); // and so does this
     final p = await SharedPreferences.getInstance();
     await p.setInt(_lastRunKey, DateTime.now().millisecondsSinceEpoch);
     await p.setBool(_exactKey, exact);

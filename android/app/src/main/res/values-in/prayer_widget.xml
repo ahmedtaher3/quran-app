@@ -8,4 +8,6 @@
     <string name="prayer_widget_tomorrow">besok</string>
     <string name="prayer_widget_am">AM</string>
     <string name="prayer_widget_pm">PM</string>
+    <string name="daily_widget_label">Ayat hari ini</string>
+    <string name="daily_widget_description">Ayat hari ini dan bacaan khatam Anda</string>
 </resources>

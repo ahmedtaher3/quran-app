@@ -14,4 +14,6 @@
     <string name="prayer_widget_tomorrow">tomorrow</string>
     <string name="prayer_widget_am">AM</string>
     <string name="prayer_widget_pm">PM</string>
+    <string name="daily_widget_label">Ayah of the day</string>
+    <string name="daily_widget_description">Today\'s ayah and your khatma portion</string>
 </resources>

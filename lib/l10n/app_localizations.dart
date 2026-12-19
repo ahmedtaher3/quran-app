@@ -113,7 +113,7 @@ abstract class AppLocalizations {
   /// No description provided for @tafsirGrouped.
   ///
   /// In ar, this message translates to:
-  /// **'تفسير هذه الآية مذكور ضمن تفسير الآيات: {keys}'**
+  /// **'تفسير هذه الآية مذكور ضمن تفسير الآيات: ⁨{keys}⁩'**
   String tafsirGrouped(String keys);
 
   /// No description provided for @tafsirNone.
@@ -125,13 +125,13 @@ abstract class AppLocalizations {
   /// No description provided for @tafsirAyah.
   ///
   /// In ar, this message translates to:
-  /// **'آية {n}'**
+  /// **'آية ⁨{n}⁩'**
   String tafsirAyah(int n);
 
   /// No description provided for @tafsirOf.
   ///
   /// In ar, this message translates to:
-  /// **'تفسير {name}'**
+  /// **'تفسير ⁨{name}⁩'**
   String tafsirOf(String name);
 
   /// No description provided for @tafsirSmaller.
@@ -281,7 +281,7 @@ abstract class AppLocalizations {
   /// No description provided for @khatmaReminderBody.
   ///
   /// In ar, this message translates to:
-  /// **'حان وقت ورد القرآن، {n} صفحات تنتظرك'**
+  /// **'حان وقت ورد القرآن، ⁨{n}⁩ صفحات تنتظرك'**
   String khatmaReminderBody(int n);
 
   /// No description provided for @khatmaFinishedTitle.
@@ -341,13 +341,13 @@ abstract class AppLocalizations {
   /// No description provided for @khatmaBehind.
   ///
   /// In ar, this message translates to:
-  /// **'متأخر {n} صفحة عن الخطة'**
+  /// **'متأخر ⁨{n}⁩ صفحة عن الخطة'**
   String khatmaBehind(int n);
 
   /// No description provided for @khatmaAhead.
   ///
   /// In ar, this message translates to:
-  /// **'متقدم {n} صفحة عن الخطة'**
+  /// **'متقدم ⁨{n}⁩ صفحة عن الخطة'**
   String khatmaAhead(int n);
 
   /// No description provided for @khatmaOnTrack.
@@ -359,25 +359,25 @@ abstract class AppLocalizations {
   /// No description provided for @khatmaInDays.
   ///
   /// In ar, this message translates to:
-  /// **'ختمة في {n} يوم'**
+  /// **'ختمة في ⁨{n}⁩ يوم'**
   String khatmaInDays(int n);
 
   /// No description provided for @khatmaDayOf.
   ///
   /// In ar, this message translates to:
-  /// **'اليوم {day} من {total}'**
+  /// **'اليوم ⁨{day}⁩ من ⁨{total}⁩'**
   String khatmaDayOf(int day, int total);
 
   /// No description provided for @khatmaPagesOf.
   ///
   /// In ar, this message translates to:
-  /// **'{done} من {total} صفحة'**
+  /// **'⁨{done}⁩ من ⁨{total}⁩ صفحة'**
   String khatmaPagesOf(int done, int total);
 
   /// No description provided for @khatmaDaysLeft.
   ///
   /// In ar, this message translates to:
-  /// **'متبقي {n} يوم'**
+  /// **'متبقي ⁨{n}⁩ يوم'**
   String khatmaDaysLeft(int n);
 
   /// No description provided for @khatmaNextWird.
@@ -395,7 +395,7 @@ abstract class AppLocalizations {
   /// No description provided for @khatmaPageRange.
   ///
   /// In ar, this message translates to:
-  /// **'صفحة {from} - {to}'**
+  /// **'صفحة ⁨{from}⁩ - ⁨{to}⁩'**
   String khatmaPageRange(int from, int to);
 
   /// No description provided for @khatmaDoneToday.
@@ -419,7 +419,7 @@ abstract class AppLocalizations {
   /// No description provided for @khatmaEdgeAyah.
   ///
   /// In ar, this message translates to:
-  /// **'{sura} • آية {n}'**
+  /// **'⁨{sura}⁩ • آية ⁨{n}⁩'**
   String khatmaEdgeAyah(String sura, int n);
 
   /// No description provided for @khatmaStartReading.
@@ -443,13 +443,13 @@ abstract class AppLocalizations {
   /// No description provided for @khatmaReminderAt.
   ///
   /// In ar, this message translates to:
-  /// **'تذكير يومي الساعة {time}'**
+  /// **'تذكير يومي الساعة ⁨{time}⁩'**
   String khatmaReminderAt(String time);
 
   /// No description provided for @khatmaCompletedCount.
   ///
   /// In ar, this message translates to:
-  /// **'ختمات مكتملة: {n}'**
+  /// **'ختمات مكتملة: ⁨{n}⁩'**
   String khatmaCompletedCount(int n);
 
   /// No description provided for @khatmaStartNew.
@@ -467,19 +467,19 @@ abstract class AppLocalizations {
   /// No description provided for @khatmaCompletedBefore.
   ///
   /// In ar, this message translates to:
-  /// **'أتممت {n} ختمة من قبل'**
+  /// **'أتممت ⁨{n}⁩ ختمة من قبل'**
   String khatmaCompletedBefore(int n);
 
   /// No description provided for @khatmaDays.
   ///
   /// In ar, this message translates to:
-  /// **'{n} يوم'**
+  /// **'⁨{n}⁩ يوم'**
   String khatmaDays(int n);
 
   /// No description provided for @khatmaPagesPerDay.
   ///
   /// In ar, this message translates to:
-  /// **'{n} صفحة يوميًا تقريبًا'**
+  /// **'⁨{n}⁩ صفحة يوميًا تقريبًا'**
   String khatmaPagesPerDay(int n);
 
   /// No description provided for @khatmaDailyReminder.
@@ -515,13 +515,13 @@ abstract class AppLocalizations {
   /// No description provided for @hijriDate.
   ///
   /// In ar, this message translates to:
-  /// **'{day} {month} {year} هـ'**
+  /// **'⁨{day}⁩ ⁨{month}⁩ ⁨{year}⁩ هـ'**
   String hijriDate(int day, String month, int year);
 
   /// No description provided for @hijriGregorianDate.
   ///
   /// In ar, this message translates to:
-  /// **'{date} م'**
+  /// **'⁨{date}⁩ م'**
   String hijriGregorianDate(String date);
 
   /// No description provided for @hijriMonth1.
@@ -866,6 +866,12 @@ abstract class AppLocalizations {
   /// **'رابطة العالم الإسلامي'**
   String get prayerMethodMwl;
 
+  /// No description provided for @prayerMethodSingapore.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنغافورة وماليزيا وإندونيسيا'**
+  String get prayerMethodSingapore;
+
   /// No description provided for @prayerMethodKarachi.
   ///
   /// In ar, this message translates to:
@@ -923,7 +929,7 @@ abstract class AppLocalizations {
   /// No description provided for @prayerSoonTitle.
   ///
   /// In ar, this message translates to:
-  /// **'باقي ٥ دقائق على صلاة {prayer}'**
+  /// **'باقي ⁨5⁩ دقائق على صلاة ⁨{prayer}⁩'**
   String prayerSoonTitle(String prayer);
 
   /// No description provided for @prayerSoonBody.
@@ -935,7 +941,7 @@ abstract class AppLocalizations {
   /// No description provided for @prayerNowTitle.
   ///
   /// In ar, this message translates to:
-  /// **'حان الآن موعد صلاة {prayer}'**
+  /// **'حان الآن موعد صلاة ⁨{prayer}⁩'**
   String prayerNowTitle(String prayer);
 
   /// No description provided for @prayerNowBody.
@@ -1019,25 +1025,25 @@ abstract class AppLocalizations {
   /// No description provided for @prayerNoCompass.
   ///
   /// In ar, this message translates to:
-  /// **'البوصلة غير متاحة على هذا الجهاز، اتجاه القبلة {deg}° من الشمال'**
+  /// **'البوصلة غير متاحة على هذا الجهاز، اتجاه القبلة ⁦{deg}°⁩ من الشمال'**
   String prayerNoCompass(String deg);
 
   /// No description provided for @prayerQiblaBearing.
   ///
   /// In ar, this message translates to:
-  /// **'اتجاه القبلة: {deg}° من الشمال الجغرافي'**
+  /// **'اتجاه القبلة: ⁦{deg}°⁩ من الشمال الجغرافي'**
   String prayerQiblaBearing(String deg);
 
   /// No description provided for @prayerHeading.
   ///
   /// In ar, this message translates to:
-  /// **'اتجاه الهاتف: {deg}°'**
+  /// **'اتجاه الهاتف: ⁦{deg}°⁩'**
   String prayerHeading(String deg);
 
   /// No description provided for @prayerCalibrate.
   ///
   /// In ar, this message translates to:
-  /// **'للدقة: ابعد الهاتف عن المعادن والمغناطيس، وحرّكه على شكل رقم 8 لمعايرة البوصلة'**
+  /// **'للدقة: ابعد الهاتف عن المعادن والمغناطيس، وحرّكه على شكل رقم ⁨8⁩ لمعايرة البوصلة'**
   String get prayerCalibrate;
 
   /// No description provided for @prayerDialNorth.
@@ -1067,7 +1073,7 @@ abstract class AppLocalizations {
   /// No description provided for @prayerNext.
   ///
   /// In ar, this message translates to:
-  /// **'الصلاة القادمة: {prayer}'**
+  /// **'الصلاة القادمة: ⁨{prayer}⁩'**
   String prayerNext(String prayer);
 
   /// No description provided for @prayerRowNoLocation.
@@ -1109,19 +1115,19 @@ abstract class AppLocalizations {
   /// No description provided for @dailyAyahTitle.
   ///
   /// In ar, this message translates to:
-  /// **'آية اليوم • {sura} {n}'**
+  /// **'آية اليوم • ⁨{sura}⁩ ⁨{n}⁩'**
   String dailyAyahTitle(String sura, int n);
 
   /// No description provided for @audioVerseTitle.
   ///
   /// In ar, this message translates to:
-  /// **'{sura} - آية {ayah}'**
+  /// **'⁨{sura}⁩ - آية ⁨{ayah}⁩'**
   String audioVerseTitle(String sura, String ayah);
 
   /// No description provided for @audioSuraNumber.
   ///
   /// In ar, this message translates to:
-  /// **'سورة {n}'**
+  /// **'سورة ⁨{n}⁩'**
   String audioSuraNumber(String n);
 
   /// No description provided for @audioReciterAlafasy.
@@ -1313,7 +1319,7 @@ abstract class AppLocalizations {
   /// No description provided for @downloadsFailedSura.
   ///
   /// In ar, this message translates to:
-  /// **'تعذّر تحميل {sura}، تحقق من الإنترنت'**
+  /// **'تعذّر تحميل ⁨{sura}⁩، تحقق من الإنترنت'**
   String downloadsFailedSura(String sura);
 
   /// No description provided for @downloadsFailed.
@@ -1331,7 +1337,7 @@ abstract class AppLocalizations {
   /// No description provided for @downloadsDeleteAllBody.
   ///
   /// In ar, this message translates to:
-  /// **'سيتم حذف {size} من الملفات الصوتية.'**
+  /// **'سيتم حذف ⁨{size}⁩ من الملفات الصوتية.'**
   String downloadsDeleteAllBody(String size);
 
   /// No description provided for @downloadsKeep.
@@ -1355,13 +1361,13 @@ abstract class AppLocalizations {
   /// No description provided for @downloadsReciter.
   ///
   /// In ar, this message translates to:
-  /// **'القارئ: {name}'**
+  /// **'القارئ: ⁨{name}⁩'**
   String downloadsReciter(String name);
 
   /// No description provided for @downloadsUsedSpace.
   ///
   /// In ar, this message translates to:
-  /// **'المساحة المستخدمة: {size}'**
+  /// **'المساحة المستخدمة: ⁨{size}⁩'**
   String downloadsUsedSpace(String size);
 
   /// No description provided for @downloadsCancel.
@@ -1385,13 +1391,13 @@ abstract class AppLocalizations {
   /// No description provided for @downloadsPartial.
   ///
   /// In ar, this message translates to:
-  /// **'{done} من {total} آية'**
+  /// **'⁨{done}⁩ من ⁨{total}⁩ آية'**
   String downloadsPartial(String done, String total);
 
   /// No description provided for @downloadsAyahs.
   ///
   /// In ar, this message translates to:
-  /// **'{n} آية'**
+  /// **'⁨{n}⁩ آية'**
   String downloadsAyahs(String n);
 
   /// No description provided for @downloadsCancelSura.
@@ -1409,7 +1415,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsTitle.
   ///
   /// In ar, this message translates to:
-  /// **'المظهر والخط'**
+  /// **'الإعدادات'**
   String get settingsTitle;
 
   /// No description provided for @settingsMode.
@@ -1457,7 +1463,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsFontSize.
   ///
   /// In ar, this message translates to:
-  /// **'حجم الخط: {size}'**
+  /// **'حجم الخط: ⁨{size}⁩'**
   String settingsFontSize(String size);
 
   /// No description provided for @settingsFontHafs.
@@ -1481,7 +1487,7 @@ abstract class AppLocalizations {
   /// No description provided for @loadingPreparing.
   ///
   /// In ar, this message translates to:
-  /// **'جاري تهيئة المصحف الشريف... {percent}%'**
+  /// **'جاري تهيئة المصحف الشريف... ⁦{percent}%⁩'**
   String loadingPreparing(String percent);
 
   /// No description provided for @loadingNow.
@@ -1523,7 +1529,7 @@ abstract class AppLocalizations {
   /// No description provided for @reciteStartFromAyah.
   ///
   /// In ar, this message translates to:
-  /// **'ابدأ من الآية {n}'**
+  /// **'ابدأ من الآية ⁨{n}⁩'**
   String reciteStartFromAyah(int n);
 
   /// No description provided for @reciteHelp.
@@ -1559,7 +1565,7 @@ abstract class AppLocalizations {
   /// No description provided for @reciteSeconds.
   ///
   /// In ar, this message translates to:
-  /// **'{n} ثوان'**
+  /// **'⁨{n}⁩ ثوان'**
   String reciteSeconds(int n);
 
   /// No description provided for @reciteLenient.
@@ -1595,7 +1601,7 @@ abstract class AppLocalizations {
   /// No description provided for @reciteAyahCount.
   ///
   /// In ar, this message translates to:
-  /// **'{n} آية'**
+  /// **'⁨{n}⁩ آية'**
   String reciteAyahCount(int n);
 
   /// No description provided for @reciteListenError.
@@ -1619,13 +1625,13 @@ abstract class AppLocalizations {
   /// No description provided for @reciteAccuracy.
   ///
   /// In ar, this message translates to:
-  /// **'دقة التلاوة: {pct}%'**
+  /// **'دقة التلاوة: ⁦{pct}%⁩'**
   String reciteAccuracy(int pct);
 
   /// No description provided for @reciteHelpedWords.
   ///
   /// In ar, this message translates to:
-  /// **'ساعدتك في {n} كلمة'**
+  /// **'ساعدتك في ⁨{n}⁩ كلمة'**
   String reciteHelpedWords(int n);
 
   /// No description provided for @reciteOk.
@@ -1649,7 +1655,7 @@ abstract class AppLocalizations {
   /// No description provided for @reciteAyahOf.
   ///
   /// In ar, this message translates to:
-  /// **'الآية {n} من {total}'**
+  /// **'الآية ⁨{n}⁩ من ⁨{total}⁩'**
   String reciteAyahOf(String n, int total);
 
   /// No description provided for @reciteSkipAyah.
@@ -1661,7 +1667,7 @@ abstract class AppLocalizations {
   /// No description provided for @talqeenTitle.
   ///
   /// In ar, this message translates to:
-  /// **'تلقين • {sura}'**
+  /// **'تلقين • ⁨{sura}⁩'**
   String talqeenTitle(String sura);
 
   /// No description provided for @talqeenListening.
@@ -1703,19 +1709,19 @@ abstract class AppLocalizations {
   /// No description provided for @talqeenRepeats.
   ///
   /// In ar, this message translates to:
-  /// **'أُعيدت الآيات {n} مرة حتى أتقنتها'**
+  /// **'أُعيدت الآيات ⁨{n}⁩ مرة حتى أتقنتها'**
   String talqeenRepeats(int n);
 
   /// No description provided for @talqeenHeard.
   ///
   /// In ar, this message translates to:
-  /// **'سمعت: {text}'**
+  /// **'سمعت: ⁨{text}⁩'**
   String talqeenHeard(String text);
 
   /// No description provided for @talqeenMic.
   ///
   /// In ar, this message translates to:
-  /// **'الميكروفون: {note}'**
+  /// **'الميكروفون: ⁨{note}⁩'**
   String talqeenMic(String note);
 
   /// No description provided for @talqeenIdle.
@@ -1769,7 +1775,7 @@ abstract class AppLocalizations {
   /// No description provided for @hifzAdded.
   ///
   /// In ar, this message translates to:
-  /// **'أُضيفت {n} آية من {sura} للمراجعة'**
+  /// **'أُضيفت ⁨{n}⁩ آية من ⁨{sura}⁩ للمراجعة'**
   String hifzAdded(int n, String sura);
 
   /// No description provided for @hifzAdd.
@@ -1787,7 +1793,7 @@ abstract class AppLocalizations {
   /// No description provided for @hifzDueToday.
   ///
   /// In ar, this message translates to:
-  /// **'{n} آية للمراجعة اليوم'**
+  /// **'⁨{n}⁩ آية للمراجعة اليوم'**
   String hifzDueToday(int n);
 
   /// No description provided for @hifzNoneDue.
@@ -1823,7 +1829,7 @@ abstract class AppLocalizations {
   /// No description provided for @hifzProgress.
   ///
   /// In ar, this message translates to:
-  /// **'{count} من {total} آية'**
+  /// **'⁨{count}⁩ من ⁨{total}⁩ آية'**
   String hifzProgress(int count, int total);
 
   /// No description provided for @hifzRemove.
@@ -1841,13 +1847,13 @@ abstract class AppLocalizations {
   /// No description provided for @hifzRange.
   ///
   /// In ar, this message translates to:
-  /// **'من الآية {from} إلى الآية {to}'**
+  /// **'من الآية ⁨{from}⁩ إلى الآية ⁨{to}⁩'**
   String hifzRange(int from, int to);
 
   /// No description provided for @hifzAddCount.
   ///
   /// In ar, this message translates to:
-  /// **'إضافة {n} آية'**
+  /// **'إضافة ⁨{n}⁩ آية'**
   String hifzAddCount(int n);
 
   /// No description provided for @hifzReviewDone.
@@ -1865,13 +1871,13 @@ abstract class AppLocalizations {
   /// No description provided for @hifzCounter.
   ///
   /// In ar, this message translates to:
-  /// **'{n} من {total}'**
+  /// **'⁨{n}⁩ من ⁨{total}⁩'**
   String hifzCounter(int n, int total);
 
   /// No description provided for @hifzVerseRef.
   ///
   /// In ar, this message translates to:
-  /// **'{sura} • آية {n}'**
+  /// **'⁨{sura}⁩ • آية ⁨{n}⁩'**
   String hifzVerseRef(String sura, String n);
 
   /// No description provided for @hifzRecallPrompt.
@@ -1943,13 +1949,13 @@ abstract class AppLocalizations {
   /// No description provided for @quizIntro.
   ///
   /// In ar, this message translates to:
-  /// **'10 أسئلة: أكمل الآية، الآية التالية، ومن أي سورة'**
+  /// **'⁨10⁩ أسئلة: أكمل الآية، الآية التالية، ومن أي سورة'**
   String get quizIntro;
 
   /// No description provided for @quizBest.
   ///
   /// In ar, this message translates to:
-  /// **'أفضل نتيجة: {n} من 10'**
+  /// **'أفضل نتيجة: ⁨{n}⁩ من ⁨10⁩'**
   String quizBest(int n);
 
   /// No description provided for @quizFromMine.
@@ -2027,13 +2033,13 @@ abstract class AppLocalizations {
   /// No description provided for @quizScore.
   ///
   /// In ar, this message translates to:
-  /// **'نتيجتك: {score} من {total}'**
+  /// **'نتيجتك: ⁨{score}⁩ من ⁨{total}⁩'**
   String quizScore(int score, int total);
 
   /// No description provided for @quizRoundTitle.
   ///
   /// In ar, this message translates to:
-  /// **'{title} • {n} من {total}'**
+  /// **'⁨{title}⁩ • ⁨{n}⁩ من ⁨{total}⁩'**
   String quizRoundTitle(String title, int n, int total);
 
   /// No description provided for @quizNextQuestion.
@@ -2051,7 +2057,7 @@ abstract class AppLocalizations {
   /// No description provided for @quizSuraFallback.
   ///
   /// In ar, this message translates to:
-  /// **'سورة {n}'**
+  /// **'سورة ⁨{n}⁩'**
   String quizSuraFallback(int n);
 
   /// No description provided for @statsTitle.
@@ -2075,7 +2081,7 @@ abstract class AppLocalizations {
   /// No description provided for @statsDays.
   ///
   /// In ar, this message translates to:
-  /// **'{n} يوم'**
+  /// **'⁨{n}⁩ يوم'**
   String statsDays(int n);
 
   /// No description provided for @statsVersesRead.
@@ -2093,7 +2099,7 @@ abstract class AppLocalizations {
   /// No description provided for @statsLast7Days.
   ///
   /// In ar, this message translates to:
-  /// **'آخر 7 أيام'**
+  /// **'آخر ⁨7⁩ أيام'**
   String get statsLast7Days;
 
   /// No description provided for @statsAchievements.
@@ -2141,7 +2147,7 @@ abstract class AppLocalizations {
   /// No description provided for @statsAchWeekHint.
   ///
   /// In ar, this message translates to:
-  /// **'7 أيام متتالية'**
+  /// **'⁨7⁩ أيام متتالية'**
   String get statsAchWeekHint;
 
   /// No description provided for @statsAchMonth.
@@ -2153,7 +2159,7 @@ abstract class AppLocalizations {
   /// No description provided for @statsAchMonthHint.
   ///
   /// In ar, this message translates to:
-  /// **'30 يومًا متتالية'**
+  /// **'⁨30⁩ يومًا متتالية'**
   String get statsAchMonthHint;
 
   /// No description provided for @statsAchThousand.
@@ -2165,7 +2171,7 @@ abstract class AppLocalizations {
   /// No description provided for @statsAchThousandHint.
   ///
   /// In ar, this message translates to:
-  /// **'اقرأ 1000 آية'**
+  /// **'اقرأ ⁨1000⁩ آية'**
   String get statsAchThousandHint;
 
   /// No description provided for @statsAchAllSuras.
@@ -2201,7 +2207,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeAppearance.
   ///
   /// In ar, this message translates to:
-  /// **'المظهر والخط'**
+  /// **'الإعدادات'**
   String get homeAppearance;
 
   /// No description provided for @homeSearchHint.
@@ -2219,13 +2225,13 @@ abstract class AppLocalizations {
   /// No description provided for @homeGregorianDate.
   ///
   /// In ar, this message translates to:
-  /// **'{date} م'**
+  /// **'⁨{date}⁩ م'**
   String homeGregorianDate(String date);
 
   /// No description provided for @homeSuraNumber.
   ///
   /// In ar, this message translates to:
-  /// **'سورة رقم {n}'**
+  /// **'سورة رقم ⁨{n}⁩'**
   String homeSuraNumber(int n);
 
   /// No description provided for @homeContinueReading.
@@ -2237,7 +2243,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeLastReadAyah.
   ///
   /// In ar, this message translates to:
-  /// **'الآية {n}'**
+  /// **'الآية ⁨{n}⁩'**
   String homeLastReadAyah(int n);
 
   /// No description provided for @homeContinue.
@@ -2255,7 +2261,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeDailyAyahScheduled.
   ///
   /// In ar, this message translates to:
-  /// **'ستصلك آية كل يوم الساعة {time}'**
+  /// **'ستصلك آية كل يوم الساعة ⁨{time}⁩'**
   String homeDailyAyahScheduled(String time);
 
   /// No description provided for @homeDailyAyah.
@@ -2381,7 +2387,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeKhatmaProgress.
   ///
   /// In ar, this message translates to:
-  /// **'صفحة {start} - {end} • {percent}% من الختمة'**
+  /// **'صفحة ⁨{start}⁩ - ⁨{end}⁩ • ⁦{percent}%⁩ من الختمة'**
   String homeKhatmaProgress(int start, int end, String percent);
 
   /// No description provided for @homeMeccan.
@@ -2399,19 +2405,19 @@ abstract class AppLocalizations {
   /// No description provided for @readerAyahCount.
   ///
   /// In ar, this message translates to:
-  /// **'{count} آية'**
+  /// **'⁨{count}⁩ آية'**
   String readerAyahCount(int count);
 
   /// No description provided for @readerSuraAyah.
   ///
   /// In ar, this message translates to:
-  /// **'{sura} • آية {aya}'**
+  /// **'⁨{sura}⁩ • آية ⁨{aya}⁩'**
   String readerSuraAyah(String sura, String aya);
 
   /// No description provided for @readerSuraNumber.
   ///
   /// In ar, this message translates to:
-  /// **'سورة {n}'**
+  /// **'سورة ⁨{n}⁩'**
   String readerSuraNumber(int n);
 
   /// No description provided for @readerNotice.
@@ -2495,7 +2501,7 @@ abstract class AppLocalizations {
   /// No description provided for @readerMiniTitle.
   ///
   /// In ar, this message translates to:
-  /// **'{sura} - آية {aya}'**
+  /// **'⁨{sura}⁩ - آية ⁨{aya}⁩'**
   String readerMiniTitle(String sura, int aya);
 
   /// No description provided for @readerPrevAyah.
@@ -2549,7 +2555,7 @@ abstract class AppLocalizations {
   /// No description provided for @readerSource.
   ///
   /// In ar, this message translates to:
-  /// **'المصدر: {source}'**
+  /// **'المصدر: ⁨{source}⁩'**
   String readerSource(String source);
 
   /// No description provided for @readerTranslation.
@@ -2699,7 +2705,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchJuz.
   ///
   /// In ar, this message translates to:
-  /// **'الجزء {n}'**
+  /// **'الجزء ⁨{n}⁩'**
   String searchJuz(int n);
 
   /// No description provided for @searchTips.
@@ -2723,13 +2729,13 @@ abstract class AppLocalizations {
   /// No description provided for @searchCapped.
   ///
   /// In ar, this message translates to:
-  /// **'تظهر أول 300 نتيجة، حدّد البحث أكثر'**
+  /// **'تظهر أول ⁨300⁩ نتيجة، حدّد البحث أكثر'**
   String get searchCapped;
 
   /// No description provided for @searchHitRef.
   ///
   /// In ar, this message translates to:
-  /// **'{sura} • آية {aya} • الجزء {juz}'**
+  /// **'⁨{sura}⁩ • آية ⁨{aya}⁩ • الجزء ⁨{juz}⁩'**
   String searchHitRef(String sura, int aya, int juz);
 
   /// No description provided for @updateRequiredTitle.
@@ -2783,7 +2789,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeLastReadAyahPage.
   ///
   /// In ar, this message translates to:
-  /// **'الآية {n} • صفحة {page}'**
+  /// **'الآية ⁨{n}⁩ • صفحة ⁨{page}⁩'**
   String homeLastReadAyahPage(int n, int page);
 
   /// No description provided for @prayerSettingsTitle.
@@ -3017,7 +3023,7 @@ abstract class AppLocalizations {
   /// No description provided for @prayerHeroSemantics.
   ///
   /// In ar, this message translates to:
-  /// **'الصلاة القادمة {prayer} الساعة {time}، بعد {hours} ساعة و{minutes} دقيقة'**
+  /// **'الصلاة القادمة ⁨{prayer}⁩ الساعة ⁨{time}⁩، بعد ⁨{hours}⁩ ساعة و{minutes} دقيقة'**
   String prayerHeroSemantics(
       String prayer, String time, int hours, int minutes);
 
@@ -3030,13 +3036,13 @@ abstract class AppLocalizations {
   /// No description provided for @prayerSince.
   ///
   /// In ar, this message translates to:
-  /// **'بعد {prayer} {time}'**
+  /// **'بعد ⁨{prayer}⁩ ⁨{time}⁩'**
   String prayerSince(String prayer, String time);
 
   /// No description provided for @prayerElapsed.
   ///
   /// In ar, this message translates to:
-  /// **'مضى {pct}% من الوقت'**
+  /// **'مضى ⁦{pct}%⁩ من الوقت'**
   String prayerElapsed(int pct);
 
   /// No description provided for @prayerAdhanOn.
@@ -3072,13 +3078,13 @@ abstract class AppLocalizations {
   /// No description provided for @prayerAlertTooltip.
   ///
   /// In ar, this message translates to:
-  /// **'تنبيه {prayer}: {mode}'**
+  /// **'تنبيه ⁨{prayer}⁩: ⁨{mode}⁩'**
   String prayerAlertTooltip(String prayer, String mode);
 
   /// No description provided for @prayerAlertTitle.
   ///
   /// In ar, this message translates to:
-  /// **'تنبيه صلاة {prayer}'**
+  /// **'تنبيه صلاة ⁨{prayer}⁩'**
   String prayerAlertTitle(String prayer);
 
   /// No description provided for @prayerAlertAllOff.
@@ -3126,7 +3132,7 @@ abstract class AppLocalizations {
   /// No description provided for @prayerMinutesShort.
   ///
   /// In ar, this message translates to:
-  /// **'{n} د'**
+  /// **'⁨{n}⁩ د'**
   String prayerMinutesShort(int n);
 
   /// No description provided for @prayerReminderOnly.
@@ -3138,13 +3144,13 @@ abstract class AppLocalizations {
   /// No description provided for @prayerAlertSummaryReminder.
   ///
   /// In ar, this message translates to:
-  /// **'{mode} · تذكير قبلها بـ {n} د'**
+  /// **'⁨{mode}⁩ • تذكير قبلها بـ ⁨{n}⁩ د'**
   String prayerAlertSummaryReminder(String mode, int n);
 
   /// No description provided for @prayerReminderTitle.
   ///
   /// In ar, this message translates to:
-  /// **'بعد {n} دقيقة: صلاة {prayer}'**
+  /// **'بعد ⁨{n}⁩ دقيقة: صلاة ⁨{prayer}⁩'**
   String prayerReminderTitle(int n, String prayer);
 
   /// No description provided for @prayerIntroTitle.
@@ -3270,7 +3276,7 @@ abstract class AppLocalizations {
   /// No description provided for @adhanSoundBuiltin.
   ///
   /// In ar, this message translates to:
-  /// **'أذان الحرم المكي · عبدالملك الملا'**
+  /// **'أذان الحرم المكي • عبدالملك الملا'**
   String get adhanSoundBuiltin;
 
   /// No description provided for @adhanSoundBuiltinHint.
@@ -3366,7 +3372,7 @@ abstract class AppLocalizations {
   /// No description provided for @adhanSoundPlaySampleOf.
   ///
   /// In ar, this message translates to:
-  /// **'تشغيل عيّنة من {name}'**
+  /// **'تشغيل عيّنة من ⁨{name}⁩'**
   String adhanSoundPlaySampleOf(String name);
 
   /// No description provided for @adhanSoundFajrVersion.
@@ -3414,7 +3420,7 @@ abstract class AppLocalizations {
   /// No description provided for @adhanSoundTooBig.
   ///
   /// In ar, this message translates to:
-  /// **'الملف أكبر من 20 م.ب، اختر ملفًا أصغر'**
+  /// **'الملف أكبر من ⁨20⁩ م.ب، اختر ملفًا أصغر'**
   String get adhanSoundTooBig;
 
   /// No description provided for @adhanSoundPreviewFailed.
@@ -3444,7 +3450,7 @@ abstract class AppLocalizations {
   /// No description provided for @qiblaAccuracy.
   ///
   /// In ar, this message translates to:
-  /// **'دقة البوصلة: {level}'**
+  /// **'دقة البوصلة: ⁨{level}⁩'**
   String qiblaAccuracy(String level);
 
   /// No description provided for @qiblaAccHigh.
@@ -3492,7 +3498,7 @@ abstract class AppLocalizations {
   /// No description provided for @qiblaCalibrateTip1.
   ///
   /// In ar, this message translates to:
-  /// **'حرّك الهاتف في الهواء على شكل الرقم 8، من 3 إلى 4 مرات.'**
+  /// **'حرّك الهاتف في الهواء على شكل الرقم ⁨8⁩، من ⁨3⁩ إلى ⁨4⁩ مرات.'**
   String get qiblaCalibrateTip1;
 
   /// No description provided for @qiblaCalibrateTip2.
@@ -3516,7 +3522,7 @@ abstract class AppLocalizations {
   /// No description provided for @qiblaToward.
   ///
   /// In ar, this message translates to:
-  /// **'نحو {dir}، من الشمال الجغرافي'**
+  /// **'نحو ⁨{dir}⁩، من الشمال الجغرافي'**
   String qiblaToward(String dir);
 
   /// No description provided for @qiblaBySun.
@@ -3540,7 +3546,7 @@ abstract class AppLocalizations {
   /// No description provided for @qiblaSunTurn.
   ///
   /// In ar, this message translates to:
-  /// **'قف مواجهًا الشمس، ثم استدر {dir} بمقدار {deg}° تقريبًا لتواجه القبلة.'**
+  /// **'قف مواجهًا الشمس، ثم استدر ⁨{dir}⁩ بمقدار ⁦{deg}°⁩ تقريبًا لتواجه القبلة.'**
   String qiblaSunTurn(String dir, int deg);
 
   /// No description provided for @qiblaSunDown.
@@ -3570,7 +3576,7 @@ abstract class AppLocalizations {
   /// No description provided for @qiblaTurn.
   ///
   /// In ar, this message translates to:
-  /// **'استدر {dir} {deg}°'**
+  /// **'استدر ⁨{dir}⁩ ⁦{deg}°⁩'**
   String qiblaTurn(String dir, int deg);
 
   /// No description provided for @qiblaYourHeading.
@@ -3642,31 +3648,31 @@ abstract class AppLocalizations {
   /// No description provided for @readerJuzLabel.
   ///
   /// In ar, this message translates to:
-  /// **'الجزء {n}'**
+  /// **'الجزء ⁨{n}⁩'**
   String readerJuzLabel(String n);
 
   /// No description provided for @readerHizbLabel.
   ///
   /// In ar, this message translates to:
-  /// **'الحزب {n}'**
+  /// **'الحزب ⁨{n}⁩'**
   String readerHizbLabel(String n);
 
   /// No description provided for @readerHizbQuarter.
   ///
   /// In ar, this message translates to:
-  /// **'ربع الحزب {n}'**
+  /// **'ربع الحزب ⁨{n}⁩'**
   String readerHizbQuarter(String n);
 
   /// No description provided for @readerHizbHalf.
   ///
   /// In ar, this message translates to:
-  /// **'نصف الحزب {n}'**
+  /// **'نصف الحزب ⁨{n}⁩'**
   String readerHizbHalf(String n);
 
   /// No description provided for @readerHizbThreeQuarters.
   ///
   /// In ar, this message translates to:
-  /// **'ثلاثة أرباع الحزب {n}'**
+  /// **'ثلاثة أرباع الحزب ⁨{n}⁩'**
   String readerHizbThreeQuarters(String n);
 
   /// No description provided for @readerPrevSura.
@@ -3696,7 +3702,7 @@ abstract class AppLocalizations {
   /// No description provided for @readerCancelDownloadPct.
   ///
   /// In ar, this message translates to:
-  /// **'إلغاء التحميل ({pct}٪)'**
+  /// **'إلغاء التحميل (⁦{pct}٪⁩)'**
   String readerCancelDownloadPct(String pct);
 
   /// No description provided for @readerSuraDownloaded.
@@ -3852,13 +3858,13 @@ abstract class AppLocalizations {
   /// No description provided for @ramadanTodayDay.
   ///
   /// In ar, this message translates to:
-  /// **'اليوم {day} من رمضان'**
+  /// **'اليوم ⁨{day}⁩ من رمضان'**
   String ramadanTodayDay(String day);
 
   /// No description provided for @ramadanStartsOn.
   ///
   /// In ar, this message translates to:
-  /// **'أول رمضان {date}'**
+  /// **'أول رمضان ⁨{date}⁩'**
   String ramadanStartsOn(String date);
 
   /// No description provided for @ramadanUntilIftar.
@@ -3906,7 +3912,7 @@ abstract class AppLocalizations {
   /// No description provided for @ramadanKhatmaPitch.
   ///
   /// In ar, this message translates to:
-  /// **'ختمة في {days} يوم • {pages} صفحة يوميًا'**
+  /// **'ختمة في ⁨{days}⁩ يوم • ⁨{pages}⁩ صفحة يوميًا'**
   String ramadanKhatmaPitch(String days, String pages);
 
   /// No description provided for @ramadanKhatmaStart.
@@ -3924,7 +3930,7 @@ abstract class AppLocalizations {
   /// No description provided for @ramadanImsakiyaTitle.
   ///
   /// In ar, this message translates to:
-  /// **'إمساكية رمضان {year} هـ'**
+  /// **'إمساكية رمضان ⁨{year}⁩ هـ'**
   String ramadanImsakiyaTitle(String year);
 
   /// No description provided for @ramadanNoLocation.
@@ -3960,7 +3966,7 @@ abstract class AppLocalizations {
   /// No description provided for @ramadanSuhoorAlertHint.
   ///
   /// In ar, this message translates to:
-  /// **'قبل الإمساك بـ {m} دقيقة، في أيام رمضان فقط'**
+  /// **'قبل الإمساك بـ ⁨{m}⁩ دقيقة، في أيام رمضان فقط'**
   String ramadanSuhoorAlertHint(String m);
 
   /// No description provided for @ramadanIftarAlert.
@@ -3984,7 +3990,7 @@ abstract class AppLocalizations {
   /// No description provided for @ramadanSuhoorNotifBody.
   ///
   /// In ar, this message translates to:
-  /// **'باقي {m} دقيقة على الإمساك. تسحّروا فإن في السحور بركة'**
+  /// **'باقي ⁨{m}⁩ دقيقة على الإمساك. تسحّروا فإن في السحور بركة'**
   String ramadanSuhoorNotifBody(String m);
 
   /// No description provided for @ramadanIftarNotifTitle.
@@ -4123,13 +4129,13 @@ abstract class AppLocalizations {
   /// No description provided for @azkarProgress.
   ///
   /// In ar, this message translates to:
-  /// **'{done} من {total}'**
+  /// **'⁨{done}⁩ من ⁨{total}⁩'**
   String azkarProgress(String done, String total);
 
   /// No description provided for @azkarRepeat.
   ///
   /// In ar, this message translates to:
-  /// **'التكرار: {count}'**
+  /// **'التكرار: ⁨{count}⁩'**
   String azkarRepeat(String count);
 
   /// No description provided for @azkarTapHint.
@@ -4195,7 +4201,7 @@ abstract class AppLocalizations {
   /// No description provided for @salawatMinutes.
   ///
   /// In ar, this message translates to:
-  /// **'{n} دقيقة'**
+  /// **'⁨{n}⁩ دقيقة'**
   String salawatMinutes(String n);
 
   /// No description provided for @salawatHour.
@@ -4291,13 +4297,13 @@ abstract class AppLocalizations {
   /// No description provided for @mushafDownloadAll.
   ///
   /// In ar, this message translates to:
-  /// **'تحميل المصحف كاملًا ({size})'**
+  /// **'تحميل المصحف كاملًا (⁨{size}⁩)'**
   String mushafDownloadAll(String size);
 
   /// No description provided for @mushafDelete.
   ///
   /// In ar, this message translates to:
-  /// **'حذف المصحف المحفوظ ({size})'**
+  /// **'حذف المصحف المحفوظ (⁨{size}⁩)'**
   String mushafDelete(String size);
 
   /// No description provided for @mushafDeleteTitle.
@@ -4309,19 +4315,19 @@ abstract class AppLocalizations {
   /// No description provided for @mushafDeleteBody.
   ///
   /// In ar, this message translates to:
-  /// **'ستُحذف {size}، وتُحمَّل الصفحات من جديد عند قراءتها.'**
+  /// **'ستُحذف ⁨{size}⁩، وتُحمَّل الصفحات من جديد عند قراءتها.'**
   String mushafDeleteBody(String size);
 
   /// No description provided for @a11yAyah.
   ///
   /// In ar, this message translates to:
-  /// **'{sura}، الآية {n}'**
+  /// **'⁨{sura}⁩، الآية ⁨{n}⁩'**
   String a11yAyah(String sura, String n);
 
   /// No description provided for @a11yAyahOptionsFor.
   ///
   /// In ar, this message translates to:
-  /// **'خيارات {sura}، الآية {n}'**
+  /// **'خيارات ⁨{sura}⁩، الآية ⁨{n}⁩'**
   String a11yAyahOptionsFor(String sura, String n);
 
   /// No description provided for @a11yPlay.
@@ -4339,7 +4345,7 @@ abstract class AppLocalizations {
   /// No description provided for @a11yRemaining.
   ///
   /// In ar, this message translates to:
-  /// **'المتبقي {n}'**
+  /// **'المتبقي ⁨{n}⁩'**
   String a11yRemaining(String n);
 
   /// No description provided for @a11yCount.
@@ -4363,7 +4369,7 @@ abstract class AppLocalizations {
   /// No description provided for @reciteSetupTitle.
   ///
   /// In ar, this message translates to:
-  /// **'تسميع {sura}'**
+  /// **'تسميع ⁨{sura}⁩'**
   String reciteSetupTitle(String sura);
 
   /// No description provided for @reciteHowTitle.
@@ -4453,13 +4459,13 @@ abstract class AppLocalizations {
   /// No description provided for @reciteLess.
   ///
   /// In ar, this message translates to:
-  /// **'إنقاص {label}'**
+  /// **'إنقاص ⁨{label}⁩'**
   String reciteLess(String label);
 
   /// No description provided for @reciteMore.
   ///
   /// In ar, this message translates to:
-  /// **'زيادة {label}'**
+  /// **'زيادة ⁨{label}⁩'**
   String reciteMore(String label);
 
   /// No description provided for @reciteTypeNumber.
@@ -4471,13 +4477,13 @@ abstract class AppLocalizations {
   /// No description provided for @reciteAyahN.
   ///
   /// In ar, this message translates to:
-  /// **'الآية {n}'**
+  /// **'الآية ⁨{n}⁩'**
   String reciteAyahN(String n);
 
   /// No description provided for @reciteRoundOf.
   ///
   /// In ar, this message translates to:
-  /// **'المرة {n} من {total}'**
+  /// **'المرة ⁨{n}⁩ من ⁨{total}⁩'**
   String reciteRoundOf(String n, String total);
 
   /// No description provided for @hifzHeroTitle.
@@ -4491,6 +4497,252 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اختر السورة والآيات وابدأ'**
   String get hifzHeroSub;
+
+  /// No description provided for @firstRunLocationTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مواقيت الصلاة في مكانك'**
+  String get firstRunLocationTitle;
+
+  /// No description provided for @firstRunLocationBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'نحتاج إلى موقعك لنحسب مواقيت الصلاة واتجاه القبلة في مدينتك بدقة. لا نشارك موقعك مع أحد.'**
+  String get firstRunLocationBody;
+
+  /// No description provided for @firstRunExactTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأذان في وقته بالضبط'**
+  String get firstRunExactTitle;
+
+  /// No description provided for @firstRunExactBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليُرفع الأذان في دقيقته تمامًا، فعّل «المنبهات والتذكيرات» للتطبيق في الصفحة التالية.'**
+  String get firstRunExactBody;
+
+  /// No description provided for @firstRunAllow.
+  ///
+  /// In ar, this message translates to:
+  /// **'موافق'**
+  String get firstRunAllow;
+
+  /// No description provided for @firstRunSkip.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخطي'**
+  String get firstRunSkip;
+
+  /// No description provided for @notifPromptTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات متوقفة'**
+  String get notifPromptTitle;
+
+  /// No description provided for @notifPromptBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأذان وتذكير الصلاة على النبي والأذكار لن تصلك والإشعارات متوقفة. فعّلها من الإعدادات لتصلك في وقتها.'**
+  String get notifPromptBody;
+
+  /// No description provided for @notifPromptOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح الإعدادات'**
+  String get notifPromptOpen;
+
+  /// No description provided for @notifPromptLater.
+  ///
+  /// In ar, this message translates to:
+  /// **'ذكّرني لاحقًا'**
+  String get notifPromptLater;
+
+  /// No description provided for @notifPromptNever.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تذكّرني مرة أخرى'**
+  String get notifPromptNever;
+
+  /// No description provided for @readerGoTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتقل إلى جزء أو صفحة'**
+  String get readerGoTo;
+
+  /// No description provided for @goToJuzTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأجزاء'**
+  String get goToJuzTab;
+
+  /// No description provided for @goToHizbTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأحزاب'**
+  String get goToHizbTab;
+
+  /// No description provided for @goToPageTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفحة'**
+  String get goToPageTab;
+
+  /// No description provided for @goToPageHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الصفحة من ⁨1⁩ إلى ⁨604⁩'**
+  String get goToPageHint;
+
+  /// No description provided for @goToOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح'**
+  String get goToOpen;
+
+  /// No description provided for @tafsirDownload.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنزيل التفسير كاملًا للقراءة بدون إنترنت'**
+  String get tafsirDownload;
+
+  /// No description provided for @tafsirDownloaded.
+  ///
+  /// In ar, this message translates to:
+  /// **'متاح بدون إنترنت'**
+  String get tafsirDownloaded;
+
+  /// No description provided for @tafsirDownloading.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ التنزيل ⁦{pct}٪⁩ — اضغط للإلغاء'**
+  String tafsirDownloading(String pct);
+
+  /// No description provided for @hifzRecite.
+  ///
+  /// In ar, this message translates to:
+  /// **'سمّع الآية'**
+  String get hifzRecite;
+
+  /// No description provided for @hifzListeningTap.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسمعك… اضغط عند الانتهاء'**
+  String get hifzListeningTap;
+
+  /// No description provided for @hifzHeardScore.
+  ///
+  /// In ar, this message translates to:
+  /// **'سمعتُ ⁨{ok}⁩ من ⁨{total}⁩ كلمة صحيحة — التقييم المقترح مُعلَّم'**
+  String hifzHeardScore(String ok, String total);
+
+  /// No description provided for @azkarWaking.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار الاستيقاظ'**
+  String get azkarWaking;
+
+  /// No description provided for @azkarHome.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخروج من المنزل ودخوله'**
+  String get azkarHome;
+
+  /// No description provided for @azkarFood.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار الطعام'**
+  String get azkarFood;
+
+  /// No description provided for @azkarTravel.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار السفر'**
+  String get azkarTravel;
+
+  /// No description provided for @azkarIstikhara.
+  ///
+  /// In ar, this message translates to:
+  /// **'دعاء الاستخارة'**
+  String get azkarIstikhara;
+
+  /// No description provided for @azkarRuqyah.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرقية الشرعية'**
+  String get azkarRuqyah;
+
+  /// No description provided for @azkarAfterPrayerReminder.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير أذكار بعد الصلاة'**
+  String get azkarAfterPrayerReminder;
+
+  /// No description provided for @azkarAfterPrayerReminderHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد كل أذان بعشر دقائق'**
+  String get azkarAfterPrayerReminderHint;
+
+  /// No description provided for @azkarAfterPrayerBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تنسَ أذكار ما بعد الصلاة'**
+  String get azkarAfterPrayerBody;
+
+  /// No description provided for @seerahArabicOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'المكتبة متاحة بالعربية حاليًا.'**
+  String get seerahArabicOnly;
+
+  /// No description provided for @widgetWird.
+  ///
+  /// In ar, this message translates to:
+  /// **'ورد اليوم: صفحة ⁨{from}⁩ - ⁨{to}⁩'**
+  String widgetWird(String from, String to);
+
+  /// No description provided for @statsWeekGoal.
+  ///
+  /// In ar, this message translates to:
+  /// **'هدف الأسبوع'**
+  String get statsWeekGoal;
+
+  /// No description provided for @statsWeekGoalSet.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط لتحديد عدد الآيات التي تريد قراءتها كل أسبوع'**
+  String get statsWeekGoalSet;
+
+  /// No description provided for @statsWeekGoalProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'⁨{done}⁩ من ⁨{goal}⁩ آية في آخر ⁨7⁩ أيام'**
+  String statsWeekGoalProgress(String done, String goal);
+
+  /// No description provided for @statsGoalOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون هدف'**
+  String get statsGoalOff;
+
+  /// No description provided for @statsHifzSettled.
+  ///
+  /// In ar, this message translates to:
+  /// **'آيات ثبتت في الحفظ'**
+  String get statsHifzSettled;
+
+  /// No description provided for @statsListening.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت الاستماع'**
+  String get statsListening;
+
+  /// No description provided for @statsHoursMinutes.
+  ///
+  /// In ar, this message translates to:
+  /// **'⁨{h}⁩ س ⁨{m}⁩ د'**
+  String statsHoursMinutes(String h, String m);
 }
 
 class _AppLocalizationsDelegate

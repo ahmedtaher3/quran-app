@@ -475,6 +475,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get prayerMethodMwl => 'Ligue islamique mondiale';
 
   @override
+  String get prayerMethodSingapore => 'Singapour, Malaisie, Indonésie';
+
+  @override
   String get prayerMethodKarachi =>
       'Université des sciences islamiques de Karachi';
 
@@ -796,7 +799,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Télécharger la sourate pour l’écouter hors ligne';
 
   @override
-  String get settingsTitle => 'Apparence et police';
+  String get settingsTitle => 'Paramètres';
 
   @override
   String get settingsMode => 'Thème';
@@ -1308,7 +1311,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get homeHijriCalendar => 'Calendrier hégirien';
 
   @override
-  String get homeAppearance => 'Apparence et police';
+  String get homeAppearance => 'Paramètres';
 
   @override
   String get homeSearchHint => 'Rechercher des sourates et des versets...';
@@ -2676,4 +2679,144 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get hifzHeroSub =>
       'Choisissez la sourate et les versets, puis commencez';
+
+  @override
+  String get firstRunLocationTitle => 'Les horaires de prière chez vous';
+
+  @override
+  String get firstRunLocationBody =>
+      'Nous avons besoin de votre position pour calculer les horaires de prière et la direction de la qibla dans votre ville. Elle n\'est jamais partagée.';
+
+  @override
+  String get firstRunExactTitle => 'L\'adhan à l\'heure exacte';
+
+  @override
+  String get firstRunExactBody =>
+      'Pour que l\'adhan sonne à la minute près, autorisez « Alarmes et rappels » pour l\'application à la page suivante.';
+
+  @override
+  String get firstRunAllow => 'Autoriser';
+
+  @override
+  String get firstRunSkip => 'Passer';
+
+  @override
+  String get notifPromptTitle => 'Les notifications sont désactivées';
+
+  @override
+  String get notifPromptBody =>
+      'L\'adhan et les rappels de salawat et d\'azkar ne peuvent pas vous parvenir sans notifications. Activez-les dans les réglages pour les recevoir à l\'heure.';
+
+  @override
+  String get notifPromptOpen => 'Ouvrir les réglages';
+
+  @override
+  String get notifPromptLater => 'Me le rappeler plus tard';
+
+  @override
+  String get notifPromptNever => 'Ne plus me le rappeler';
+
+  @override
+  String get readerGoTo => 'Aller à un juz ou une page';
+
+  @override
+  String get goToJuzTab => 'Juz';
+
+  @override
+  String get goToHizbTab => 'Hizb';
+
+  @override
+  String get goToPageTab => 'Page';
+
+  @override
+  String get goToPageHint => 'Numéro de page, de 1 à 604';
+
+  @override
+  String get goToOpen => 'Ouvrir';
+
+  @override
+  String get tafsirDownload =>
+      'Télécharger tout le tafsir pour le lire hors ligne';
+
+  @override
+  String get tafsirDownloaded => 'Disponible hors ligne';
+
+  @override
+  String tafsirDownloading(String pct) {
+    return 'Téléchargement $pct % — touchez pour annuler';
+  }
+
+  @override
+  String get hifzRecite => 'Réciter';
+
+  @override
+  String get hifzListeningTap => 'J\'écoute… touchez quand c\'est fini';
+
+  @override
+  String hifzHeardScore(String ok, String total) {
+    return '$ok mots justes sur $total — la note suggérée est marquée';
+  }
+
+  @override
+  String get azkarWaking => 'Au réveil';
+
+  @override
+  String get azkarHome => 'Sortir et entrer chez soi';
+
+  @override
+  String get azkarFood => 'Le repas';
+
+  @override
+  String get azkarTravel => 'Le voyage';
+
+  @override
+  String get azkarIstikhara => 'L\'istikhara';
+
+  @override
+  String get azkarRuqyah => 'La roqya';
+
+  @override
+  String get azkarAfterPrayerReminder => 'Rappel des azkar après la prière';
+
+  @override
+  String get azkarAfterPrayerReminderHint => 'Dix minutes après chaque adhan';
+
+  @override
+  String get azkarAfterPrayerBody =>
+      'N\'oubliez pas les azkar d\'après la prière';
+
+  @override
+  String get seerahArabicOnly =>
+      'La bibliothèque est en arabe pour l\'instant ; les traductions arrivent.';
+
+  @override
+  String widgetWird(String from, String to) {
+    return 'Portion du jour : pages $from - $to';
+  }
+
+  @override
+  String get statsWeekGoal => 'Objectif de la semaine';
+
+  @override
+  String get statsWeekGoalSet =>
+      'Touchez pour fixer le nombre de versets à lire chaque semaine';
+
+  @override
+  String statsWeekGoalProgress(String done, String goal) {
+    return '$done sur $goal versets ces 7 derniers jours';
+  }
+
+  @override
+  String get statsGoalOff => 'Aucun objectif';
+
+  @override
+  String get statsHifzSettled => 'Versets bien mémorisés';
+
+  @override
+  String get statsListening => 'Temps d\'écoute';
+
+  @override
+  String statsHoursMinutes(String h, String m) {
+    return '$h h $m min';
+  }
 }

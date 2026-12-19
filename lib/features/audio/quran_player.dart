@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:just_audio/just_audio.dart';
+import 'package:untitled/features/stats/stats.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:untitled/core/app_theme.dart';
@@ -114,7 +115,9 @@ class PlayerFailure {
 /// A queue is a list of verses; "repeat each ayah N times" is done by
 /// putting each verse N times in the playlist, "repeat range" by LoopMode.all.
 class QuranPlayer {
-  QuranPlayer._();
+  QuranPlayer._() {
+    player.playerStateStream.listen(ListenTime.onState);
+  }
   static final instance = QuranPlayer._();
 
   final player = AudioPlayer();

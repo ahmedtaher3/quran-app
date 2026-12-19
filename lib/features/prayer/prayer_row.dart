@@ -65,7 +65,7 @@ class _PrayerRowState extends State<PrayerRow> {
         final now = DateTime.now();
         final (next, at) = s == null ? (null, now) : nextPrayer(s, now);
         // after isha the next prayer is tomorrow's fajr: show tomorrow's times
-        final times = s?.timesFor(at);
+        final times = s?.dayTimes(at);
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Material(
@@ -84,116 +84,126 @@ class _PrayerRowState extends State<PrayerRow> {
                 // no location yet: a clear call to set it, not a cut-off line
                 child: s == null
                     ? const _NoLocation()
-                    : Column(
-                        children: [
-                          Row(
-                            children: [
-                              // Expanded, not Flexible + Spacer: a loose Flexible
-                              // leaves its unused half after the button, which
-                              // floated it to the middle of the card.
-                              Expanded(
-                                // spoken once, in words: the ticking digits
-                                // would be re-read every second
-                                child: Semantics(
-                                  label: next == null
-                                      ? null
-                                      : context.l10n.prayerHeroSemantics(
-                                          prayerNames[next]!,
-                                          TimeOfDay.fromDateTime(s.wall(at))
-                                              .format(context),
-                                          at.difference(now).inHours,
-                                          at.difference(now).inMinutes % 60),
-                                  excludeSemantics: next != null,
-                                  child: Row(
-                                    children: [
-                                      Icon(Icons.mosque_rounded,
-                                          size: 18,
-                                          color: Colors.teal.shade600),
-                                      const SizedBox(width: 8),
-                                      Flexible(
-                                        child: Text(
-                                          next == null
-                                              ? context.l10n.prayerRowNoLocation
-                                              : prayerNames[next]!,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: TextStyle(
-                                              fontSize: 15,
-                                              fontWeight: FontWeight.bold,
-                                              color: AppColors.heading),
-                                        ),
-                                      ),
-                                      if (next != null) ...[
-                                        const SizedBox(width: 10),
-                                        // shrinks rather than overflow at large text
-                                        Flexible(
-                                          child: FittedBox(
-                                            fit: BoxFit.scaleDown,
-                                            child: Directionality(
-                                              textDirection: TextDirection.ltr,
-                                              child: Text(
-                                                  _left(at.difference(now)),
-                                                  style: TextStyle(
-                                                      fontSize: 15,
-                                                      fontWeight:
-                                                          FontWeight.bold,
-                                                      color:
-                                                          Colors.teal.shade600,
-                                                      fontFeatures: const [
-                                                        FontFeature
-                                                            .tabularFigures()
-                                                      ])),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ],
-                                  ),
-                                ),
-                              ),
-                              // the qibla's way in from home: no tile of its own;
-                              // it needs a location, like the times
-                              Padding(
-                                padding:
-                                    const EdgeInsetsDirectional.only(end: 6),
-                                child: const _QiblaButton(),
-                              ),
-                              // re-reading the GPS only makes sense in automatic mode
-                              if (s.auto)
-                                SizedBox.square(
-                                  dimension: 40,
-                                  child: IconButton(
-                                    tooltip: context.l10n.prayerRowRefresh,
-                                    padding: EdgeInsets.zero,
-                                    style: IconButton.styleFrom(
-                                        backgroundColor: AppColors.tealSoft),
-                                    onPressed: _busy ? null : _refresh,
-                                    icon: _busy
-                                        ? const SizedBox(
-                                            width: 18,
-                                            height: 18,
-                                            child: CircularProgressIndicator(
-                                                strokeWidth: 2))
-                                        : Icon(Icons.refresh_rounded,
-                                            size: 20,
-                                            color: Colors.teal.shade600),
-                                  ),
-                                )
-                              else
-                                const SizedBox(height: 40),
-                            ],
-                          ),
-                          if (times != null) const SizedBox(height: 8),
-                          if (times != null)
+                    : LayoutBuilder(builder: (context, box) {
+                        // the worded qibla button needs ~300pt at normal text;
+                        // a narrow phone with larger text gets the icon instead,
+                        // or it squeezes the prayer's name to "العـ..."
+                        final compactQibla =
+                            MediaQuery.textScalerOf(context).scale(300) >
+                                box.maxWidth;
+                        return Column(
+                          children: [
                             Row(
                               children: [
-                                for (final p in _five)
-                                  Expanded(
-                                      child: _cell(
-                                          context, s, p, times, p == next)),
+                                // Expanded, not Flexible + Spacer: a loose Flexible
+                                // leaves its unused half after the button, which
+                                // floated it to the middle of the card.
+                                Expanded(
+                                  // spoken once, in words: the ticking digits
+                                  // would be re-read every second
+                                  child: Semantics(
+                                    label: next == null
+                                        ? null
+                                        : context.l10n.prayerHeroSemantics(
+                                            prayerNames[next]!,
+                                            TimeOfDay.fromDateTime(s.wall(at))
+                                                .format(context),
+                                            at.difference(now).inHours,
+                                            at.difference(now).inMinutes % 60),
+                                    excludeSemantics: next != null,
+                                    child: Row(
+                                      children: [
+                                        Icon(Icons.mosque_rounded,
+                                            size: 18,
+                                            color: Colors.teal.shade600),
+                                        const SizedBox(width: 8),
+                                        Flexible(
+                                          child: Text(
+                                            next == null
+                                                ? context
+                                                    .l10n.prayerRowNoLocation
+                                                : prayerNames[next]!,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: TextStyle(
+                                                fontSize: 15,
+                                                fontWeight: FontWeight.bold,
+                                                color: AppColors.heading),
+                                          ),
+                                        ),
+                                        if (next != null) ...[
+                                          const SizedBox(width: 10),
+                                          // shrinks rather than overflow at large text
+                                          Flexible(
+                                            child: FittedBox(
+                                              fit: BoxFit.scaleDown,
+                                              child: Directionality(
+                                                textDirection:
+                                                    TextDirection.ltr,
+                                                child: Text(
+                                                    _left(at.difference(now)),
+                                                    style: TextStyle(
+                                                        fontSize: 15,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        color: Colors
+                                                            .teal.shade600,
+                                                        fontFeatures: const [
+                                                          FontFeature
+                                                              .tabularFigures()
+                                                        ])),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                // the qibla's way in from home: no tile of its own;
+                                // it needs a location, like the times
+                                Padding(
+                                  padding:
+                                      const EdgeInsetsDirectional.only(end: 6),
+                                  child: _QiblaButton(compact: compactQibla),
+                                ),
+                                // re-reading the GPS only makes sense in automatic mode
+                                if (s.auto)
+                                  SizedBox.square(
+                                    dimension: 40,
+                                    child: IconButton(
+                                      tooltip: context.l10n.prayerRowRefresh,
+                                      padding: EdgeInsets.zero,
+                                      style: IconButton.styleFrom(
+                                          backgroundColor: AppColors.tealSoft),
+                                      onPressed: _busy ? null : _refresh,
+                                      icon: _busy
+                                          ? const SizedBox(
+                                              width: 18,
+                                              height: 18,
+                                              child: CircularProgressIndicator(
+                                                  strokeWidth: 2))
+                                          : Icon(Icons.refresh_rounded,
+                                              size: 20,
+                                              color: Colors.teal.shade600),
+                                    ),
+                                  )
+                                else
+                                  const SizedBox(height: 40),
                               ],
                             ),
-                        ],
-                      ),
+                            if (times != null) const SizedBox(height: 8),
+                            if (times != null)
+                              Row(
+                                children: [
+                                  for (final p in _five)
+                                    Expanded(
+                                        child: _cell(
+                                            context, s, p, times, p == next)),
+                                ],
+                              ),
+                          ],
+                        );
+                      }),
               ),
             ),
           ),
@@ -217,17 +227,23 @@ class _PrayerRowState extends State<PrayerRow> {
       excludeSemantics: true,
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 2),
-        padding: const EdgeInsets.symmetric(vertical: 8),
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
         decoration: BoxDecoration(
           color: on ? const Color(0xFF00695C) : Colors.transparent,
           borderRadius: BorderRadius.circular(14),
         ),
         child: Column(
           children: [
-            Text(prayerNames[p]!,
-                style: TextStyle(
-                    fontSize: 12,
-                    color: on ? Colors.white70 : AppColors.subtle)),
+            // one line, shrunk like the time: a wrapped "المغر/ب" pushed its
+            // time below the others
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(prayerNames[p]!,
+                  maxLines: 1,
+                  style: TextStyle(
+                      fontSize: 12,
+                      color: on ? Colors.white70 : AppColors.subtle)),
+            ),
             const SizedBox(height: 2),
             FittedBox(
               child: Text(time,
@@ -243,10 +259,11 @@ class _PrayerRowState extends State<PrayerRow> {
   }
 }
 
-/// Opens the compass. With a large text size the word no longer fits
-/// beside the countdown, so it shrinks to the icon (the name stays spoken).
+/// Opens the compass. When the word no longer fits beside the countdown
+/// ([compact]), it shrinks to the icon (the name stays spoken).
 class _QiblaButton extends StatelessWidget {
-  const _QiblaButton();
+  const _QiblaButton({required this.compact});
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -254,7 +271,7 @@ class _QiblaButton extends StatelessWidget {
         MaterialPageRoute(builder: (_) => const PrayerView(qibla: true)));
     final label = context.l10n.homeQuickQibla;
     final fg = Colors.teal.shade700;
-    if (MediaQuery.textScalerOf(context).scale(10) > 15) {
+    if (compact) {
       return SizedBox.square(
         dimension: 40,
         child: IconButton(

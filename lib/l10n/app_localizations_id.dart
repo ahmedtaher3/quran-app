@@ -431,6 +431,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get prayerMethodMwl => 'Liga Muslim Dunia';
 
   @override
+  String get prayerMethodSingapore => 'Singapura, Malaysia, Indonesia';
+
+  @override
   String get prayerMethodKarachi => 'Universitas Ilmu Islam Karachi';
 
   @override
@@ -747,7 +750,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Unduh surah untuk didengarkan tanpa internet';
 
   @override
-  String get settingsTitle => 'Tampilan & huruf';
+  String get settingsTitle => 'Pengaturan';
 
   @override
   String get settingsMode => 'Tema';
@@ -1214,7 +1217,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get homeHijriCalendar => 'Kalender Hijriah';
 
   @override
-  String get homeAppearance => 'Tampilan & huruf';
+  String get homeAppearance => 'Pengaturan';
 
   @override
   String get homeSearchHint => 'Cari surah dan ayat...';
@@ -2564,4 +2567,143 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get hifzHeroSub => 'Pilih surah dan ayat, lalu mulai';
+
+  @override
+  String get firstRunLocationTitle => 'Jadwal salat di tempat Anda';
+
+  @override
+  String get firstRunLocationBody =>
+      'Kami memerlukan lokasi Anda untuk menghitung jadwal salat dan arah kiblat di kota Anda. Lokasi Anda tidak pernah dibagikan.';
+
+  @override
+  String get firstRunExactTitle => 'Azan tepat waktu';
+
+  @override
+  String get firstRunExactBody =>
+      'Agar azan berbunyi tepat pada menitnya, izinkan “Alarm & pengingat” untuk aplikasi di halaman berikutnya.';
+
+  @override
+  String get firstRunAllow => 'Izinkan';
+
+  @override
+  String get firstRunSkip => 'Lewati';
+
+  @override
+  String get notifPromptTitle => 'Notifikasi nonaktif';
+
+  @override
+  String get notifPromptBody =>
+      'Azan serta pengingat selawat dan zikir tidak dapat sampai saat notifikasi nonaktif. Aktifkan di Pengaturan agar tepat waktu.';
+
+  @override
+  String get notifPromptOpen => 'Buka Pengaturan';
+
+  @override
+  String get notifPromptLater => 'Ingatkan nanti';
+
+  @override
+  String get notifPromptNever => 'Jangan ingatkan lagi';
+
+  @override
+  String get readerGoTo => 'Ke juz atau halaman';
+
+  @override
+  String get goToJuzTab => 'Juz';
+
+  @override
+  String get goToHizbTab => 'Hizb';
+
+  @override
+  String get goToPageTab => 'Halaman';
+
+  @override
+  String get goToPageHint => 'Nomor halaman, 1 sampai 604';
+
+  @override
+  String get goToOpen => 'Buka';
+
+  @override
+  String get tafsirDownload => 'Unduh seluruh tafsir untuk dibaca offline';
+
+  @override
+  String get tafsirDownloaded => 'Tersedia offline';
+
+  @override
+  String tafsirDownloading(String pct) {
+    return 'Mengunduh $pct% — ketuk untuk batal';
+  }
+
+  @override
+  String get hifzRecite => 'Setorkan';
+
+  @override
+  String get hifzListeningTap => 'Mendengarkan… ketuk jika selesai';
+
+  @override
+  String hifzHeardScore(String ok, String total) {
+    return '$ok dari $total kata benar — nilai yang disarankan ditandai';
+  }
+
+  @override
+  String get azkarWaking => 'Bangun tidur';
+
+  @override
+  String get azkarHome => 'Keluar dan masuk rumah';
+
+  @override
+  String get azkarFood => 'Makan';
+
+  @override
+  String get azkarTravel => 'Safar';
+
+  @override
+  String get azkarIstikhara => 'Doa istikharah';
+
+  @override
+  String get azkarRuqyah => 'Ruqyah';
+
+  @override
+  String get azkarAfterPrayerReminder => 'Pengingat zikir setelah salat';
+
+  @override
+  String get azkarAfterPrayerReminderHint =>
+      'Sepuluh menit setelah setiap azan';
+
+  @override
+  String get azkarAfterPrayerBody => 'Jangan lupa zikir setelah salat';
+
+  @override
+  String get seerahArabicOnly =>
+      'Perpustakaan ini masih berbahasa Arab; terjemahan sedang disiapkan.';
+
+  @override
+  String widgetWird(String from, String to) {
+    return 'Bacaan hari ini: halaman $from - $to';
+  }
+
+  @override
+  String get statsWeekGoal => 'Target mingguan';
+
+  @override
+  String get statsWeekGoalSet =>
+      'Ketuk untuk menentukan jumlah ayat yang dibaca tiap minggu';
+
+  @override
+  String statsWeekGoalProgress(String done, String goal) {
+    return '$done dari $goal ayat dalam 7 hari terakhir';
+  }
+
+  @override
+  String get statsGoalOff => 'Tanpa target';
+
+  @override
+  String get statsHifzSettled => 'Ayat yang sudah kuat hafalannya';
+
+  @override
+  String get statsListening => 'Waktu mendengar';
+
+  @override
+  String statsHoursMinutes(String h, String m) {
+    return '$h j $m m';
+  }
 }

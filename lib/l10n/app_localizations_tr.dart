@@ -475,6 +475,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get prayerMethodMwl => 'Dünya Müslüman Birliği';
 
   @override
+  String get prayerMethodSingapore => 'Singapur, Malezya, Endonezya';
+
+  @override
   String get prayerMethodKarachi => 'İslami İlimler Üniversitesi, Karaçi';
 
   @override
@@ -792,7 +795,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get downloadsSuraOffline => 'İnternetsiz dinlemek için sureyi indir';
 
   @override
-  String get settingsTitle => 'Görünüm ve yazı tipi';
+  String get settingsTitle => 'Ayarlar';
 
   @override
   String get settingsMode => 'Tema';
@@ -1295,7 +1298,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get homeHijriCalendar => 'Hicri takvim';
 
   @override
-  String get homeAppearance => 'Görünüm ve yazı tipi';
+  String get homeAppearance => 'Ayarlar';
 
   @override
   String get homeSearchHint => 'Sure ve ayet ara...';
@@ -2646,4 +2649,142 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get hifzHeroSub => 'Sureyi ve ayetleri seç, sonra başla';
+
+  @override
+  String get firstRunLocationTitle => 'Bulunduğunuz yerde namaz vakitleri';
+
+  @override
+  String get firstRunLocationBody =>
+      'Şehrinizin namaz vakitlerini ve kıble yönünü hesaplamak için konumunuza ihtiyacımız var. Konumunuz kimseyle paylaşılmaz.';
+
+  @override
+  String get firstRunExactTitle => 'Ezan tam vaktinde';
+
+  @override
+  String get firstRunExactBody =>
+      'Ezanın tam dakikasında okunması için sonraki sayfada uygulamaya “Alarmlar ve hatırlatıcılar” izni verin.';
+
+  @override
+  String get firstRunAllow => 'İzin ver';
+
+  @override
+  String get firstRunSkip => 'Atla';
+
+  @override
+  String get notifPromptTitle => 'Bildirimler kapalı';
+
+  @override
+  String get notifPromptBody =>
+      'Bildirimler kapalıyken ezan, salavat ve zikir hatırlatmaları size ulaşamaz. Zamanında almak için Ayarlar\'dan açın.';
+
+  @override
+  String get notifPromptOpen => 'Ayarları aç';
+
+  @override
+  String get notifPromptLater => 'Daha sonra hatırlat';
+
+  @override
+  String get notifPromptNever => 'Bir daha hatırlatma';
+
+  @override
+  String get readerGoTo => 'Cüze veya sayfaya git';
+
+  @override
+  String get goToJuzTab => 'Cüzler';
+
+  @override
+  String get goToHizbTab => 'Hizipler';
+
+  @override
+  String get goToPageTab => 'Sayfa';
+
+  @override
+  String get goToPageHint => 'Sayfa numarası, 1-604';
+
+  @override
+  String get goToOpen => 'Aç';
+
+  @override
+  String get tafsirDownload => 'Tefsirin tamamını çevrimdışı okumak için indir';
+
+  @override
+  String get tafsirDownloaded => 'Çevrimdışı kullanılabilir';
+
+  @override
+  String tafsirDownloading(String pct) {
+    return 'İndiriliyor %$pct — iptal için dokunun';
+  }
+
+  @override
+  String get hifzRecite => 'Ezberden oku';
+
+  @override
+  String get hifzListeningTap => 'Dinliyorum… bitince dokunun';
+
+  @override
+  String hifzHeardScore(String ok, String total) {
+    return '$total kelimeden $ok doğru — önerilen not işaretli';
+  }
+
+  @override
+  String get azkarWaking => 'Uyanınca';
+
+  @override
+  String get azkarHome => 'Evden çıkış ve giriş';
+
+  @override
+  String get azkarFood => 'Yemek';
+
+  @override
+  String get azkarTravel => 'Yolculuk';
+
+  @override
+  String get azkarIstikhara => 'İstihare duası';
+
+  @override
+  String get azkarRuqyah => 'Rukye';
+
+  @override
+  String get azkarAfterPrayerReminder => 'Namaz sonrası zikir hatırlatması';
+
+  @override
+  String get azkarAfterPrayerReminderHint => 'Her ezandan on dakika sonra';
+
+  @override
+  String get azkarAfterPrayerBody => 'Namaz sonrası zikirleri unutmayın';
+
+  @override
+  String get seerahArabicOnly =>
+      'Kütüphane şimdilik Arapça; çeviriler hazırlanıyor.';
+
+  @override
+  String widgetWird(String from, String to) {
+    return 'Bugünkü vird: sayfa $from - $to';
+  }
+
+  @override
+  String get statsWeekGoal => 'Haftalık hedef';
+
+  @override
+  String get statsWeekGoalSet =>
+      'Her hafta kaç ayet okuyacağınızı seçmek için dokunun';
+
+  @override
+  String statsWeekGoalProgress(String done, String goal) {
+    return 'Son 7 günde $goal ayetten $done';
+  }
+
+  @override
+  String get statsGoalOff => 'Hedef yok';
+
+  @override
+  String get statsHifzSettled => 'Ezberde oturan ayetler';
+
+  @override
+  String get statsListening => 'Dinleme süresi';
+
+  @override
+  String statsHoursMinutes(String h, String m) {
+    return '$h sa $m dk';
+  }
 }

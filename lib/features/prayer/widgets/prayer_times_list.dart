@@ -35,9 +35,10 @@ class PrayerTimesList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = settings.timesFor(now);
+    final t = settings.dayTimes(now);
     final (next, at) = nextPrayer(settings, now);
-    final tomorrow = at.day != now.day; // after isha: tomorrow's fajr
+    // after isha: tomorrow's fajr (on the place's calendar)
+    final tomorrow = settings.wall(at).day != settings.wall(now).day;
     return Container(
       padding: const EdgeInsets.all(6),
       decoration: BoxDecoration(
@@ -56,7 +57,8 @@ class PrayerTimesList extends StatelessWidget {
           ])
             _Row(
               prayer: p,
-              time: settings.wall(p == next && tomorrow ? at : t.timeForPrayer(p)!),
+              time: settings
+                  .wall(p == next && tomorrow ? at : t.timeForPrayer(p)!),
               isNext: p == next,
               tomorrow: tomorrow,
               past: p != next && !t.timeForPrayer(p)!.isAfter(now),
@@ -99,98 +101,115 @@ class _Row extends StatelessWidget {
     // a double tap opens the alert settings
     return MergeSemantics(
       child: AnimatedContainer(
-      duration: MediaQuery.disableAnimationsOf(context)
-          ? Duration.zero
-          : const Duration(milliseconds: 300),
-      margin: const EdgeInsets.symmetric(vertical: 1),
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
-      decoration: BoxDecoration(
-        color: isNext ? AppColors.tealSoft : Colors.transparent,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Opacity(
-        opacity: fade,
-        child: Row(
-          children: [
-            Container(
-              width: 34,
-              height: 34,
-              decoration: BoxDecoration(
-                color: isNext ? primary : AppColors.tealSoft,
-                borderRadius: BorderRadius.circular(11),
-              ),
-              child: Icon(_icons[prayer],
-                  size: 19,
-                  color: isNext ? Theme.of(context).colorScheme.onPrimary : primary),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Semantics(
-                label: [
-                  prayerNames[prayer]!,
-                  prayerTime(context, time),
-                  if (isNext) tomorrow ? l.prayerTomorrow : l.prayerUpcoming,
-                  if (sunrise) l.prayerSunriseNote,
-                ].join(', '),
-                excludeSemantics: true,
-                child: Wrap(
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 8,
-                children: [
-                  Text(prayerNames[prayer]!,
-                      style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: isNext ? FontWeight.bold : FontWeight.w500,
-                          color: AppColors.text)),
-                  if (sunrise)
-                    Text(context.l10n.prayerSunriseNote,
-                        style: TextStyle(fontSize: 11.5, color: AppColors.subtle)),
-                  if (isNext)
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 1),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFFFB300),
-                        borderRadius: BorderRadius.circular(99),
-                      ),
-                      child: Text(tomorrow ? context.l10n.prayerTomorrow : context.l10n.prayerUpcoming,
-                          style: const TextStyle(
-                              fontSize: 11,
-                              color: Color(0xFF3A2A00),
-                              fontWeight: FontWeight.w600)),
-                    ),
-                ],
-              ),
-              ),
-            ),
-            ExcludeSemantics(
-              child: Text(prayerTime(context, time),
-                style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: isNext ? FontWeight.bold : FontWeight.w500,
-                    color: AppColors.text,
-                    fontFeatures: const [FontFeature.tabularFigures()])),
-            ),
-            if (onAlertTap != null)
-              IconButton(
-                tooltip: context.l10n.prayerAlertTooltip(prayerNames[prayer]!, alert.label),
-                visualDensity: VisualDensity.compact,
-                onPressed: onAlertTap,
-                icon: Icon(
-                  switch (alert) {
-                    AlertMode.adhan => Icons.notifications_active_rounded,
-                    AlertMode.notify => Icons.notifications_none_rounded,
-                    AlertMode.off => Icons.notifications_off_outlined,
-                  },
-                  size: 20,
-                  color: alert == AlertMode.off ? AppColors.subtle : primary,
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 300),
+        margin: const EdgeInsets.symmetric(vertical: 1),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+        decoration: BoxDecoration(
+          color: isNext ? AppColors.tealSoft : Colors.transparent,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Opacity(
+          opacity: fade,
+          child: Row(
+            children: [
+              Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                  color: isNext ? primary : AppColors.tealSoft,
+                  borderRadius: BorderRadius.circular(11),
                 ),
-              )
-            else if (prayer == Prayer.sunrise)
-              const SizedBox(width: 40), // keeps times aligned with the bells
-          ],
+                child: Icon(_icons[prayer],
+                    size: 19,
+                    color: isNext
+                        ? Theme.of(context).colorScheme.onPrimary
+                        : primary),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Semantics(
+                  label: [
+                    prayerNames[prayer]!,
+                    prayerTime(context, time),
+                    if (isNext) tomorrow ? l.prayerTomorrow : l.prayerUpcoming,
+                    if (sunrise) l.prayerSunriseNote,
+                  ].join(', '),
+                  excludeSemantics: true,
+                  // the sunrise note on its own line: inline it ran into the time
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Wrap(
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 8,
+                        children: [
+                          Text(prayerNames[prayer]!,
+                              style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: isNext
+                                      ? FontWeight.bold
+                                      : FontWeight.w500,
+                                  color: AppColors.text)),
+                          if (isNext)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 8, vertical: 1),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFFFB300),
+                                borderRadius: BorderRadius.circular(99),
+                              ),
+                              child: Text(
+                                  tomorrow
+                                      ? context.l10n.prayerTomorrow
+                                      : context.l10n.prayerUpcoming,
+                                  style: const TextStyle(
+                                      fontSize: 11,
+                                      color: Color(0xFF3A2A00),
+                                      fontWeight: FontWeight.w600)),
+                            ),
+                        ],
+                      ),
+                      if (sunrise)
+                        Text(context.l10n.prayerSunriseNote,
+                            style: TextStyle(
+                                fontSize: 11.5, color: AppColors.subtle)),
+                    ],
+                  ),
+                ),
+              ),
+              ExcludeSemantics(
+                child: Text(prayerTime(context, time),
+                    style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: isNext ? FontWeight.bold : FontWeight.w500,
+                        color: AppColors.text,
+                        fontFeatures: const [FontFeature.tabularFigures()])),
+              ),
+              if (onAlertTap != null)
+                IconButton(
+                  tooltip: context.l10n
+                      .prayerAlertTooltip(prayerNames[prayer]!, alert.label),
+                  visualDensity: VisualDensity.compact,
+                  onPressed: onAlertTap,
+                  icon: Icon(
+                    switch (alert) {
+                      AlertMode.adhan => Icons.notifications_active_rounded,
+                      AlertMode.notify => Icons.notifications_none_rounded,
+                      AlertMode.off => Icons.notifications_off_outlined,
+                    },
+                    size: 20,
+                    color: alert == AlertMode.off ? AppColors.subtle : primary,
+                  ),
+                )
+              else if (prayer == Prayer.sunrise)
+                const SizedBox(width: 40), // keeps times aligned with the bells
+            ],
+          ),
         ),
       ),
-    ),
     );
   }
 }

@@ -387,7 +387,7 @@ class _SeerahMapViewState extends State<SeerahMapView> {
                           contentPadding: EdgeInsets.zero,
                           title: Text(e.title, style: const TextStyle(fontWeight: FontWeight.bold)),
                           subtitle: Text(
-                              [if (e.when != null) e.when!, widget.s.stages[e.stageIndex].title].join(' · ')),
+                              [if (e.when != null) e.when!, widget.s.stages[e.stageIndex].title].join(' • ')),
                           trailing: const Icon(Icons.chevron_right_rounded),
                           onTap: () => openEvent(context, widget.s, e),
                         ),

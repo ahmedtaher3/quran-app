@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
@@ -35,7 +37,7 @@ class _TalqeenViewState extends State<TalqeenView> {
   final _rec = AudioRecorder();
   // OpenAI transcription when a key is set; drops to the on-device engine
   // for the rest of the session on the first failure.
-  bool _cloud = CloudStt.enabled;
+  bool _cloud = false;
   bool _speechOk = false;
   String? _hint; // status line while the cloud path records / uploads
   List<ReciteAyah> _ayat = [];
@@ -58,9 +60,16 @@ class _TalqeenViewState extends State<TalqeenView> {
   // long before judging the attempt.
   static const _silence = Duration(milliseconds: 2500);
 
-  // ponytail: fixed loudness gate for "the child is speaking"; tune per
-  // device/room if it triggers on noise (raise) or misses a soft voice (lower).
-  static const _voiceDb = -35.0;
+  // "the child is speaking" = this far above the room's own noise, measured
+  // in the first [_calibrateTicks] reads of every turn; never below
+  // [_minVoiceDb] so a silent room doesn't count breathing as speech.
+  static const _aboveNoiseDb = 12.0;
+  static const _minVoiceDb = -50.0;
+  static const _calibrateTicks = 3; // 3 x 200 ms
+
+  double _level = 0; // 0..1 for the on-screen voice meter
+  // a real room never reads this low; only a recorder with no input does
+  static const _deadMicDb = -100.0;
 
   @override
   void initState() {
@@ -72,6 +81,7 @@ class _TalqeenViewState extends State<TalqeenView> {
 
   Future<void> _load() async {
     final ayat = await loadReciteAyat(widget.sura.number);
+    final cloud = CloudStt.available(); // runs while the speech engine starts
     final ok = await _speech.initialize(
       onStatus: _onStatus,
       onError: (e) {
@@ -87,6 +97,7 @@ class _TalqeenViewState extends State<TalqeenView> {
           .map((l) => l.localeId)
           .firstWhere((id) => id.startsWith('ar'), orElse: () => 'ar_SA');
     }
+    _cloud = await cloud;
     if (!mounted) return;
     _speechOk = ok;
     setState(() {
@@ -237,34 +248,65 @@ class _TalqeenViewState extends State<TalqeenView> {
   /// Cloud turn: record until the child stops talking, then transcribe.
   /// No voice within helpDelay -> replay; API failure -> on-device engine.
   Future<void> _listenCloud(int attempt) async {
-    final path = '${(await getTemporaryDirectory()).path}/talqeen.m4a';
+    // ponytail: PCM stream (AVAudioEngine, like the on-device engine) saved
+    // as WAV; the file recorder (AVAudioRecorder) writes an empty file on
+    // iPadOS 26 after the qari plays. 16 kHz mono = 32 KB/s, 90 s fits the
+    // proxy's 3 MB cap.
+    const cfg = RecordConfig(
+        encoder: AudioEncoder.pcm16bits, sampleRate: 16000, numChannels: 1);
+    final pcm = BytesBuilder(copy: false);
+    StreamSubscription<Uint8List>? data;
     try {
       if (!await _rec.hasPermission()) throw Exception('no mic permission');
-      await _rec.start(
-          const RecordConfig(
-              encoder: AudioEncoder.aacLc, sampleRate: 16000, numChannels: 1),
-          path: path);
+      data = (await _rec.startStream(cfg)).listen(pcm.add);
     } catch (e) {
       return _cloudFailed(attempt, e);
     }
-    setState(() => _hint = context.l10n.talqeenListening);
+    if (!mounted || !_running || attempt != _attempt) return;
+    setState(() {
+      _hint = null;
+      _level = 0;
+    });
     final start = DateTime.now();
     final maxLen = Duration(seconds: (_a.expected.length * 2 + 6).clamp(10, 90));
     DateTime? lastVoice;
+    var loudest = -200.0;
+    final noise = <double>[];
+    var gate = -35.0;
     final spoke = Completer<bool>();
     void end(bool v) => spoke.isCompleted ? null : spoke.complete(v);
-    final sub = _rec
-        .onAmplitudeChanged(const Duration(milliseconds: 200))
-        .listen((amp) {
+    // ponytail: polled on our own timer, not the plugin's amplitude stream:
+    // when the input dies mid-turn (seen on the last ayah) that stream just
+    // stops and the turn would wait forever; a dead read counts as silence
+    var busy = false;
+    final tick = Timer.periodic(const Duration(milliseconds: 200), (_) async {
+      if (busy || spoke.isCompleted) return;
+      busy = true;
+      double level;
+      try {
+        level = (await _rec.getAmplitude().timeout(const Duration(seconds: 1)))
+            .current;
+      } catch (_) {
+        level = -160;
+      }
+      busy = false;
       final now = DateTime.now();
-      if (attempt != _attempt) return end(false);
-      // level shown on screen: lets us tune _voiceDb on a real device
-      final db = amp.current.round();
-      if (amp.current > _voiceDb) lastVoice = now;
-      final listening = l10n.talqeenListening; // no context in this stream callback
-      setState(() => _hint = lastVoice == null
-          ? "$listening ($db dB)"
-          : "$listening 🎙️ ($db dB)");
+      if (attempt != _attempt || !mounted) return end(false);
+      if (level > loudest) loudest = level;
+      if (noise.length < _calibrateTicks) {
+        noise.add(level);
+        final quiet = noise.reduce((a, b) => a + b) / noise.length;
+        gate = quiet + _aboveNoiseDb < _minVoiceDb
+            ? _minVoiceDb
+            : quiet + _aboveNoiseDb;
+      } else if (level > gate) {
+        lastVoice = now;
+      }
+      setState(() {
+        _hint = null;
+        // gate-20 dB .. gate+20 dB fills the meter
+        _level = ((level - gate + 20) / 40).clamp(0.0, 1.0);
+      });
       if (lastVoice != null && now.difference(lastVoice!) > _silence) {
         end(true);
       } else if (lastVoice == null &&
@@ -275,16 +317,24 @@ class _TalqeenViewState extends State<TalqeenView> {
       }
     });
     final said = await spoke.future;
-    await sub.cancel();
+    tick.cancel();
     try {
-      await _rec.stop();
+      await _rec.stop().timeout(const Duration(seconds: 2));
     } catch (_) {}
+    await data.cancel().timeout(const Duration(seconds: 1), onTimeout: () {});
     if (!mounted || !_running || attempt != _attempt) return;
+    // a dead input (no sound at all, not even room noise): hand the turn to the
+    // on-device engine instead of replaying the qari forever
+    if (!said && loudest < _deadMicDb) {
+      return _cloudFailed(attempt, Exception('mic silent ($loudest dB)'));
+    }
     if (!said) return _retry();
 
     setState(() => _hint = context.l10n.talqeenChecking);
     final String text;
     try {
+      final path = '${(await getTemporaryDirectory()).path}/talqeen.wav';
+      await File(path).writeAsBytes(wav(pcm.takeBytes(), cfg.sampleRate));
       text = await CloudStt.transcribe(path, prompt: _a.verse.text);
     } catch (e) {
       return _cloudFailed(attempt, e);
@@ -489,7 +539,9 @@ class _TalqeenViewState extends State<TalqeenView> {
             : PreferredSize(
                 preferredSize: const Size.fromHeight(4),
                 child: LinearProgressIndicator(
-                  value: _i / _ayat.length,
+                  // a passed ayah counts: the bar fills on the last one
+                  value: (_i + (_phase == _Phase.success ? 1 : 0)) /
+                      _ayat.length,
                   backgroundColor: Colors.white24,
                   color: const Color(0xFFFFB300),
                 ),
@@ -529,7 +581,9 @@ class _TalqeenViewState extends State<TalqeenView> {
                       _phase == _Phase.yourTurn
                           ? (_partial.isNotEmpty
                               ? context.l10n.talqeenHeard(_partial)
-                              : _hint != null
+                              : _checking
+                                  ? " "
+                                  : _hint != null
                                   ? _hint!
                                   : _micNote != null
                                   ? context.l10n.talqeenMic(_micNote!)
@@ -540,6 +594,22 @@ class _TalqeenViewState extends State<TalqeenView> {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(color: AppColors.subtle, fontSize: 14),
                     ),
+                    // voice meter while the cloud path records
+                    if (_phase == _Phase.yourTurn && _cloud && _hint == null)
+                      ExcludeSemantics(
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(60, 8, 60, 0),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(4),
+                            child: LinearProgressIndicator(
+                              value: _level,
+                              minHeight: 6,
+                              backgroundColor: AppColors.tealSoft,
+                              color: Colors.red.shade400,
+                            ),
+                          ),
+                        ),
+                      ),
                     if (_error != null)
                       Padding(
                         padding: const EdgeInsets.only(top: 8),
@@ -556,7 +626,11 @@ class _TalqeenViewState extends State<TalqeenView> {
     );
   }
 
-  Color get _phaseColor => switch (_phase) {
+  /// The recording went up to the cloud and we wait for what it heard.
+  bool get _checking =>
+      _phase == _Phase.yourTurn && _hint == context.l10n.talqeenChecking;
+
+  Color get _phaseColor => _checking ? Colors.teal : switch (_phase) {
         _Phase.qari => Colors.teal,
         _Phase.yourTurn => Colors.red.shade400,
         _Phase.success => Colors.green,
@@ -575,6 +649,7 @@ class _TalqeenViewState extends State<TalqeenView> {
       _Phase.success => (Icons.check_circle_rounded, context.l10n.talqeenWellDone),
       _Phase.retry => (Icons.replay_rounded, context.l10n.talqeenRetry),
     };
+    if (_checking) return _checkingBanner();
     return AnimatedContainer(
       duration: const Duration(milliseconds: 250),
       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
@@ -596,6 +671,40 @@ class _TalqeenViewState extends State<TalqeenView> {
       ),
     );
   }
+
+  /// Spinner and a running bar, so the wait reads as work in progress.
+  Widget _checkingBanner() => Container(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+        decoration: BoxDecoration(
+          color: Colors.teal.withOpacity(0.12),
+          borderRadius: BorderRadius.circular(18),
+        ),
+        child: Column(children: [
+          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            const SizedBox(
+                width: 24,
+                height: 24,
+                child: CircularProgressIndicator(
+                    strokeWidth: 3, color: Colors.teal)),
+            const SizedBox(width: 12),
+            Flexible(
+              child: Text(context.l10n.talqeenChecking,
+                  style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.teal)),
+            ),
+          ]),
+          const SizedBox(height: 10),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: LinearProgressIndicator(
+                minHeight: 5,
+                color: Colors.teal,
+                backgroundColor: AppColors.tealSoft),
+          ),
+        ]),
+      );
 
   Widget _words() {
     return Wrap(

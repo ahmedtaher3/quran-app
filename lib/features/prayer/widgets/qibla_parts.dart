@@ -13,11 +13,13 @@ class _Info extends StatelessWidget {
             color: AppColors.surface, borderRadius: BorderRadius.circular(14)),
         child: Column(
           children: [
-            Text(label,
-                textAlign: TextAlign.center,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 11, color: AppColors.subtle)),
+            // shrinks to fit rather than "الانحراف المغنا…" in a third of an SE
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(label,
+                  maxLines: 1,
+                  style: TextStyle(fontSize: 11, color: AppColors.subtle)),
+            ),
             const SizedBox(height: 2),
             Text(value,
                 style: TextStyle(

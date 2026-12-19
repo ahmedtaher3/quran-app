@@ -474,6 +474,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get prayerMethodMwl => 'Muslim World League';
 
   @override
+  String get prayerMethodSingapore => 'Singapore, Malaysia, Indonesia';
+
+  @override
   String get prayerMethodKarachi => 'University of Islamic Sciences, Karachi';
 
   @override
@@ -792,7 +795,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get downloadsSuraOffline => 'Download surah to listen offline';
 
   @override
-  String get settingsTitle => 'Appearance & font';
+  String get settingsTitle => 'Settings';
 
   @override
   String get settingsMode => 'Theme';
@@ -1297,7 +1300,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeHijriCalendar => 'Hijri calendar';
 
   @override
-  String get homeAppearance => 'Appearance & font';
+  String get homeAppearance => 'Settings';
 
   @override
   String get homeSearchHint => 'Search surahs and ayahs...';
@@ -2647,4 +2650,141 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hifzHeroSub => 'Pick the surah and ayat, then start';
+
+  @override
+  String get firstRunLocationTitle => 'Prayer times where you are';
+
+  @override
+  String get firstRunLocationBody =>
+      'We need your location to calculate prayer times and the qibla direction for your city. Your location is never shared.';
+
+  @override
+  String get firstRunExactTitle => 'Adhan right on time';
+
+  @override
+  String get firstRunExactBody =>
+      'To play the adhan on the exact minute, allow “Alarms & reminders” for the app on the next page.';
+
+  @override
+  String get firstRunAllow => 'Allow';
+
+  @override
+  String get firstRunSkip => 'Skip';
+
+  @override
+  String get notifPromptTitle => 'Notifications are off';
+
+  @override
+  String get notifPromptBody =>
+      'The adhan, salawat and azkar reminders can\'t reach you while notifications are off. Turn them on in Settings to get them on time.';
+
+  @override
+  String get notifPromptOpen => 'Open Settings';
+
+  @override
+  String get notifPromptLater => 'Remind me later';
+
+  @override
+  String get notifPromptNever => 'Don\'t remind me again';
+
+  @override
+  String get readerGoTo => 'Go to juz or page';
+
+  @override
+  String get goToJuzTab => 'Juz';
+
+  @override
+  String get goToHizbTab => 'Hizb';
+
+  @override
+  String get goToPageTab => 'Page';
+
+  @override
+  String get goToPageHint => 'Page number, 1 to 604';
+
+  @override
+  String get goToOpen => 'Open';
+
+  @override
+  String get tafsirDownload => 'Download the whole tafsir for offline reading';
+
+  @override
+  String get tafsirDownloaded => 'Available offline';
+
+  @override
+  String tafsirDownloading(String pct) {
+    return 'Downloading $pct% — tap to cancel';
+  }
+
+  @override
+  String get hifzRecite => 'Recite it';
+
+  @override
+  String get hifzListeningTap => 'Listening… tap when done';
+
+  @override
+  String hifzHeardScore(String ok, String total) {
+    return '$ok of $total words right — suggested grade is marked';
+  }
+
+  @override
+  String get azkarWaking => 'On waking up';
+
+  @override
+  String get azkarHome => 'Leaving and entering home';
+
+  @override
+  String get azkarFood => 'Eating';
+
+  @override
+  String get azkarTravel => 'Travel';
+
+  @override
+  String get azkarIstikhara => 'Istikhara';
+
+  @override
+  String get azkarRuqyah => 'Ruqyah';
+
+  @override
+  String get azkarAfterPrayerReminder => 'After-prayer azkar reminder';
+
+  @override
+  String get azkarAfterPrayerReminderHint => 'Ten minutes after each adhan';
+
+  @override
+  String get azkarAfterPrayerBody => 'Don\'t forget your after-prayer azkar';
+
+  @override
+  String get seerahArabicOnly =>
+      'The library is in Arabic for now; translations are on the way.';
+
+  @override
+  String widgetWird(String from, String to) {
+    return 'Today\'s portion: pages $from - $to';
+  }
+
+  @override
+  String get statsWeekGoal => 'Weekly goal';
+
+  @override
+  String get statsWeekGoalSet => 'Tap to set how many ayahs to read each week';
+
+  @override
+  String statsWeekGoalProgress(String done, String goal) {
+    return '$done of $goal ayahs in the last 7 days';
+  }
+
+  @override
+  String get statsGoalOff => 'No goal';
+
+  @override
+  String get statsHifzSettled => 'Ayahs settled in memory';
+
+  @override
+  String get statsListening => 'Listening time';
+
+  @override
+  String statsHoursMinutes(String h, String m) {
+    return '${h}h ${m}m';
+  }
 }

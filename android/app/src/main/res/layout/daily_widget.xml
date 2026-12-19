@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ayah of the day (DailyWidgetProvider.kt). Each text aligns by its own
+     direction, so Arabic sits right whatever the device language. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/dw_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="14dp" android:background="@drawable/pw_bg">
+    <TextView android:id="@+id/dw_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:textStyle="bold" android:textColor="@color/pw_primary" android:textAlignment="textStart" android:maxLines="1" />
+    <TextView android:id="@+id/dw_text" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="6dp" android:textSize="17sp" android:lineSpacingMultiplier="1.25" android:textColor="@color/pw_text" android:textDirection="anyRtl" android:textAlignment="textStart" android:ellipsize="end" android:maxLines="6" />
+    <TextView android:id="@+id/dw_ref" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textSize="12sp" android:textColor="@color/pw_sub" android:textAlignment="textStart" android:maxLines="1" />
+    <TextView android:id="@+id/dw_wird" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textSize="12sp" android:textStyle="bold" android:textColor="@color/pw_primary" android:textAlignment="textStart" android:maxLines="1" android:visibility="gone" />
+</LinearLayout>

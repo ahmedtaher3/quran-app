@@ -6,6 +6,9 @@ import 'package:untitled/features/Koran/data/model/sura.dart';
 import 'package:untitled/features/audio/quran_player.dart';
 import 'package:untitled/features/hifz/hifz_store.dart';
 import 'package:untitled/features/hifz/srs.dart';
+import 'package:speech_to_text/speech_to_text.dart';
+import 'package:untitled/features/Koran/presentation/view/widgets/reader_controls.dart' show uiNum;
+import 'package:untitled/features/recite/matcher.dart';
 import 'package:untitled/features/recite/recite_view.dart';
 import 'package:untitled/l10n/l10n.dart';
 
@@ -265,7 +268,7 @@ class _HifzViewState extends State<HifzView> {
                 size: 64, color: Colors.teal.shade100),
             const SizedBox(height: 8),
             Text(context.l10n.hifzEmpty,
-                style: TextStyle(color: Colors.grey.shade600, fontSize: 16)),
+                style: TextStyle(color: AppColors.subtle, fontSize: 16)),
           ],
         ),
       );
@@ -459,6 +462,76 @@ class _ReviewSessionState extends State<ReviewSession> {
   Verse? _prev;
   int _again = 0;
 
+  // "Recite it": on-device recognition (free, no network), then a grade
+  // suggestion from how many words matched; the reader still picks.
+  final _speech = SpeechToText();
+  String? _localeId;
+  bool _listening = false;
+  String _heard = '';
+  ({int ok, int total})? _score;
+  Grade? _suggest;
+
+  @override
+  void dispose() {
+    _speech.cancel();
+    super.dispose();
+  }
+
+  Future<void> _recite() async {
+    if (_listening) return _judge(); // tapped again: done
+    final ok = await _speech.initialize(onStatus: (s) {
+      if ((s == 'done' || s == 'notListening') && _listening) _judge();
+    });
+    if (!mounted) return;
+    if (!ok) {
+      ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.l10n.reciteSpeechUnavailable)));
+      return;
+    }
+    _localeId ??= (await _speech.locales())
+        .map((l) => l.localeId)
+        .firstWhere((id) => id.startsWith('ar'), orElse: () => 'ar_SA');
+    setState(() {
+      _listening = true;
+      _heard = '';
+    });
+    await _speech.listen(
+      onResult: (r) {
+        if (!mounted || !_listening) return;
+        setState(() => _heard = r.recognizedWords);
+        if (r.finalResult) _judge();
+      },
+      listenOptions: SpeechListenOptions(
+        localeId: _localeId,
+        listenMode: ListenMode.dictation,
+        partialResults: true,
+        cancelOnError: true,
+        pauseFor: const Duration(seconds: 4),
+        listenFor: const Duration(minutes: 2),
+      ),
+    );
+  }
+
+  void _judge() {
+    if (!_listening) return;
+    _listening = false;
+    _speech.stop();
+    final expected = tokens(_queue[_i].$2.text);
+    final ok = align(expected, tokens(_heard))
+        .where((s) => s == WordState.correct)
+        .length;
+    final share = expected.isEmpty ? 0.0 : ok / expected.length;
+    setState(() {
+      _score = (ok: ok, total: expected.length);
+      _suggest = share >= 1
+          ? (_hint ? Grade.hard : Grade.good)
+          : share >= 0.7
+              ? Grade.hard
+              : Grade.again;
+      _revealed = true;
+    });
+  }
+
   @override
   void initState() {
     super.initState();
@@ -487,6 +560,9 @@ class _ReviewSessionState extends State<ReviewSession> {
       _revealed = false;
       _hint = false;
       _prev = null;
+      _score = null;
+      _suggest = null;
+      _heard = '';
     });
     _loadPrev();
   }
@@ -556,7 +632,7 @@ class _ReviewSessionState extends State<ReviewSession> {
                   textAlign: TextAlign.center,
                   textDirection: TextDirection.rtl,
                   style: TextStyle(fontFamily: AppSettings.instance.quranFont, 
-                      fontSize: 20, height: 1.9, color: Colors.grey.shade500),
+                      fontSize: 20, height: 1.9, color: AppColors.subtle),
                 ),
               const SizedBox(height: 12),
               Expanded(
@@ -594,7 +670,7 @@ class _ReviewSessionState extends State<ReviewSession> {
                                           : context.l10n.hifzNextAyahPrompt,
                                       style: TextStyle(
                                           fontSize: 18,
-                                          color: Colors.grey.shade600),
+                                          color: AppColors.subtle),
                                     ),
                                   ],
                                 ),
@@ -603,12 +679,29 @@ class _ReviewSessionState extends State<ReviewSession> {
                 ),
               ),
               const SizedBox(height: 16),
-              if (!_revealed)
+              if (!_revealed) ...[
+                ElevatedButton.icon(
+                  onPressed: _recite,
+                  icon: Icon(_listening ? Icons.stop_rounded : Icons.mic_rounded),
+                  label: Text(_listening
+                      ? (_heard.isEmpty ? context.l10n.hifzListeningTap : _heard)
+                      : context.l10n.hifzRecite,
+                      maxLines: 1, overflow: TextOverflow.ellipsis),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor:
+                        _listening ? Colors.red.shade400 : AppColors.tealSoft,
+                    foregroundColor: _listening ? Colors.white : AppColors.heading,
+                    minimumSize: const Size(0, 52),
+                  ),
+                ),
+                const SizedBox(height: 12),
                 Row(
                   children: [
                     Expanded(
                       child: OutlinedButton.icon(
-                        onPressed: _hint ? null : () => setState(() => _hint = true),
+                        onPressed: _hint || _listening
+                        ? null
+                        : () => setState(() => _hint = true),
                         icon: const Icon(Icons.lightbulb_outline_rounded),
                         label: Text(context.l10n.hifzHint),
                         style: OutlinedButton.styleFrom(
@@ -630,8 +723,14 @@ class _ReviewSessionState extends State<ReviewSession> {
                       ),
                     ),
                   ],
-                )
-              else ...[
+                ),
+              ] else ...[
+                if (_score != null)
+                  Text(
+                      context.l10n.hifzHeardScore(
+                          uiNum(_score!.ok), uiNum(_score!.total)),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: AppColors.subtle)),
                 TextButton.icon(
                   onPressed: () => QuranPlayer.instance.play([verse]),
                   icon: const Icon(Icons.volume_up_rounded),
@@ -667,8 +766,12 @@ class _ReviewSessionState extends State<ReviewSession> {
               foregroundColor: Colors.white,
               minimumSize: const Size(0, 52),
               padding: EdgeInsets.zero,
+              // the grade suggested from the recitation
+              side: _suggest == g
+                  ? BorderSide(color: AppColors.text, width: 3)
+                  : null,
             ),
-            child: Text(label),
+            child: Text(_suggest == g ? '✓ $label' : label),
           ),
         ),
       );

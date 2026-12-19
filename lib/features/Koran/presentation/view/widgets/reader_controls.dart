@@ -15,6 +15,7 @@ import 'package:untitled/features/Koran/presentation/manager/cubit/verse_cubit.d
 import 'package:untitled/features/Koran/presentation/manager/cubit/verse_state.dart';
 import 'package:untitled/features/Koran/presentation/view/widgets/audio_player_sheet.dart';
 import 'package:untitled/features/Koran/presentation/view/widgets/bookmark_sheet.dart';
+import 'package:untitled/features/Koran/presentation/view/widgets/go_to_sheet.dart';
 import 'package:untitled/features/audio/quran_player.dart';
 import 'package:untitled/l10n/l10n.dart';
 
@@ -154,34 +155,39 @@ class PlayAllButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = isPlaying
+        ? [const Color(0xFFC62828), const Color(0xFFB71C1C)]
+        : [const Color(0xFF00695C), const Color(0xFF004D40)];
+    // the shadow sits on the outer box: drawn by Ink it was clipped to the
+    // FAB's rectangular Material, a pale box behind the pill over the text
     return AnimatedContainer(
       duration: const Duration(milliseconds: 300),
       curve: Curves.easeInOut,
       margin: const EdgeInsets.only(bottom: 10),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(30),
+        boxShadow: [
+          BoxShadow(
+            color: (isPlaying ? Colors.red : Colors.teal).withOpacity(0.3),
+            blurRadius: 15,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
       child: Material(
-        color: Colors.transparent,
+        type: MaterialType.transparency,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(30),
+          customBorder: const StadiumBorder(),
           child: Ink(
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                colors: isPlaying
-                    ? [const Color(0xFFC62828), const Color(0xFFB71C1C)]
-                    : [const Color(0xFF00695C), const Color(0xFF004D40)],
+                colors: colors,
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
               borderRadius: BorderRadius.circular(30),
-              boxShadow: [
-                BoxShadow(
-                  color:
-                      (isPlaying ? Colors.red : Colors.teal).withOpacity(0.3),
-                  blurRadius: 15,
-                  offset: const Offset(0, 8),
-                ),
-              ],
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -353,8 +359,10 @@ const _arDigits = '٠١٢٣٤٥٦٧٨٩';
 String arNum(int n) =>
     '$n'.split('').map((d) => _arDigits[int.parse(d)]).join();
 
-/// [n] in the UI's digits: Arabic-Indic only in the Arabic UI.
-String uiNum(int n) => AppSettings.instance.isArabic ? arNum(n) : '$n';
+/// [n] in the UI's digits: Western (123) in every language, like the times
+/// and dates; only the mushaf's own ayah markers use [arNum]. Isolated
+/// (FSI..PDI) so a space beside it stays on its side in RTL text.
+String uiNum(int n) => AppSettings.instance.isArabic ? '\u2068$n\u2069' : '$n';
 
 int juzOf(int hizbQuarter) => (hizbQuarter - 1) ~/ 8 + 1;
 
@@ -473,7 +481,7 @@ const _teal = Color(0xFF00695C);
 /// "الجزء ٣ · الحزب ٥" for the ayah at [hizbQuarter] (1..240).
 String juzHizbLabel(int hizbQuarter) {
   final q = hizbQuarter - 1;
-  return '${l10n.readerJuzLabel(uiNum(q ~/ 8 + 1))} · ${l10n.readerHizbLabel(uiNum(q ~/ 4 + 1))}';
+  return '${l10n.readerJuzLabel(uiNum(q ~/ 8 + 1))} • ${l10n.readerHizbLabel(uiNum(q ~/ 4 + 1))}';
 }
 
 /// The reader's header, the same in both modes: back, the sura's name with
@@ -595,8 +603,9 @@ void showFeatureTip(BuildContext context,
   entry = OverlayEntry(
     builder: (ctx) {
       final screen = MediaQuery.sizeOf(ctx);
+      // hugs the icon: 0.75 × the 48pt button reached over the status bar
       final hole = Rect.fromCircle(
-          center: target.center, radius: target.longestSide * 0.75);
+          center: target.center, radius: target.shortestSide * 0.55);
       return Material(
         type: MaterialType.transparency,
         child: GestureDetector(
@@ -682,7 +691,7 @@ class _TipScrim extends CustomPainter {
   bool shouldRepaint(_TipScrim old) => old.hole != hole;
 }
 
-enum _MenuItem { fontSize, download, mushafDownload, recitation }
+enum _MenuItem { goTo, fontSize, download, mushafDownload, recitation }
 
 /// ⋮ menu: font size, reading mode, offline download, recitation settings.
 /// A running download also shows as a ring beside it, tap to cancel.
@@ -768,6 +777,8 @@ class _ReaderMenuState extends State<ReaderMenu> {
 
   void _onSelected(_MenuItem item) {
     switch (item) {
+      case _MenuItem.goTo:
+        showGoToSheet(context);
       case _MenuItem.mushafDownload:
         if (_mushaf.progress.value != null) {
           _mushaf.cancel();
@@ -837,6 +848,8 @@ class _ReaderMenuState extends State<ReaderMenu> {
               onSelected: _onSelected,
               itemBuilder: (_) {
                 return [
+                  _item(_MenuItem.goTo, Icons.menu_book_rounded,
+                      context.l10n.readerGoTo),
                   // mushaf pages are sized to the screen
                   if (!mushafMode)
                     _item(_MenuItem.fontSize, Icons.format_size_rounded,

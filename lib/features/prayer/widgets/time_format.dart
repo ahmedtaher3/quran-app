@@ -16,3 +16,8 @@ String prayerTime(BuildContext context, DateTime t) {
 
 /// Keeps numbers like "+5.1°" in order inside Arabic text.
 String ltr(String s) => '\u2066$s\u2069';
+
+/// [prayerTime] for a [TimeOfDay]: reminders and pickers, same order and
+/// spacing as the prayer times ("8:00 م", not "8:00م").
+String clockTime(BuildContext context, TimeOfDay t) =>
+    prayerTime(context, DateTime(2000, 1, 1, t.hour, t.minute));

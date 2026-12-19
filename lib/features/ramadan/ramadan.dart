@@ -70,7 +70,7 @@ List<RamadanDay> imsakiya(PrayerSettings s, DateTime now,
 ({bool toIftar, DateTime at, DateTime imsak, DateTime iftar}) fastTarget(
     PrayerSettings s, DateTime now,
     {int imsakMinutes = 10}) {
-  var t = s.timesFor(now);
+  var t = s.dayTimes(now);
   final imsak = imsakOf(t, imsakMinutes);
   if (now.isBefore(imsak)) {
     return (toIftar: false, at: imsak, imsak: imsak, iftar: t.maghrib);
@@ -78,7 +78,7 @@ List<RamadanDay> imsakiya(PrayerSettings s, DateTime now,
   if (now.isBefore(t.maghrib)) {
     return (toIftar: true, at: t.maghrib, imsak: imsak, iftar: t.maghrib);
   }
-  t = s.timesFor(DateTime(now.year, now.month, now.day + 1));
+  t = s.dayTimes(now, 1);
   final next = imsakOf(t, imsakMinutes);
   return (toIftar: false, at: next, imsak: next, iftar: t.maghrib);
 }

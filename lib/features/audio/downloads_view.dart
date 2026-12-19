@@ -126,7 +126,7 @@ class _DownloadsViewState extends State<DownloadsView> {
                             Text(
                                 context.l10n
                                     .downloadsUsedSpace(formatBytes(_bytes)),
-                                style: TextStyle(color: Colors.grey.shade700)),
+                                style: TextStyle(color: AppColors.subtle)),
                           ],
                         ),
                       ),

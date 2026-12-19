@@ -278,12 +278,12 @@ class _CatalogTile extends StatelessWidget {
       item.place,
       if (item.seconds > 0) item.duration,
       if (fajr && item.hasFajr) context.l10n.adhanSoundFajrVersion,
-    ].where((s) => s.isNotEmpty).join(' · ');
+    ].where((s) => s.isNotEmpty).join(' • ');
 
     final Widget trailing;
     if (progress != null) {
       trailing = Row(mainAxisSize: MainAxisSize.min, children: [
-        Text('${(progress * 100).round()}%',
+        Text('\u2066${(progress * 100).round()}%\u2069',
             style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: primary)),
         const SizedBox(width: 8),
         SizedBox(

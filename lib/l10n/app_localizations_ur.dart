@@ -10,7 +10,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String tafsirGrouped(String keys) {
-    return 'اس آیت کی تفسیر آیات $keys کے ساتھ ایک ساتھ بیان کی گئی ہے۔';
+    return 'اس آیت کی تفسیر آیات ⁨$keys⁩ کے ساتھ ایک ساتھ بیان کی گئی ہے۔';
   }
 
   @override
@@ -18,12 +18,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String tafsirAyah(int n) {
-    return 'آیت $n';
+    return 'آیت ⁨$n⁩';
   }
 
   @override
   String tafsirOf(String name) {
-    return 'تفسیر $name';
+    return 'تفسیر ⁨$name⁩';
   }
 
   @override
@@ -103,7 +103,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String khatmaReminderBody(int n) {
-    return 'تلاوتِ قرآن کا وقت ہو گیا: $n صفحات آپ کے منتظر ہیں';
+    return 'تلاوتِ قرآن کا وقت ہو گیا: ⁨$n⁩ صفحات آپ کے منتظر ہیں';
   }
 
   @override
@@ -173,12 +173,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String khatmaDayOf(int day, int total) {
-    return 'دن $day از $total';
+    return 'دن ⁨$day⁩ از ⁨$total⁩';
   }
 
   @override
   String khatmaPagesOf(int done, int total) {
-    return '$total میں سے $done صفحات';
+    return '⁨$total⁩ میں سے ⁨$done⁩ صفحات';
   }
 
   @override
@@ -200,7 +200,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String khatmaPageRange(int from, int to) {
-    return 'صفحات $from - $to';
+    return 'صفحات ⁨$from⁩ - ⁨$to⁩';
   }
 
   @override
@@ -215,7 +215,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String khatmaEdgeAyah(String sura, int n) {
-    return '$sura • آیت $n';
+    return '⁨$sura⁩ • آیت ⁨$n⁩';
   }
 
   @override
@@ -229,12 +229,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String khatmaReminderAt(String time) {
-    return 'روزانہ یاد دہانی $time بجے';
+    return 'روزانہ یاد دہانی ⁨$time⁩ بجے';
   }
 
   @override
   String khatmaCompletedCount(int n) {
-    return 'مکمل ختم: $n';
+    return 'مکمل ختم: ⁨$n⁩';
   }
 
   @override
@@ -294,12 +294,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String hijriDate(int day, String month, int year) {
-    return '$day $month $year ہجری';
+    return '⁨$day⁩ ⁨$month⁩ ⁨$year⁩ ہجری';
   }
 
   @override
   String hijriGregorianDate(String date) {
-    return '$date';
+    return '⁨$date⁩';
   }
 
   @override
@@ -474,6 +474,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get prayerMethodMwl => 'رابطہ عالمِ اسلامی';
 
   @override
+  String get prayerMethodSingapore => 'سنگاپور، ملائیشیا، انڈونیشیا';
+
+  @override
   String get prayerMethodKarachi => 'جامعۃ العلوم الاسلامیہ، کراچی';
 
   @override
@@ -505,7 +508,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String prayerSoonTitle(String prayer) {
-    return '$prayer میں 5 منٹ باقی ہیں';
+    return '⁨$prayer⁩ میں ⁨5⁩ منٹ باقی ہیں';
   }
 
   @override
@@ -513,7 +516,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String prayerNowTitle(String prayer) {
-    return '$prayer کا وقت ہو گیا';
+    return '⁨$prayer⁩ کا وقت ہو گیا';
   }
 
   @override
@@ -539,7 +542,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get prayerNotifySwitch =>
-      'ہر نماز سے 5 منٹ پہلے اور اس کا وقت شروع ہونے پر اطلاع دیں';
+      'ہر نماز سے ⁨5⁩ منٹ پہلے اور اس کا وقت شروع ہونے پر اطلاع دیں';
 
   @override
   String get prayerTryNotification => 'اطلاع کا نمونہ دیکھیں';
@@ -559,22 +562,22 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String prayerNoCompass(String deg) {
-    return 'اس ڈیوائس میں کمپاس نہیں ہے۔ قبلہ شمال سے $deg° پر ہے';
+    return 'اس ڈیوائس میں کمپاس نہیں ہے۔ قبلہ شمال سے ⁦$deg°⁩ پر ہے';
   }
 
   @override
   String prayerQiblaBearing(String deg) {
-    return 'قبلہ کی سمت: حقیقی شمال سے $deg°';
+    return 'قبلہ کی سمت: حقیقی شمال سے ⁦$deg°⁩';
   }
 
   @override
   String prayerHeading(String deg) {
-    return 'فون کا رخ: $deg°';
+    return 'فون کا رخ: ⁦$deg°⁩';
   }
 
   @override
   String get prayerCalibrate =>
-      'درستگی کے لیے فون کو دھات اور مقناطیس سے دور رکھیں، اور کمپاس کیلیبریٹ کرنے کے لیے اسے 8 کی شکل میں گھمائیں';
+      'درستگی کے لیے فون کو دھات اور مقناطیس سے دور رکھیں، اور کمپاس کیلیبریٹ کرنے کے لیے اسے ⁨8⁩ کی شکل میں گھمائیں';
 
   @override
   String get prayerDialNorth => 'ش';
@@ -590,7 +593,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String prayerNext(String prayer) {
-    return 'اگلی نماز: $prayer';
+    return 'اگلی نماز: ⁨$prayer⁩';
   }
 
   @override
@@ -615,17 +618,17 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String dailyAyahTitle(String sura, int n) {
-    return 'آج کی آیت • $sura $n';
+    return 'آج کی آیت • ⁨$sura⁩ ⁨$n⁩';
   }
 
   @override
   String audioVerseTitle(String sura, String ayah) {
-    return '$sura - آیت $ayah';
+    return '⁨$sura⁩ - آیت ⁨$ayah⁩';
   }
 
   @override
   String audioSuraNumber(String n) {
-    return 'سورۃ $n';
+    return 'سورۃ ⁨$n⁩';
   }
 
   @override
@@ -731,7 +734,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String downloadsFailedSura(String sura) {
-    return '$sura ڈاؤن لوڈ نہیں ہو سکی۔ اپنا انٹرنیٹ کنکشن چیک کریں۔';
+    return '⁨$sura⁩ ڈاؤن لوڈ نہیں ہو سکی۔ اپنا انٹرنیٹ کنکشن چیک کریں۔';
   }
 
   @override
@@ -743,7 +746,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String downloadsDeleteAllBody(String size) {
-    return '$size کی آڈیو فائلیں حذف ہو جائیں گی۔';
+    return '⁨$size⁩ کی آڈیو فائلیں حذف ہو جائیں گی۔';
   }
 
   @override
@@ -757,12 +760,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String downloadsReciter(String name) {
-    return 'قاری: $name';
+    return 'قاری: ⁨$name⁩';
   }
 
   @override
   String downloadsUsedSpace(String size) {
-    return 'استعمال شدہ جگہ: $size';
+    return 'استعمال شدہ جگہ: ⁨$size⁩';
   }
 
   @override
@@ -776,12 +779,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String downloadsPartial(String done, String total) {
-    return '$total میں سے $done آیات';
+    return '⁨$total⁩ میں سے ⁨$done⁩ آیات';
   }
 
   @override
   String downloadsAyahs(String n) {
-    return '$n آیات';
+    return '⁨$n⁩ آیات';
   }
 
   @override
@@ -791,7 +794,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get downloadsSuraOffline => 'آف لائن سننے کے لیے سورۃ ڈاؤن لوڈ کریں';
 
   @override
-  String get settingsTitle => 'ظاہری شکل اور فونٹ';
+  String get settingsTitle => 'ترتیبات';
 
   @override
   String get settingsMode => 'تھیم';
@@ -816,7 +819,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String settingsFontSize(String size) {
-    return 'فونٹ کا سائز: $size';
+    return 'فونٹ کا سائز: ⁨$size⁩';
   }
 
   @override
@@ -830,7 +833,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String loadingPreparing(String percent) {
-    return 'قرآن تیار کیا جا رہا ہے... $percent%';
+    return 'قرآن تیار کیا جا رہا ہے... ⁦$percent%⁩';
   }
 
   @override
@@ -855,7 +858,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String reciteStartFromAyah(int n) {
-    return 'آیت $n سے شروع کریں';
+    return 'آیت ⁨$n⁩ سے شروع کریں';
   }
 
   @override
@@ -877,7 +880,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String reciteSeconds(int n) {
-    return '$n سیکنڈ';
+    return '⁨$n⁩ سیکنڈ';
   }
 
   @override
@@ -919,7 +922,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String reciteAccuracy(int pct) {
-    return 'درستگی: $pct%';
+    return 'درستگی: ⁦$pct%⁩';
   }
 
   @override
@@ -944,7 +947,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String reciteAyahOf(String n, int total) {
-    return 'آیت $n از $total';
+    return 'آیت ⁨$n⁩ از ⁨$total⁩';
   }
 
   @override
@@ -952,7 +955,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String talqeenTitle(String sura) {
-    return 'تلقین • $sura';
+    return 'تلقین • ⁨$sura⁩';
   }
 
   @override
@@ -988,12 +991,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String talqeenHeard(String text) {
-    return 'سنا گیا: $text';
+    return 'سنا گیا: ⁨$text⁩';
   }
 
   @override
   String talqeenMic(String note) {
-    return 'مائیکروفون: $note';
+    return 'مائیکروفون: ⁨$note⁩';
   }
 
   @override
@@ -1066,7 +1069,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String hifzProgress(int count, int total) {
-    return '$total میں سے $count آیات';
+    return '⁨$total⁩ میں سے ⁨$count⁩ آیات';
   }
 
   @override
@@ -1077,7 +1080,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String hifzRange(int from, int to) {
-    return 'آیت $from سے آیت $to تک';
+    return 'آیت ⁨$from⁩ سے آیت ⁨$to⁩ تک';
   }
 
   @override
@@ -1099,7 +1102,7 @@ class AppLocalizationsUr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       again,
       locale: localeName,
-      other: 'دہرائی گئی آیات: $n · دوبارہ: $again',
+      other: 'دہرائی گئی آیات: $n • دوبارہ: $again',
       zero: 'دہرائی گئی آیات: $n',
     );
     return '$_temp0';
@@ -1107,12 +1110,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String hifzCounter(int n, int total) {
-    return '$total میں سے $n';
+    return '⁨$total⁩ میں سے ⁨$n⁩';
   }
 
   @override
   String hifzVerseRef(String sura, String n) {
-    return '$sura • آیت $n';
+    return '⁨$sura⁩ • آیت ⁨$n⁩';
   }
 
   @override
@@ -1150,11 +1153,12 @@ class AppLocalizationsUr extends AppLocalizations {
       'کوئز کے لیے کافی آیات نہیں ہیں۔ زیادہ وسیع حصہ منتخب کریں';
 
   @override
-  String get quizIntro => '10 سوالات: آیت مکمل کریں، اگلی آیت، اور کون سی سورۃ';
+  String get quizIntro =>
+      '⁨10⁩ سوالات: آیت مکمل کریں، اگلی آیت، اور کون سی سورۃ';
 
   @override
   String quizBest(int n) {
-    return 'بہترین اسکور: 10 میں سے $n';
+    return 'بہترین اسکور: ⁨10⁩ میں سے ⁨$n⁩';
   }
 
   @override
@@ -1195,12 +1199,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String quizScore(int score, int total) {
-    return 'آپ کا اسکور: $total میں سے $score';
+    return 'آپ کا اسکور: ⁨$total⁩ میں سے ⁨$score⁩';
   }
 
   @override
   String quizRoundTitle(String title, int n, int total) {
-    return '$title • $total میں سے $n';
+    return '⁨$title⁩ • ⁨$total⁩ میں سے ⁨$n⁩';
   }
 
   @override
@@ -1211,7 +1215,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String quizSuraFallback(int n) {
-    return 'سورۃ $n';
+    return 'سورۃ ⁨$n⁩';
   }
 
   @override
@@ -1241,7 +1245,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get statsOfMushaf => 'مصحف کا حصہ';
 
   @override
-  String get statsLast7Days => 'پچھلے 7 دن';
+  String get statsLast7Days => 'پچھلے ⁨7⁩ دن';
 
   @override
   String get statsAchievements => 'کامیابیاں';
@@ -1265,13 +1269,13 @@ class AppLocalizationsUr extends AppLocalizations {
   String get statsAchWeek => 'ہفتے کا تسلسل';
 
   @override
-  String get statsAchWeekHint => 'مسلسل 7 دن';
+  String get statsAchWeekHint => 'مسلسل ⁨7⁩ دن';
 
   @override
   String get statsAchMonth => 'مہینے کا تسلسل';
 
   @override
-  String get statsAchMonthHint => 'مسلسل 30 دن';
+  String get statsAchMonthHint => 'مسلسل ⁨30⁩ دن';
 
   @override
   String get statsAchThousand => '1,000 آیات';
@@ -1283,7 +1287,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get statsAchAllSuras => 'ہر سورۃ';
 
   @override
-  String get statsAchAllSurasHint => 'تمام 114 سورتوں میں سے پڑھیں';
+  String get statsAchAllSurasHint => 'تمام ⁨114⁩ سورتوں میں سے پڑھیں';
 
   @override
   String get statsAchKhatma => 'پہلا ختم';
@@ -1295,7 +1299,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get homeHijriCalendar => 'ہجری کیلنڈر';
 
   @override
-  String get homeAppearance => 'ظاہری شکل اور فونٹ';
+  String get homeAppearance => 'ترتیبات';
 
   @override
   String get homeSearchHint => 'سورتیں اور آیات تلاش کریں...';
@@ -1305,12 +1309,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String homeGregorianDate(String date) {
-    return '$date';
+    return '⁨$date⁩';
   }
 
   @override
   String homeSuraNumber(int n) {
-    return 'سورۃ نمبر $n';
+    return 'سورۃ نمبر ⁨$n⁩';
   }
 
   @override
@@ -1318,7 +1322,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String homeLastReadAyah(int n) {
-    return 'آیت $n';
+    return 'آیت ⁨$n⁩';
   }
 
   @override
@@ -1329,7 +1333,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String homeDailyAyahScheduled(String time) {
-    return 'آپ کو روزانہ $time بجے ایک آیت ملے گی';
+    return 'آپ کو روزانہ ⁨$time⁩ بجے ایک آیت ملے گی';
   }
 
   @override
@@ -1395,7 +1399,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String homeKhatmaProgress(int start, int end, String percent) {
-    return 'صفحہ $start - $end • ختم کا $percent%';
+    return 'صفحہ ⁨$start⁩ - ⁨$end⁩ • ختم کا ⁦$percent%⁩';
   }
 
   @override
@@ -1417,12 +1421,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String readerSuraAyah(String sura, String aya) {
-    return '$sura • آیت $aya';
+    return '⁨$sura⁩ • آیت ⁨$aya⁩';
   }
 
   @override
   String readerSuraNumber(int n) {
-    return 'سورۃ $n';
+    return 'سورۃ ⁨$n⁩';
   }
 
   @override
@@ -1467,7 +1471,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String readerMiniTitle(String sura, int aya) {
-    return '$sura - آیت $aya';
+    return '⁨$sura⁩ - آیت ⁨$aya⁩';
   }
 
   @override
@@ -1496,7 +1500,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String readerSource(String source) {
-    return 'ماخذ: $source';
+    return 'ماخذ: ⁨$source⁩';
   }
 
   @override
@@ -1574,7 +1578,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String searchJuz(int n) {
-    return 'پارہ $n';
+    return 'پارہ ⁨$n⁩';
   }
 
   @override
@@ -1589,11 +1593,11 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get searchCapped =>
-      'پہلے 300 نتائج دکھائے جا رہے ہیں؛ اپنی تلاش محدود کریں';
+      'پہلے ⁨300⁩ نتائج دکھائے جا رہے ہیں؛ اپنی تلاش محدود کریں';
 
   @override
   String searchHitRef(String sura, int aya, int juz) {
-    return '$sura • آیت $aya • پارہ $juz';
+    return '⁨$sura⁩ • آیت ⁨$aya⁩ • پارہ ⁨$juz⁩';
   }
 
   @override
@@ -1626,7 +1630,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String homeLastReadAyahPage(int n, int page) {
-    return 'آیت $n • صفحہ $page';
+    return 'آیت ⁨$n⁩ • صفحہ ⁨$page⁩';
   }
 
   @override
@@ -1752,7 +1756,7 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String prayerHeroSemantics(
       String prayer, String time, int hours, int minutes) {
-    return 'اگلی نماز $prayer $time بجے، $hours گھنٹے $minutes منٹ بعد';
+    return 'اگلی نماز ⁨$prayer⁩ ⁨$time⁩ بجے، ⁨$hours⁩ گھنٹے ⁨$minutes⁩ منٹ بعد';
   }
 
   @override
@@ -1760,12 +1764,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String prayerSince(String prayer, String time) {
-    return '$prayer $time سے';
+    return '⁨$prayer⁩ ⁨$time⁩ سے';
   }
 
   @override
   String prayerElapsed(int pct) {
-    return 'وقت کا $pct% گزر چکا ہے';
+    return 'وقت کا ⁦$pct%⁩ گزر چکا ہے';
   }
 
   @override
@@ -1785,12 +1789,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String prayerAlertTooltip(String prayer, String mode) {
-    return '$prayer کی اطلاع: $mode';
+    return '⁨$prayer⁩ کی اطلاع: ⁨$mode⁩';
   }
 
   @override
   String prayerAlertTitle(String prayer) {
-    return '$prayer کی اطلاع';
+    return '⁨$prayer⁩ کی اطلاع';
   }
 
   @override
@@ -1817,7 +1821,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String prayerMinutesShort(int n) {
-    return '$n منٹ';
+    return '⁨$n⁩ منٹ';
   }
 
   @override
@@ -1826,12 +1830,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String prayerAlertSummaryReminder(String mode, int n) {
-    return '$mode · $n منٹ پہلے یاد دہانی';
+    return '⁨$mode⁩ • ⁨$n⁩ منٹ پہلے یاد دہانی';
   }
 
   @override
   String prayerReminderTitle(int n, String prayer) {
-    return '$prayer میں $n منٹ باقی ہیں';
+    return '⁨$prayer⁩ میں ⁨$n⁩ منٹ باقی ہیں';
   }
 
   @override
@@ -1899,7 +1903,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get adhanSoundSame => 'اذان والی ہی آواز';
 
   @override
-  String get adhanSoundBuiltin => 'مسجد الحرام کی اذان · عبدالملک الملا';
+  String get adhanSoundBuiltin => 'مسجد الحرام کی اذان • عبدالملک الملا';
 
   @override
   String get adhanSoundBuiltinHint => 'ایپ میں شامل، انٹرنیٹ کے بغیر چلتی ہے';
@@ -1951,7 +1955,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String adhanSoundPlaySampleOf(String name) {
-    return '$name کا نمونہ چلائیں';
+    return '⁨$name⁩ کا نمونہ چلائیں';
   }
 
   @override
@@ -1979,7 +1983,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get adhanSoundTooBig =>
-      'فائل 20 MB سے بڑی ہے، کوئی چھوٹی فائل منتخب کریں';
+      'فائل ⁨20⁩ MB سے بڑی ہے، کوئی چھوٹی فائل منتخب کریں';
 
   @override
   String get adhanSoundPreviewFailed =>
@@ -2023,7 +2027,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String qiblaAccuracy(String level) {
-    return 'کمپاس کی درستگی: $level';
+    return 'کمپاس کی درستگی: ⁨$level⁩';
   }
 
   @override
@@ -2050,7 +2054,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get qiblaCalibrateTip1 =>
-      'فون کو ہوا میں 8 کی شکل میں 3 سے 4 بار گھمائیں۔';
+      'فون کو ہوا میں ⁨8⁩ کی شکل میں ⁨3⁩ سے ⁨4⁩ بار گھمائیں۔';
 
   @override
   String get qiblaCalibrateTip2 =>
@@ -2066,7 +2070,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String qiblaToward(String dir) {
-    return '$dir کی طرف، حقیقی شمال سے';
+    return '⁨$dir⁩ کی طرف، حقیقی شمال سے';
   }
 
   @override
@@ -2080,7 +2084,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String qiblaSunTurn(String dir, int deg) {
-    return 'سورج کی طرف رخ کریں، پھر قبلہ رخ ہونے کے لیے تقریباً $deg° $dir مڑیں۔';
+    return 'سورج کی طرف رخ کریں، پھر قبلہ رخ ہونے کے لیے تقریباً ⁦$deg°⁩ ⁨$dir⁩ مڑیں۔';
   }
 
   @override
@@ -2098,7 +2102,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String qiblaTurn(String dir, int deg) {
-    return '$deg° $dir مڑیں';
+    return '$deg° ⁨$dir⁩ مڑیں';
   }
 
   @override
@@ -2137,27 +2141,27 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String readerJuzLabel(String n) {
-    return 'پارہ $n';
+    return 'پارہ ⁨$n⁩';
   }
 
   @override
   String readerHizbLabel(String n) {
-    return 'حزب $n';
+    return 'حزب ⁨$n⁩';
   }
 
   @override
   String readerHizbQuarter(String n) {
-    return '¼ حزب $n';
+    return '¼ حزب ⁨$n⁩';
   }
 
   @override
   String readerHizbHalf(String n) {
-    return '½ حزب $n';
+    return '½ حزب ⁨$n⁩';
   }
 
   @override
   String readerHizbThreeQuarters(String n) {
-    return '¾ حزب $n';
+    return '¾ حزب ⁨$n⁩';
   }
 
   @override
@@ -2174,7 +2178,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String readerCancelDownloadPct(String pct) {
-    return 'ڈاؤن لوڈ منسوخ کریں ($pct%)';
+    return 'ڈاؤن لوڈ منسوخ کریں (⁦$pct%⁩)';
   }
 
   @override
@@ -2263,7 +2267,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String ramadanStartsOn(String date) {
-    return 'رمضان $date کو شروع ہوگا';
+    return 'رمضان ⁨$date⁩ کو شروع ہوگا';
   }
 
   @override
@@ -2290,7 +2294,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String ramadanKhatmaPitch(String days, String pages) {
-    return '$days دن • روزانہ $pages صفحات';
+    return '⁨$days⁩ دن • روزانہ ⁨$pages⁩ صفحات';
   }
 
   @override
@@ -2301,7 +2305,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String ramadanImsakiyaTitle(String year) {
-    return 'رمضان $year ہجری کا نظام الاوقات';
+    return 'رمضان ⁨$year⁩ ہجری کا نظام الاوقات';
   }
 
   @override
@@ -2322,7 +2326,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String ramadanSuhoorAlertHint(String m) {
-    return 'امساک سے $m منٹ پہلے، صرف رمضان کے دنوں میں';
+    return 'امساک سے ⁨$m⁩ منٹ پہلے، صرف رمضان کے دنوں میں';
   }
 
   @override
@@ -2336,7 +2340,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String ramadanSuhoorNotifBody(String m) {
-    return 'امساک میں $m منٹ باقی ہیں۔ سحری کھائیں، کیونکہ سحری میں برکت ہے۔';
+    return 'امساک میں ⁨$m⁩ منٹ باقی ہیں۔ سحری کھائیں، کیونکہ سحری میں برکت ہے۔';
   }
 
   @override
@@ -2386,7 +2390,7 @@ class AppLocalizationsUr extends AppLocalizations {
     final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
     final String dateString = dateDateFormat.format(date);
 
-    return '$dateString کا بیک اپ\n\nبک مارکس: $bookmarks\nحفظ شدہ آیات: $cards\nتلاوت کے دن: $days\nسیٹنگز: $settings\n\nیہ اس فون پر آپ کے موجودہ ڈیٹا کی جگہ لے لے گا۔ اسے واپس نہیں کیا جا سکتا۔';
+    return '⁨$dateString⁩ کا بیک اپ\n\nبک مارکس: $bookmarks\nحفظ شدہ آیات: $cards\nتلاوت کے دن: $days\nسیٹنگز: $settings\n\nیہ اس فون پر آپ کے موجودہ ڈیٹا کی جگہ لے لے گا۔ اسے واپس نہیں کیا جا سکتا۔';
   }
 
   @override
@@ -2419,12 +2423,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String azkarProgress(String done, String total) {
-    return '$total میں سے $done';
+    return '⁨$total⁩ میں سے ⁨$done⁩';
   }
 
   @override
   String azkarRepeat(String count) {
-    return 'تکرار: $count';
+    return 'تکرار: ⁨$count⁩';
   }
 
   @override
@@ -2462,14 +2466,14 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String salawatMinutes(String n) {
-    return '$n منٹ';
+    return '⁨$n⁩ منٹ';
   }
 
   @override
-  String get salawatHour => '1 گھنٹہ';
+  String get salawatHour => '⁨1⁩ گھنٹہ';
 
   @override
-  String get salawatTwoHours => '2 گھنٹے';
+  String get salawatTwoHours => '⁨2⁩ گھنٹے';
 
   @override
   String get salawatFrom => 'سے';
@@ -2514,12 +2518,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String mushafDownloadAll(String size) {
-    return 'پورا مصحف ڈاؤن لوڈ کریں ($size)';
+    return 'پورا مصحف ڈاؤن لوڈ کریں (⁨$size⁩)';
   }
 
   @override
   String mushafDelete(String size) {
-    return 'محفوظ مصحف حذف کریں ($size)';
+    return 'محفوظ مصحف حذف کریں (⁨$size⁩)';
   }
 
   @override
@@ -2527,17 +2531,17 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String mushafDeleteBody(String size) {
-    return '$size حذف ہو جائے گا۔ پڑھتے وقت صفحات دوبارہ ڈاؤن لوڈ ہو جائیں گے۔';
+    return '⁨$size⁩ حذف ہو جائے گا۔ پڑھتے وقت صفحات دوبارہ ڈاؤن لوڈ ہو جائیں گے۔';
   }
 
   @override
   String a11yAyah(String sura, String n) {
-    return '$sura، آیت $n';
+    return '⁨$sura⁩، آیت ⁨$n⁩';
   }
 
   @override
   String a11yAyahOptionsFor(String sura, String n) {
-    return '$sura، آیت $n کے اختیارات';
+    return '⁨$sura⁩، آیت ⁨$n⁩ کے اختیارات';
   }
 
   @override
@@ -2548,7 +2552,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String a11yRemaining(String n) {
-    return 'باقی $n';
+    return 'باقی ⁨$n⁩';
   }
 
   @override
@@ -2562,7 +2566,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String reciteSetupTitle(String sura) {
-    return '$sura سنائیں';
+    return '⁨$sura⁩ سنائیں';
   }
 
   @override
@@ -2619,12 +2623,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String reciteLess(String label) {
-    return '$label کم کریں';
+    return '⁨$label⁩ کم کریں';
   }
 
   @override
   String reciteMore(String label) {
-    return '$label بڑھائیں';
+    return '⁨$label⁩ بڑھائیں';
   }
 
   @override
@@ -2632,12 +2636,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String reciteAyahN(String n) {
-    return 'آیت $n';
+    return 'آیت ⁨$n⁩';
   }
 
   @override
   String reciteRoundOf(String n, String total) {
-    return '$total میں سے $n واں دور';
+    return '⁨$total⁩ میں سے ⁨$n⁩ واں دور';
   }
 
   @override
@@ -2645,4 +2649,142 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get hifzHeroSub => 'سورت اور آیات چنیں، پھر شروع کریں';
+
+  @override
+  String get firstRunLocationTitle => 'آپ کے شہر کے اوقاتِ نماز';
+
+  @override
+  String get firstRunLocationBody =>
+      'آپ کے شہر کے اوقاتِ نماز اور قبلہ کی سمت معلوم کرنے کے لیے ہمیں آپ کا مقام درکار ہے۔ آپ کا مقام کسی سے شیئر نہیں کیا جاتا۔';
+
+  @override
+  String get firstRunExactTitle => 'اذان بالکل وقت پر';
+
+  @override
+  String get firstRunExactBody =>
+      'اذان ٹھیک اپنے منٹ پر ہو، اس کے لیے اگلے صفحے پر ایپ کو «الارم اور یاد دہانیاں» کی اجازت دیں۔';
+
+  @override
+  String get firstRunAllow => 'اجازت دیں';
+
+  @override
+  String get firstRunSkip => 'چھوڑ دیں';
+
+  @override
+  String get notifPromptTitle => 'اطلاعات بند ہیں';
+
+  @override
+  String get notifPromptBody =>
+      'اطلاعات بند ہوں تو اذان، درود اور اذکار کی یاد دہانیاں آپ تک نہیں پہنچ سکتیں۔ وقت پر پانے کے لیے ترتیبات میں انہیں آن کریں۔';
+
+  @override
+  String get notifPromptOpen => 'ترتیبات کھولیں';
+
+  @override
+  String get notifPromptLater => 'بعد میں یاد دلائیں';
+
+  @override
+  String get notifPromptNever => 'دوبارہ یاد نہ دلائیں';
+
+  @override
+  String get readerGoTo => 'پارہ یا صفحے پر جائیں';
+
+  @override
+  String get goToJuzTab => 'پارے';
+
+  @override
+  String get goToHizbTab => 'احزاب';
+
+  @override
+  String get goToPageTab => 'صفحہ';
+
+  @override
+  String get goToPageHint => 'صفحہ نمبر، ⁨1⁩ سے ⁨604⁩';
+
+  @override
+  String get goToOpen => 'کھولیں';
+
+  @override
+  String get tafsirDownload => 'پوری تفسیر آف لائن پڑھنے کے لیے ڈاؤن لوڈ کریں';
+
+  @override
+  String get tafsirDownloaded => 'آف لائن دستیاب';
+
+  @override
+  String tafsirDownloading(String pct) {
+    return 'ڈاؤن لوڈ ہو رہی ہے ⁦$pct%⁩ — منسوخ کرنے کے لیے ٹیپ کریں';
+  }
+
+  @override
+  String get hifzRecite => 'سنائیں';
+
+  @override
+  String get hifzListeningTap => 'سن رہا ہوں… ختم ہونے پر ٹیپ کریں';
+
+  @override
+  String hifzHeardScore(String ok, String total) {
+    return '⁨$total⁩ میں سے ⁨$ok⁩ الفاظ درست — تجویز کردہ درجہ نشان زد ہے';
+  }
+
+  @override
+  String get azkarWaking => 'جاگنے کے اذکار';
+
+  @override
+  String get azkarHome => 'گھر سے نکلنا اور داخل ہونا';
+
+  @override
+  String get azkarFood => 'کھانے کے اذکار';
+
+  @override
+  String get azkarTravel => 'سفر کے اذکار';
+
+  @override
+  String get azkarIstikhara => 'دعائے استخارہ';
+
+  @override
+  String get azkarRuqyah => 'شرعی رقیہ';
+
+  @override
+  String get azkarAfterPrayerReminder => 'نماز کے بعد کے اذکار کی یاد دہانی';
+
+  @override
+  String get azkarAfterPrayerReminderHint => 'ہر اذان کے دس منٹ بعد';
+
+  @override
+  String get azkarAfterPrayerBody => 'نماز کے بعد کے اذکار نہ بھولیں';
+
+  @override
+  String get seerahArabicOnly =>
+      'یہ لائبریری فی الحال عربی میں ہے؛ ترجمے تیار ہو رہے ہیں۔';
+
+  @override
+  String widgetWird(String from, String to) {
+    return 'آج کا ورد: صفحہ ⁨$from⁩ - ⁨$to⁩';
+  }
+
+  @override
+  String get statsWeekGoal => 'ہفتہ وار ہدف';
+
+  @override
+  String get statsWeekGoalSet =>
+      'ہر ہفتے کتنی آیات پڑھنی ہیں، مقرر کرنے کے لیے ٹیپ کریں';
+
+  @override
+  String statsWeekGoalProgress(String done, String goal) {
+    return 'پچھلے ⁨7⁩ دنوں میں ⁨$goal⁩ میں سے ⁨$done⁩ آیات';
+  }
+
+  @override
+  String get statsGoalOff => 'کوئی ہدف نہیں';
+
+  @override
+  String get statsHifzSettled => 'حفظ میں پختہ آیات';
+
+  @override
+  String get statsListening => 'سننے کا وقت';
+
+  @override
+  String statsHoursMinutes(String h, String m) {
+    return '⁨$h⁩ گھنٹے ⁨$m⁩ منٹ';
+  }
 }

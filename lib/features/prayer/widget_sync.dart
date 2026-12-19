@@ -48,7 +48,7 @@ class WidgetSync {
         for (var d = 0; d < days; d++)
           () {
             final day = DateTime(now.year, now.month, now.day + d);
-            final t = s.timesFor(day);
+            final t = s.dayTimes(now, d);
             return {
               'hijri': HijriDate.format(day, adjust: hijriAdjust),
               'times': [

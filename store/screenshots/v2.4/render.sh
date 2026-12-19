@@ -7,7 +7,7 @@
 set -e
 cd "$(dirname "$0")"
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-SCREENS="word listen ramadan mushaf home prayer azkar khatma"
+SCREENS="word listen seerah ramadan mushaf home prayer azkar khatma"
 LANGS="${*:-ar en}"
 mkdir -p ios ios63 android
 for l in $LANGS; do

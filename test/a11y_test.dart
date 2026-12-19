@@ -288,7 +288,8 @@ void main() {
     addTearDown(() => t.binding.defaultBinaryMessenger
         .setMockDecodedMessageHandler<dynamic>(
             SystemChannels.accessibility, null));
-    SharedPreferences.setMockInitialValues({});
+    // salawat is on by default; its open options would push the list down
+    SharedPreferences.setMockInitialValues({'salawat_on': false});
     await t.pumpWidget(_host(const AzkarView(), textScale: 2, scroll: false));
     await t.pumpAndSettle();
     _fits(t);

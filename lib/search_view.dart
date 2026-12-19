@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:untitled/core/app_theme.dart';
 import 'package:untitled/features/Koran/data/data_sources/local/db_helper.dart';
 import 'package:untitled/features/Koran/data/model/sura.dart';
-import 'package:untitled/features/Koran/presentation/view/widgets/reader_controls.dart' show recitedWordStyle;
+import 'package:untitled/features/Koran/presentation/view/widgets/reader_controls.dart'
+    show recitedWordStyle;
 import 'package:untitled/features/Koran/presentation/view/widgets/sura_view_deatils.dart';
 import 'package:untitled/features/recite/matcher.dart' show normalizeArabic;
 import 'package:untitled/features/search/search_index.dart';
@@ -223,7 +224,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   child: Text(j == 0 ? context.l10n.bookmarkAll : "$j",
                       style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          color: (_juz ?? 0) == j ? _teal : Colors.black87)),
+                          color: (_juz ?? 0) == j ? _teal : AppColors.text)),
                 ),
               ),
           ],
@@ -243,7 +244,7 @@ class _SearchScreenState extends State<SearchScreen> {
           child: Text(
             context.l10n.searchTips,
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.grey.shade600, height: 1.8),
+            style: TextStyle(color: AppColors.subtle, height: 1.8),
           ),
         ),
       );
@@ -251,37 +252,31 @@ class _SearchScreenState extends State<SearchScreen> {
     if (_hits.isEmpty && _suraHits.isEmpty) {
       return Center(child: Text(context.l10n.searchNoResults));
     }
-    return ListView(
-      padding: const EdgeInsets.only(bottom: 24),
-      children: [
-        if (_suraHits.isNotEmpty) ...[
-          _header(context.l10n.searchSuras),
-          for (final s in _suraHits)
-            ListTile(
-              leading: CircleAvatar(
-                backgroundColor: AppColors.tealSoft,
-                child: Text("${s.number}",
-                    style: const TextStyle(color: _teal, fontSize: 13)),
-              ),
-              title: Text(suraTitle(s)),
-              subtitle: Text(!AppSettings.instance.englishSuraMeaning
-                  ? context.l10n.readerAyahCount(s.ayahs)
-                  : "${s.englishNameTranslation} • ${context.l10n.readerAyahCount(s.ayahs)}"),
-              onTap: () => _open(s.number, null),
+    final head = [
+      if (_suraHits.isNotEmpty) ...[
+        _header(context.l10n.searchSuras),
+        for (final s in _suraHits)
+          ListTile(
+            leading: CircleAvatar(
+              backgroundColor: AppColors.tealSoft,
+              child: Text("${s.number}",
+                  style: const TextStyle(color: _teal, fontSize: 13)),
             ),
-        ],
-        _header(context.l10n.readerAyahCount(_hits.length)),
-        // ponytail: plain ListView children, capped at 300; switch to a
-        // lazy builder if users need to page through every hit
-        for (final h in _hits.take(300)) _hitTile(h),
-        if (_hits.length > 300)
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Text(context.l10n.searchCapped,
-                textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.grey.shade600)),
+            title: Text(suraTitle(s)),
+            subtitle: Text(!AppSettings.instance.englishSuraMeaning
+                ? context.l10n.readerAyahCount(s.ayahs)
+                : "${s.englishNameTranslation} • ${context.l10n.readerAyahCount(s.ayahs)}"),
+            onTap: () => _open(s.number, null),
           ),
       ],
+      _header(context.l10n.readerAyahCount(_hits.length)),
+    ];
+    // lazy: a common word can match thousands of ayahs
+    return ListView.builder(
+      padding: const EdgeInsets.only(bottom: 24),
+      itemCount: head.length + _hits.length,
+      itemBuilder: (_, i) =>
+          i < head.length ? head[i] : _hitTile(_hits[i - head.length]),
     );
   }
 
@@ -324,12 +319,15 @@ class _SearchScreenState extends State<SearchScreen> {
                     ],
                   ]),
                   style: TextStyle(
-                      fontFamily: AppSettings.instance.quranFont, fontSize: 19, height: 1.9, wordSpacing: 0),
+                      fontFamily: AppSettings.instance.quranFont,
+                      fontSize: 19,
+                      height: 1.9,
+                      wordSpacing: 0),
                 ),
               ),
               const SizedBox(height: 4),
               Text(context.l10n.searchHitRef(_suraName(a.sura), a.aya, a.juz),
-                  style: TextStyle(color: Colors.grey.shade600, fontSize: 13)),
+                  style: TextStyle(color: AppColors.subtle, fontSize: 13)),
             ],
           ),
         ),

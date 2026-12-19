@@ -123,10 +123,10 @@ class _BookmarksViewState extends State<BookmarksView> {
               size: 72, color: Colors.teal.shade100),
           const SizedBox(height: 12),
           Text(context.l10n.bookmarkEmpty,
-              style: TextStyle(fontSize: 18, color: Colors.grey.shade600)),
+              style: TextStyle(fontSize: 18, color: AppColors.subtle)),
           const SizedBox(height: 6),
           Text(context.l10n.bookmarkEmptyHint,
-              style: TextStyle(fontSize: 14, color: Colors.grey.shade400)),
+              style: TextStyle(fontSize: 14, color: AppColors.subtle)),
         ],
       ),
     );
@@ -196,7 +196,7 @@ class _BookmarksViewState extends State<BookmarksView> {
                 if (b.note != null) ...[
                   const SizedBox(height: 8),
                   Text(b.note!,
-                      style: TextStyle(color: Colors.grey.shade600)),
+                      style: TextStyle(color: AppColors.subtle)),
                 ],
               ],
             ),

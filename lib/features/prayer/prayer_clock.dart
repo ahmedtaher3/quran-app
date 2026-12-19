@@ -7,7 +7,7 @@ import 'package:untitled/features/prayer/prayer_service.dart';
 /// Earliest moment the prayer list must change after [now]: the next of the
 /// six times today (sunrise too, it changes which rows are past) or midnight.
 DateTime nextBoundary(PrayerSettings s, DateTime now) {
-  final t = s.timesFor(now);
+  final t = s.dayTimes(now);
   for (final p in const [
     Prayer.fajr,
     Prayer.sunrise,

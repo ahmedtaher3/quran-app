@@ -215,8 +215,7 @@ class _VerseListViewState extends State<VerseListView> {
     );
   }
 
-  Widget _footer() =>
-      SuraNavFooter(sura: widget.suraNumber, onOpen: _openSura);
+  Widget _footer() => SuraNavFooter(sura: widget.suraNumber, onOpen: _openSura);
 
   void _showFailure(PlayerFailure f) {
     if (!mounted) return;
@@ -225,7 +224,8 @@ class _VerseListViewState extends State<VerseListView> {
       ..showSnackBar(SnackBar(
         content: Text(f.message),
         duration: const Duration(seconds: 6),
-        action: SnackBarAction(label: context.l10n.retryAction, onPressed: f.retry),
+        action:
+            SnackBarAction(label: context.l10n.retryAction, onPressed: f.retry),
       ));
   }
 
@@ -300,16 +300,15 @@ class _VerseListViewState extends State<VerseListView> {
       if (!mounted || s is! VerseLoaded || id == null) return;
       final index = s.verses.indexWhere((v) => v.id == id);
       if (index == -1) return;
-      _scrollToVerse(
-          verseId: id, index: index, itemCount: s.verses.length);
+      _scrollToVerse(verseId: id, index: index, itemCount: s.verses.length);
       _flashHighlight(id);
     });
   }
 
   Widget _cards() {
     return BlocBuilder<VerseCubit, VerseState>(
-        builder: (context, state) {
-          return PopScope(
+      builder: (context, state) {
+        return PopScope(
             canPop: false,
             onPopInvokedWithResult: (didPop, result) async {
               if (didPop) return;
@@ -318,164 +317,195 @@ class _VerseListViewState extends State<VerseListView> {
                 Navigator.of(context).pop();
               }
             },
-            child: Scaffold(
-              backgroundColor: AppColors.bg,
-              appBar: readerAppBar(
-                  sura: widget.suraNumber,
-                  suraName: widget.SuraName,
-                  quarter: _quarter),
-              body: Builder(
-                builder: (innerContext) {
-                  return NotificationListener<ScrollNotification>(
-                    onNotification: (n) {
-                      if (state is VerseLoaded) _trackQuarter(state.verses);
-                      if (n is! ScrollEndNotification) return false;
-                      if (state is VerseLoaded) {
-                        final seen = _visibleAyahIds(state.verses);
-                        DBHelper.logVerses(seen);
-                        innerContext.read<VerseCubit>().sawAyahs(seen);
-                        final midAyah = _getMiddleAyahId(state.verses);
-                        if (midAyah != null) {
-                          innerContext.read<VerseCubit>().updateReadingPosition(
-                                widget.suraNumber,
-                                midAyah,
-                              );
+            // the list's own controller as the primary one, so a tap on the
+            // status bar scrolls the sura back to its start
+            child: PrimaryScrollController(
+              controller: _scrollController,
+              child: Scaffold(
+                backgroundColor: AppColors.bg,
+                appBar: readerAppBar(
+                    sura: widget.suraNumber,
+                    suraName: widget.SuraName,
+                    quarter: _quarter),
+                body: Builder(
+                  builder: (innerContext) {
+                    return NotificationListener<ScrollNotification>(
+                      onNotification: (n) {
+                        if (state is VerseLoaded) _trackQuarter(state.verses);
+                        if (n is! ScrollEndNotification) return false;
+                        if (state is VerseLoaded) {
+                          final seen = _visibleAyahIds(state.verses);
+                          DBHelper.logVerses(seen);
+                          innerContext.read<VerseCubit>().sawAyahs(seen);
+                          final midAyah = _getMiddleAyahId(state.verses);
+                          if (midAyah != null) {
+                            innerContext
+                                .read<VerseCubit>()
+                                .updateReadingPosition(
+                                  widget.suraNumber,
+                                  midAyah,
+                                );
+                          }
                         }
-                      }
-                      return true;
-                    },
-                    child: CustomScrollView(
-                      controller: _scrollController,
-                      slivers: [
-                        SliverToBoxAdapter(
-                          child: BlocListener<VerseCubit, VerseState>(
-                            listener: (context, state) {
-                              if (state is VerseLoaded) {
-                                if (_quarter.value == 0 && state.verses.isNotEmpty) {
-                                  _quarter.value = state.verses.first.hizbQuarter;
-                                }
-                                // short suras may never scroll: log what's
-                                // on screen after the reader had time to read
-                                if (!_loggedInitial) {
-                                  _loggedInitial = true;
-                                  Future.delayed(const Duration(seconds: 5),
-                                      () {
-                                    if (mounted) {
-                                      DBHelper.logVerses(
-                                          _visibleAyahIds(state.verses));
-                                    }
-                                  });
-                                }
-                                // التمرير للآية التي تعمل حالياً
-                                if (state.playingAyahId != null) {
-                                  _scrollToPlayingVerse(state);
-                                }
+                        return true;
+                      },
+                      child: CustomScrollView(
+                        controller: _scrollController,
+                        slivers: [
+                          SliverToBoxAdapter(
+                            child: BlocListener<VerseCubit, VerseState>(
+                              listener: (context, state) {
+                                if (state is VerseLoaded) {
+                                  if (_quarter.value == 0 &&
+                                      state.verses.isNotEmpty) {
+                                    _quarter.value =
+                                        state.verses.first.hizbQuarter;
+                                  }
+                                  // short suras may never scroll: log what's
+                                  // on screen after the reader had time to read
+                                  if (!_loggedInitial) {
+                                    _loggedInitial = true;
+                                    Future.delayed(const Duration(seconds: 5),
+                                        () {
+                                      if (mounted) {
+                                        DBHelper.logVerses(
+                                            _visibleAyahIds(state.verses));
+                                      }
+                                    });
+                                  }
+                                  // التمرير للآية التي تعمل حالياً
+                                  if (state.playingAyahId != null) {
+                                    _scrollToPlayingVerse(state);
+                                  }
 
-                                if (!_hasScrolledToInitialAyah &&
-                                    widget.ayaNumber != null) {
-                                  WidgetsBinding.instance
-                                      .addPostFrameCallback((_) {
-                                    _scrollToInitialAyah(state);
-                                  });
-                                }
+                                  if (!_hasScrolledToInitialAyah &&
+                                      widget.ayaNumber != null) {
+                                    WidgetsBinding.instance
+                                        .addPostFrameCallback((_) {
+                                      _scrollToInitialAyah(state);
+                                    });
+                                  }
 
-                                // التمرير للموضع المحفوظ عند الضغط على "نعم، متابعة"
-                                if (_shouldScrollToSavedPosition &&
-                                    state.lastViewedAyahId != null) {
-                                  _shouldScrollToSavedPosition = false;
-                                  WidgetsBinding.instance
-                                      .addPostFrameCallback((_) {
-                                    final index = state.verses.indexWhere(
-                                        (v) => v.id == state.lastViewedAyahId);
-                                    if (index != -1) {
-                                      _scrollToVerse(
-                                        verseId: state.lastViewedAyahId!,
-                                        index: index,
-                                        itemCount: state.verses.length,
-                                      );
-                                      _flashHighlight(state.lastViewedAyahId!);
-                                    }
-                                  });
-                                }
+                                  // التمرير للموضع المحفوظ عند الضغط على "نعم، متابعة"
+                                  if (_shouldScrollToSavedPosition &&
+                                      state.lastViewedAyahId != null) {
+                                    _shouldScrollToSavedPosition = false;
+                                    WidgetsBinding.instance
+                                        .addPostFrameCallback((_) {
+                                      final index = state.verses.indexWhere(
+                                          (v) =>
+                                              v.id == state.lastViewedAyahId);
+                                      if (index != -1) {
+                                        _scrollToVerse(
+                                          verseId: state.lastViewedAyahId!,
+                                          index: index,
+                                          itemCount: state.verses.length,
+                                        );
+                                        _flashHighlight(
+                                            state.lastViewedAyahId!);
+                                      }
+                                    });
+                                  }
 
-                                if (state.showContinueDialog) {
-                                  final cubit = context.read<VerseCubit>();
-                                  showContinueReadingDialog(
-                                    context,
-                                    onContinue: () {
-                                      if (!mounted) return;
-                                      setState(() {
-                                        _shouldScrollToSavedPosition = true;
-                                      });
-                                      cubit.continueFromLastAyah();
-                                    },
-                                    onRestart: () =>
-                                        cubit.resetProgress(widget.suraNumber),
-                                  );
+                                  if (state.showContinueDialog) {
+                                    final cubit = context.read<VerseCubit>();
+                                    showContinueReadingDialog(
+                                      context,
+                                      onContinue: () {
+                                        if (!mounted) return;
+                                        setState(() {
+                                          _shouldScrollToSavedPosition = true;
+                                        });
+                                        cubit.continueFromLastAyah();
+                                      },
+                                      onRestart: () => cubit
+                                          .resetProgress(widget.suraNumber),
+                                    );
+                                  }
                                 }
+                              },
+                              child: const SizedBox(),
+                            ),
+                          ),
+                          BlocBuilder<VerseCubit, VerseState>(
+                            builder: (context, state) {
+                              if (state is VerseLoading) {
+                                return const SliverFillRemaining(
+                                  child: Center(
+                                      child: CircularProgressIndicator()),
+                                );
                               }
-                            },
-                            child: const SizedBox(),
-                          ),
-                        ),
-                        BlocBuilder<VerseCubit, VerseState>(
-                          builder: (context, state) {
-                            if (state is VerseLoading) {
-                              return const SliverFillRemaining(
-                                child:
-                                    Center(child: CircularProgressIndicator()),
-                              );
-                            }
-                            if (state is VerseLoaded) {
-                              return SliverPadding(
-                                padding: const EdgeInsets.only(bottom: 20),
-                                sliver: SliverList(
-                                  delegate: SliverChildBuilderDelegate(
-                                    (context, index) {
-                                      final verse = state.verses[index];
-                                      return VerseCard(
-                                        key: _verseKeyFor(verse.id),
-                                        verse: verse,
-                                        bookmark: state.bookmarks[verse.id],
-                                        quarterStart: _quarterStarts
-                                            .contains(verse.id),
-                                        isPlaying:
-                                            verse.id == state.playingAyahId,
-                                        highlight: verse.id ==
-                                                _flashHighlightVerseId ||
-                                            verse.id ==
-                                                state.lastViewedAyahId ||
-                                            verse.id == state.playingAyahId,
-                                      );
-                                    },
-                                    childCount: state.verses.length,
+                              if (state is VerseLoaded) {
+                                // the basmala heads every sura but 1 (its
+                                // first ayah) and 9, as in the other modes
+                                final basmala = widget.suraNumber != 1 &&
+                                    widget.suraNumber != 9;
+                                return SliverMainAxisGroup(slivers: [
+                                  if (basmala)
+                                    SliverToBoxAdapter(
+                                      child: Padding(
+                                        padding: const EdgeInsets.fromLTRB(
+                                            16, 16, 16, 4),
+                                        child: Text(
+                                          'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ',
+                                          textAlign: TextAlign.center,
+                                          style: AppSettings.instance
+                                              .quranStyle(
+                                                  scale: 1.05,
+                                                  color: AppColors.heading),
+                                        ),
+                                      ),
+                                    ),
+                                  SliverPadding(
+                                    padding: const EdgeInsets.only(bottom: 20),
+                                    sliver: SliverList(
+                                      delegate: SliverChildBuilderDelegate(
+                                        (context, index) {
+                                          final verse = state.verses[index];
+                                          return VerseCard(
+                                            key: _verseKeyFor(verse.id),
+                                            verse: verse,
+                                            bookmark: state.bookmarks[verse.id],
+                                            quarterStart: _quarterStarts
+                                                .contains(verse.id),
+                                            isPlaying:
+                                                verse.id == state.playingAyahId,
+                                            highlight: verse.id ==
+                                                    _flashHighlightVerseId ||
+                                                verse.id ==
+                                                    state.lastViewedAyahId ||
+                                                verse.id == state.playingAyahId,
+                                          );
+                                        },
+                                        childCount: state.verses.length,
+                                      ),
+                                    ),
                                   ),
-                                ),
-                              );
-                            }
-                            return const SliverToBoxAdapter(child: SizedBox());
-                          },
-                        ),
-                        SliverToBoxAdapter(
-                          // clear of the play button / mini player
-                          child: Padding(
-                            padding: const EdgeInsets.only(bottom: 90),
-                            child: _footer(),
+                                ]);
+                              }
+                              return const SliverToBoxAdapter(
+                                  child: SizedBox());
+                            },
                           ),
-                        ),
-                      ],
-                    ),
-                  ); // NotificationListener
-                },
+                          SliverToBoxAdapter(
+                            // clear of the play button / mini player
+                            child: Padding(
+                              padding: const EdgeInsets.only(bottom: 90),
+                              child: _footer(),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ); // NotificationListener
+                  },
+                ),
+                floatingActionButton:
+                    readerFab(context, state, widget.SuraName),
+                floatingActionButtonLocation:
+                    FloatingActionButtonLocation.centerFloat,
               ),
-              floatingActionButton:
-                  readerFab(context, state, widget.SuraName),
-              floatingActionButtonLocation:
-                  FloatingActionButtonLocation.centerFloat,
-            ),
-          );
-        },
+            ));
+      },
     );
   }
 }
-

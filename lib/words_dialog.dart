@@ -104,7 +104,7 @@ class WordsDialog extends StatelessWidget {
                                   height: 4,
                                   margin: EdgeInsets.only(bottom: 20),
                                   decoration: BoxDecoration(
-                                    color: Colors.grey.shade300,
+                                    color: AppColors.border,
                                     borderRadius: BorderRadius.circular(2),
                                   ),
                                 ),

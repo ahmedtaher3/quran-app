@@ -30,7 +30,7 @@ class PlacesSection extends StatelessWidget {
                 : Icon(Icons.my_location_rounded, color: primary),
             title: Text(t.prayerAutoLocation),
             subtitle: Text(s.auto
-                ? '${c.place ?? t.prayerCurrentLocation} · ${t.prayerAutoLocationOn}'
+                ? '${c.place ?? t.prayerCurrentLocation} • ${t.prayerAutoLocationOn}'
                 : t.prayerAutoLocationOff),
           ),
           if (s.auto)

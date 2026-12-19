@@ -21,6 +21,7 @@ import 'package:untitled/features/prayer/prayer_launch.dart';
 import 'package:untitled/features/prayer/widget_sync.dart';
 import 'package:untitled/features/ramadan/ramadan.dart';
 import 'package:home_widget/home_widget.dart';
+import 'package:untitled/features/daily/daily_widget.dart';
 import 'loading_screen.dart';
 import 'package:untitled/features/Koran/data/data_sources/local/db_helper.dart';
 import 'package:untitled/features/Koran/presentation/view/sura_view.dart';
@@ -51,6 +52,7 @@ void main() async {
   }
   PrayerWidget.init();
   DailyAyahPrefs.reschedule(); // keeps the next 7 days planned
+  DailyWidget.update(); // and the ayah widget's week
   AdhanScheduler.reschedule(); // same for the adhan window
   AzkarReminders.refillSalawat(); // and the next salawat batch
   PrayerBackground.init(); // and keeps it rolling while the app is closed
@@ -121,6 +123,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
     PrayerStore.load().then((s) => s == null ? null : PrayerWidget.push(s));
     AdhanScheduler.reschedule(); // prayer names in the new language
     rescheduleLocalizedNotifications();
+    DailyWidget.update(); // labels in the new language
     Push.syncTopic(); // console messages in the new language
   }
 
@@ -138,6 +141,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
       AdhanScheduler.ensureFresh(); // also rolls the Ramadan alerts
       Ramadan.refresh(); // Ramadan may have started or ended overnight
       AzkarReminders.refillSalawat(); // cheap: at most 20 to replace
+      DailyWidget.update(); // today's khatma portion may have moved
       Push.syncTopic(); // retries a subscription that failed offline
     }
   }

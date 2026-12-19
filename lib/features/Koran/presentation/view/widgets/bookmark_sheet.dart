@@ -68,7 +68,7 @@ class _BookmarkSheetState extends State<_BookmarkSheet> {
                   height: 4,
                   margin: const EdgeInsets.only(bottom: 20),
                   decoration: BoxDecoration(
-                    color: Colors.grey.shade300,
+                    color: AppColors.border,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -99,7 +99,7 @@ class _BookmarkSheetState extends State<_BookmarkSheet> {
                           shape: BoxShape.circle,
                           border: Border.all(
                             color: _color == c
-                                ? Colors.black54
+                                ? AppColors.text
                                 : Colors.transparent,
                             width: 3,
                           ),

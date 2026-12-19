@@ -8,4 +8,6 @@
     <string name="prayer_widget_tomorrow">demain</string>
     <string name="prayer_widget_am">AM</string>
     <string name="prayer_widget_pm">PM</string>
+    <string name="daily_widget_label">Verset du jour</string>
+    <string name="daily_widget_description">Le verset du jour et votre portion de khatma</string>
 </resources>

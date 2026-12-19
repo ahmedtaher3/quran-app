@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:untitled/core/app_nav.dart';
+import 'package:untitled/core/notif_prompt.dart';
 import 'package:untitled/core/notifications.dart';
+import 'package:untitled/features/prayer/first_run.dart';
 import 'package:untitled/features/prayer/prayer_view.dart';
 
 /// Opens the prayer screen from outside the app (adhan notification now,
@@ -26,6 +28,8 @@ class PrayerLaunch {
   /// Called by the loading screen right after it shows the home screen.
   static void homeReady() {
     _homeReady = true;
+    // the reminder skips the launch that just asked for everything
+    PrayerFirstRun.run().then((first) => first ? null : NotifPrompt.maybeShow());
     final nav = appNavigatorKey.currentState;
     if (pending && nav != null) {
       pending = false;

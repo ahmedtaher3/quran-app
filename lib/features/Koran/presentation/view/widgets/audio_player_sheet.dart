@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:untitled/core/chip_row.dart';
 import 'package:untitled/core/app_theme.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:untitled/features/Koran/data/model/ayah.dart';
@@ -41,144 +42,149 @@ class _PlayerSheetState extends State<PlayerSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      constraints:
-          BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.9),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
-      ),
-      child: SafeArea(
-        top: false,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(24, 12, 24, 16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 40,
-                height: 4,
-                margin: const EdgeInsets.only(bottom: 20),
-                decoration: BoxDecoration(
-                  color: Colors.grey.shade300,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-              if (widget.settingsOnly)
-                Text(context.l10n.readerRecitationSettings,
-                    style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.heading))
-              else
-              StreamBuilder<Verse?>(
-                stream: qp.currentVerse,
-                initialData: qp.current,
-                builder: (_, snap) {
-                  final v = snap.data ?? qp.current;
-                  return Column(
-                    children: [
-                      Text(
-                        v == null
-                            ? context.l10n.playerDefaultTitle
-                            : verseTitle(v, qp.suraName),
-                        style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.heading),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(qp.reciterName,
-                          style: TextStyle(color: Colors.grey.shade600)),
-                    ],
-                  );
-                },
-              ),
-              if (!widget.settingsOnly) ...[
-                const SizedBox(height: 16),
-                _progress(),
-                const SizedBox(height: 8),
-                _controls(),
-              ],
-              const SizedBox(height: 20),
-              _label(context.l10n.playerSpeed),
-              _chips<double>(
-                _speeds,
-                qp.speed,
-                (s) => "${s}x",
-                (s) async {
-                  await qp.setSpeed(s);
-                  setState(() {});
-                },
-              ),
-              const SizedBox(height: 16),
-              _label(context.l10n.playerRepeatEach),
-              _chips<int>(
-                _repeats,
-                qp.repeatEach,
-                (n) => context.l10n.playerTimes(n),
-                (n) async {
-                  await qp.setRepeatEach(n);
-                  setState(() {});
-                },
-              ),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                value: qp.loopRange,
-                onChanged: (on) async {
-                  await qp.setLoopRange(on);
-                  setState(() {});
-                },
-                title: Text(context.l10n.playerLoopRange),
-                subtitle: Text(context.l10n.playerLoopRangeHint),
-                secondary: const Icon(Icons.repeat_rounded, color: _teal),
-              ),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.record_voice_over_rounded,
-                    color: _teal),
-                title: Text(context.l10n.playerReciter),
-                subtitle: Text(qp.reciterName),
-                trailing: const Icon(Icons.chevron_right_rounded), // mirrored in RTL
-                onTap: _pickReciter,
-              ),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading:
-                    const Icon(Icons.download_for_offline_rounded, color: _teal),
-                title: Text(context.l10n.downloadsTitle),
-                subtitle: Text(context.l10n.playerDownloadsHint),
-                trailing: const Icon(Icons.chevron_right_rounded),
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const DownloadsView()),
-                ),
-              ),
-              if (widget.onPlaySequential != null) ...[
-                const SizedBox(height: 8),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton.icon(
-                    onPressed: () {
-                      Navigator.pop(context);
-                      widget.onPlaySequential!();
-                    },
-                    icon: const Icon(Icons.playlist_play_rounded),
-                    label: Text(context.l10n.playerPlaySequential,
-                        style: const TextStyle(
-                            fontSize: 16, fontWeight: FontWeight.bold)),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.tealSoft,
-                      foregroundColor: _teal,
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      elevation: 0,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16)),
-                    ),
+    // a Material, not a colored box: the reciter/downloads ListTiles paint
+    // their ink on it (a DecoratedBox hid it and threw an assertion)
+    return Material(
+      color: AppColors.surface,
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(32))),
+      clipBehavior: Clip.antiAlias,
+      child: ConstrainedBox(
+        constraints:
+            BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.9),
+        child: SafeArea(
+          top: false,
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(24, 12, 24, 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 40,
+                  height: 4,
+                  margin: const EdgeInsets.only(bottom: 20),
+                  decoration: BoxDecoration(
+                    color: AppColors.border,
+                    borderRadius: BorderRadius.circular(2),
                   ),
                 ),
+                if (widget.settingsOnly)
+                  Text(context.l10n.readerRecitationSettings,
+                      style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.heading))
+                else
+                  StreamBuilder<Verse?>(
+                    stream: qp.currentVerse,
+                    initialData: qp.current,
+                    builder: (_, snap) {
+                      final v = snap.data ?? qp.current;
+                      return Column(
+                        children: [
+                          Text(
+                            v == null
+                                ? context.l10n.playerDefaultTitle
+                                : verseTitle(v, qp.suraName),
+                            style: TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.heading),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(qp.reciterName,
+                              style: TextStyle(color: AppColors.subtle)),
+                        ],
+                      );
+                    },
+                  ),
+                if (!widget.settingsOnly) ...[
+                  const SizedBox(height: 16),
+                  _progress(),
+                  const SizedBox(height: 8),
+                  _controls(),
+                ],
+                const SizedBox(height: 20),
+                _label(context.l10n.playerSpeed),
+                _chips<double>(
+                  _speeds,
+                  qp.speed,
+                  (s) => "${s}x",
+                  (s) async {
+                    await qp.setSpeed(s);
+                    setState(() {});
+                  },
+                ),
+                const SizedBox(height: 16),
+                _label(context.l10n.playerRepeatEach),
+                _chips<int>(
+                  _repeats,
+                  qp.repeatEach,
+                  (n) => context.l10n.playerTimes(n),
+                  (n) async {
+                    await qp.setRepeatEach(n);
+                    setState(() {});
+                  },
+                ),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  value: qp.loopRange,
+                  onChanged: (on) async {
+                    await qp.setLoopRange(on);
+                    setState(() {});
+                  },
+                  title: Text(context.l10n.playerLoopRange),
+                  subtitle: Text(context.l10n.playerLoopRangeHint),
+                  secondary: const Icon(Icons.repeat_rounded, color: _teal),
+                ),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading:
+                      const Icon(Icons.record_voice_over_rounded, color: _teal),
+                  title: Text(context.l10n.playerReciter),
+                  subtitle: Text(qp.reciterName),
+                  trailing: const Icon(
+                      Icons.chevron_right_rounded), // mirrored in RTL
+                  onTap: _pickReciter,
+                ),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.download_for_offline_rounded,
+                      color: _teal),
+                  title: Text(context.l10n.downloadsTitle),
+                  subtitle: Text(context.l10n.playerDownloadsHint),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const DownloadsView()),
+                  ),
+                ),
+                if (widget.onPlaySequential != null) ...[
+                  const SizedBox(height: 8),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton.icon(
+                      onPressed: () {
+                        Navigator.pop(context);
+                        widget.onPlaySequential!();
+                      },
+                      icon: const Icon(Icons.playlist_play_rounded),
+                      label: Text(context.l10n.playerPlaySequential,
+                          style: const TextStyle(
+                              fontSize: 16, fontWeight: FontWeight.bold)),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.tealSoft,
+                        foregroundColor: _teal,
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16)),
+                      ),
+                    ),
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),
@@ -191,7 +197,8 @@ class _PlayerSheetState extends State<PlayerSheet> {
       builder: (context, snap) {
         final pos = snap.data ?? Duration.zero;
         final dur = p.duration ?? Duration.zero;
-        final max = dur.inMilliseconds > 0 ? dur.inMilliseconds.toDouble() : 1.0;
+        final max =
+            dur.inMilliseconds > 0 ? dur.inMilliseconds.toDouble() : 1.0;
         return Column(
           children: [
             Slider(
@@ -308,9 +315,7 @@ class _PlayerSheetState extends State<PlayerSheet> {
 
   Widget _chips<T>(List<T> values, T selected, String Function(T) label,
       void Function(T) onTap) {
-    return Wrap(
-      spacing: 8,
-      runSpacing: 8,
+    return ChipRow(
       children: [
         for (final v in values)
           ChoiceChip(
@@ -336,7 +341,8 @@ class _PlayerSheetState extends State<PlayerSheet> {
 
   Widget _time(Duration d) {
     String two(int n) => n.toString().padLeft(2, "0");
-    return Text("${two(d.inMinutes.remainder(60))}:${two(d.inSeconds.remainder(60))}",
-        style: TextStyle(color: Colors.grey.shade600, fontSize: 12));
+    return Text(
+        "${two(d.inMinutes.remainder(60))}:${two(d.inSeconds.remainder(60))}",
+        style: TextStyle(color: AppColors.subtle, fontSize: 12));
   }
 }

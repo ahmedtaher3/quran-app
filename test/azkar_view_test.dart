@@ -16,8 +16,8 @@ void main() {
         home: const AzkarView(),
       ));
       await t.pumpAndSettle();
-      // salawat card on top, then the 4 categories
-      expect(find.byType(Card), findsNWidgets(5));
+      // salawat card on top, then the categories (lazy list: only visible ones build)
+      expect(find.byType(Card), findsAtLeastNWidgets(3));
       expect(find.byIcon(Icons.favorite_rounded), findsOneWidget);
       await t.tap(find.byType(Card).at(1));
       await t.pumpAndSettle();

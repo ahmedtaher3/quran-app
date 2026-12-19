@@ -62,15 +62,16 @@ class ReciteOptions {
   List<T> run<T>(List<T> sura) {
     if (sura.isEmpty) return sura;
     final from = (startAya - 1).clamp(0, sura.length - 1);
-    final to = (endAya <= 0 ? sura.length : endAya).clamp(from + 1, sura.length);
+    final to =
+        (endAya <= 0 ? sura.length : endAya).clamp(from + 1, sura.length);
     final once = sura.sublist(from, to);
     return [for (var r = 0; r < rounds.clamp(1, 20); r++) ...once];
   }
 }
 
 /// "الآية ٥", plus "المرة ١ من ٢" when the range is repeated.
-String reciteHeader(BuildContext context, ReciteOptions o, int aya, int i,
-    int runLength) {
+String reciteHeader(
+    BuildContext context, ReciteOptions o, int aya, int i, int runLength) {
   final l = context.l10n;
   final ayah = l.reciteAyahN(uiNum(aya));
   final rounds = o.rounds.clamp(1, 20);
@@ -149,8 +150,8 @@ class _ReciteSetupViewState extends State<ReciteSetupView> {
     final range = _whole
         ? l.reciteWholeSura
         : l.reciteAyatRange(uiNum(_from), uiNum(_to));
-    final times = _rounds > 1 ? ' · ${l.reciteRounds(_rounds)}' : '';
-    return '${l.reciteGo} · $range$times';
+    final times = _rounds > 1 ? ' • ${l.reciteRounds(_rounds)}' : '';
+    return '${l.reciteGo} • $range$times';
   }
 
   @override
@@ -213,8 +214,7 @@ class _ReciteSetupViewState extends State<ReciteSetupView> {
           const SizedBox(height: 16),
           Theme(
             // no divider lines around the folded section
-            data: Theme.of(context)
-                .copyWith(dividerColor: Colors.transparent),
+            data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
             child: ExpansionTile(
               tilePadding: EdgeInsets.zero,
               childrenPadding: EdgeInsets.zero,
@@ -241,21 +241,27 @@ class _ReciteSetupViewState extends State<ReciteSetupView> {
           ),
         ],
       ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
-          child: ElevatedButton.icon(
-            onPressed: _start,
-            icon: const Icon(Icons.mic_rounded),
-            label: Text(_startLabel, textAlign: TextAlign.center),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: _teal,
-              foregroundColor: Colors.white,
-              minimumSize: const Size(0, 58),
-              textStyle:
-                  const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16)),
+      // a hairline over the pinned button: on an SE the list ended right
+      // under "كم مرة؟" and looked finished, the choices out of sight
+      bottomNavigationBar: DecoratedBox(
+        decoration: BoxDecoration(
+            border: Border(top: BorderSide(color: AppColors.border))),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+            child: ElevatedButton.icon(
+              onPressed: _start,
+              icon: const Icon(Icons.mic_rounded),
+              label: Text(_startLabel, textAlign: TextAlign.center),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: _teal,
+                foregroundColor: Colors.white,
+                minimumSize: const Size(0, 58),
+                textStyle:
+                    const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16)),
+              ),
             ),
           ),
         ),
@@ -383,8 +389,8 @@ class _ReciteSetupViewState extends State<ReciteSetupView> {
           keyboardType: TextInputType.number,
           textAlign: TextAlign.center,
           style: const TextStyle(fontSize: 24),
-          decoration: InputDecoration(
-              helperText: context.l10n.reciteAyahCount(_max)),
+          decoration:
+              InputDecoration(helperText: context.l10n.reciteAyahCount(_max)),
           onSubmitted: (t) => Navigator.pop(d, int.tryParse(_digits(t))),
         ),
         actions: [
@@ -438,7 +444,8 @@ class _ReciteSetupViewState extends State<ReciteSetupView> {
                       child: Icon(Icons.child_care_rounded,
                           size: 18, color: Colors.orange.shade600),
                     ),
-                  Flexible(child: Text(r.name, overflow: TextOverflow.ellipsis)),
+                  Flexible(
+                      child: Text(r.name, overflow: TextOverflow.ellipsis)),
                 ],
               ),
             ),
@@ -487,7 +494,8 @@ class _ReciteStartViewState extends State<ReciteStartView> {
       backgroundColor: AppColors.bg,
       appBar: AppBar(
         title: Text(context.l10n.reciteTitle,
-            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+            style: const TextStyle(
+                color: Colors.white, fontWeight: FontWeight.bold)),
         centerTitle: true,
         backgroundColor: _teal,
         iconTheme: const IconThemeData(color: Colors.white),
@@ -776,8 +784,7 @@ class _ReciteViewState extends State<ReciteView> {
     final clip = idx < a.audio.length ? a.audio[idx] : '';
     if (clip.isNotEmpty) {
       final p = QuranPlayer.instance;
-      await p.playClip(AppConstants.wordAudioUrl(clip),
-          title: a.display[idx]);
+      await p.playClip(AppConstants.wordAudioUrl(clip), title: a.display[idx]);
       await p.player.processingStateStream
           .firstWhere((st) => st == ProcessingState.completed)
           .timeout(const Duration(seconds: 6),
@@ -865,8 +872,8 @@ class _ReciteViewState extends State<ReciteView> {
       appBar: AppBar(
         backgroundColor: _teal,
         iconTheme: const IconThemeData(color: Colors.white),
-        title:
-            Text(suraTitle(widget.sura), style: const TextStyle(color: Colors.white)),
+        title: Text(suraTitle(widget.sura),
+            style: const TextStyle(color: Colors.white)),
         centerTitle: true,
         actions: [
           IconButton(
@@ -932,9 +939,8 @@ class _ReciteViewState extends State<ReciteView> {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                          color: _error != null
-                              ? Colors.red
-                              : Colors.grey.shade500),
+                          color:
+                              _error != null ? Colors.red : AppColors.subtle),
                     ),
                     const SizedBox(height: 12),
                     Row(

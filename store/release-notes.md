@@ -1,3 +1,33 @@
+# What's new — 2.6.0 (build 15)
+
+## ar
+• ويدجت «آية اليوم» على الشاشة الرئيسية، ومعها ورد الختمة اليومي
+• أذكار جديدة: النوم والاستيقاظ والمنزل والطعام والسفر والاستخارة والرقية
+• انتقل إلى أي جزء أو حزب أو صفحة من القائمة في شاشة القراءة
+• إعداد أسهل أول مرة لمواقيت الصلاة والأذان في وقته
+• تحسينات في الشكل للشاشات الصغيرة والخط الكبير
+
+## en
+• "Ayah of the day" home-screen widget, with today's khatma portion
+• New adhkar: sleep, waking up, home, food, travel, istikhara and ruqyah
+• Jump to any juz, hizb or page from the reader menu
+• Easier first setup for prayer times and an on-time adhan
+• Layout fixes for small screens and large text
+
+## id
+• Widget "Ayat hari ini" di layar utama, beserta bacaan khatam harian
+• Zikir baru: tidur, bangun tidur, rumah, makan, safar, istikharah dan ruqyah
+• Lompat ke juz, hizb atau halaman mana pun dari menu pembaca
+• Pengaturan awal lebih mudah untuk waktu salat dan azan tepat waktu
+• Perbaikan tampilan untuk layar kecil dan teks besar
+
+## ms
+• Widget "Ayat hari ini" di skrin utama, berserta bacaan khatam harian
+• Zikir baharu: tidur, bangun tidur, rumah, makan, musafir, istikharah dan ruqyah
+• Lompat ke mana-mana juz, hizb atau halaman dari menu pembaca
+• Tetapan awal lebih mudah untuk waktu solat dan azan tepat pada waktunya
+• Pembaikan paparan untuk skrin kecil dan teks besar
+
 # What's new — 2.5.1 (build 14)
 
 App Store: 2.5.0 never reached iPhone users (pulled from review for this one), so the

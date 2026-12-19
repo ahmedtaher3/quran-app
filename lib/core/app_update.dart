@@ -120,13 +120,16 @@ class _UpdateGateState extends State<UpdateGate> {
     // one Stack in every state, so the app underneath keeps its navigation
     return Stack(children: [
       widget.child,
-      if (_state == UpdateState.optional)
-        Positioned(
-          left: 16,
-          right: 16,
-          bottom: 16 + MediaQuery.paddingOf(context).bottom,
-          child: _OptionalCard(onUpdate: _openStore, onLater: _later),
+      if (_state == UpdateState.optional) ...[
+        const Positioned.fill(child: ColoredBox(color: Colors.black54)),
+        Center(
+          child: Padding(
+            padding: const EdgeInsets.all(28),
+            child: _OptionalCard(
+                version: _latest, onUpdate: _openStore, onLater: _later),
+          ),
         ),
+      ],
       if (_state == UpdateState.required)
         const Positioned.fill(child: _RequiredScreen(onUpdate: _openStore)),
     ]);
@@ -134,41 +137,82 @@ class _UpdateGateState extends State<UpdateGate> {
 }
 
 class _OptionalCard extends StatelessWidget {
+  final String version;
   final VoidCallback onUpdate, onLater;
-  const _OptionalCard({required this.onUpdate, required this.onLater});
+  const _OptionalCard(
+      {required this.version, required this.onUpdate, required this.onLater});
 
   @override
   Widget build(BuildContext context) {
     final t = context.l10n;
-    return Material(
-      color: AppColors.surface,
-      elevation: 8,
-      borderRadius: BorderRadius.circular(20),
-      child: Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(18, 16, 10, 8),
+    const teal = Color(0xFF00695C);
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 380),
+      child: Material(
+        color: AppColors.surface,
+        elevation: 12,
+        borderRadius: BorderRadius.circular(28),
+        clipBehavior: Clip.antiAlias,
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Row(children: [
-              const Icon(Icons.system_update_rounded, color: Color(0xFF00695C)),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(t.updateAvailableTitle,
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(vertical: 28),
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Color(0xFF00897B), teal]),
+              ),
+              child: Column(children: [
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: .18),
+                      shape: BoxShape.circle),
+                  child: const Icon(Icons.system_update_rounded,
+                      size: 44, color: Colors.white),
+                ),
+                const SizedBox(height: 12),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                  decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: .22),
+                      borderRadius: BorderRadius.circular(20)),
+                  child: Text('v$version',
+                      textDirection: TextDirection.ltr,
+                      style: const TextStyle(
+                          color: Colors.white, fontWeight: FontWeight.bold)),
+                ),
+              ]),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 20, 24, 16),
+              child: Column(children: [
+                Text(t.updateAvailableTitle,
+                    textAlign: TextAlign.center,
                     style: TextStyle(
-                        fontSize: 16,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold,
                         color: AppColors.text)),
-              ),
-            ]),
-            const SizedBox(height: 6),
-            Text(t.updateAvailableBody,
-                style: TextStyle(color: AppColors.subtle)),
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: Wrap(children: [
+                const SizedBox(height: 8),
+                Text(t.updateAvailableBody,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 15, color: AppColors.subtle)),
+                const SizedBox(height: 20),
+                SizedBox(
+                  width: double.infinity,
+                  height: 50,
+                  child: FilledButton(
+                      style: FilledButton.styleFrom(backgroundColor: teal),
+                      onPressed: onUpdate,
+                      child: Text(t.updateNow,
+                          style: const TextStyle(fontSize: 16))),
+                ),
+                const SizedBox(height: 4),
                 TextButton(onPressed: onLater, child: Text(t.updateLater)),
-                FilledButton(onPressed: onUpdate, child: Text(t.updateNow)),
               ]),
             ),
           ],

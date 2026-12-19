@@ -128,7 +128,9 @@ void main() {
   group('hijri date', () {
     test('Arabic Umm al-Qura text', () {
       // 18 Nov 2026 = 8 Jumada al-Akhirah 1448 (Umm al-Qura)
-      expect(HijriDate.format(DateTime(2026, 11, 18)), '8 جمادى الآخرة 1448 هـ');
+      // numbers and month are wrapped in bidi isolates (U+2068..U+2069)
+      expect(HijriDate.format(DateTime(2026, 11, 18)).replaceAll(RegExp('[\u2068\u2069]'), ''),
+          '8 جمادى الآخرة 1448 هـ');
       expect(HijriDate.format(DateTime(2026, 11, 18)),
           l10n.hijriDate(8, l10n.hijriMonth6, 1448));
     });

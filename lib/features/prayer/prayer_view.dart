@@ -313,7 +313,7 @@ class _Footer extends StatelessWidget {
       child: TextButton.icon(
         onPressed: onTap,
         icon: Icon(Icons.calculate_outlined, size: 16, color: AppColors.subtle),
-        label: Text('${methodNames[settings.method]} · $asr',
+        label: Text('${methodNames[settings.method]} • $asr',
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 12.5, color: AppColors.subtle)),
       ),

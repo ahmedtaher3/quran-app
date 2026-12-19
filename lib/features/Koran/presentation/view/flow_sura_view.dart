@@ -23,9 +23,9 @@ import 'package:untitled/l10n/l10n.dart';
 const _teal = Color(0xFF00695C);
 const _flashBg = Color(0x40FFCA28); // ayah just jumped to, or its menu open
 const _playingBg = Color(0x2600897B); // ayah being recited
-String _ar(int n) => arNum(n);
-// UI chrome numbers: Arabic-Indic only in Arabic UI (ayah markers stay _ar)
-String _num(int n) => AppSettings.instance.isArabic ? _ar(n) : '$n';
+// UI chrome numbers (page, juz): the UI's Western digits; the ayah markers
+// keep the mushaf's own via arNum
+String _num(int n) => uiNum(n);
 
 typedef _AyahBox = ({int id, double top, double bottom});
 
@@ -146,9 +146,8 @@ class _FlowSuraViewState extends State<FlowSuraView> {
       _pages = pages;
     });
 
-    final start = widget.ayaNumber == null
-        ? null
-        : _ayahIdByNumber[widget.ayaNumber];
+    final start =
+        widget.ayaNumber == null ? null : _ayahIdByNumber[widget.ayaNumber];
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final target = _pendingAyah ?? start;
       _pendingAyah = null;
@@ -199,8 +198,8 @@ class _FlowSuraViewState extends State<FlowSuraView> {
     final first = built.keys.reduce(math.min);
     final last = built.keys.reduce(math.max);
     final ref = page > last ? last : first;
-    final avg =
-        built.values.map((r) => r.height).reduce((a, b) => a + b) / built.length;
+    final avg = built.values.map((r) => r.height).reduce((a, b) => a + b) /
+        built.length;
     return pos.pixels + built[ref]!.top - view.top + (page - ref) * avg;
   }
 
@@ -299,8 +298,7 @@ class _FlowSuraViewState extends State<FlowSuraView> {
     _following = true;
     try {
       await _scroll.animateTo(to,
-          duration: const Duration(milliseconds: 400),
-          curve: Curves.easeInOut);
+          duration: const Duration(milliseconds: 400), curve: Curves.easeInOut);
     } finally {
       _following = false;
     }
@@ -426,57 +424,61 @@ class _FlowSuraViewState extends State<FlowSuraView> {
             final ok = await confirmLeaveWhilePlaying(context, state);
             if (ok && context.mounted) Navigator.of(context).pop();
           },
-          child: Scaffold(
-            appBar: readerAppBar(
-                sura: widget.sura,
-                suraName: widget.suraName,
-                quarter: widget.quarter),
-            body: pages == null
-                ? const Center(child: CircularProgressIndicator())
-                : NotificationListener<ScrollNotification>(
-                    onNotification: _onScrollNotification,
-                    child: ListView.builder(
-                      key: _listKey,
-                      controller: _scroll,
-                      // room for the play button / mini player
-                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 120),
-                      itemCount: pages.length +
-                          (_hasBasmala ? 1 : 0) +
-                          (widget.footer != null ? 1 : 0),
-                      itemBuilder: (context, i) {
-                        if (i == pages.length + (_hasBasmala ? 1 : 0)) {
-                          return widget.footer!;
-                        }
-                        if (_hasBasmala && i == 0) {
-                          return Padding(
-                            padding: const EdgeInsets.only(bottom: 8),
-                            child: Text(
-                              'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ',
-                              textAlign: TextAlign.center,
-                              style: AppSettings.instance.quranStyle(
-                                  scale: 1.05, color: AppColors.heading),
-                            ),
+          // status-bar tap scrolls this list (it has its own controller)
+          child: PrimaryScrollController(
+            controller: _scroll,
+            child: Scaffold(
+              appBar: readerAppBar(
+                  sura: widget.sura,
+                  suraName: widget.suraName,
+                  quarter: widget.quarter),
+              body: pages == null
+                  ? const Center(child: CircularProgressIndicator())
+                  : NotificationListener<ScrollNotification>(
+                      onNotification: _onScrollNotification,
+                      child: ListView.builder(
+                        key: _listKey,
+                        controller: _scroll,
+                        // room for the play button / mini player
+                        padding: const EdgeInsets.fromLTRB(16, 12, 16, 120),
+                        itemCount: pages.length +
+                            (_hasBasmala ? 1 : 0) +
+                            (widget.footer != null ? 1 : 0),
+                        itemBuilder: (context, i) {
+                          if (i == pages.length + (_hasBasmala ? 1 : 0)) {
+                            return widget.footer!;
+                          }
+                          if (_hasBasmala && i == 0) {
+                            return Padding(
+                              padding: const EdgeInsets.only(bottom: 8),
+                              child: Text(
+                                'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ',
+                                textAlign: TextAlign.center,
+                                style: AppSettings.instance.quranStyle(
+                                    scale: 1.05, color: AppColors.heading),
+                              ),
+                            );
+                          }
+                          final p = i - (_hasBasmala ? 1 : 0);
+                          return _PageParagraph(
+                            key: _pageKeys.putIfAbsent(p, GlobalKey.new),
+                            suraName: widget.suraName,
+                            words: pages[p],
+                            selected: _selected,
+                            flashAyah: _flashAyah,
+                            playingAyah: loaded?.playingAyahId,
+                            bookmarks: loaded?.bookmarks ?? const {},
+                            quarterStarts: _quarterStarts,
+                            onWord: _onWord,
+                            onAyah: _onAyah,
                           );
-                        }
-                        final p = i - (_hasBasmala ? 1 : 0);
-                        return _PageParagraph(
-                          key: _pageKeys.putIfAbsent(p, GlobalKey.new),
-                          suraName: widget.suraName,
-                          words: pages[p],
-                          selected: _selected,
-                          flashAyah: _flashAyah,
-                          playingAyah: loaded?.playingAyahId,
-                          bookmarks: loaded?.bookmarks ?? const {},
-                          quarterStarts: _quarterStarts,
-                          onWord: _onWord,
-                          onAyah: _onAyah,
-                        );
-                      },
+                        },
+                      ),
                     ),
-                  ),
-            floatingActionButton: readerFab(context, state, widget.suraName),
-            floatingActionButtonLocation:
-                FloatingActionButtonLocation.centerFloat,
+              floatingActionButton: readerFab(context, state, widget.suraName),
+              floatingActionButtonLocation:
+                  FloatingActionButtonLocation.centerFloat,
+            ),
           ),
         );
       },
@@ -692,7 +694,8 @@ class _PageParagraphState extends State<_PageParagraph> {
             style: highlighted
                 ? recitedWordStyle()
                 : TextStyle(
-                    color: w.hasMeaning ? meaning : null, backgroundColor: tint),
+                    color: w.hasMeaning ? meaning : null,
+                    backgroundColor: tint),
           ),
           w.text.length);
       add(TextSpan(text: ' ', style: TextStyle(backgroundColor: tint)), 1);
@@ -792,7 +795,9 @@ class _AyahSheet extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(context.l10n.readerSuraAyah(suraName, _num(verse.ayaNumber ?? 0)),
+            Text(
+                context.l10n
+                    .readerSuraAyah(suraName, _num(verse.ayaNumber ?? 0)),
                 style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
@@ -810,12 +815,15 @@ class _AyahSheet extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(Icons.bookmark_rounded, color: Color(b.color), size: 18),
+                    Icon(Icons.bookmark_rounded,
+                        color: Color(b.color), size: 18),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(b.note ?? context.l10n.bookmarkSaved,
                           style: TextStyle(
-                              fontSize: 14, color: Color(b.color), height: 1.5)),
+                              fontSize: 14,
+                              color: Color(b.color),
+                              height: 1.5)),
                     ),
                   ],
                 ),
@@ -823,20 +831,22 @@ class _AyahSheet extends StatelessWidget {
             const SizedBox(height: 8),
             item(Icons.play_arrow_rounded, _teal, context.l10n.readerPlayAyah,
                 _AyahAction.play),
-            item(Icons.playlist_play_rounded, _teal, context.l10n.readerPlayFromAyah,
-                _AyahAction.playFrom),
-            item(Icons.auto_stories_rounded, Colors.orange.shade800, context.l10n.readerTafsir,
-                _AyahAction.tafsir),
-            item(Icons.language_rounded, Colors.blue.shade700, context.l10n.readerWordMeanings,
-                _AyahAction.words),
-            item(Icons.ios_share_rounded, Colors.purple.shade400, context.l10n.readerShareAyah,
-                _AyahAction.share),
+            item(Icons.playlist_play_rounded, _teal,
+                context.l10n.readerPlayFromAyah, _AyahAction.playFrom),
+            item(Icons.auto_stories_rounded, Colors.orange.shade800,
+                context.l10n.readerTafsir, _AyahAction.tafsir),
+            item(Icons.language_rounded, Colors.blue.shade700,
+                context.l10n.readerWordMeanings, _AyahAction.words),
+            item(Icons.ios_share_rounded, Colors.purple.shade400,
+                context.l10n.readerShareAyah, _AyahAction.share),
             item(
                 b != null
                     ? Icons.bookmark_rounded
                     : Icons.bookmark_border_rounded,
                 b != null ? Color(b.color) : Colors.grey.shade600,
-                b != null ? context.l10n.bookmarkEdit : context.l10n.bookmarkAdd,
+                b != null
+                    ? context.l10n.bookmarkEdit
+                    : context.l10n.bookmarkAdd,
                 _AyahAction.bookmark),
           ],
         ),
@@ -906,18 +916,21 @@ class _WordSheet extends StatelessWidget {
                 style: TextStyle(color: AppColors.subtle)),
             const SizedBox(height: 16),
             if (word.hasMeaning)
-              _meaningBox(context.l10n.readerMeaning, word.arabic, rtl: true, big: true),
+              _meaningBox(context.l10n.readerMeaning, word.arabic,
+                  rtl: true, big: true),
             if (word.hasMeaning && word.source != null)
               Padding(
                 padding: const EdgeInsets.only(top: 6),
                 child: Text(
                     context.l10n.readerSource(
-                        _sourceNames(context.l10n)[word.source] ?? word.source!),
+                        _sourceNames(context.l10n)[word.source] ??
+                            word.source!),
                     style: TextStyle(color: AppColors.subtle, fontSize: 12)),
               ),
             if (word.english.isNotEmpty) ...[
               const SizedBox(height: 8),
-              _meaningBox(context.l10n.readerTranslation, word.english, rtl: false, big: false),
+              _meaningBox(context.l10n.readerTranslation, word.english,
+                  rtl: false, big: false),
             ],
             const SizedBox(height: 12),
             Row(
