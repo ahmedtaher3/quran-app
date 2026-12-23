@@ -14,6 +14,7 @@ import 'package:untitled/features/Koran/presentation/manager/cubit/verse_state.d
 import 'package:untitled/features/Koran/presentation/view/flow_sura_view.dart';
 import 'package:untitled/features/Koran/presentation/view/widgets/reader_controls.dart';
 import 'package:untitled/features/audio/quran_player.dart';
+import 'package:untitled/features/khatma/khatma.dart';
 import 'package:untitled/l10n/l10n.dart';
 
 const _flashBg = Color(0x40FFCA28); // ayah just jumped to, or its menu open
@@ -217,7 +218,10 @@ class _MushafViewState extends State<MushafView> {
     final page = index + 1;
     _page = page;
     final byReader = !_jumping;
-    if (byReader) _lastTurn = DateTime.now();
+    if (byReader) {
+      _lastTurn = DateTime.now();
+      KhatmaReading.turnedTo(page);
+    }
     _prefetch(page);
     _data(page).then((d) {
       if (mounted && _page == page) {

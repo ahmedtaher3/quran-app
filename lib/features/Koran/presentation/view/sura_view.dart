@@ -8,6 +8,7 @@ import 'package:untitled/features/Koran/presentation/manager/sura_cubit/sura_cub
 import 'package:untitled/features/Koran/presentation/manager/sura_cubit/sura_state.dart';
 import 'package:untitled/features/Koran/presentation/view/widgets/sura_view_deatils.dart';
 import 'package:untitled/search_view.dart';
+import 'package:untitled/features/Koran/data/data_sources/local/db_helper.dart';
 import 'package:untitled/features/khatma/khatma.dart';
 import 'package:untitled/features/daily/daily_ayah.dart';
 import 'package:untitled/core/notifications.dart';
@@ -167,7 +168,8 @@ class SuraView extends StatelessWidget {
                         ),
                         const SizedBox(height: 16),
                         // the Quran first: continue, start, or the index
-                        _LastReadWidget(onIndex: () {
+                        // Ramadan home has its own khatma card
+                        _LastReadWidget(showKhatma: !ramadan, onIndex: () {
                           final c = _indexKey.currentContext;
                           if (c != null) {
                             Scrollable.ensureVisible(c,
@@ -179,11 +181,6 @@ class SuraView extends StatelessWidget {
                         const _QuickActions(),
                         const SizedBox(height: 12),
                         const PrayerRow(),
-                        // Ramadan home has its own khatma card
-                        if (!ramadan) ...[
-                          const SizedBox(height: 12),
-                          const _KhatmaCard(),
-                        ],
                         const SizedBox(height: 12),
                         const _DailyAyahCard(),
                         const SizedBox(height: 4),
@@ -284,10 +281,12 @@ class _TodayDates extends StatelessWidget {
 }
 
 /// The Quran card at the top of home: continue where the reader stopped,
-/// or start at al-Fatiha on a fresh install; plus a jump to the index.
+/// or start at al-Fatiha on a fresh install; plus a jump to the index, and
+/// under it the khatma: start one, or today's wird and how far along.
 class _LastReadWidget extends StatelessWidget {
   final VoidCallback onIndex;
-  const _LastReadWidget({required this.onIndex});
+  final bool showKhatma;
+  const _LastReadWidget({required this.onIndex, this.showKhatma = true});
 
   @override
   Widget build(BuildContext context) {
@@ -319,10 +318,7 @@ class _LastReadWidget extends StatelessWidget {
               ),
             );
           },
-          // one unit for screen readers: "Continue reading, sura, ayah", then
-          // the Continue button's action
-          child: MergeSemantics(
-            child: Container(
+          child: Container(
               margin: const EdgeInsets.symmetric(horizontal: 20),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(24),
@@ -354,7 +350,10 @@ class _LastReadWidget extends StatelessWidget {
                     ),
                     Padding(
                       padding: const EdgeInsets.all(20),
-                      child: Row(
+                      child: Column(children: [
+                      // one unit for screen readers: "Continue reading, sura,
+                      // ayah", then the Continue button's action
+                      MergeSemantics(child: Row(
                         children: [
                           Expanded(
                             child: Column(
@@ -483,13 +482,19 @@ class _LastReadWidget extends StatelessWidget {
                             ),
                           ),
                         ],
-                      ),
+                      )),
+                      if (showKhatma) ...[
+                        const SizedBox(height: 16),
+                        const Divider(height: 1, color: Colors.white24),
+                        const SizedBox(height: 14),
+                        const _KhatmaStrip(),
+                      ],
+                      ]),
                     ),
                   ],
                 ),
               ),
             ),
-          ),
         );
       },
     );
@@ -769,104 +774,148 @@ class _QuickActions extends StatelessWidget {
   }
 }
 
-class _KhatmaCard extends StatefulWidget {
-  const _KhatmaCard();
+/// The khatma part of the Quran card. Reloads after the khatma screen or
+/// a khatma reading session moves it on.
+class _KhatmaStrip extends StatefulWidget {
+  const _KhatmaStrip();
 
   @override
-  State<_KhatmaCard> createState() => _KhatmaCardState();
+  State<_KhatmaStrip> createState() => _KhatmaStripState();
 }
 
-class _KhatmaCardState extends State<_KhatmaCard> {
-  late Future<Khatma?> _k = KhatmaStore.load();
+class _KhatmaStripState extends State<_KhatmaStrip> {
+  Khatma? _k;
+  bool _loaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    KhatmaReading.saved.addListener(_load);
+    _load();
+  }
+
+  @override
+  void dispose() {
+    KhatmaReading.saved.removeListener(_load);
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    final k = await KhatmaStore.load();
+    if (mounted) {
+      setState(() {
+        _k = k;
+        _loaded = true;
+      });
+    }
+  }
+
+  Future<void> _go(Widget page) async {
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => page));
+    if (!mounted) return;
+    await _load();
+    if (!mounted) return;
+    context.read<SuraCubit>().refreshLastRead();
+    // read to page 604 from here: the khatma screen congratulates and closes it
+    if (_k?.finished ?? false) _go(const KhatmaView());
+  }
+
+  /// Straight into today's wird, counted as it's read.
+  Future<void> _readWird(Khatma k) async {
+    if (k.finished) return _go(const KhatmaView());
+    final v = await DBHelper.getPageEdge(k.wirdStart);
+    if (v == null || !mounted) return;
+    final st = context.read<SuraCubit>().state;
+    final sura = st is SuraLoaded
+        ? st.suras.where((s) => s.number == v.sura).firstOrNull
+        : null;
+    KhatmaReading.start(); // stops when the last reader closes
+    _go(VerseListView(
+        suraNumber: v.sura,
+        SuraName: sura == null ? (v.suraName ?? '') : suraTitle(sura),
+        ayaNumber: v.ayaNumber));
+  }
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<Khatma?>(
-      future: _k,
-      builder: (context, snap) {
-        if (snap.connectionState != ConnectionState.done) {
-          return const SizedBox(height: 72);
-        }
-        final k = snap.data;
-        final title = k == null
-            ? context.l10n.homeKhatmaStart
-            : k.doneToday(DateTime.now())
-                ? context.l10n.homeKhatmaDoneToday
-                : context.l10n.homeKhatmaToday;
-        final subtitle = k == null
-            ? context.l10n.homeKhatmaPitch
-            : context.l10n.homeKhatmaProgress(
-                k.wirdStart, k.wirdEnd, (k.progress * 100).toStringAsFixed(0));
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Material(
-            color: AppColors.surface,
-            borderRadius: BorderRadius.circular(20),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(20),
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const KhatmaView()),
-              ).then((_) {
-                if (!mounted) return;
-                setState(() => _k = KhatmaStore.load());
-                context.read<SuraCubit>().refreshLastRead();
-              }),
-              child: Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: Colors.amber.shade200),
-                ),
-                child: Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        color: AppColors.amberSoft,
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(Icons.track_changes_rounded,
-                          color: Colors.amber.shade800),
-                    ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(title,
-                              style: const TextStyle(
-                                  fontSize: 17, fontWeight: FontWeight.bold)),
-                          const SizedBox(height: 2),
-                          Text(subtitle,
-                              style: TextStyle(
-                                  fontSize: 13, color: Colors.grey.shade600)),
-                        ],
-                      ),
-                    ),
-                    if (k != null)
-                      SizedBox(
-                        width: 36,
-                        height: 36,
-                        child: CircularProgressIndicator(
-                          value: k.progress,
-                          strokeWidth: 4,
-                          backgroundColor: AppColors.amberSoft,
-                          valueColor:
-                              AlwaysStoppedAnimation(Colors.amber.shade700),
-                        ),
-                      )
-                    else
-                      Icon(Icons.arrow_forward_ios_rounded,
-                          size: 16, color: Colors.grey.shade300),
-                  ],
-                ),
-              ),
-            ),
+    if (!_loaded) return const SizedBox(height: 44);
+    final l = context.l10n;
+    final k = _k;
+    if (k == null) {
+      return InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () => _go(const KhatmaView()),
+        child: Row(children: [
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: const BoxDecoration(
+                color: Colors.white24, shape: BoxShape.circle),
+            child: const Icon(Icons.track_changes_rounded,
+                color: Colors.white, size: 20),
           ),
-        );
-      },
-    );
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(l.homeKhatmaStart,
+                  style: const TextStyle(
+                      color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
+              Text(l.homeKhatmaPitch,
+                  style: const TextStyle(color: Colors.white70, fontSize: 12.5)),
+            ]),
+          ),
+          const Icon(Icons.chevron_right_rounded, color: Colors.white70),
+        ]),
+      );
+    }
+    final done = k.doneToday(DateTime.now());
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () => _go(const KhatmaView()),
+        child: Row(children: [
+          const Icon(Icons.track_changes_rounded, color: Color(0xFFFFD54F), size: 20),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(done ? l.homeKhatmaDoneToday : l.homeKhatmaToday,
+                style: const TextStyle(
+                    color: Colors.white, fontSize: 15, fontWeight: FontWeight.bold)),
+          ),
+          Text('\u2066${k.percent}%\u2069',
+              style: const TextStyle(
+                  color: Color(0xFFFFD54F), fontSize: 15, fontWeight: FontWeight.bold)),
+          const Icon(Icons.chevron_right_rounded, color: Colors.white70),
+        ]),
+      ),
+      const SizedBox(height: 8),
+      ClipRRect(
+        borderRadius: BorderRadius.circular(4),
+        child: LinearProgressIndicator(
+            value: k.progress,
+            minHeight: 6,
+            color: const Color(0xFFFFD54F),
+            backgroundColor: Colors.white24),
+      ),
+      const SizedBox(height: 8),
+      Row(children: [
+        Expanded(
+          child: Text(
+              l.khatmaPageRange(k.wirdStart, k.wirdEnd),
+              style: const TextStyle(color: Colors.white70, fontSize: 12.5)),
+        ),
+        const SizedBox(width: 8),
+        FilledButton.icon(
+          onPressed: () => _readWird(k),
+          style: FilledButton.styleFrom(
+              backgroundColor: const Color(0xFFFFD54F),
+              foregroundColor: const Color(0xFF3E2723),
+              visualDensity: VisualDensity.compact,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+          icon: const Icon(Icons.play_arrow_rounded, size: 18),
+          label: Text(l.khatmaStartReading,
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+        ),
+      ]),
+    ]);
   }
 }
 

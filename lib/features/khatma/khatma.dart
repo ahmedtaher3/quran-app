@@ -1,7 +1,9 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:untitled/core/notifications.dart';
+import 'package:untitled/features/Koran/data/data_sources/local/db_helper.dart';
 import 'package:untitled/l10n/l10n.dart';
 
 const totalPages = 604;
@@ -28,8 +30,24 @@ class Khatma {
   double get progress => pagesDone / totalPages;
   bool get finished => currentPage > totalPages;
 
+  /// One decimal under 10%, so a few pages don't still read as 0.
+  String get percent {
+    final p = progress * 100;
+    return p.toStringAsFixed(p > 0 && p < 10 ? 1 : 0);
+  }
+
   int get wirdStart => currentPage;
-  int get wirdEnd => (currentPage + dailyPages - 1).clamp(1, totalPages);
+
+  /// End of the day's portion [currentPage] falls in. Fixed while reading
+  /// through it: counting from currentPage would push it on every page.
+  int get wirdEnd =>
+      ((pagesDone ~/ dailyPages + 1) * dailyPages).clamp(1, totalPages);
+
+  /// Read up to the end of [page]. Never goes back, and isn't capped at
+  /// today's wird.
+  Khatma readThrough(int page) => page < currentPage
+      ? this
+      : copyWith(currentPage: page.clamp(1, totalPages) + 1);
 
   /// 1-based day number since start (today counts).
   int dayNumber(DateTime now) =>
@@ -121,4 +139,41 @@ class KhatmaStore {
     final p = await SharedPreferences.getInstance();
     await p.setInt(_doneKey, (p.getInt(_doneKey) ?? 0) + 1);
   }
+}
+
+/// Reading opened from the khatma («ابدأ القراءة»): every page read to its
+/// end moves the khatma on by itself, across suras and past today's wird,
+/// until the last reader closes. «أتممت الورد» stays for reading done
+/// elsewhere (a printed mushaf).
+class KhatmaReading {
+  /// Bumps after each save, so an open khatma screen can refresh.
+  static final saved = ValueNotifier<int>(0);
+  static Future<void> _queue = Future.value();
+
+  static bool get on => DBHelper.onVersesRead != null;
+  static void start() => DBHelper.onVersesRead = _saw;
+  static void stop() => DBHelper.onVersesRead = null;
+
+  // one at a time: a slow save must not overwrite a later, further one
+  static void _saw(Iterable<int> ids) {
+    final seen = ids.toList();
+    _enqueue(() => DBHelper.pageReadThrough(seen));
+  }
+
+  /// The reader turned the mushaf page to [page]: the ones before it are
+  /// read, without waiting for it to settle.
+  static void turnedTo(int page) {
+    if (on) _enqueue(() async => page - 1);
+  }
+
+  static void _enqueue(Future<int?> Function() page) =>
+      _queue = _queue.then((_) async {
+        final through = await page();
+        final k = await KhatmaStore.load();
+        if (k == null || k.finished || through == null) return;
+        final next = k.readThrough(through);
+        if (next.currentPage == k.currentPage) return; // re-reading
+        await KhatmaStore.save(next);
+        saved.value++;
+      }).catchError((_) {});
 }

@@ -21,6 +21,7 @@ class KhatmaView extends StatefulWidget {
 
 class _KhatmaViewState extends State<KhatmaView> {
   bool _loading = true;
+  bool _finishing = false;
   Khatma? _k;
   int _completed = 0;
   Verse? _from, _to;
@@ -29,14 +30,33 @@ class _KhatmaViewState extends State<KhatmaView> {
   @override
   void initState() {
     super.initState();
+    KhatmaReading.saved.addListener(_load);
     _load();
   }
 
+  @override
+  void dispose() {
+    KhatmaReading.saved.removeListener(_load);
+    super.dispose();
+  }
+
   Future<void> _load() async {
-    final k = await KhatmaStore.load();
+    var k = await KhatmaStore.load();
+    // two loads can overlap (a save while the screen loads): finish once
+    if (k != null && k.finished && !_finishing) {
+      _finishing = true;
+      // read to the end, in the reader or by «أتممت الورد»
+      await KhatmaStore.incrementCompleted();
+      await KhatmaStore.clear();
+      await Notifications.cancel(Notifications.wirdReminderId);
+      k = null;
+      _finishing = false; // cleared now: a later khatma can finish too
+      if (mounted) _showFinished();
+    }
     final completed = await KhatmaStore.completedCount();
     Verse? from, to;
-    if (k != null && !k.finished) {
+    if (k != null && k.finished) k = null; // the other load is finishing it
+    if (k != null) {
       from = await DBHelper.getPageEdge(k.wirdStart);
       to = await DBHelper.getPageEdge(k.wirdEnd, last: true);
       if (_suras.isEmpty) _suras = await DBHelper.getSuras();
@@ -71,16 +91,8 @@ class _KhatmaViewState extends State<KhatmaView> {
   Future<void> _completeWird() async {
     final k = _k!;
     await DBHelper.logPages(k.wirdStart, k.wirdEnd);
-    final next = k.copyWith(currentPage: k.wirdEnd + 1);
-    if (next.finished) {
-      await KhatmaStore.incrementCompleted();
-      await KhatmaStore.clear();
-      await Notifications.cancel(Notifications.wirdReminderId);
-      if (mounted) await _showFinished();
-    } else {
-      await KhatmaStore.save(next);
-    }
-    _load();
+    await KhatmaStore.save(k.copyWith(currentPage: k.wirdEnd + 1));
+    _load(); // finishing is handled there
   }
 
   Future<void> _showFinished() {
@@ -154,6 +166,7 @@ class _KhatmaViewState extends State<KhatmaView> {
   void _openWird() {
     final v = _from;
     if (v == null) return;
+    KhatmaReading.start(); // stops when the last reader closes
     Navigator.push(
       context,
       MaterialPageRoute(
@@ -251,7 +264,7 @@ class _KhatmaViewState extends State<KhatmaView> {
                     ),
                     Center(
                       child: Text(
-                        "\u2066${(k.progress * 100).toStringAsFixed(0)}%\u2069",
+                        "\u2066${k.percent}%\u2069",
                         style: const TextStyle(
                             color: Colors.white,
                             fontSize: 26,

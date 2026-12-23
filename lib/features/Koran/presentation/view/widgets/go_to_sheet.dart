@@ -7,6 +7,7 @@ import 'package:untitled/features/Koran/data/model/ayah.dart';
 import 'package:untitled/features/Koran/presentation/view/widgets/reader_controls.dart'
     show uiNum;
 import 'package:untitled/features/Koran/presentation/view/widgets/sura_view_deatils.dart';
+import 'package:untitled/features/khatma/khatma.dart';
 import 'package:untitled/l10n/l10n.dart';
 
 /// Reader ⋮ > "Go to juz or page": 30 juz, 60 hizb, or a page number.
@@ -17,6 +18,8 @@ Future<void> showGoToSheet(BuildContext context) => showModalBottomSheet(
       showDragHandle: true,
       builder: (sheet) => _GoToSheet(onVerse: (v) {
         Navigator.pop(sheet);
+        // a jump isn't reading: don't count the pages skipped
+        KhatmaReading.stop();
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(

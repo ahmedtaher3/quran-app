@@ -1,3 +1,4 @@
+import 'package:untitled/features/khatma/khatma.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -232,7 +233,10 @@ class _VerseListViewState extends State<VerseListView> {
   @override
   void dispose() {
     _failures?.cancel();
-    if (--_alive == 0) WakelockPlus.disable();
+    if (--_alive == 0) {
+      WakelockPlus.disable();
+      KhatmaReading.stop();
+    }
     _cubit.close(); // playback itself carries on in the background
     _scrollController.dispose();
     _quarter.dispose();
@@ -244,7 +248,9 @@ class _VerseListViewState extends State<VerseListView> {
   late final _cubit = VerseCubit(QuranRepository())
     ..suraName = widget.SuraName
     ..loadVerses(widget.suraNumber,
-        skipContinueDialog: widget.ayaNumber != null);
+        // in a khatma the next sura starts at its top: resuming further
+        // down would count the pages skipped
+        skipContinueDialog: widget.ayaNumber != null || KhatmaReading.on);
 
   ReadingMode? _wasMode;
 

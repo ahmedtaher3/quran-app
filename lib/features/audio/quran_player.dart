@@ -441,7 +441,7 @@ class QuranPlayer {
           () => play(q, start: i < 0 ? 0 : i, suraName: name));
     });
     currentVerse.listen((v) {
-      if (v != null) DBHelper.logVerses([v.id]);
+      if (v != null) DBHelper.logVerses([v.id], onScreen: false);
     });
   }
 }

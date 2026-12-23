@@ -334,7 +334,7 @@ class _RamadanKhatmaState extends State<_RamadanKhatma> {
               ? l.homeKhatmaDoneToday
               : l.homeKhatmaToday;
           subtitle = l.homeKhatmaProgress(
-              k.wirdStart, k.wirdEnd, (k.progress * 100).toStringAsFixed(0));
+              k.wirdStart, k.wirdEnd, k.percent);
         }
         return Material(
           color: AppColors.surface,

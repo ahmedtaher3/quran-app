@@ -76,8 +76,33 @@ class DBHelper {
   static String dayKey(DateTime d) =>
       "${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}";
 
-  static Future<void> logVerses(Iterable<int> verseIds) async {
+  /// Set while the khatma is being read (KhatmaReading): every ayah logged
+  /// as read on screen is passed on, from whichever reading mode.
+  static void Function(Iterable<int> verseIds)? onVersesRead;
+
+  /// The last page whose every ayah up to its end is among [verseIds]:
+  /// the furthest page they touch, or the one before it if its last ayah
+  /// isn't among them.
+  static Future<int?> pageReadThrough(Iterable<int> verseIds) async {
+    if (verseIds.isEmpty) return null;
+    final db = await database;
+    final ids = verseIds.toList();
+    final top = (await db.rawQuery(
+            'SELECT MAX(page) AS p FROM verses WHERE id IN (${List.filled(ids.length, '?').join(',')})',
+            ids))
+        .first['p'] as int?;
+    if (top == null) return null;
+    final last = (await db.rawQuery('SELECT MAX(id) AS id FROM verses WHERE page = ?', [top]))
+        .first['id'] as int?;
+    return ids.contains(last) ? top : top - 1;
+  }
+
+  /// [onScreen] is false for the player: a recitation left on in the
+  /// background may be anywhere in the Quran.
+  static Future<void> logVerses(Iterable<int> verseIds,
+      {bool onScreen = true}) async {
     if (verseIds.isEmpty) return;
+    if (onScreen) onVersesRead?.call(verseIds);
     final db = await database;
     final day = dayKey(DateTime.now());
     final batch = db.batch();

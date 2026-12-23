@@ -2,6 +2,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:untitled/features/khatma/khatma.dart';
 
 void main() {
+  test('reading moves the khatma on, past today, never back', () {
+    final k = Khatma(days: 7, start: DateTime(2026, 1, 1)); // 87 a day
+    final some = k.readThrough(3);
+    expect(some.pagesDone, 3);
+    expect(some.wirdEnd, 87); // today's end stays put
+    final more = some.readThrough(300);
+    expect(more.pagesDone, 300);
+    expect(more.doneToday(DateTime(2026, 1, 1)), isTrue);
+    expect(more.readThrough(10).pagesDone, 300);
+    expect(more.readThrough(604).finished, isTrue);
+  });
+
   test('khatma schedule math', () {
     final start = DateTime(2026, 1, 1, 22); // late start still counts as day 1
     final k = Khatma(days: 30, start: start);
