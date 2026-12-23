@@ -96,6 +96,7 @@ flutter:
     - assets/surah.json
     - assets/image/
     - assets/seerah/
+    - assets/prophets/
 
   fonts:
     - family: Nabi
