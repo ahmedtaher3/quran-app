@@ -1,3 +1,4 @@
+import 'package:untitled/features/Koran/presentation/view/widgets/sura_view_deatils.dart';
 import 'package:flutter/material.dart';
 import 'package:untitled/core/app_theme.dart';
 import 'package:untitled/features/Koran/data/data_sources/local/db_helper.dart';
@@ -189,6 +190,14 @@ class _DownloadsViewState extends State<DownloadsView> {
               ? context.l10n.downloadsPartial('$done', '${s.ayahs}')
               : context.l10n.downloadsAyahs('${s.ayahs}')),
       trailing: trailing,
+      // a downloaded sura opens in the reader and starts reciting
+      onTap: done == 0
+          ? null
+          : () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (_) => VerseListView(
+                      suraNumber: s.number, SuraName: s.name, autoPlay: true))),
     );
   }
 }

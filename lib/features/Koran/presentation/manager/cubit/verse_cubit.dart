@@ -145,6 +145,10 @@ class VerseCubit extends Cubit<VerseState> {
     _playFrom(saved == -1 ? 0 : saved);
   }
 
+  void playFromStart() {
+    if (_verses.isNotEmpty) _playFrom(0);
+  }
+
   void playSequentiallyFrom(int verseId) {
     final index = _verses.indexWhere((v) => v.id == verseId);
     if (index != -1) _playFrom(index);

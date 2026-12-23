@@ -22,10 +22,14 @@ class VerseListView extends StatefulWidget {
   final int suraNumber;
   final String SuraName;
   final int? ayaNumber;
+  /// Start reciting from the first ayah as soon as it opens (a downloaded
+  /// sura tapped in «تنزيلات التلاوة»).
+  final bool autoPlay;
   const VerseListView(
       {super.key,
       required this.suraNumber,
       this.ayaNumber,
+      this.autoPlay = false,
       required this.SuraName});
   @override
   State<VerseListView> createState() => _VerseListViewState();
@@ -201,6 +205,11 @@ class _VerseListViewState extends State<VerseListView> {
     _alive++;
     WakelockPlus.enable();
     _failures = QuranPlayer.instance.failures.listen(_showFailure);
+    if (widget.autoPlay) {
+      _cubit.stream
+          .firstWhere((s) => s is VerseLoaded)
+          .then((_) => _cubit.playFromStart(), onError: (_) {});
+    }
     DBHelper.quarterStarts(widget.suraNumber).then((s) {
       if (mounted) setState(() => _quarterStarts = s);
     });
@@ -250,7 +259,9 @@ class _VerseListViewState extends State<VerseListView> {
     ..loadVerses(widget.suraNumber,
         // in a khatma the next sura starts at its top: resuming further
         // down would count the pages skipped
-        skipContinueDialog: widget.ayaNumber != null || KhatmaReading.on);
+        skipContinueDialog: widget.ayaNumber != null ||
+            widget.autoPlay ||
+            KhatmaReading.on);
 
   ReadingMode? _wasMode;
 
