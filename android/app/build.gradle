@@ -52,6 +52,11 @@ android {
     }
 
     buildTypes {
+        // a debug copy sits beside the store app instead of replacing it
+        // (different signature, and replacing would wipe the user's data)
+        debug {
+            applicationIdSuffix ".dev"
+        }
         release {
             // no key.properties (e.g. a fresh clone): fall back to debug keys
             signingConfig = keyPropsFile.exists() ? signingConfigs.upload : signingConfigs.debug
@@ -70,3 +75,7 @@ dependencies {
     // workmanager plugin uses
     implementation 'androidx.work:work-runtime:2.10.2'
 }
+
+// The .dev debug copy has no Firebase client of its own; main.dart passes
+// DefaultFirebaseOptions explicitly, so google-services.json isn't needed there.
+tasks.matching { it.name == 'processDebugGoogleServices' }.configureEach { enabled = false }
