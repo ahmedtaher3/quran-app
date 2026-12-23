@@ -58,7 +58,9 @@ String arDigits(Object n) => '\u2068$n\u2069';
 class GradeBadge extends StatelessWidget {
   final Grade grade;
   final String by;
-  const GradeBadge(this.grade, this.by, {super.key});
+  /// The sand label: «سيرة» in the Seerah, «رواية» in the Prophets.
+  final String word;
+  const GradeBadge(this.grade, this.by, {this.word = 'سيرة', super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -75,7 +77,9 @@ class GradeBadge extends StatelessWidget {
         const SizedBox(width: 6),
         Flexible(
           child: Text(
-              by.isEmpty ? (thabit ? 'ثابت' : 'من روايات السيرة') : '${thabit ? 'ثابت' : 'سيرة'} • $by',
+              by.isEmpty
+                  ? (thabit ? 'ثابت' : word == 'سيرة' ? 'من روايات السيرة' : 'من الروايات')
+                  : '${thabit ? 'ثابت' : word} • $by',
               style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w600,
@@ -155,8 +159,12 @@ Future<void> showOriginal(BuildContext context, Seerah s, List<Ref> refs,
           children: [
             Text(title ?? 'النص الأصلي',
                 style: const TextStyle(fontSize: 19, fontWeight: FontWeight.bold)),
-            Text('${s.bookTitle} • ${s.bookAuthor}',
+            Text(s.booksOf(refs.map((r) => r.chapter)),
                 style: TextStyle(fontSize: 13, color: AppColors.subtle)),
+            if (refs.any((r) => r.paras.any((p) =>
+                s.chapters[r.chapter]?.paras[p]?.contains('[…]') ?? false)))
+              Text('[…] كلام في غير موضوع البطاقة، وتجده في الفصل كاملًا',
+                  style: TextStyle(fontSize: 13, color: AppColors.subtle)),
             const SizedBox(height: 12),
             for (final r in refs) ...[
               Text(s.chapters[r.chapter]?.title ?? '',

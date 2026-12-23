@@ -46,6 +46,38 @@ void main() {
       }
     }
   });
+  for (final (book, least) in [('prophets', 18), ('sahaba', 40)]) {
+  test('$book: refs and bios ship, ids never clash with the other books', () {
+    final p = Seerah.fromJson(
+        jsonDecode(File('assets/$book/$book.json').readAsStringSync()),
+        id: book);
+    expect(p.stages.length, greaterThanOrEqualTo(least));
+    for (final other in Seerah.ids.where((b) => b != book)) {
+      final s = Seerah.fromJson(
+          jsonDecode(File('assets/$other/$other.json').readAsStringSync()), id: other);
+      expect(p.events.keys.toSet().intersection(s.events.keys.toSet()), isEmpty);
+    }
+    for (final e in p.ordered) {
+      expect(e.cards, isNotEmpty, reason: e.id);
+      expect(e.lat, isNull, reason: e.id);
+      final refs = [
+        for (final c in e.cards) ...c.refs,
+        for (final f in e.facts) ...f.refs,
+        for (final h in e.hadith) ...h.refs,
+        for (final n in e.people) ...?p.person(n)?.refs,
+      ];
+      for (final n in e.people) {
+        expect(p.person(n), isNotNull, reason: '${e.id}: $n');
+      }
+      for (final r in refs) {
+        for (final i in r.paras) {
+          expect(p.chapters[r.chapter]?.paras[i], isNotNull, reason: '${e.id} → ${r.chapter}#$i');
+        }
+      }
+    }
+  });
+  }
+
   test('search finds events by meaning, not only the exact words', () {
     final s = Seerah.fromJson(
         jsonDecode(File('assets/seerah/seerah.json').readAsStringSync()));

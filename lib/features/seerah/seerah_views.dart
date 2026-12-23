@@ -20,7 +20,7 @@ double stageDone(SeerahStage st) =>
 /// The stage the reader is on: the last opened event's, else the first
 /// unfinished one.
 SeerahStage currentStage(Seerah s) {
-  final last = s.events[SeerahProgress.last];
+  final last = s.lastOpened;
   if (last != null && stageDone(s.stages[last.stageIndex]) < 1) {
     return s.stages[last.stageIndex];
   }
@@ -28,12 +28,12 @@ SeerahStage currentStage(Seerah s) {
 }
 
 SeerahEvent nextToRead(Seerah s) =>
-    s.events[SeerahProgress.last] ??
+    s.lastOpened ??
     s.ordered.firstWhere((e) => !SeerahProgress.read.contains(e.id),
         orElse: () => s.ordered.first);
 
 Future<void> openEvent(BuildContext context, Seerah s, SeerahEvent e) async {
-  await SeerahProgress.open(e.id);
+  await SeerahProgress.open(s, e.id);
   if (!context.mounted) return;
   await Navigator.of(context)
       .push(MaterialPageRoute(builder: (_) => SeerahEventView(s, e)));
@@ -41,7 +41,7 @@ Future<void> openEvent(BuildContext context, Seerah s, SeerahEvent e) async {
 
 // ─────────────────────────────── Library ───────────────────────────────
 
-/// «المكتبة»: the home tile. Seerah now; prophets and companions later.
+/// «المكتبة»: the home tile. The Seerah, the Prophets, the Companions.
 class SeerahLibraryView extends StatefulWidget {
   const SeerahLibraryView({super.key});
   @override
@@ -50,8 +50,12 @@ class SeerahLibraryView extends StatefulWidget {
 
 class _SeerahLibraryViewState extends State<SeerahLibraryView> {
   Seerah? s;
+  List<Seerah> others = const []; // the Prophets, the Companions
   String q = '';
   late final search = SeerahSearch(s!);
+  // ponytail: these get the on-device search only; the AI prompt and its
+  // catalog are the Seerah's
+  late final otherSearch = [for (final b in others) (b, SeerahSearch(b))];
   List<SeerahEvent>? aiHits;
   bool aiBusy = false;
   Timer? _wait;
@@ -90,7 +94,13 @@ class _SeerahLibraryViewState extends State<SeerahLibraryView> {
     () async {
       await SeerahProgress.load();
       final d = await Seerah.load();
-      if (mounted) setState(() => s = d);
+      final o = [await Seerah.load('prophets'), await Seerah.load('sahaba')];
+      if (mounted) {
+        setState(() {
+          s = d;
+          others = o;
+        });
+      }
     }();
   }
 
@@ -154,16 +164,18 @@ class _SeerahLibraryViewState extends State<SeerahLibraryView> {
                       icon: Icons.mosque_rounded,
                       title: 'السيرة النبوية',
                       sub: '${arDigits(s.stages.length)} مرحلة • ${arDigits(s.ordered.length)} حدثًا',
-                      progress: SeerahProgress.read.length / s.ordered.length,
+                      progress: s.done,
                       onTap: () => go(SeerahPathView(s))),
-                  _section(
-                      icon: Icons.auto_stories_rounded,
-                      title: 'قصص الأنبياء',
-                      sub: 'قريبًا • من البداية والنهاية'),
-                  _section(
-                      icon: Icons.groups_rounded,
-                      title: 'سير الصحابة',
-                      sub: 'قريبًا • من سير أعلام النبلاء'),
+                  for (final b in others)
+                    _section(
+                        icon: b.id == 'sahaba'
+                            ? Icons.stars_rounded // no figures of people
+                            : Icons.auto_stories_rounded,
+                        title: b.name,
+                        sub: '${arDigits(b.stages.length)} ${b.stagesWord}'
+                            ' • ${arDigits(b.ordered.length)} حدثًا',
+                        progress: b.done,
+                        onTap: () => go(SeerahPathView(b))),
                   const SizedBox(height: 18),
                   SCard(
                     color: SC.sand,
@@ -177,7 +189,9 @@ class _SeerahLibraryViewState extends State<SeerahLibraryView> {
                       ]),
                       const SizedBox(height: 8),
                       Text(
-                          'الأحداث ملخّصة من «${s.bookTitle}» لـ${s.bookAuthor}، بلا إضافة. '
+                          'السيرة وقصص الأنبياء ملخّصة من «${s.bookTitle}» لـ${s.bookAuthor}، '
+                          'وسير الصحابة من «سير أعلام النبلاء» للذهبي، والخلفاء الراشدون من '
+                          '«البداية والنهاية» و«أسد الغابة» لابن الأثير، بلا إضافة. '
                           'كل بطاقة عليها درجتها كما قالها المؤلف، ومعها النص الأصلي ورابط الفصل. '
                           'ما ضعّفه المؤلف لم يُذكر.',
                           style: TextStyle(fontSize: 14, height: 1.8, color: SC.sandText)),
@@ -200,6 +214,14 @@ class _SeerahLibraryViewState extends State<SeerahLibraryView> {
 
   Iterable<Widget> _results(Seerah s) {
     final local = search.local(q);
+    final other = [
+      for (final (b, search) in otherSearch)
+        for (final e in search.local(q))
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: _EventTile(b, e, onBack: () => setState(() {})),
+          )
+    ];
     final hits = [...?aiHits, ...local.where((e) => !(aiHits?.contains(e) ?? false))];
     if (aiBusy) {
       return [
@@ -210,9 +232,10 @@ class _SeerahLibraryViewState extends State<SeerahLibraryView> {
             padding: const EdgeInsets.only(bottom: 8),
             child: _EventTile(s, e, onBack: () => setState(() {})),
           ),
+        ...other,
       ];
     }
-    if (hits.isEmpty) {
+    if (hits.isEmpty && other.isEmpty) {
       return [
         Padding(
           padding: const EdgeInsets.all(32),
@@ -225,14 +248,15 @@ class _SeerahLibraryViewState extends State<SeerahLibraryView> {
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: _EventTile(s, e, onBack: () => setState(() {})),
-        )
+        ),
+      ...other,
     ];
   }
 
   Widget _continue(Seerah s) {
     final e = nextToRead(s);
     final st = s.stages[e.stageIndex];
-    final started = SeerahProgress.last != null;
+    final started = s.lastOpened != null;
     return Material(
       color: SC.teal,
       borderRadius: BorderRadius.circular(20),
@@ -259,7 +283,7 @@ class _SeerahLibraryViewState extends State<SeerahLibraryView> {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(4),
                   child: LinearProgressIndicator(
-                      value: SeerahProgress.read.length / s.ordered.length,
+                      value: s.done,
                       minHeight: 6,
                       color: SC.amber,
                       backgroundColor: Colors.white24),
@@ -354,7 +378,7 @@ class _SeerahPathViewState extends State<SeerahPathView> {
   Widget build(BuildContext context) {
     final s = widget.s;
     final doneStages = s.stages.where((st) => stageDone(st) == 1).length;
-    final pct = SeerahProgress.read.length / s.ordered.length;
+    final pct = s.done;
     final cur = currentStage(s);
     return SeerahRtl(
       child: Scaffold(
@@ -362,11 +386,12 @@ class _SeerahPathViewState extends State<SeerahPathView> {
         appBar: AppBar(
           // start-aligned: centered, the two lines ran into «الأماكن»
           centerTitle: false,
-          title: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('السيرة النبوية', style: TextStyle(fontWeight: FontWeight.bold)),
-            Text('من المولد إلى الوفاة', style: TextStyle(fontSize: 13)),
+          title: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(s.name, style: const TextStyle(fontWeight: FontWeight.bold)),
+            Text(s.tagline, style: const TextStyle(fontSize: 13)),
           ]),
           actions: [
+            if (s.isSeerah)
             // the path is "when"; the map is "where": its own page, so
             // Back comes back here
             TextButton.icon(
@@ -387,10 +412,10 @@ class _SeerahPathViewState extends State<SeerahPathView> {
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('أنت الآن عند', style: TextStyle(fontSize: 13, color: AppColors.subtle)),
-                  Text('المرحلة ${arDigits(cur.index + 1)}: ${cur.title}',
+                  Text('${s.stageWord} ${arDigits(cur.index + 1)}: ${cur.title}',
                       style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
                   Text(
-                      'أتممت ${arDigits(doneStages)} من ${arDigits(s.stages.length)} مراحل',
+                      'أتممت ${arDigits(doneStages)} من ${arDigits(s.stages.length)} ${s.stagesWord}',
                       style: TextStyle(fontSize: 13, color: AppColors.subtle)),
                 ]),
               ),
@@ -464,9 +489,16 @@ class _PathRoad extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // an era pill sits between the last Makkan and first Madinan stage
-    final madaniFrom = s.stages.indexWhere((st) => st.era == 'madani');
-    double y(int i) => _top + i * _gap + (i >= madaniFrom ? 64 : 0);
+    // a pill opens each era: Makkan and Madinan in the Seerah, the groups of
+    // Companions (the Prophets have none: no pills, no gap)
+    final starts = [
+      for (final (i, st) in s.stages.indexed)
+        if (st.era.isNotEmpty && (i == 0 || s.stages[i - 1].era != st.era)) i
+    ];
+    double y(int i) =>
+        (starts.isEmpty ? 50 : _top) +
+        i * _gap +
+        64 * starts.where((f) => f > 0 && f <= i).length;
     final h = y(s.stages.length - 1) + 110;
     return LayoutBuilder(builder: (context, box) {
       final w = box.maxWidth;
@@ -479,8 +511,15 @@ class _PathRoad extends StatelessWidget {
           child: Stack(children: [
             Positioned.fill(
                 child: CustomPaint(painter: _RoadPainter(pts, cur.index))),
-            _era('في مكة • قبل الهجرة', 14, w),
-            _era('في المدينة • بعد الهجرة', y(madaniFrom) - 70, w),
+            for (final i in starts)
+              _era(
+                  switch (s.stages[i].era) {
+                    'makki' => 'في مكة • قبل الهجرة',
+                    'madani' => 'في المدينة • بعد الهجرة',
+                    final group => group,
+                  },
+                  i == 0 ? 14 : y(i) - 70,
+                  w),
             for (final st in s.stages) ..._station(context, st, pts[st.index], w),
           ]),
         ),
@@ -656,8 +695,8 @@ class _SeerahStageViewState extends State<SeerahStageView> {
     return SeerahRtl(
       child: Scaffold(
         backgroundColor: AppColors.bg,
-        appBar: AppBar(title: Text('المرحلة ${arDigits(st.index + 1)} من ${arDigits(widget.s.stages.length)}')),
-        body: ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 32), children: [
+        appBar: AppBar(title: Text('${widget.s.stageWord} ${arDigits(st.index + 1)} من ${arDigits(widget.s.stages.length)}')),
+        body: ListView(padding: const EdgeInsets.fromLTRB(16, 12, 16, 32), children: [
           Text(st.title, style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.heading)),
           Text('${st.years} • ${arDigits(st.events.length)} أحداث',
               style: TextStyle(fontSize: 14, color: AppColors.subtle)),
@@ -681,7 +720,7 @@ class _SeerahStageViewState extends State<SeerahStageView> {
           ] else
             const SizedBox(height: 6),
           for (final (i, e) in list.indexed) ...[
-            if (i == 0 || list[i - 1].year != e.year)
+            if (widget.s.isSeerah && (i == 0 || list[i - 1].year != e.year))
               Padding(
                 padding: const EdgeInsets.only(bottom: 8, top: 4),
                 child: Text(e.year < 0 ? 'قبل الهجرة' : 'السنة ${arDigits(e.year)} للهجرة',
@@ -698,7 +737,7 @@ class _SeerahStageViewState extends State<SeerahStageView> {
                   builder: (_) => SeerahStageView(widget.s, widget.s.stages[st.index + 1]))),
               icon: const Icon(Icons.arrow_forward_rounded),
               iconAlignment: IconAlignment.end,
-              label: Text('المرحلة التالية: ${widget.s.stages[st.index + 1].title}'),
+              label: Text('${widget.s.stageWord} التالية: ${widget.s.stages[st.index + 1].title}'),
             ),
           ],
         ]),
@@ -716,7 +755,7 @@ class _SeerahStageViewState extends State<SeerahStageView> {
 
 String _status(SeerahEvent e) => SeerahProgress.read.contains(e.id)
     ? 'مقروء'
-    : SeerahProgress.last == e.id
+    : SeerahProgress.isLast(e.id)
         ? 'تقرؤه الآن'
         : 'لم يُقرأ';
 
@@ -730,7 +769,7 @@ class _TimelineRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final read = SeerahProgress.read.contains(e.id);
-    final now = !read && SeerahProgress.last == e.id;
+    final now = !read && SeerahProgress.isLast(e.id);
     return IntrinsicHeight(
       child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         SizedBox(
@@ -964,7 +1003,7 @@ class _SeerahEventViewState extends State<SeerahEventView> {
                     await SeerahProgress.markRead(e.id);
                     if (!context.mounted) return;
                     if (next == null) return Navigator.of(context).pop();
-                    await SeerahProgress.open(next.id);
+                    await SeerahProgress.open(s, next.id);
                     if (!context.mounted) return;
                     Navigator.of(context)
                         .pushReplacement(MaterialPageRoute(builder: (_) => SeerahEventView(s, next)));
@@ -974,7 +1013,7 @@ class _SeerahEventViewState extends State<SeerahEventView> {
                       !last
                           ? 'التالي'
                           : next == null
-                              ? 'أتممت السيرة'
+                              ? (s.isSeerah ? 'أتممت السيرة' : 'أتممت ${s.name}')
                               : 'الحدث التالي: ${next.title}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis),
@@ -1017,7 +1056,7 @@ class _SeerahEventViewState extends State<SeerahEventView> {
       Text(c.text, style: const TextStyle(fontSize: 18, height: 2)),
       const SizedBox(height: 16),
       Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
-        GradeBadge(c.grade, c.by),
+        GradeBadge(c.grade, c.by, word: widget.s.siraWord),
         TextButton.icon(
           style: TextButton.styleFrom(minimumSize: const Size(44, 40), foregroundColor: SC.teal),
           onPressed: () => showOriginal(context, widget.s, c.refs),
@@ -1078,7 +1117,7 @@ class _SeerahEventViewState extends State<SeerahEventView> {
                 ),
               ],
               const SizedBox(height: 8),
-              GradeBadge(f.grade, f.by),
+              GradeBadge(f.grade, f.by, word: widget.s.siraWord),
             ]),
           ),
         ),
@@ -1141,7 +1180,7 @@ class _SeerahEventViewState extends State<SeerahEventView> {
       sectionTitle('المصادر'),
       SCard(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('${s.bookTitle} • ${s.bookAuthor}',
+          Text(s.booksOf(e.chapterKeys),
               style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
           const SizedBox(height: 6),
           for (final (i, k) in e.chapterKeys.indexed)
@@ -1161,7 +1200,7 @@ class _SeerahEventViewState extends State<SeerahEventView> {
       const SizedBox(height: 12),
       Text(
           'ملخّص بلا إضافة. «ثابت»: آية، أو رواية عزاها المؤلف إلى الصحيح أو صحّح إسنادها. '
-          '«سيرة»: من روايات أهل السيرة لم يحكم عليها. وما ضعّفه المؤلف لم يُذكر.',
+          '${s.siraNote}',
           style: TextStyle(fontSize: 13, height: 1.8, color: AppColors.subtle)),
     ]);
   }
@@ -1246,7 +1285,7 @@ Future<void> showPerson(BuildContext context, Seerah s, String name, {SeerahEven
               Text(p.text, style: const TextStyle(fontSize: 16.5, height: 1.9)),
               const SizedBox(height: 10),
               Row(children: [
-                GradeBadge(p.grade, ''),
+                GradeBadge(p.grade, '', word: s.siraWord),
                 const Spacer(),
                 TextButton.icon(
                   onPressed: () => showOriginal(context, s, p.refs),

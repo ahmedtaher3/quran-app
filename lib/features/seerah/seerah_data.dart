@@ -10,6 +10,45 @@ import 'package:shared_preferences/shared_preferences.dart';
 // ponytail: one bundled JSON asset; moves to a downloadable pack with the
 // rest of the library when packs exist.
 class Seerah {
+  /// Which section of the library, a key of [_labels]. Same shape, same
+  /// screens; the words are what differ.
+  final String id;
+  static const _labels = {
+    'seerah': (
+      name: 'السيرة النبوية',
+      tagline: 'من المولد إلى الوفاة',
+      stage: 'المرحلة',
+      stages: 'مرحلة',
+      sira: 'سيرة',
+      siraNote: '«سيرة»: من روايات أهل السيرة لم يحكم عليها. وما ضعّفه المؤلف لم يُذكر.',
+    ),
+    'prophets': (
+      name: 'قصص الأنبياء',
+      tagline: 'من آدم إلى عيسى عليهما السلام',
+      stage: 'القصة',
+      stages: 'قصة',
+      sira: 'رواية',
+      siraNote:
+          '«رواية»: عن الصحابة أو التابعين لم يحكم عليها المؤلف. وما ضعّفه أو نُقل عن أهل الكتاب لم يُذكر.',
+    ),
+    'sahaba': (
+      name: 'سير الصحابة',
+      tagline: 'رضي الله عنهم أجمعين',
+      stage: 'السيرة',
+      stages: 'سيرة',
+      sira: 'رواية',
+      siraNote: '«رواية»: ذكرها المؤلف ولم يحكم عليها. وما ضعّفه لم يُذكر.',
+    ),
+  };
+  static final ids = _labels.keys.toList();
+
+  String get name => _labels[id]!.name;
+  String get tagline => _labels[id]!.tagline;
+  String get stageWord => _labels[id]!.stage;
+  String get stagesWord => _labels[id]!.stages;
+  String get siraWord => _labels[id]!.sira;
+  String get siraNote => _labels[id]!.siraNote;
+
   final String bookTitle, bookAuthor, bookUrl;
   final List<SeerahStage> stages;
   final Map<String, SeerahEvent> events;
@@ -20,14 +59,24 @@ class Seerah {
   final Map<String, Person> people;
   final Map<String, String> aliases;
 
-  Seerah._(this.bookTitle, this.bookAuthor, this.bookUrl, this.stages,
+  Seerah._(this.id, this.bookTitle, this.bookAuthor, this.bookUrl, this.stages,
       this.events, this.chapters, this.people, this.aliases);
 
-  static Seerah? _cache;
-  static Future<Seerah> load() async => _cache ??=
-      Seerah.fromJson(jsonDecode(await rootBundle.loadString('assets/seerah/seerah.json')));
+  static final _cache = <String, Seerah>{};
+  static Future<Seerah> load([String id = 'seerah']) async => _cache[id] ??=
+      Seerah.fromJson(jsonDecode(await rootBundle.loadString('assets/$id/$id.json')), id: id);
 
-  factory Seerah.fromJson(Map<String, dynamic> j) {
+  /// Whether this book's events have a hijri year and a place on the map.
+  bool get isSeerah => id == 'seerah';
+
+  /// Share of this book's events read.
+  double get done =>
+      ordered.where((e) => SeerahProgress.read.contains(e.id)).length / ordered.length;
+
+  /// The last event opened in this book.
+  SeerahEvent? get lastOpened => events[SeerahProgress.last[id]];
+
+  factory Seerah.fromJson(Map<String, dynamic> j, {String id = 'seerah'}) {
     final events = <String, SeerahEvent>{};
     final stages = <SeerahStage>[];
     for (final (i, s) in (j['stages'] as List).indexed) {
@@ -38,6 +87,7 @@ class Seerah {
       stages.add(SeerahStage(s['id'], s['title'], s['years'], s['era'], i, ev));
     }
     return Seerah._(
+      id,
       j['source']['title'],
       j['source']['author'],
       j['source']['url'],
@@ -46,7 +96,8 @@ class Seerah {
       {
         for (final c in (j['chapters'] as Map).entries)
           c.key: SourceChapter(c.value['title'], c.value['url'],
-              {for (final p in (c.value['paras'] as Map).entries) int.parse(p.key): p.value})
+              {for (final p in (c.value['paras'] as Map).entries) int.parse(p.key): p.value},
+              book: c.value['book'])
       },
       {
         for (final p in (j['people'] as Map? ?? const {}).entries)
@@ -56,6 +107,11 @@ class Seerah {
       {for (final a in (j['aliases'] as Map? ?? const {}).entries) a.key: a.value as String},
     );
   }
+
+  /// «Book • author» of the chapters [keys]: usually this section's one book.
+  String booksOf(Iterable<String> keys) => {
+        for (final k in keys) chapters[k]?.book ?? '$bookTitle • $bookAuthor'
+      }.join('\n');
 
   /// The bio for a name as an event lists it, if there is one.
   Person? person(String name) => people[aliases[name] ?? name];
@@ -186,25 +242,37 @@ class SeerahEvent {
 class SourceChapter {
   final String title, url;
   final Map<int, String> paras;
-  SourceChapter(this.title, this.url, this.paras);
+
+  /// «title • author» when it isn't the section's main book.
+  final String? book;
+  SourceChapter(this.title, this.url, this.paras, {this.book});
 }
 
-/// Which events were read, and the last one opened.
+/// Which events were read (ids are unique across books), and the last one
+/// opened in each book.
 class SeerahProgress {
-  static const _readKey = 'seerah_read', _lastKey = 'seerah_last';
+  static const _readKey = 'seerah_read';
   static Set<String> read = {};
-  static String? last;
+  static Map<String, String> last = {};
+
+  // the Seerah's key predates the other books: 'seerah_last'
+  static String _lastKey(String book) => '${book}_last';
 
   static Future<void> load() async {
     final p = await SharedPreferences.getInstance();
     read = (p.getStringList(_readKey) ?? const []).toSet();
-    last = p.getString(_lastKey);
+    last = {
+      for (final b in Seerah.ids)
+        if (p.getString(_lastKey(b)) case final id?) b: id
+    };
   }
 
-  static Future<void> open(String id) async {
-    last = id;
-    await (await SharedPreferences.getInstance()).setString(_lastKey, id);
+  static Future<void> open(Seerah s, String id) async {
+    last[s.id] = id;
+    await (await SharedPreferences.getInstance()).setString(_lastKey(s.id), id);
   }
+
+  static bool isLast(String id) => last.containsValue(id);
 
   static Future<void> markRead(String id, {bool value = true}) async {
     value ? read.add(id) : read.remove(id);
