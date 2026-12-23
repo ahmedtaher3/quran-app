@@ -1,3 +1,53 @@
+# What's new — 2.7.0 (build 16)
+
+## ar
+• سير الصحابة: ٤٢ سيرة من الخلفاء الراشدين وأمهات المؤمنين والأنصار وغيرهم، من «سير أعلام النبلاء» و«البداية والنهاية» و«أسد الغابة» مع النص الأصلي
+• قصص الأنبياء: ٢٠ قصة من «البداية والنهاية» لابن كثير، مع المصادر
+• الختمة تتقدّم وحدها وأنت تقرأ، وتظهر في بطاقة القراءة أعلى الرئيسية
+• اضغط على أي سورة محمّلة لتفتح وتبدأ التلاوة
+
+## en
+• Lives of the Companions (in Arabic): 42 biographies from classical sources, each with the original text
+• Stories of the Prophets (in Arabic): 20 stories from Ibn Kathir, with sources
+• Your khatma now moves forward by itself as you read, and sits in the reading card on the home screen
+• Tap a downloaded sura to open it and start the recitation
+
+## id
+• Kisah para Sahabat (dalam bahasa Arab): 42 biografi dari kitab-kitab klasik, lengkap dengan teks aslinya
+• Kisah para Nabi (dalam bahasa Arab): 20 kisah dari Ibnu Katsir, beserta sumbernya
+• Khatam kini maju sendiri saat Anda membaca, dan tampil di kartu bacaan di layar utama
+• Ketuk surah yang sudah diunduh untuk membukanya dan memulai tilawah
+
+## ms
+• Kisah para Sahabat (dalam bahasa Arab): 42 biografi daripada kitab klasik, berserta teks asalnya
+• Kisah para Nabi (dalam bahasa Arab): 20 kisah daripada Ibnu Kathir, berserta sumbernya
+• Khatam kini bergerak sendiri semasa anda membaca, dan dipaparkan dalam kad bacaan di skrin utama
+• Ketik surah yang telah dimuat turun untuk membukanya dan memulakan tilawah
+
+## ur
+• سیرتِ صحابہ (عربی میں): معتبر کتابوں سے ۴۲ سوانح، اصل عبارت کے ساتھ
+• قصص الانبیاء (عربی میں): ابنِ کثیر سے ۲۰ قصے، حوالوں کے ساتھ
+• ختم اب پڑھنے کے ساتھ خود آگے بڑھتا ہے اور ہوم اسکرین کے مطالعہ کارڈ میں نظر آتا ہے
+• ڈاؤن لوڈ کی ہوئی سورت پر ٹیپ کریں، وہ کھلے گی اور تلاوت شروع ہو جائے گی
+
+## tr
+• Sahabe hayatları (Arapça): klasik kaynaklardan 42 biyografi, asıl metinleriyle
+• Peygamber kıssaları (Arapça): İbn Kesîr'den 20 kıssa, kaynaklarıyla
+• Hatim artık siz okudukça kendiliğinden ilerliyor ve ana ekrandaki okuma kartında görünüyor
+• İndirilen bir sureye dokunun; açılsın ve tilavet başlasın
+
+## fr
+• Vies des Compagnons (en arabe) : 42 biographies tirées d'ouvrages classiques, avec le texte original
+• Récits des Prophètes (en arabe) : 20 récits d'après Ibn Kathir, avec les sources
+• Votre khatma avance toute seule pendant la lecture et s'affiche dans la carte de lecture de l'accueil
+• Touchez une sourate téléchargée pour l'ouvrir et lancer la récitation
+
+## bn
+• সাহাবিদের জীবনী (আরবিতে): নির্ভরযোগ্য প্রাচীন গ্রন্থ থেকে ৪২টি জীবনী, মূল পাঠসহ
+• নবীদের কাহিনি (আরবিতে): ইবনে কাসির থেকে ২০টি কাহিনি, সূত্রসহ
+• আপনি পড়ার সঙ্গে সঙ্গে খতম নিজেই এগিয়ে যায়, এবং হোম স্ক্রিনের পড়ার কার্ডে দেখা যায়
+• ডাউনলোড করা সূরায় ট্যাপ করলে তা খুলবে এবং তিলাওয়াত শুরু হবে
+
 # What's new — 2.6.0 (build 15)
 
 ## ar
