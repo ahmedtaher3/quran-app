@@ -94,14 +94,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get audioChannelName => 'تلاوة القرآن';
 
   @override
-  String get khatmaTitle => 'الختمة والورد اليومي';
+  String get khatmaTitle => 'الختمة والقراءة اليومية';
 
   @override
-  String get khatmaReminderTitle => 'وردك اليومي';
+  String get khatmaReminderTitle => 'ختمتك اليوم';
 
   @override
   String khatmaReminderBody(int n) {
-    return 'حان وقت ورد القرآن، ⁨$n⁩ صفحات تنتظرك';
+    return 'حان وقت قراءة اليوم من ختمتك، ⁨$n⁩ صفحات تنتظرك';
   }
 
   @override
@@ -167,10 +167,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get khatmaNextWird => 'الورد التالي';
+  String get khatmaNextWird => 'القراءة القادمة';
 
   @override
-  String get khatmaTodayWird => 'ورد اليوم';
+  String get khatmaTodayWird => 'قراءة اليوم';
 
   @override
   String khatmaPageRange(int from, int to) {
@@ -178,7 +178,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get khatmaDoneToday => 'أنهيت ورد اليوم، بارك الله فيك';
+  String get khatmaDoneToday => 'أنجزت قراءة اليوم، بارك الله فيك';
 
   @override
   String get khatmaFrom => 'من';
@@ -195,7 +195,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get khatmaStartReading => 'ابدأ القراءة';
 
   @override
-  String get khatmaCompleteWird => 'أتممت ورد اليوم';
+  String get khatmaCompleteWird => 'أتممت قراءة اليوم';
 
   @override
   String get khatmaNoReminder => 'بدون تذكير يومي';
@@ -214,7 +214,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get khatmaStartNew => 'ابدأ ختمة جديدة';
 
   @override
-  String get khatmaSetupHint => 'اختر المدة، وسنقسم لك المصحف وردًا يوميًا';
+  String get khatmaSetupHint => 'اختر المدة، وسنقسم لك المصحف على قراءة يومية';
 
   @override
   String khatmaCompletedBefore(int n) {
@@ -239,6 +239,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get khatmaStart => 'ابدأ الختمة';
+
+  @override
+  String get khatmaOpen => 'مفتوحة';
+
+  @override
+  String get khatmaOpenTitle => 'ختمة مفتوحة';
+
+  @override
+  String get khatmaOpenHint =>
+      'اقرأ على راحتك من غير موعد نهائي، ونحفظ لك مكانك';
+
+  @override
+  String get khatmaReminderBodyOpen => 'ختمتك تنتظرك';
+
+  @override
+  String khatmaFromPage(int n) {
+    return 'من صفحة ⁨$n⁩';
+  }
 
   @override
   String get hijriTitle => 'التقويم الهجري';
@@ -1290,13 +1308,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeQuickHifzRecite => 'الحفظ والتسميع';
 
   @override
+  String get homeKhatmaYours => 'ختمتك';
+
+  @override
+  String get homeKhatmaContinue => 'متابعة الختمة';
+
+  @override
   String get homeKhatmaStart => 'ابدأ ختمة جديدة';
 
   @override
-  String get homeKhatmaDoneToday => 'أنهيت ورد اليوم ✓';
+  String get homeKhatmaDoneToday => 'أنجزت قراءة اليوم ✓';
 
   @override
-  String get homeKhatmaToday => 'ورد اليوم';
+  String get homeKhatmaToday => 'قراءة اليوم';
 
   @override
   String get homeKhatmaPitch => 'قسّم المصحف على أيام مع تذكير يومي';
@@ -2646,7 +2670,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String widgetWird(String from, String to) {
-    return 'ورد اليوم: صفحة ⁨$from⁩ - ⁨$to⁩';
+    return 'قراءة اليوم: صفحة ⁨$from⁩ - ⁨$to⁩';
   }
 
   @override

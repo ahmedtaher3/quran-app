@@ -330,11 +330,14 @@ class _RamadanKhatmaState extends State<_RamadanKhatma> {
           subtitle = l.ramadanKhatmaPitch(
               uiNum(days), uiNum((totalPages / days).ceil()));
         } else {
-          title = k.doneToday(DateTime.now())
-              ? l.homeKhatmaDoneToday
-              : l.homeKhatmaToday;
-          subtitle = l.homeKhatmaProgress(
-              k.wirdStart, k.wirdEnd, k.percent);
+          title = k.isOpen
+              ? l.khatmaOpenTitle
+              : k.doneToday(DateTime.now())
+                  ? l.homeKhatmaDoneToday
+                  : l.homeKhatmaToday;
+          subtitle = k.isOpen
+              ? '${l.khatmaFromPage(k.wirdStart)} • \u2066${k.percent}%\u2069'
+              : l.homeKhatmaProgress(k.wirdStart, k.wirdEnd, k.percent);
         }
         return Material(
           color: AppColors.surface,

@@ -288,6 +288,24 @@ class AppLocalizationsTr extends AppLocalizations {
   String get khatmaStart => 'Hatme başla';
 
   @override
+  String get khatmaOpen => 'Serbest';
+
+  @override
+  String get khatmaOpenTitle => 'Serbest hatim';
+
+  @override
+  String get khatmaOpenHint =>
+      'Bitiş tarihi olmadan kendi hızınızda okuyun; kaldığınız yer saklanır';
+
+  @override
+  String get khatmaReminderBodyOpen => 'Kur\'an okumanız sizi bekliyor';
+
+  @override
+  String khatmaFromPage(int n) {
+    return '$n. sayfadan';
+  }
+
+  @override
   String get hijriTitle => 'Hicri takvim';
 
   @override
@@ -1382,6 +1400,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get homeQuickHifzRecite => 'Ezber ve dinletme';
+
+  @override
+  String get homeKhatmaYours => 'Hatminiz';
+
+  @override
+  String get homeKhatmaContinue => 'Hatme devam et';
 
   @override
   String get homeKhatmaStart => 'Yeni hatme başla';

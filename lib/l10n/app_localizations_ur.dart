@@ -287,6 +287,24 @@ class AppLocalizationsUr extends AppLocalizations {
   String get khatmaStart => 'ختم شروع کریں';
 
   @override
+  String get khatmaOpen => 'کھلا';
+
+  @override
+  String get khatmaOpenTitle => 'کھلا ختم';
+
+  @override
+  String get khatmaOpenHint =>
+      'کسی آخری تاریخ کے بغیر اپنی رفتار سے پڑھیں، آپ کی جگہ محفوظ رہتی ہے';
+
+  @override
+  String get khatmaReminderBodyOpen => 'آپ کی تلاوتِ قرآن منتظر ہے';
+
+  @override
+  String khatmaFromPage(int n) {
+    return 'صفحہ ⁨$n⁩ سے';
+  }
+
+  @override
   String get hijriTitle => 'ہجری کیلنڈر';
 
   @override
@@ -1383,6 +1401,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get homeQuickHifzRecite => 'حفظ اور سنانا';
+
+  @override
+  String get homeKhatmaYours => 'آپ کا ختم';
+
+  @override
+  String get homeKhatmaContinue => 'ختم جاری رکھیں';
 
   @override
   String get homeKhatmaStart => 'نیا ختم شروع کریں';

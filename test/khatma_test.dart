@@ -14,6 +14,17 @@ void main() {
     expect(more.readThrough(604).finished, isTrue);
   });
 
+  test('open khatma has no schedule', () {
+    final k = Khatma(days: 0, start: DateTime(2026, 1, 1)).readThrough(40);
+    final later = DateTime(2026, 6, 1);
+    expect(k.wirdStart, 41);
+    expect(k.wirdEnd, totalPages);
+    expect(k.pagesBehind(later), 0);
+    expect(k.doneToday(later), isFalse);
+    expect(k.daysLeft(later), 0);
+    expect(Khatma.fromJson(k.toJson()).isOpen, isTrue);
+  });
+
   test('khatma schedule math', () {
     final start = DateTime(2026, 1, 1, 22); // late start still counts as day 1
     final k = Khatma(days: 30, start: start);

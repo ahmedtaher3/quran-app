@@ -286,6 +286,24 @@ class AppLocalizationsBn extends AppLocalizations {
   String get khatmaStart => 'খতম শুরু করুন';
 
   @override
+  String get khatmaOpen => 'উন্মুক্ত';
+
+  @override
+  String get khatmaOpenTitle => 'উন্মুক্ত খতম';
+
+  @override
+  String get khatmaOpenHint =>
+      'কোনো শেষ তারিখ ছাড়া নিজের গতিতে পড়ুন; আপনার জায়গা সংরক্ষিত থাকবে';
+
+  @override
+  String get khatmaReminderBodyOpen => 'আপনার কুরআন তিলাওয়াত অপেক্ষায় আছে';
+
+  @override
+  String khatmaFromPage(int n) {
+    return 'পৃষ্ঠা $n থেকে';
+  }
+
+  @override
   String get hijriTitle => 'হিজরি ক্যালেন্ডার';
 
   @override
@@ -1383,6 +1401,12 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get homeQuickHifzRecite => 'হিফজ ও শোনানো';
+
+  @override
+  String get homeKhatmaYours => 'আপনার খতম';
+
+  @override
+  String get homeKhatmaContinue => 'খতম চালিয়ে যান';
 
   @override
   String get homeKhatmaStart => 'নতুন খতম শুরু করুন';

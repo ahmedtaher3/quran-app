@@ -245,6 +245,24 @@ class AppLocalizationsMs extends AppLocalizations {
   String get khatmaStart => 'Mula khatam';
 
   @override
+  String get khatmaOpen => 'Bebas';
+
+  @override
+  String get khatmaOpenTitle => 'Khatam bebas';
+
+  @override
+  String get khatmaOpenHint =>
+      'Baca ikut kemampuan tanpa tarikh akhir; kedudukan anda disimpan';
+
+  @override
+  String get khatmaReminderBodyOpen => 'Bacaan Al-Quran anda menanti';
+
+  @override
+  String khatmaFromPage(int n) {
+    return 'Dari halaman $n';
+  }
+
+  @override
   String get hijriTitle => 'Kalendar Hijrah';
 
   @override
@@ -1302,6 +1320,12 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get homeQuickHifzRecite => 'Hafazan & tasmik';
+
+  @override
+  String get homeKhatmaYours => 'Khatam anda';
+
+  @override
+  String get homeKhatmaContinue => 'Teruskan khatam';
 
   @override
   String get homeKhatmaStart => 'Mulakan khatam baharu';

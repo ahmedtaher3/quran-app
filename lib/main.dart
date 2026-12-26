@@ -8,6 +8,7 @@ import 'package:just_audio_background/just_audio_background.dart';
 import 'package:untitled/features/audio/quran_player.dart';
 import 'package:untitled/features/audio/audio_downloads.dart';
 import 'package:untitled/features/daily/daily_ayah.dart';
+import 'package:untitled/features/khatma/khatma.dart';
 import 'package:untitled/core/app_nav.dart';
 import 'package:untitled/core/app_theme.dart';
 import 'package:untitled/core/app_update.dart';
@@ -54,6 +55,7 @@ void main() async {
   DailyAyahPrefs.reschedule(); // keeps the next 7 days planned
   DailyWidget.update(); // and the ayah widget's week
   AdhanScheduler.reschedule(); // same for the adhan window
+  KhatmaStore.load().then(KhatmaStore.syncReminder); // reinstall, time zone
   AzkarReminders.refillSalawat(); // and the next salawat batch
   PrayerBackground.init(); // and keeps it rolling while the app is closed
   ReviewPrompt.recordFirstLaunch(); // the rating prompt waits a week from here

@@ -287,6 +287,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get khatmaStart => 'Start khatm';
 
   @override
+  String get khatmaOpen => 'Open';
+
+  @override
+  String get khatmaOpenTitle => 'Open khatm';
+
+  @override
+  String get khatmaOpenHint =>
+      'Read at your own pace with no end date; your place is kept';
+
+  @override
+  String get khatmaReminderBodyOpen => 'Your Quran reading is waiting';
+
+  @override
+  String khatmaFromPage(int n) {
+    return 'From page $n';
+  }
+
+  @override
   String get hijriTitle => 'Hijri calendar';
 
   @override
@@ -1384,6 +1402,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeQuickHifzRecite => 'Memorize & recite';
+
+  @override
+  String get homeKhatmaYours => 'Your Khatma';
+
+  @override
+  String get homeKhatmaContinue => 'Continue Khatma';
 
   @override
   String get homeKhatmaStart => 'Start a new Khatma';

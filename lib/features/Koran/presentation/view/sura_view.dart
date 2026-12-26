@@ -318,183 +318,25 @@ class _LastReadWidget extends StatelessWidget {
               ),
             );
           },
-          child: Container(
-              margin: const EdgeInsets.symmetric(horizontal: 20),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(24),
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF00695C), Color(0xFF00897B)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.teal.withOpacity(0.2),
-                    blurRadius: 15,
-                    offset: const Offset(0, 8),
-                  ),
-                ],
+          child: _ReadingCard(
+            showKhatma: showKhatma,
+            fresh: fresh,
+            suraName: suraName,
+            lastAya: lastAya,
+            lastPage: state.lastReadPage,
+            onIndex: onIndex,
+            onContinue: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => VerseListView(
+                    suraNumber: lastSuraNum,
+                    SuraName: suraName,
+                    ayaNumber: lastAya),
               ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(24),
-                child: Stack(
-                  children: [
-                    Positioned(
-                      right: -30,
-                      bottom: -30,
-                      child: Icon(
-                        Icons.auto_stories,
-                        size: 120,
-                        color: Colors.white.withOpacity(0.1),
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.all(20),
-                      child: Column(children: [
-                      // one unit for screen readers: "Continue reading, sura,
-                      // ayah", then the Continue button's action
-                      MergeSemantics(child: Row(
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: [
-                                    const Icon(Icons.menu_book_rounded,
-                                        color: Colors.white70, size: 18),
-                                    const SizedBox(width: 8),
-                                    Text(
-                                      fresh
-                                          ? context.l10n.homeStartReading
-                                          : context.l10n.homeContinueReading,
-                                      style: TextStyle(
-                                        color: Colors.white70,
-                                        fontSize: 14,
-                                        letterSpacing: 0.5,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: 12),
-                                Text(
-                                  suraName,
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 24,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                if (lastAya != null)
-                                  Text(
-                                    state.lastReadPage == null
-                                        ? context.l10n.homeLastReadAyah(lastAya)
-                                        : context.l10n.homeLastReadAyahPage(
-                                            lastAya, state.lastReadPage!),
-                                    style: const TextStyle(
-                                        color: Colors.white70, fontSize: 14),
-                                  ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          // both buttons as wide as the wider one, but never
-                          // more than ~40% of the card: with large text they
-                          // grew and squeezed "الآية 13 • صفحة 3" onto two lines
-                          ConstrainedBox(
-                            constraints: BoxConstraints(
-                                maxWidth:
-                                    MediaQuery.sizeOf(context).width * 0.36),
-                            child: IntrinsicWidth(
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  Material(
-                                    color: Colors.white,
-                                    borderRadius: BorderRadius.circular(12),
-                                    child: InkWell(
-                                      onTap: () {
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (_) => VerseListView(
-                                              suraNumber: lastSuraNum,
-                                              SuraName: suraName,
-                                              ayaNumber: lastAya,
-                                            ),
-                                          ),
-                                        ).then((_) {
-                                          // تحديث البيانات فور العودة من القراءة
-                                          context
-                                              .read<SuraCubit>()
-                                              .refreshLastRead();
-                                        });
-                                      },
-                                      borderRadius: BorderRadius.circular(12),
-                                      child: Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 16, vertical: 10),
-                                        child: FittedBox(
-                                          fit: BoxFit.scaleDown,
-                                          child: Text(
-                                            textAlign: TextAlign.center,
-                                            maxLines: 1,
-                                            fresh
-                                                ? context.l10n.homeStart
-                                                : context.l10n.homeContinue,
-                                            // Nabi's tall ascent sat the word
-                                            // high in the button: center it
-                                            style: TextStyle(
-                                              color: Colors.teal.shade800,
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 14,
-                                              height: 1.4,
-                                              leadingDistribution:
-                                                  TextLeadingDistribution.even,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  OutlinedButton(
-                                    onPressed: onIndex,
-                                    style: OutlinedButton.styleFrom(
-                                      foregroundColor: Colors.white,
-                                      side: const BorderSide(
-                                          color: Colors.white54),
-                                      shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(12)),
-                                      visualDensity: VisualDensity.compact,
-                                    ),
-                                    child: FittedBox(
-                                      fit: BoxFit.scaleDown,
-                                      child: Text(context.l10n.homeSuraIndex,
-                                          maxLines: 1,
-                                          style: const TextStyle(fontSize: 13)),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ],
-                      )),
-                      if (showKhatma) ...[
-                        const SizedBox(height: 16),
-                        const Divider(height: 1, color: Colors.white24),
-                        const SizedBox(height: 14),
-                        const _KhatmaStrip(),
-                      ],
-                      ]),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+            ).then((_) {
+              if (context.mounted) context.read<SuraCubit>().refreshLastRead();
+            }),
+          ),
         );
       },
     );
@@ -774,16 +616,28 @@ class _QuickActions extends StatelessWidget {
   }
 }
 
-/// The khatma part of the Quran card. Reloads after the khatma screen or
-/// a khatma reading session moves it on.
-class _KhatmaStrip extends StatefulWidget {
-  const _KhatmaStrip();
+/// The home reading card: «continue reading» on top, the khatma under it.
+/// Reloads after the khatma screen or a khatma reading session moves it on.
+class _ReadingCard extends StatefulWidget {
+  final bool showKhatma; // Ramadan has its own khatma card
+  final bool fresh; // nothing read yet
+  final String suraName;
+  final int? lastAya, lastPage;
+  final VoidCallback onContinue, onIndex;
+  const _ReadingCard(
+      {required this.showKhatma,
+      required this.fresh,
+      required this.suraName,
+      required this.lastAya,
+      required this.lastPage,
+      required this.onContinue,
+      required this.onIndex});
 
   @override
-  State<_KhatmaStrip> createState() => _KhatmaStripState();
+  State<_ReadingCard> createState() => _ReadingCardState();
 }
 
-class _KhatmaStripState extends State<_KhatmaStrip> {
+class _ReadingCardState extends State<_ReadingCard> {
   Khatma? _k;
   bool _loaded = false;
 
@@ -838,84 +692,187 @@ class _KhatmaStripState extends State<_KhatmaStrip> {
 
   @override
   Widget build(BuildContext context) {
-    if (!_loaded) return const SizedBox(height: 44);
-    final l = context.l10n;
     final k = _k;
-    if (k == null) {
-      return InkWell(
-        borderRadius: BorderRadius.circular(12),
-        onTap: () => _go(const KhatmaView()),
-        child: Row(children: [
-          Container(
-            padding: const EdgeInsets.all(8),
-            decoration: const BoxDecoration(
-                color: Colors.white24, shape: BoxShape.circle),
-            child: const Icon(Icons.track_changes_rounded,
-                color: Colors.white, size: 20),
+    // two separate cards, so the khatma never reads as ordinary reading
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child:
+          Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        _continue(context),
+        if (widget.showKhatma && _loaded) ...[
+          const SizedBox(height: 12),
+          k == null ? _startKhatma(context) : _khatma(context, k),
+        ],
+      ]),
+    );
+  }
+
+  // Nabi's tall ascent sits words high in buttons: center them
+  static const _buttonText = TextStyle(
+      fontSize: 14,
+      fontWeight: FontWeight.bold,
+      height: 1.4,
+      leadingDistribution: TextLeadingDistribution.even);
+  static const _gold = Color(0xFFFFD54F);
+
+  Widget _button(String label, VoidCallback onPressed,
+          {required Color color, required Color textColor}) =>
+      FilledButton(
+        onPressed: onPressed,
+        style: FilledButton.styleFrom(
+            backgroundColor: color,
+            foregroundColor: textColor,
+            padding: const EdgeInsets.symmetric(horizontal: 18),
+            minimumSize: const Size(88, 44),
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12))),
+        child: Text(label,
+            maxLines: 1, style: _buttonText.copyWith(color: textColor)),
+      );
+
+  Widget _continue(BuildContext context) {
+    final l = context.l10n;
+    final aya = widget.lastAya;
+    final page = widget.lastPage;
+    final small = TextStyle(color: AppColors.subtle, fontSize: 13);
+    return Container(
+      padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 16, 12),
+      decoration: BoxDecoration(
+        color: AppColors.tealSoft,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          Expanded(
+              child: Text(
+                  widget.fresh ? l.homeStartReading : l.homeContinueReading,
+                  style: small)),
+          TextButton.icon(
+            onPressed: widget.onIndex,
+            style: TextButton.styleFrom(
+                foregroundColor: AppColors.heading,
+                visualDensity: VisualDensity.compact),
+            icon: const Icon(Icons.list_rounded, size: 18),
+            label: Text(l.homeSuraIndex, style: const TextStyle(fontSize: 13)),
+          ),
+        ]),
+        Row(children: [
+          Expanded(
+            child: MergeSemantics(
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(widget.suraName,
+                        style: TextStyle(
+                            color: AppColors.text,
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold)),
+                    if (aya != null)
+                      Text(
+                          page == null
+                              ? l.homeLastReadAyah(aya)
+                              : l.homeLastReadAyahPage(aya, page),
+                          style: small),
+                  ]),
+            ),
           ),
           const SizedBox(width: 12),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(l.homeKhatmaStart,
+          _button(widget.fresh ? l.homeStart : l.homeContinue, widget.onContinue,
+              color: const Color(0xFF00695C), textColor: Colors.white),
+        ]),
+      ]),
+    );
+  }
+
+  /// The khatma's own filled card; a tap anywhere on it opens its screen.
+  Widget _khatmaShell({required Widget child}) => Material(
+        clipBehavior: Clip.antiAlias,
+        borderRadius: BorderRadius.circular(24),
+        color: Colors.transparent,
+        child: Ink(
+          decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                  begin: AlignmentDirectional.topStart,
+                  end: AlignmentDirectional.bottomEnd,
+                  colors: [Color(0xFF00796B), Color(0xFF004D40)])),
+          child: InkWell(
+            onTap: () => _go(const KhatmaView()),
+            child: Padding(padding: const EdgeInsets.all(16), child: child),
+          ),
+        ),
+      );
+
+  static const _title = TextStyle(
+      color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold);
+  static const _faded = TextStyle(color: Colors.white70, fontSize: 13);
+
+  Widget _startKhatma(BuildContext context) {
+    final l = context.l10n;
+    return _khatmaShell(
+      child: Row(children: [
+        const Icon(Icons.track_changes_rounded, color: _gold, size: 36),
+        const SizedBox(width: 14),
+        Expanded(
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(l.homeKhatmaStart, style: _title),
+            Text(l.homeKhatmaPitch, style: _faded),
+          ]),
+        ),
+        const Icon(Icons.chevron_right_rounded, color: Colors.white70),
+      ]),
+    );
+  }
+
+  Widget _khatma(BuildContext context, Khatma k) {
+    final l = context.l10n;
+    final now = DateTime.now();
+    return _khatmaShell(
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          SizedBox.square(
+            dimension: 64,
+            child: Stack(alignment: Alignment.center, children: [
+              Positioned.fill(
+                child: CircularProgressIndicator(
+                    value: k.progress,
+                    strokeWidth: 6,
+                    color: _gold,
+                    backgroundColor: Colors.white24),
+              ),
+              Text('\u2066${k.percent}%\u2069',
+                  textScaler: TextScaler.noScaling,
                   style: const TextStyle(
-                      color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
-              Text(l.homeKhatmaPitch,
-                  style: const TextStyle(color: Colors.white70, fontSize: 12.5)),
+                      color: Colors.white,
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold)),
             ]),
           ),
-          const Icon(Icons.chevron_right_rounded, color: Colors.white70),
-        ]),
-      );
-    }
-    final done = k.doneToday(DateTime.now());
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      InkWell(
-        borderRadius: BorderRadius.circular(12),
-        onTap: () => _go(const KhatmaView()),
-        child: Row(children: [
-          const Icon(Icons.track_changes_rounded, color: Color(0xFFFFD54F), size: 20),
-          const SizedBox(width: 8),
+          const SizedBox(width: 16),
           Expanded(
-            child: Text(done ? l.homeKhatmaDoneToday : l.homeKhatmaToday,
-                style: const TextStyle(
-                    color: Colors.white, fontSize: 15, fontWeight: FontWeight.bold)),
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(k.isOpen ? l.khatmaOpenTitle : l.homeKhatmaYours,
+                      style: _title),
+                  if (!k.isOpen)
+                    Text(l.khatmaDayOf(k.dayNumber(now), k.days),
+                        style: _faded),
+                  Text(
+                      k.isOpen
+                          ? l.khatmaFromPage(k.wirdStart)
+                          : k.doneToday(now)
+                              ? l.homeKhatmaDoneToday
+                              : '${l.homeKhatmaToday}: ${l.khatmaPageRange(k.wirdStart, k.wirdEnd)}',
+                      style: _faded),
+                ]),
           ),
-          Text('\u2066${k.percent}%\u2069',
-              style: const TextStyle(
-                  color: Color(0xFFFFD54F), fontSize: 15, fontWeight: FontWeight.bold)),
-          const Icon(Icons.chevron_right_rounded, color: Colors.white70),
         ]),
-      ),
-      const SizedBox(height: 8),
-      ClipRRect(
-        borderRadius: BorderRadius.circular(4),
-        child: LinearProgressIndicator(
-            value: k.progress,
-            minHeight: 6,
-            color: const Color(0xFFFFD54F),
-            backgroundColor: Colors.white24),
-      ),
-      const SizedBox(height: 8),
-      Row(children: [
-        Expanded(
-          child: Text(
-              l.khatmaPageRange(k.wirdStart, k.wirdEnd),
-              style: const TextStyle(color: Colors.white70, fontSize: 12.5)),
-        ),
-        const SizedBox(width: 8),
-        FilledButton.icon(
-          onPressed: () => _readWird(k),
-          style: FilledButton.styleFrom(
-              backgroundColor: const Color(0xFFFFD54F),
-              foregroundColor: const Color(0xFF3E2723),
-              visualDensity: VisualDensity.compact,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
-          icon: const Icon(Icons.play_arrow_rounded, size: 18),
-          label: Text(l.khatmaStartReading,
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
-        ),
+        const SizedBox(height: 14),
+        _button(l.homeKhatmaContinue, () => _readWird(k),
+            color: _gold, textColor: const Color(0xFF3E2723)),
       ]),
-    ]);
+    );
   }
 }
 

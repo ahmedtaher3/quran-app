@@ -279,27 +279,31 @@ class _KhatmaViewState extends State<KhatmaView> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(l.khatmaInDays(k.days),
+                    Text(k.isOpen ? l.khatmaOpenTitle : l.khatmaInDays(k.days),
                         style: const TextStyle(
                             color: Colors.white,
                             fontSize: 20,
                             fontWeight: FontWeight.bold)),
                     const SizedBox(height: 8),
-                    _whiteLine(l.khatmaDayOf(k.dayNumber(now), k.days)),
+                    if (!k.isOpen)
+                      _whiteLine(l.khatmaDayOf(k.dayNumber(now), k.days)),
                     _whiteLine(l.khatmaPagesOf(k.pagesDone, totalPages)),
-                    _whiteLine(l.khatmaDaysLeft(k.daysLeft(now))),
+                    if (!k.isOpen)
+                      _whiteLine(l.khatmaDaysLeft(k.daysLeft(now))),
                   ],
                 ),
               ),
             ],
           ),
         ),
-        const SizedBox(height: 12),
-        Center(
-          child: Text(status,
-              style:
-                  TextStyle(color: statusColor, fontWeight: FontWeight.bold)),
-        ),
+        if (!k.isOpen) ...[
+          const SizedBox(height: 12),
+          Center(
+            child: Text(status,
+                style: TextStyle(
+                    color: statusColor, fontWeight: FontWeight.bold)),
+          ),
+        ],
         const SizedBox(height: 20),
 
         // today's wird
@@ -329,7 +333,9 @@ class _KhatmaViewState extends State<KhatmaView> {
                           color: _teal)),
                   const Spacer(),
                   Text(
-                    l.khatmaPageRange(k.wirdStart, k.wirdEnd),
+                    k.isOpen
+                        ? l.khatmaFromPage(k.wirdStart)
+                        : l.khatmaPageRange(k.wirdStart, k.wirdEnd),
                     style: TextStyle(color: AppColors.subtle),
                   ),
                 ],
@@ -342,13 +348,15 @@ class _KhatmaViewState extends State<KhatmaView> {
                 ),
               const SizedBox(height: 16),
               _edge(l.khatmaFrom, _from),
-              const SizedBox(height: 8),
-              _edge(l.khatmaTo, _to),
+              if (!k.isOpen) ...[
+                const SizedBox(height: 8),
+                _edge(l.khatmaTo, _to),
+              ],
               const SizedBox(height: 20),
               ElevatedButton.icon(
                 onPressed: _openWird,
                 icon: const Icon(Icons.menu_book_rounded),
-                label: Text(l.khatmaStartReading),
+                label: Text(l.homeKhatmaContinue),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _teal,
                   foregroundColor: Colors.white,
@@ -358,6 +366,8 @@ class _KhatmaViewState extends State<KhatmaView> {
                       borderRadius: BorderRadius.circular(16)),
                 ),
               ),
+              // an open khatma has no daily portion to tick off
+              if (!k.isOpen) ...[
               const SizedBox(height: 10),
               OutlinedButton.icon(
                 onPressed: _completeWird,
@@ -371,6 +381,7 @@ class _KhatmaViewState extends State<KhatmaView> {
                       borderRadius: BorderRadius.circular(16)),
                 ),
               ),
+              ],
             ],
           ),
         ),
@@ -447,7 +458,8 @@ class _SetupState extends State<_Setup> {
 
   @override
   Widget build(BuildContext context) {
-    final pages = (totalPages / _days).ceil();
+    final open = _days == 0;
+    final pages = open ? 0 : (totalPages / _days).ceil();
     final l = context.l10n;
     // the start button stays pinned under the list: at its end it sat half
     // off-screen on an SE and looked cut
@@ -481,6 +493,11 @@ class _SetupState extends State<_Setup> {
           ChipRow(
             alignment: MainAxisAlignment.center,
             children: [
+              ChoiceChip(
+                label: Text(l.khatmaOpen),
+                selected: open,
+                onSelected: (_) => setState(() => _days = 0),
+              ),
               for (final d in _presets)
                 ChoiceChip(
                   label: Text(l.khatmaDays(d)),
@@ -490,20 +507,28 @@ class _SetupState extends State<_Setup> {
             ],
           ),
           const SizedBox(height: 16),
-          Slider(
-            value: _days.toDouble(),
-            min: 3,
-            max: 365,
-            divisions: 362,
-            label: l.khatmaDays(_days),
-            onChanged: (v) => setState(() => _days = v.round()),
-          ),
-          Center(
-            child: Text(
-              l.khatmaPagesPerDay(pages),
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          if (open)
+            Text(l.khatmaOpenHint,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                    fontSize: 16, fontWeight: FontWeight.bold))
+          else ...[
+            Slider(
+              value: _days.toDouble(),
+              min: 2,
+              max: 365,
+              divisions: 363,
+              label: l.khatmaDays(_days),
+              onChanged: (v) => setState(() => _days = v.round()),
             ),
-          ),
+            Center(
+              child: Text(
+                l.khatmaPagesPerDay(pages),
+                style:
+                    const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+            ),
+          ],
           const SizedBox(height: 20),
           SwitchListTile(
             value: _reminder != null,

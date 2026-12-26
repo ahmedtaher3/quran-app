@@ -47,9 +47,9 @@
   "settingsLanguage": "اللغة",
   "settingsLanguageDevice": "لغة الجهاز",
   "audioChannelName": "تلاوة القرآن",
-  "khatmaTitle": "الختمة والورد اليومي",
-  "khatmaReminderTitle": "وردك اليومي",
-  "khatmaReminderBody": "حان وقت ورد القرآن، \u2068{n}\u2069 صفحات تنتظرك",
+  "khatmaTitle": "الختمة والقراءة اليومية",
+  "khatmaReminderTitle": "ختمتك اليوم",
+  "khatmaReminderBody": "حان وقت قراءة اليوم من ختمتك، \u2068{n}\u2069 صفحات تنتظرك",
   "@khatmaReminderBody": {
     "placeholders": {
       "n": {
@@ -121,8 +121,8 @@
       }
     }
   },
-  "khatmaNextWird": "الورد التالي",
-  "khatmaTodayWird": "ورد اليوم",
+  "khatmaNextWird": "القراءة القادمة",
+  "khatmaTodayWird": "قراءة اليوم",
   "khatmaPageRange": "صفحة \u2068{from}\u2069 - \u2068{to}\u2069",
   "@khatmaPageRange": {
     "placeholders": {
@@ -134,7 +134,7 @@
       }
     }
   },
-  "khatmaDoneToday": "أنهيت ورد اليوم، بارك الله فيك",
+  "khatmaDoneToday": "أنجزت قراءة اليوم، بارك الله فيك",
   "khatmaFrom": "من",
   "khatmaTo": "إلى",
   "khatmaEdgeAyah": "\u2068{sura}\u2069 • آية \u2068{n}\u2069",
@@ -149,7 +149,7 @@
     }
   },
   "khatmaStartReading": "ابدأ القراءة",
-  "khatmaCompleteWird": "أتممت ورد اليوم",
+  "khatmaCompleteWird": "أتممت قراءة اليوم",
   "khatmaNoReminder": "بدون تذكير يومي",
   "khatmaReminderAt": "تذكير يومي الساعة \u2068{time}\u2069",
   "@khatmaReminderAt": {
@@ -168,7 +168,7 @@
     }
   },
   "khatmaStartNew": "ابدأ ختمة جديدة",
-  "khatmaSetupHint": "اختر المدة، وسنقسم لك المصحف وردًا يوميًا",
+  "khatmaSetupHint": "اختر المدة، وسنقسم لك المصحف على قراءة يومية",
   "khatmaCompletedBefore": "أتممت \u2068{n}\u2069 ختمة من قبل",
   "@khatmaCompletedBefore": {
     "placeholders": {
@@ -196,6 +196,18 @@
   "khatmaDailyReminder": "تذكير يومي",
   "khatmaChangeTime": "تغيير الوقت",
   "khatmaStart": "ابدأ الختمة",
+  "khatmaOpen": "مفتوحة",
+  "khatmaOpenTitle": "ختمة مفتوحة",
+  "khatmaOpenHint": "اقرأ على راحتك من غير موعد نهائي، ونحفظ لك مكانك",
+  "khatmaReminderBodyOpen": "ختمتك تنتظرك",
+  "khatmaFromPage": "من صفحة \u2068{n}\u2069",
+  "@khatmaFromPage": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "hijriTitle": "التقويم الهجري",
   "hijriToday": "اليوم",
   "hijriDate": "\u2068{day}\u2069 \u2068{month}\u2069 \u2068{year}\u2069 هـ",
@@ -880,9 +892,11 @@
   "homeStartReading": "ابدأ القراءة",
   "homeStart": "ابدأ",
   "homeQuickHifzRecite": "الحفظ والتسميع",
+  "homeKhatmaYours": "ختمتك",
+  "homeKhatmaContinue": "متابعة الختمة",
   "homeKhatmaStart": "ابدأ ختمة جديدة",
-  "homeKhatmaDoneToday": "أنهيت ورد اليوم ✓",
-  "homeKhatmaToday": "ورد اليوم",
+  "homeKhatmaDoneToday": "أنجزت قراءة اليوم ✓",
+  "homeKhatmaToday": "قراءة اليوم",
   "homeKhatmaPitch": "قسّم المصحف على أيام مع تذكير يومي",
   "homeKhatmaProgress": "صفحة \u2068{start}\u2069 - \u2068{end}\u2069 • \u2066{percent}%\u2069 من الختمة",
   "@homeKhatmaProgress": {
@@ -1728,7 +1742,7 @@
   "azkarAfterPrayerReminderHint": "بعد كل أذان بعشر دقائق",
   "azkarAfterPrayerBody": "لا تنسَ أذكار ما بعد الصلاة",
   "seerahArabicOnly": "المكتبة متاحة بالعربية حاليًا.",
-  "widgetWird": "ورد اليوم: صفحة \u2068{from}\u2069 - \u2068{to}\u2069",
+  "widgetWird": "قراءة اليوم: صفحة \u2068{from}\u2069 - \u2068{to}\u2069",
   "@widgetWird": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
   "statsWeekGoal": "هدف الأسبوع",
   "statsWeekGoalSet": "اضغط لتحديد عدد الآيات التي تريد قراءتها كل أسبوع",

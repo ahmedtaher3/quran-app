@@ -288,6 +288,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String get khatmaStart => 'Commencer le khatm';
 
   @override
+  String get khatmaOpen => 'Libre';
+
+  @override
+  String get khatmaOpenTitle => 'Khatm libre';
+
+  @override
+  String get khatmaOpenHint =>
+      'Lisez à votre rythme, sans date limite ; votre page est gardée';
+
+  @override
+  String get khatmaReminderBodyOpen => 'Votre lecture du Coran vous attend';
+
+  @override
+  String khatmaFromPage(int n) {
+    return 'À partir de la page $n';
+  }
+
+  @override
   String get hijriTitle => 'Calendrier hégirien';
 
   @override
@@ -1395,6 +1413,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get homeQuickHifzRecite => 'Mémoriser et réciter';
+
+  @override
+  String get homeKhatmaYours => 'Votre Khatma';
+
+  @override
+  String get homeKhatmaContinue => 'Continuer la Khatma';
 
   @override
   String get homeKhatmaStart => 'Commencer un nouveau khatm';

@@ -269,19 +269,19 @@ abstract class AppLocalizations {
   /// No description provided for @khatmaTitle.
   ///
   /// In ar, this message translates to:
-  /// **'الختمة والورد اليومي'**
+  /// **'الختمة والقراءة اليومية'**
   String get khatmaTitle;
 
   /// No description provided for @khatmaReminderTitle.
   ///
   /// In ar, this message translates to:
-  /// **'وردك اليومي'**
+  /// **'ختمتك اليوم'**
   String get khatmaReminderTitle;
 
   /// No description provided for @khatmaReminderBody.
   ///
   /// In ar, this message translates to:
-  /// **'حان وقت ورد القرآن، ⁨{n}⁩ صفحات تنتظرك'**
+  /// **'حان وقت قراءة اليوم من ختمتك، ⁨{n}⁩ صفحات تنتظرك'**
   String khatmaReminderBody(int n);
 
   /// No description provided for @khatmaFinishedTitle.
@@ -383,13 +383,13 @@ abstract class AppLocalizations {
   /// No description provided for @khatmaNextWird.
   ///
   /// In ar, this message translates to:
-  /// **'الورد التالي'**
+  /// **'القراءة القادمة'**
   String get khatmaNextWird;
 
   /// No description provided for @khatmaTodayWird.
   ///
   /// In ar, this message translates to:
-  /// **'ورد اليوم'**
+  /// **'قراءة اليوم'**
   String get khatmaTodayWird;
 
   /// No description provided for @khatmaPageRange.
@@ -401,7 +401,7 @@ abstract class AppLocalizations {
   /// No description provided for @khatmaDoneToday.
   ///
   /// In ar, this message translates to:
-  /// **'أنهيت ورد اليوم، بارك الله فيك'**
+  /// **'أنجزت قراءة اليوم، بارك الله فيك'**
   String get khatmaDoneToday;
 
   /// No description provided for @khatmaFrom.
@@ -431,7 +431,7 @@ abstract class AppLocalizations {
   /// No description provided for @khatmaCompleteWird.
   ///
   /// In ar, this message translates to:
-  /// **'أتممت ورد اليوم'**
+  /// **'أتممت قراءة اليوم'**
   String get khatmaCompleteWird;
 
   /// No description provided for @khatmaNoReminder.
@@ -461,7 +461,7 @@ abstract class AppLocalizations {
   /// No description provided for @khatmaSetupHint.
   ///
   /// In ar, this message translates to:
-  /// **'اختر المدة، وسنقسم لك المصحف وردًا يوميًا'**
+  /// **'اختر المدة، وسنقسم لك المصحف على قراءة يومية'**
   String get khatmaSetupHint;
 
   /// No description provided for @khatmaCompletedBefore.
@@ -499,6 +499,36 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'ابدأ الختمة'**
   String get khatmaStart;
+
+  /// No description provided for @khatmaOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفتوحة'**
+  String get khatmaOpen;
+
+  /// No description provided for @khatmaOpenTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ختمة مفتوحة'**
+  String get khatmaOpenTitle;
+
+  /// No description provided for @khatmaOpenHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقرأ على راحتك من غير موعد نهائي، ونحفظ لك مكانك'**
+  String get khatmaOpenHint;
+
+  /// No description provided for @khatmaReminderBodyOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'ختمتك تنتظرك'**
+  String get khatmaReminderBodyOpen;
+
+  /// No description provided for @khatmaFromPage.
+  ///
+  /// In ar, this message translates to:
+  /// **'من صفحة ⁨{n}⁩'**
+  String khatmaFromPage(int n);
 
   /// No description provided for @hijriTitle.
   ///
@@ -2360,6 +2390,18 @@ abstract class AppLocalizations {
   /// **'الحفظ والتسميع'**
   String get homeQuickHifzRecite;
 
+  /// No description provided for @homeKhatmaYours.
+  ///
+  /// In ar, this message translates to:
+  /// **'ختمتك'**
+  String get homeKhatmaYours;
+
+  /// No description provided for @homeKhatmaContinue.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة الختمة'**
+  String get homeKhatmaContinue;
+
   /// No description provided for @homeKhatmaStart.
   ///
   /// In ar, this message translates to:
@@ -2369,13 +2411,13 @@ abstract class AppLocalizations {
   /// No description provided for @homeKhatmaDoneToday.
   ///
   /// In ar, this message translates to:
-  /// **'أنهيت ورد اليوم ✓'**
+  /// **'أنجزت قراءة اليوم ✓'**
   String get homeKhatmaDoneToday;
 
   /// No description provided for @homeKhatmaToday.
   ///
   /// In ar, this message translates to:
-  /// **'ورد اليوم'**
+  /// **'قراءة اليوم'**
   String get homeKhatmaToday;
 
   /// No description provided for @homeKhatmaPitch.
@@ -4699,7 +4741,7 @@ abstract class AppLocalizations {
   /// No description provided for @widgetWird.
   ///
   /// In ar, this message translates to:
-  /// **'ورد اليوم: صفحة ⁨{from}⁩ - ⁨{to}⁩'**
+  /// **'قراءة اليوم: صفحة ⁨{from}⁩ - ⁨{to}⁩'**
   String widgetWird(String from, String to);
 
   /// No description provided for @statsWeekGoal.

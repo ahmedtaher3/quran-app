@@ -47,7 +47,9 @@ class DailyWidget {
             'rtl': l10n.localeName == 'ar' || l10n.localeName == 'ur',
             'wird': k == null || k.finished
                 ? null
-                : l10n.widgetWird(uiNum(k.wirdStart), uiNum(k.wirdEnd)),
+                : k.isOpen
+                    ? l10n.khatmaFromPage(k.wirdStart)
+                    : l10n.widgetWird(uiNum(k.wirdStart), uiNum(k.wirdEnd)),
             'days': out,
           }));
       await HomeWidget.updateWidget(

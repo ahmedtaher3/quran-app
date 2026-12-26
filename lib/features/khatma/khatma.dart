@@ -11,6 +11,7 @@ const totalPages = 604;
 /// One active khatma, stored as JSON in prefs. Progress is page-based:
 /// [currentPage] is the next page to read.
 class Khatma {
+  /// 0 = open khatma: no end date and no daily portion.
   final int days;
   final DateTime start;
   final int currentPage;
@@ -25,7 +26,8 @@ class Khatma {
     this.reminderMinute,
   });
 
-  int get dailyPages => (totalPages / days).ceil();
+  bool get isOpen => days == 0;
+  int get dailyPages => isOpen ? 0 : (totalPages / days).ceil();
   int get pagesDone => currentPage - 1;
   double get progress => pagesDone / totalPages;
   bool get finished => currentPage > totalPages;
@@ -40,8 +42,9 @@ class Khatma {
 
   /// End of the day's portion [currentPage] falls in. Fixed while reading
   /// through it: counting from currentPage would push it on every page.
-  int get wirdEnd =>
-      ((pagesDone ~/ dailyPages + 1) * dailyPages).clamp(1, totalPages);
+  int get wirdEnd => isOpen
+      ? totalPages
+      : ((pagesDone ~/ dailyPages + 1) * dailyPages).clamp(1, totalPages);
 
   /// Read up to the end of [page]. Never goes back, and isn't capped at
   /// today's wird.
@@ -60,11 +63,13 @@ class Khatma {
   /// Positive = pages behind schedule, negative = ahead.
   /// Today's wird isn't overdue yet, so only past days count.
   int pagesBehind(DateTime now) {
+    if (isOpen) return 0;
     final expected = ((dayNumber(now) - 1) * dailyPages).clamp(0, totalPages);
     return expected - pagesDone;
   }
 
   bool doneToday(DateTime now) =>
+      !isOpen &&
       pagesDone >= (dayNumber(now) * dailyPages).clamp(0, totalPages);
 
   int daysLeft(DateTime now) => (days - dayNumber(now) + 1).clamp(0, days);
@@ -128,7 +133,9 @@ class KhatmaStore {
       hour: k.reminderHour!,
       minute: k.reminderMinute ?? 0,
       title: l10n.khatmaReminderTitle,
-      body: l10n.khatmaReminderBody(k.dailyPages),
+      body: k.isOpen
+          ? l10n.khatmaReminderBodyOpen
+          : l10n.khatmaReminderBody(k.dailyPages),
     );
   }
 
