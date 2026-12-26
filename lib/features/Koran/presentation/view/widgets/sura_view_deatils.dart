@@ -1,6 +1,5 @@
 import 'package:untitled/features/khatma/khatma.dart';
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:untitled/core/app_theme.dart';
@@ -23,6 +22,7 @@ class VerseListView extends StatefulWidget {
   final int suraNumber;
   final String SuraName;
   final int? ayaNumber;
+
   /// Start reciting from the first ayah as soon as it opens (a downloaded
   /// sura tapped in «تنزيلات التلاوة»).
   final bool autoPlay;
@@ -57,15 +57,14 @@ class _VerseListViewState extends State<VerseListView> {
     return box is RenderBox && box.attached ? box : null;
   }
 
-  RenderBox get _viewport => _scrollController
-      .position.context.storageContext
-      .findRenderObject() as RenderBox;
+  RenderBox get _viewport =>
+      _scrollController.position.context.storageContext.findRenderObject()
+          as RenderBox;
 
-  /// Scrolls until [verseId] sits [alignment] of the way down the list.
+  /// Scrolls until [verseId] is in the middle of the list.
   Future<void> _scrollToVerse({
     required List<Verse> verses,
     required int verseId,
-    double alignment = 0.5,
   }) async {
     final index = verses.indexWhere((v) => v.id == verseId);
     if (index == -1) return;
@@ -83,7 +82,7 @@ class _VerseListViewState extends State<VerseListView> {
         if (target != null) {
           await Scrollable.ensureVisible(
             target,
-            alignment: alignment,
+            alignment: 0.5,
             // "reduce motion", or came from far away: don't animate
             duration: attempt > 0 || MediaQuery.disableAnimationsOf(context)
                 ? Duration.zero
@@ -110,12 +109,11 @@ class _VerseListViewState extends State<VerseListView> {
     ];
     double offset;
     if (built.isEmpty) {
-      offset = (pos.maxScrollExtent + pos.viewportDimension) *
-          index /
-          verses.length;
+      offset =
+          (pos.maxScrollExtent + pos.viewportDimension) * index / verses.length;
     } else {
-      final average = built.fold(0.0, (sum, c) => sum + c.$2.size.height) /
-          built.length;
+      final average =
+          built.fold(0.0, (sum, c) => sum + c.$2.size.height) / built.length;
       final (i, box) = index > built.last.$1 ? built.last : built.first;
       offset = pos.pixels +
           box.localToGlobal(Offset.zero, ancestor: _viewport).dy +
@@ -134,8 +132,7 @@ class _VerseListViewState extends State<VerseListView> {
     // once: every state change calls this, and two scrolls would fight
     _hasScrolledToInitialAyah = true;
 
-    await _scrollToVerse(
-        verses: state.verses, verseId: target.id, alignment: 0);
+    await _scrollToVerse(verses: state.verses, verseId: target.id);
     if (!mounted) return;
     _flashHighlight(target.id);
     _cubit.updateReadingPosition(widget.suraNumber, target.id);
@@ -154,41 +151,20 @@ class _VerseListViewState extends State<VerseListView> {
     }
   }
 
-  /// 🔥 دالة الحصول على الآية الموجودة في منتصف الشاشة
-  int? _getMiddleAyahId(List verses) {
-    try {
-      final screenHeight = MediaQuery.of(context).size.height;
-      final middleY = screenHeight / 2;
-
-      for (var v in verses) {
-        final ctx = verseKeys[v.id]?.currentContext;
-        if (ctx == null) continue;
-
-        final render = ctx.findRenderObject() as RenderBox?;
-        if (render == null) continue;
-
-        final pos = render.localToGlobal(Offset.zero).dy;
-        final h = render.size.height;
-
-        if (pos <= middleY && pos + h >= middleY) {
-          return v.id;
-        }
-      }
-    } catch (_) {}
-    return null;
-  }
-
-  /// The first ayah with a quarter of it still showing: where to continue from,
-  /// so it is never one further down than what was being read.
-  int? _topAyahId(List<Verse> verses) {
-    if (!_scrollController.hasClients) return null;
+  /// The active ayah: the one crossing the middle of the list. The first and
+  /// last ayahs never reach the middle, so the ends of the list pick them.
+  int? _getMiddleAyahId(List<Verse> verses) {
+    if (!_scrollController.hasClients || verses.isEmpty) return null;
+    final pos = _scrollController.position;
+    if (pos.pixels <= pos.minScrollExtent) return verses.first.id;
+    if (pos.pixels >= pos.maxScrollExtent) return verses.last.id;
     final view = _viewport;
     for (final v in verses) {
       final box = _cardBox(v.id);
       if (box == null) continue;
-      final top = box.localToGlobal(Offset.zero, ancestor: view).dy;
-      final enough = math.min(box.size.height, view.size.height) / 4;
-      if (top + box.size.height >= enough) return v.id;
+      final bottom =
+          box.localToGlobal(Offset.zero, ancestor: view).dy + box.size.height;
+      if (bottom >= view.size.height / 2) return v.id;
     }
     return null;
   }
@@ -301,9 +277,8 @@ class _VerseListViewState extends State<VerseListView> {
     ..loadVerses(widget.suraNumber,
         // in a khatma the next sura starts at its top: resuming further
         // down would count the pages skipped
-        skipContinueDialog: widget.ayaNumber != null ||
-            widget.autoPlay ||
-            KhatmaReading.on);
+        skipContinueDialog:
+            widget.ayaNumber != null || widget.autoPlay || KhatmaReading.on);
 
   ReadingMode? _wasMode;
 
@@ -357,7 +332,7 @@ class _VerseListViewState extends State<VerseListView> {
       final s = _cubit.state;
       final id = _cubit.lastViewedAyahId;
       if (!mounted || s is! VerseLoaded || id == null) return;
-      _scrollToVerse(verses: s.verses, verseId: id, alignment: 0);
+      _scrollToVerse(verses: s.verses, verseId: id);
       _flashHighlight(id);
     });
   }
@@ -393,6 +368,17 @@ class _VerseListViewState extends State<VerseListView> {
                             n.dragDetails != null) {
                           _userScrolling = true;
                         }
+                        // the border follows the reader while they scroll
+                        if (n is ScrollUpdateNotification &&
+                            _userScrolling &&
+                            state is VerseLoaded) {
+                          final spot = _getMiddleAyahId(state.verses);
+                          if (spot != null) {
+                            innerContext
+                                .read<VerseCubit>()
+                                .updateReadingPosition(widget.suraNumber, spot);
+                          }
+                        }
                         if (n is! ScrollEndNotification) return false;
                         final byReader = _userScrolling;
                         _userScrolling = false;
@@ -405,7 +391,7 @@ class _VerseListViewState extends State<VerseListView> {
                           // only the reader's own scroll moves the spot, so
                           // jumps the app makes never drift it
                           final spot =
-                              byReader ? _topAyahId(state.verses) : null;
+                              byReader ? _getMiddleAyahId(state.verses) : null;
                           if (spot != null) {
                             innerContext
                                 .read<VerseCubit>()
@@ -460,7 +446,6 @@ class _VerseListViewState extends State<VerseListView> {
                                       _scrollToVerse(
                                         verses: state.verses,
                                         verseId: state.lastViewedAyahId!,
-                                        alignment: 0,
                                       );
                                       _flashHighlight(state.lastViewedAyahId!);
                                     });

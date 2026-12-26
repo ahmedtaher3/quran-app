@@ -205,7 +205,7 @@ class _FlowSuraViewState extends State<FlowSuraView> {
   }
 
   /// Scrolls so [ayahId] starts [alignment] of the way down the screen.
-  Future<void> _scrollToAyah(int ayahId, {double alignment = 0.25}) async {
+  Future<void> _scrollToAyah(int ayahId, {double alignment = 0.48}) async {
     final page = _ayahPage[ayahId];
     if (page == null) return;
     _seeking++;
@@ -360,13 +360,15 @@ class _FlowSuraViewState extends State<FlowSuraView> {
     DBHelper.logVerses(ayahs.map((a) => a.id));
     if (!saveSpot) return; // a jump the app made, not the reader's scroll
     context.read<VerseCubit>().sawAyahs(ayahs.map((a) => a.id));
-    final line = view.top + view.height * 0.25;
-    final atTop = _scroll.position.pixels <= _scroll.position.minScrollExtent;
-    final spot = atTop
+    final line = view.top + view.height * 0.5;
+    final pos = _scroll.position;
+    final spot = pos.pixels <= pos.minScrollExtent
         ? ayahs.first
-        : ayahs.firstWhere((a) => a.top <= line && a.bottom >= line,
-            orElse: () => ayahs.firstWhere((a) => a.top >= line,
-                orElse: () => ayahs.last));
+        : pos.pixels >= pos.maxScrollExtent
+            ? ayahs.last
+            : ayahs.firstWhere((a) => a.top <= line && a.bottom >= line,
+                orElse: () => ayahs.firstWhere((a) => a.top >= line,
+                    orElse: () => ayahs.last));
     context.read<VerseCubit>().updateReadingPosition(widget.sura, spot.id);
   }
 
