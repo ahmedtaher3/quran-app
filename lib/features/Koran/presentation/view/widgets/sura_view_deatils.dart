@@ -1,5 +1,6 @@
 import 'package:untitled/features/khatma/khatma.dart';
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:untitled/core/app_theme.dart';
@@ -48,66 +49,96 @@ class _VerseListViewState extends State<VerseListView> {
     return verseKeys.putIfAbsent(verseId, () => GlobalKey());
   }
 
+  int _seeking = 0; // the app is scrolling, not the reader
+  bool _userScrolling = false;
+
+  RenderBox? _cardBox(int verseId) {
+    final box = verseKeys[verseId]?.currentContext?.findRenderObject();
+    return box is RenderBox && box.attached ? box : null;
+  }
+
+  RenderBox get _viewport => _scrollController
+      .position.context.storageContext
+      .findRenderObject() as RenderBox;
+
+  /// Scrolls until [verseId] sits [alignment] of the way down the list.
   Future<void> _scrollToVerse({
+    required List<Verse> verses,
     required int verseId,
-    required int index,
-    required int itemCount,
-    bool markInitial = false,
+    double alignment = 0.5,
   }) async {
-    if (!mounted ||
-        !_scrollController.hasClients ||
-        !_scrollController.position.hasContentDimensions) {
-      return;
-    }
-
-    double _estimatedOffset() {
-      final position = _scrollController.position;
-      final totalExtent = position.maxScrollExtent + position.viewportDimension;
-      final estimate = (totalExtent * index) / itemCount;
-      return estimate.clamp(0.0, position.maxScrollExtent);
-    }
-
-    for (var attempt = 0; attempt < 3; attempt++) {
-      if (!mounted) return;
-      final targetContext = verseKeys[verseId]?.currentContext;
-      if (targetContext != null) {
-        if (markInitial) _hasScrolledToInitialAyah = true;
-        await Scrollable.ensureVisible(
-          targetContext,
-          alignment: 0.5,
-          duration: MediaQuery.disableAnimationsOf(context)
-              ? Duration.zero // "reduce motion"
-              : Duration(milliseconds: 500 + attempt * 120),
-          curve: Curves.easeInOut,
-        );
-        return;
+    final index = verses.indexWhere((v) => v.id == verseId);
+    if (index == -1) return;
+    _seeking++;
+    try {
+      // the list builds lazily: hop towards the ayah until its card exists
+      for (var attempt = 0; attempt < 30; attempt++) {
+        if (!mounted ||
+            _userScrolling ||
+            !_scrollController.hasClients ||
+            !_scrollController.position.hasContentDimensions) {
+          return;
+        }
+        final target = verseKeys[verseId]?.currentContext;
+        if (target != null) {
+          await Scrollable.ensureVisible(
+            target,
+            alignment: alignment,
+            // "reduce motion", or came from far away: don't animate
+            duration: attempt > 0 || MediaQuery.disableAnimationsOf(context)
+                ? Duration.zero
+                : const Duration(milliseconds: 500),
+            curve: Curves.easeInOut,
+          );
+          if (mounted) DBHelper.logVerses(_visibleAyahIds(verses));
+          return;
+        }
+        _scrollController.jumpTo(_estimateOffset(verses, index));
+        await WidgetsBinding.instance.endOfFrame;
       }
-
-      final offset = _estimatedOffset();
-      if (_scrollController.hasClients &&
-          offset <= _scrollController.position.maxScrollExtent) {
-        _scrollController.jumpTo(offset);
-      }
-      await Future.delayed(Duration(milliseconds: 80));
+    } finally {
+      _seeking--;
     }
+  }
+
+  /// Rough offset of card [index], from the cards laid out right now.
+  double _estimateOffset(List<Verse> verses, int index) {
+    final pos = _scrollController.position;
+    final built = <(int, RenderBox)>[
+      for (var i = 0; i < verses.length; i++)
+        if (_cardBox(verses[i].id) case final box?) (i, box)
+    ];
+    double offset;
+    if (built.isEmpty) {
+      offset = (pos.maxScrollExtent + pos.viewportDimension) *
+          index /
+          verses.length;
+    } else {
+      final average = built.fold(0.0, (sum, c) => sum + c.$2.size.height) /
+          built.length;
+      final (i, box) = index > built.last.$1 ? built.last : built.first;
+      offset = pos.pixels +
+          box.localToGlobal(Offset.zero, ancestor: _viewport).dy +
+          (index - i) * average;
+    }
+    return offset.clamp(pos.minScrollExtent, pos.maxScrollExtent);
   }
 
   Future<void> _scrollToInitialAyah(VerseLoaded state) async {
     if (!mounted) return;
     if (_hasScrolledToInitialAyah || widget.ayaNumber == null) return;
 
-    final targetIndex =
-        state.verses.indexWhere((verse) => verse.ayaNumber == widget.ayaNumber);
-    if (targetIndex == -1) return;
+    final target =
+        state.verses.where((v) => v.ayaNumber == widget.ayaNumber).firstOrNull;
+    if (target == null) return;
+    // once: every state change calls this, and two scrolls would fight
+    _hasScrolledToInitialAyah = true;
 
-    final targetVerse = state.verses[targetIndex];
     await _scrollToVerse(
-      verseId: targetVerse.id,
-      index: targetIndex,
-      itemCount: state.verses.length,
-      markInitial: true,
-    );
-    _flashHighlight(targetVerse.id);
+        verses: state.verses, verseId: target.id, alignment: 0);
+    if (!mounted) return;
+    _flashHighlight(target.id);
+    _cubit.updateReadingPosition(widget.suraNumber, target.id);
   }
 
   // دالة لمتابعة الآية التي تعمل حالياً وعمل Scroll إليها
@@ -119,11 +150,7 @@ class _VerseListViewState extends State<VerseListView> {
     if (index != -1) {
       _lastScrolledAyahId =
           state.playingAyahId; // حفظ الآية لعدم تكرار الـ Scroll
-      _scrollToVerse(
-        verseId: state.playingAyahId!,
-        index: index,
-        itemCount: state.verses.length,
-      );
+      _scrollToVerse(verses: state.verses, verseId: state.playingAyahId!);
     }
   }
 
@@ -151,8 +178,23 @@ class _VerseListViewState extends State<VerseListView> {
     return null;
   }
 
+  /// The first ayah with a quarter of it still showing: where to continue from,
+  /// so it is never one further down than what was being read.
+  int? _topAyahId(List<Verse> verses) {
+    if (!_scrollController.hasClients) return null;
+    final view = _viewport;
+    for (final v in verses) {
+      final box = _cardBox(v.id);
+      if (box == null) continue;
+      final top = box.localToGlobal(Offset.zero, ancestor: view).dy;
+      final enough = math.min(box.size.height, view.size.height) / 4;
+      if (top + box.size.height >= enough) return v.id;
+    }
+    return null;
+  }
+
   /// Verses fully or partly on screen — counted as read for stats.
-  List<int> _visibleAyahIds(List verses) {
+  List<int> _visibleAyahIds(List<Verse> verses) {
     final h = MediaQuery.of(context).size.height;
     final ids = <int>[];
     for (final v in verses) {
@@ -315,9 +357,7 @@ class _VerseListViewState extends State<VerseListView> {
       final s = _cubit.state;
       final id = _cubit.lastViewedAyahId;
       if (!mounted || s is! VerseLoaded || id == null) return;
-      final index = s.verses.indexWhere((v) => v.id == id);
-      if (index == -1) return;
-      _scrollToVerse(verseId: id, index: index, itemCount: s.verses.length);
+      _scrollToVerse(verses: s.verses, verseId: id, alignment: 0);
       _flashHighlight(id);
     });
   }
@@ -349,19 +389,27 @@ class _VerseListViewState extends State<VerseListView> {
                     return NotificationListener<ScrollNotification>(
                       onNotification: (n) {
                         if (state is VerseLoaded) _trackQuarter(state.verses);
+                        if (n is ScrollStartNotification &&
+                            n.dragDetails != null) {
+                          _userScrolling = true;
+                        }
                         if (n is! ScrollEndNotification) return false;
+                        final byReader = _userScrolling;
+                        _userScrolling = false;
+                        // hops towards a far ayah show cards nobody reads
+                        if (_seeking > 0 && !byReader) return true;
                         if (state is VerseLoaded) {
                           final seen = _visibleAyahIds(state.verses);
                           DBHelper.logVerses(seen);
                           innerContext.read<VerseCubit>().sawAyahs(seen);
-                          final midAyah = _getMiddleAyahId(state.verses);
-                          if (midAyah != null) {
+                          // only the reader's own scroll moves the spot, so
+                          // jumps the app makes never drift it
+                          final spot =
+                              byReader ? _topAyahId(state.verses) : null;
+                          if (spot != null) {
                             innerContext
                                 .read<VerseCubit>()
-                                .updateReadingPosition(
-                                  widget.suraNumber,
-                                  midAyah,
-                                );
+                                .updateReadingPosition(widget.suraNumber, spot);
                           }
                         }
                         return true;
@@ -409,18 +457,12 @@ class _VerseListViewState extends State<VerseListView> {
                                     _shouldScrollToSavedPosition = false;
                                     WidgetsBinding.instance
                                         .addPostFrameCallback((_) {
-                                      final index = state.verses.indexWhere(
-                                          (v) =>
-                                              v.id == state.lastViewedAyahId);
-                                      if (index != -1) {
-                                        _scrollToVerse(
-                                          verseId: state.lastViewedAyahId!,
-                                          index: index,
-                                          itemCount: state.verses.length,
-                                        );
-                                        _flashHighlight(
-                                            state.lastViewedAyahId!);
-                                      }
+                                      _scrollToVerse(
+                                        verses: state.verses,
+                                        verseId: state.lastViewedAyahId!,
+                                        alignment: 0,
+                                      );
+                                      _flashHighlight(state.lastViewedAyahId!);
                                     });
                                   }
 

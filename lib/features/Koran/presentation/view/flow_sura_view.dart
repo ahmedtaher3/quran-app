@@ -96,6 +96,7 @@ class _FlowSuraViewState extends State<FlowSuraView> {
   int? _followed; // recited ayah already brought into view
   bool _userScrolling = false;
   bool _following = false; // a follow scroll is animating
+  int _seeking = 0; // jumping towards an ayah, maybe from far away
   DateTime _lastUserScroll = DateTime(0);
   StreamSubscription<int?>? _recitedWord;
 
@@ -207,6 +208,20 @@ class _FlowSuraViewState extends State<FlowSuraView> {
   Future<void> _scrollToAyah(int ayahId, {double alignment = 0.25}) async {
     final page = _ayahPage[ayahId];
     if (page == null) return;
+    _seeking++;
+    try {
+      await _seek(ayahId, page, alignment);
+      await WidgetsBinding.instance.endOfFrame;
+      final view = _viewRect();
+      if (mounted && view != null) {
+        DBHelper.logVerses(_onScreenAyahs(view).map((a) => a.id));
+      }
+    } finally {
+      _seeking--;
+    }
+  }
+
+  Future<void> _seek(int ayahId, int page, double alignment) async {
     for (var attempt = 0; attempt < 12; attempt++) {
       if (!mounted || !_scroll.hasClients) return;
       final view = _viewRect();
@@ -336,6 +351,8 @@ class _FlowSuraViewState extends State<FlowSuraView> {
   /// saves the ayah at the reading line as the place to continue from.
   /// Jumps the app makes itself are not saved, so the spot never drifts.
   void _onScrollEnd({required bool saveSpot}) {
+    // hops towards a far ayah show pages nobody reads
+    if (_seeking > 0 && !saveSpot) return;
     final view = _viewRect();
     if (view == null) return;
     final ayahs = _onScreenAyahs(view);
