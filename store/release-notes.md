@@ -1,3 +1,53 @@
+# What's new — 2.8.0 (build 17)
+
+## ar
+• ختمة مفتوحة: اقرأ على مهلك من غير مدة محددة
+• بطاقة مستقلة للختمة في الرئيسية تعرض تقدمك وقراءة اليوم
+• إصلاح متابعة القراءة: تفتح على الآية التي توقفت عندها
+• تحسين التذكير اليومي للختمة
+
+## en
+• Open khatma: read at your own pace with no end date
+• Your khatma now has its own card on the home screen, with your progress and today's reading
+• Fixed: Continue reading now opens at the ayah where you stopped
+• More reliable daily khatma reminder
+
+## id
+• Khataman terbuka: baca sesuai kemampuan tanpa batas waktu
+• Khataman kini punya kartu sendiri di layar utama, dengan kemajuan dan bacaan hari ini
+• Perbaikan: Lanjutkan membaca kini terbuka di ayat tempat Anda berhenti
+• Pengingat khataman harian lebih andal
+
+## ms
+• Khatam terbuka: baca mengikut kemampuan tanpa had masa
+• Khatam kini mempunyai kad sendiri di skrin utama, dengan kemajuan dan bacaan hari ini
+• Dibaiki: Teruskan bacaan kini dibuka pada ayat tempat anda berhenti
+• Peringatan khatam harian yang lebih boleh dipercayai
+
+## ur
+• کھلا ختم: بغیر کسی مقررہ مدت کے اپنی رفتار سے پڑھیں
+• ہوم اسکرین پر ختم کا الگ کارڈ، آپ کی پیش رفت اور آج کی تلاوت کے ساتھ
+• درستی: مطالعہ جاری رکھنا اب اسی آیت پر کھلتا ہے جہاں آپ رکے تھے
+• روزانہ ختم کی یاد دہانی مزید بہتر
+
+## tr
+• Açık hatim: süre sınırı olmadan kendi hızınızda okuyun
+• Hatminiz artık ana ekranda kendi kartında: ilerlemeniz ve bugünkü okumanız
+• Düzeltme: Okumaya devam et artık kaldığınız ayette açılıyor
+• Günlük hatim hatırlatıcısı daha güvenilir
+
+## fr
+• Khatma libre : lisez à votre rythme, sans date de fin
+• Votre khatma a désormais sa propre carte sur l'accueil, avec votre progression et la lecture du jour
+• Corrigé : Continuer la lecture s'ouvre sur le verset où vous vous étiez arrêté
+• Rappel quotidien de la khatma plus fiable
+
+## bn
+• উন্মুক্ত খতম: কোনো নির্দিষ্ট সময়সীমা ছাড়াই নিজের গতিতে পড়ুন
+• হোম স্ক্রিনে খতমের আলাদা কার্ড, আপনার অগ্রগতি ও আজকের পড়াসহ
+• সংশোধন: পড়া চালিয়ে যান এখন যে আয়াতে থেমেছিলেন সেখানেই খোলে
+• দৈনিক খতম রিমাইন্ডার আরও নির্ভরযোগ্য
+
 # What's new — 2.7.0 (build 16)
 
 ## ar
